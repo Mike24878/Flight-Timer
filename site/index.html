@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flight Timer</title>
-<meta name="claude:search" content="A study timer that follows a real scheduled airline flight: pick a flight that is in the air right now and the countdown runs until it lands. Shows a dark cockpit-style moving map on a globe with the route, the plane, day and night, and estimated altitude, speed and distance left. Also called a flight focus timer or flight-length pomodoro.">
+<meta name="claude:search" content="A study timer that follows a real scheduled airline flight: pick a flight that is in the air right now and the countdown runs until it lands. Tracks the plane live from ADS-B data where receivers can hear it. Shows a dark cockpit-style moving map on a globe with the route, the plane, day and night, and estimated altitude, speed and distance left. Also called a flight focus timer or flight-length pomodoro.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -112,6 +112,11 @@ details.sched .rows{max-height:340px}
 @media(min-width:601px){.vm{order:0;width:auto}}
 .landed{margin-top:22px;padding:16px;border:1px solid var(--green);border-radius:12px;color:var(--green);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .est{font-size:13px;color:var(--mute);margin-top:10px}
+.lv{margin-top:18px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:14px;color:var(--mute);display:flex;gap:10px;align-items:flex-start}
+.lv i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:5px;background:var(--mute)}
+.lv.on{border-color:color-mix(in srgb,var(--green) 45%,var(--line))}.lv.on i{background:var(--green);animation:ping 2s infinite}
+.lv.wait i{background:var(--cyan)}.lv.off i{background:var(--amber)}
+.lv b{color:var(--ink);font-weight:400}.lv a{color:var(--cyan)}
 @media(max-width:860px){.pick,.main{grid-template-columns:minmax(0,1fr)}.gbox{position:relative;top:0;order:-1}.gbox .fig{height:300px;min-height:300px}.gwrap .fig{min-height:320px}}
 @media(max-width:600px){.acts .btn .t{display:none}.timer{font-size:clamp(52px,17vw,80px)}.rt small{display:block;margin:0;overflow:hidden;text-overflow:ellipsis}.row{grid-template-columns:4.6em minmax(0,1fr) auto}.rows{max-height:none}}
 @media(prefers-reduced-motion:reduce){.live{animation:none}}
@@ -124,7 +129,7 @@ details.sched .rows{max-height:340px}
   <div class="top">
     <div>
       <h1>Flight Timer</h1>
-      <p class="sub">Pick a flight that is in the air right now. Your session ends when it lands.</p>
+      <p class="sub">Pick a flight that is in the air right now. The timer follows the real plane and ends when it reaches the gate.</p>
     </div>
     <button id="surprise" class="btn pri">Surprise me</button>
   </div>
@@ -185,7 +190,8 @@ details.sched .rows{max-height:340px}
       <div class="track" aria-hidden="true"><div class="fill" id="tFill"></div><svg viewBox="-14 -14 28 28" id="tPl"><use href="#plane"/></svg></div>
       <div class="ends"><div id="eDep"></div><div class="num" id="ePct" style="align-self:start;color:var(--mute)"></div><div id="eArr"></div></div>
       <div class="read" id="read"></div>
-      <div class="est">Position, altitude and speed are estimated from the schedule and the great-circle route, not from live tracking.</div>
+      <div class="lv" id="lv"><i></i><span id="lvT">Looking for a live signal…</span></div>
+      <div class="est" id="estN">When there is no live signal, position, altitude and speed are estimated from the schedule and the great-circle route.</div>
       <div class="landed hidden" id="landed"><span id="landMsg">Arrived. Nice work.</span><button class="btn" id="bAgain">Pick another flight</button></div>
     </section>
     <section class="gwrap">
@@ -566,14 +572,17 @@ function Globe(el,opt){
       const st=r.st,on=r.hl||sc.single;
       if(on||sc.single){
         h+=`<path d="${g({type:'LineString',coordinates:[r.m.A,r.m.B]})||''}" fill="none" stroke="var(--mag)" stroke-width="2" stroke-dasharray="5 6" opacity=".55"/>`;
-        if(st.fr>0)h+=`<path d="${g({type:'LineString',coordinates:[r.m.A,st.pos]})||''}" fill="none" stroke="var(--mag)" stroke-width="3"/>`;
+        if(r.trail){h+=`<path d="${g({type:'LineString',coordinates:[...r.trail,st.pos]})||''}" fill="none" stroke="var(--mag)" stroke-width="3" stroke-linejoin="round"/>`}
+        else if(st.fr>0)h+=`<path d="${g({type:'LineString',coordinates:[r.m.A,st.pos]})||''}" fill="none" stroke="var(--mag)" stroke-width="3"/>`;
         for(const [c,pt] of [[r.m.f.from,r.m.A],[r.m.f.to,r.m.B]]){const q=p(pt),vis=d3.geoDistance(pt,p.invert([W/2,H/2]))<1.55;
           if(q&&vis)h+=`<circle cx="${q[0]}" cy="${q[1]}" r="4" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text x="${q[0]+8}" y="${q[1]-8}" fill="var(--ink)" font-size="14" font-family="B612 Mono,monospace" font-weight="700" paint-order="stroke" stroke="var(--bg)" stroke-width="4">${esc(c)}</text>`}
       }
       const q=p(st.pos),vis=d3.geoDistance(st.pos,p.invert([W/2,H/2]))<1.55;
       if(q&&vis&&st.fr<1&&st.pct>0){
         const ip=d3.geoInterpolate(r.m.A,r.m.B),fr=Math.min(st.fr,.999),q2=p(ip(fr+.001))||q;
-        const ang=deg(Math.atan2(q2[1]-q[1],q2[0]-q[0]))+90,sz=sc.single?1.25:(on?.95:.6);
+        let ang=deg(Math.atan2(q2[1]-q[1],q2[0]-q[0]))+90;
+        if(st.src==='live'&&L.fix&&L.fix.track!=null){const q3=p(along(st.pos,L.fix.track,20));if(q3)ang=deg(Math.atan2(q3[1]-q[1],q3[0]-q[0]))+90}
+        const sz=sc.single?1.25:(on?.95:.6);
         h+=`<g transform="translate(${q[0]},${q[1]}) rotate(${ang}) scale(${sz})" data-k="${esc(r.m.key)}"><use href="#plane" fill="${sc.single||on?'#fff':'var(--cyan)'}" stroke="var(--bg)" stroke-width="1.2"/></g>`;
       }
     }
@@ -633,10 +642,81 @@ function drawG1(){
   $('leg1').textContent=routes.length?`${routes.length} flights shown · drag to turn`:'Drag to turn the globe';
 }
 
+// ---------- live tracking (ADS-B via /api/live) ----------
+const API='/api/live',LIVE_URL='https://flight-timer-live.netlify.app';
+const L={key:null,st:'off',fix:null,hex:null,next:0,trail:[],eta:null,landedAt:null,fails:0,busy:false,err:''};
+const numOf=fn=>String(+(String(fn).match(/\d+/)||[0])[0]);
+const csOk=(cs,n)=>/^(UAL|SKW|RPA|ASH|GJS|UCA|AWI)\d/.test(cs)&&cs.replace(/^[A-Z]+0*/,'')===n;
+function liveReset(m){
+  const saved=store.get('live',null),same=saved&&saved.key===m.key&&saved.dep===m.dep;
+  Object.assign(L,{key:m.key,st:m.sim?'sim':'search',fix:same?saved.fix:null,hex:same?saved.hex:null,next:0,trail:same?saved.trail||[]:[],eta:same?saved.eta:null,landedAt:same?saved.landedAt:null,fails:0,busy:false,err:''});
+  if(L.fix)L.st='stale';
+}
+function liveSave(m){store.set('live',{key:m.key,dep:m.dep,fix:L.fix,hex:L.hex,trail:L.trail.slice(-400),eta:L.eta,landedAt:L.landedAt})}
+function along(p,brg,nm){const d=nm/NM,b=rad(brg),f1=rad(p[1]),l1=rad(p[0]);
+  const f2=Math.asin(Math.sin(f1)*Math.cos(d)+Math.cos(f1)*Math.sin(d)*Math.cos(b));
+  const l2=l1+Math.atan2(Math.sin(b)*Math.sin(d)*Math.cos(f1),Math.cos(d)-Math.sin(f1)*Math.sin(f2));return [((deg(l2)+540)%360)-180,deg(f2)]}
+// Gate arrival estimate from one fix: time to fly the remaining great-circle distance, plus approach and taxi-in.
+function liveEta(m,f){
+  const p=[f.lon,f.lat],left=gcd(p,m.B),ground=f.alt==='ground';let eta;
+  if(ground&&left<15){if(!L.landedAt)L.landedAt=f.ts;eta=L.landedAt+m.tIn}
+  else if(ground)eta=f.ts+10*MIN+(m.T-m.tOut);
+  else eta=f.ts+left/(Math.max(f.gs||0,250)*.93)*HR+6*MIN+m.tIn;
+  L.eta=L.eta&&!L.landedAt?L.eta+.4*(eta-L.eta):eta;
+}
+async function poll(m){
+  const now=Date.now(),n=numOf(m.f.fn);L.busy=true;let url,wait=2*MIN;
+  if(m.f.cls!=='UX')url=`${API}?cs=UAL${n}`;
+  else if(L.hex)url=`${API}?hex=${L.hex}`;
+  else{const c=now<m.dep+m.tOut?m.A:(L.fix?[L.fix.lon,L.fix.lat]:state(m,now).pos);url=`${API}?lat=${c[1].toFixed(1)}&lon=${c[0].toFixed(1)}&num=${n}`}
+  try{
+    const r=await fetch(url,{cache:'no-store'});
+    if(r.status===404||!(r.headers.get('content-type')||'').includes('json')){L.st='na';return}
+    if(r.status===429){L.st='limit';wait=15*MIN;return}
+    if(!r.ok)throw new Error('status '+r.status);
+    const j=await r.json(),srvNow=j.now||now;
+    const ok=(j.ac||[]).filter(a=>csOk(String(a.flight||'').trim(),n)||(L.hex&&a.hex===L.hex)).filter(a=>{const p=[a.lon,a.lat];return gcd(m.A,p)+gcd(p,m.B)<=m.D*1.3+200});
+    const a=ok.sort((x,y)=>(x.seen_pos||0)-(y.seen_pos||0))[0];
+    if(a){
+      L.fix={lat:a.lat,lon:a.lon,alt:a.alt_baro,gs:a.gs||0,track:a.track,rate:a.baro_rate||0,reg:a.r||'',type:a.t||'',cs:String(a.flight||'').trim(),ts:srvNow-(a.seen_pos||0)*1000};
+      L.hex=a.hex;L.fails=0;L.st='live';wait=MIN;
+      const lp=L.trail[L.trail.length-1];if(!lp||gcd(lp,[a.lon,a.lat])>1)L.trail.push([a.lon,a.lat]);
+      liveEta(m,L.fix);liveSave(m);
+    }else{L.fails++;if(L.fails>=3)L.hex=null;L.st=L.fix?'stale':'none'}
+  }catch(e){L.err=e.message;L.st=L.fix?'stale':'err';wait=3*MIN}
+  finally{L.busy=false;if(L.st!=='na')L.next=Date.now()+wait*(document.hidden?3:1);lastSec=-1}
+}
+// Schedule model, overridden by the latest live fix when there is one.
+function eff(m,now){
+  const s=state(m,now);
+  if(!L.fix||L.key!==m.key||m.sim)return {...s,arr:m.arr,src:'est'};
+  const f=L.fix,age=now-f.ts,ground=f.alt==='ground';let pos=[f.lon,f.lat];
+  if(!ground&&f.gs>60){const dt=Math.min(age,45*MIN);
+    if(dt<5*MIN&&f.track!=null)pos=along(pos,f.track,f.gs*dt/HR);
+    else{const dd=gcd(pos,m.B);pos=d3.geoInterpolate(pos,m.B)(Math.min(1,dd?f.gs*dt/HR/dd:1))}}
+  const left=gcd(pos,m.B),fr=Math.min(1,Math.max(0,1-left/m.D)),arr=L.eta||m.arr;
+  let ph=ground?(left<15?(now>=arr?'Arrived':'Taxi in'):'Taxi out'):f.rate>400?'Climb':f.rate<-400?'Descent':'Cruise';
+  if(!ground&&age>5*MIN)ph=left<120?'Descent':'Cruise';
+  return {ph,dist:m.D-left,gs:ground?0:f.gs,alt:ground?0:Math.round((+f.alt||0)/100)*100,fr,pos,left:Math.max(0,arr-now),pct:Math.min(1,Math.max(0,(now-m.dep)/Math.max(arr-m.dep,MIN))),arr,src:age<5*MIN?'live':'dr',age};
+}
+function liveLine(m,st,now){
+  const el=$('lv'),T=$('lvT'),f=L.fix,fn=esc(m.f.fn);let c='wait',h;
+  if(m.sim){c='off';h='Simulated flight: no live data. Position is estimated.'}
+  else if(L.st==='na'){c='off';h=`Live tracking needs the hosted version of this page${LIVE_URL.startsWith('http')?`: <a href="${esc(LIVE_URL)}" target="_blank" rel="noopener">${esc(LIVE_URL.replace(/^https:\/\//,''))}</a>`:''}. Showing the schedule estimate.`}
+  else if(L.st==='limit'){c='off';h='The free live data limit was reached. Retrying in 15 minutes; showing the best estimate meanwhile.'}
+  else if(f&&st.src==='live'){c='on';const late=Math.round((st.arr-m.arr)/MIN);
+    h=`<b>Live</b> · ${esc(f.cs)}${f.reg?' · '+esc(f.reg):''}${f.type?' · '+esc(f.type):''} · fix ${Math.max(0,Math.round((now-f.ts)/1000))} s old · ${late>2?late+' min late':late<-2?(-late)+' min early':'on time'} · ADS-B data from <a href="https://adsb.lol" target="_blank" rel="noopener">adsb.lol</a>`}
+  else if(f){c='off';h=`No signal for ${hmT(now-f.ts)}, likely out of receiver range (for example over the ocean). Moving the plane on from its last fix at ${n0(f.gs*UNITS[S.units].s)} ${UNITS[S.units].sl}.`}
+  else if(L.st==='none'){c='off';h=`No live signal for ${fn} yet. It may be on the ground, out of receiver range, delayed, or no longer flown under this number. Showing the schedule estimate; checking again every 2 minutes.`}
+  else if(L.st==='err'){c='off';h='Live data source did not answer. Retrying; showing the schedule estimate.'}
+  else h=`Looking for ${fn}'s live signal…`;
+  el.className='lv '+c;if(T.innerHTML!==h)T.innerHTML=h;
+}
+
 // ---------- cockpit ----------
 let tick=null,lastPh=null,wake=null,view='route',lastSec=-1;
 function start(m,restore){
-  S.active=m;lastPh=null;
+  S.active=m;lastPh=null;if(L.key!==m.key||!restore)liveReset(m);
   store.set('active',{key:m.key,dep:m.dep,arr:m.arr,sim:m.sim});
   $('pickV').classList.add('hidden');$('ckV').classList.remove('hidden');$('landed').classList.add('hidden');
   const f=m.f;
@@ -652,27 +732,30 @@ function start(m,restore){
 }
 function update(){
   const m=S.active;if(!m)return;const now=Date.now(),sec=Math.floor(now/1000);if(sec===lastSec)return;lastSec=sec;
-  const st=state(m,now),U=UNITS[S.units],f=m.f,[h,mi,s]=hms(st.left);
-  const gate=now<m.dep;
+  if(!m.sim&&L.key===m.key&&!L.busy&&L.st!=='na'&&now>=L.next&&now<m.arr+6*HR)poll(m);
+  const st=eff(m,now),U=UNITS[S.units],f=m.f,[h,mi,s]=hms(st.left);
+  const gate=st.src==='est'?now<m.dep:st.ph==='Taxi out'&&now<m.dep+30*MIN;
   $('cChip').className='chip '+(m.sim?'sim':gate?'gate':'ok');
-  $('cChip').textContent=m.sim?'Simulated':gate?'At gate':st.ph==='Arrived'?'Landed':'In the air now';
-  $('tLbl').textContent=gate?`Departs in ${hmT(m.dep-now)} · time to arrival`:'Time to arrival';
+  $('cChip').textContent=m.sim?'Simulated':st.ph==='Arrived'?'Landed':st.src==='live'?'Live':gate?'At gate':'In the air now';
+  $('tLbl').textContent=(gate&&now<m.dep?`Departs in ${hmT(m.dep-now)} · `:'')+(st.src==='est'?'Time to arrival':'Time to arrival · live estimate');
   $('tmr').innerHTML=`${h}:${pad(mi)}<span class="s">:${pad(s)}</span>`;
-  $('eta').innerHTML=`Lands <b>${esc(clock(AP[f.to][0],m.arr,true))}</b>${AP[f.to][0]!==myTz?` · <b>${esc(clock(myTz,m.arr))}</b> your time`:''}`;
+  $('eta').innerHTML=`At the gate <b>${esc(clock(AP[f.to][0],st.arr,true))}</b>${AP[f.to][0]!==myTz?` · <b>${esc(clock(myTz,st.arr))}</b> your time`:''}${st.src!=='est'&&Math.abs(st.arr-m.arr)>2*MIN?` · scheduled ${esc(clock(AP[f.to][0],m.arr))}`:''}`;
   $('tFill').style.width=(st.pct*100)+'%';$('tPl').style.left=(st.pct*100)+'%';
-  $('ePct').textContent=Math.round(st.pct*100)+'%';
+  $('ePct').textContent=Math.floor(st.pct*100)+'%';
   const left=(m.D-st.dist)*U.d;
   $('read').innerHTML=[['ph','Phase',st.ph],['','Altitude',st.alt?n0(st.alt*U.a)+' '+U.al:'Ground'],['','Ground speed',st.gs?n0(st.gs*U.s)+' '+U.sl:'—'],
-    ['','Distance left',n0(left)+' '+U.dl],['','Elapsed',hmT(Math.max(0,now-m.dep))],['','Block time',hmT(m.T)]].map(([c,l,v])=>`<div class="${c}"><span class="lbl">${l}</span><b>${esc(v)}</b></div>`).join('');
+    ['','Distance left',n0(left)+' '+U.dl],['','Elapsed',hmT(Math.max(0,now-m.dep))],st.src!=='est'&&L.fix?['','Vertical speed',L.fix.alt==='ground'?'—':(L.fix.rate>0?'+':'')+n0(L.fix.rate*U.a)+' '+U.al+'/min']:['','Block time',hmT(m.T)]].map(([c,l,v])=>`<div class="${c}"><span class="lbl">${l}</span><b>${esc(v)}</b></div>`).join('');
   $('lDep').innerHTML=`${esc(AP[f.from][3])} <b>${esc(clock(AP[f.from][0],now))}</b>`;
   $('lArr').innerHTML=`${esc(AP[f.to][3])} <b>${esc(clock(AP[f.to][0],now))}</b>`;
   document.title=st.left?`${h}:${pad(mi)}:${pad(s)} · ${f.fn} ${f.from}→${f.to}`:`Landed · ${f.fn}`;
   if(lastPh&&lastPh!==st.ph){if(st.ph==='Descent')chime([660,880]);if(st.ph==='Taxi in'||st.ph==='Arrived')chime([523,659,784])}
   lastPh=st.ph;
+  liveLine(m,st,now);
   if(st.ph==='Arrived'){$('landed').classList.remove('hidden');$('landMsg').textContent=`${f.fn} has arrived in ${AP[f.to][3]}. Session done.`}
   if(G2){const ip=d3.geoInterpolate(m.A,m.B),mid=ip(.5);
-    if(view==='route')G2.draw({now,single:true,routes:[{m,st}],rotate:[-mid[0],-mid[1]],fit:{type:'LineString',coordinates:[m.A,m.B]}});
-    else G2.draw({now,single:true,routes:[{m,st}],rotate:[-st.pos[0],-st.pos[1]],fit:{type:'LineString',coordinates:[ip(Math.max(0,st.fr-.12)),ip(Math.min(1,st.fr+.12))]},max:14});
+    const trail=L.key===m.key&&L.trail.length>1?L.trail:null;
+    if(view==='route')G2.draw({now,single:true,routes:[{m,st,trail}],rotate:[-mid[0],-mid[1]],fit:{type:'LineString',coordinates:[m.A,m.B]}});
+    else G2.draw({now,single:true,routes:[{m,st,trail}],rotate:[-st.pos[0],-st.pos[1]],fit:{type:'LineString',coordinates:[ip(Math.max(0,st.fr-.12)),ip(Math.min(1,st.fr+.12))]},max:14});
   }
   if(sec%30===0)snap();
 }
@@ -714,7 +797,7 @@ function bind(){
   $('bFull').addEventListener('click',()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}});
   $('vRoute').addEventListener('click',()=>{view='route';$('vRoute').setAttribute('aria-pressed','true');$('vNear').setAttribute('aria-pressed','false');lastSec=-1;update()});
   $('vNear').addEventListener('click',()=>{view='near';$('vNear').setAttribute('aria-pressed','true');$('vRoute').setAttribute('aria-pressed','false');lastSec=-1;update()});
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden){lastSec=-1;update();if($('bWake').getAttribute('aria-pressed')==='true'&&!wake)getWake()}});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){lastSec=-1;if(S.active&&L.next>Date.now()+MIN)L.next=Date.now();update();if($('bWake').getAttribute('aria-pressed')==='true'&&!wake)getWake()}});
   setInterval(()=>{if(!S.active&&!document.hidden){const now=Date.now();for(const el of document.querySelectorAll('#air .row')){const m=byKey['air'+el.dataset.k];if(!m)continue;
     if(m.arr<=now){renderPicker();return}el.querySelector('.rem').innerHTML=`${hmT(m.arr-now)}<small>left of ${hmT(m.T)}</small>`;el.querySelector('.mini i').style.width=(state(m,now).pct*100).toFixed(1)+'%'}
     drawG1()}},5000);
