@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Flight Timer</title>
+  <rect width="512" height="512" rx="112" fill="#FFC72C"/>
+  <g transform="translate(256 256) scale(1)">
+    <path d="M162.27,-43.48 A168,168 0 1,1 43.48,-162.27" fill="none" stroke="#111111" stroke-width="20" stroke-linecap="round"/>
+    <rect x="-14" y="-206" width="28" height="22" rx="6" fill="#111111"/>
+    <path d="M0,-14C1.6,-14 2.2,-12 2.2,-9L2.2,-3L13,3L13,6L2.2,3.2L1.8,9L5.5,12L5.5,14L0,12.6L-5.5,14L-5.5,12L-1.8,9L-2.2,3.2L-13,6L-13,3L-2.2,-3L-2.2,-9C-2.2,-12 -1.6,-14 0,-14Z" transform="rotate(45) scale(7.2)" fill="#111111"/>
+  </g>
+</svg>
