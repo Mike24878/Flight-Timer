@@ -56,7 +56,9 @@ export default async (req: Request) => {
       if (!r.ok) { last = `${s.name} ${r.status}`; continue }
       const d = (await r.json()) as Raw
       const list = (s.list(d) || []).filter(a => typeof a.lat === "number" && typeof a.lon === "number")
-      return reply({ now: num(d.now) || Date.now(), src: s.name, ac: list.map(pack) }, 200, cache)
+      const n = num(d.now) || Date.now()
+      // adsb.fi reports seconds, adsb.lol milliseconds
+      return reply({ now: n < 1e11 ? Math.round(n * 1000) : n, src: s.name, ac: list.map(pack) }, 200, cache)
     } catch (e) {
       last = `${s.name} ${(e as Error).name}`
     }
