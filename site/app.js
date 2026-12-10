@@ -134,7 +134,7 @@ function ingest(arr,now){
       desc:desc||(old&&old.desc)||'',op:op||(old&&old.op)||'',sq:sq||(old&&old.sq)||'',t,osky:old&&old.osky&&!type?1:0});
   }
 }
-function pos(p,now){if(p.alt===-1||!p.gs||p.trk==null)return [p.lon,p.lat];const dt=Math.min(Math.max(0,now-p.t),60e3);return along([p.lon,p.lat],p.trk,p.gs*dt/HR)}
+function pos(p,now){if(p.alt===-1||!p.gs||p.trk==null)return [p.lon,p.lat];const dt=Math.min(Math.max(0,now-p.t),quiet()&&p.alt>8000&&p.gs>150?QUIET_EVERY:60e3);return along([p.lon,p.lat],p.trk,p.gs*dt/HR)}
 const isAirliner=p=>AIRLINE_CS.test(p.cs||'')&&(p.cat?/^A[2-5]$/.test(p.cat):true);
 function passes(p){
   if(S.f.airliners&&!isAirliner(p))return false;
@@ -232,7 +232,7 @@ function addLayers(){
   map.addLayer({id:'planes',type:'symbol',source:'planes',layout:{'icon-image':'plane','icon-rotate':['get','trk'],'icon-rotation-alignment':'map','icon-allow-overlap':true,'icon-ignore-placement':true,
     'icon-size':['interpolate',['linear'],['zoom'],2,['*',.3,['get','k']],6,['*',.48,['get','k']],10,['*',.8,['get','k']]],
     'text-field':['step',['zoom'],'',7.5,['get','cs']],'text-font':['Noto Sans Regular'],'text-size':10.5,'text-offset':[0,1.5],'text-anchor':'top','text-optional':true},
-    paint:{'icon-color':ink,'icon-opacity':['case',['==',['get','g'],1],.35,.9],'icon-halo-color':d?'rgba(0,0,0,.7)':'rgba(255,255,255,.8)','icon-halo-width':1,
+    paint:{'icon-color':ink,'icon-opacity':['case',['==',['get','g'],1],.3,['==',['get','q'],1],.5,.9],'icon-halo-color':d?'rgba(0,0,0,.7)':'rgba(255,255,255,.8)','icon-halo-width':1,
       'text-color':d?'#AEAEB2':'#3A3A3C','text-halo-color':d?'#000':'#fff','text-halo-width':1.2}});
   map.addLayer({id:'sel-glow',type:'circle',source:'sel',paint:{'circle-radius':20,'circle-color':blue,'circle-opacity':.28,'circle-blur':.6,'circle-radius-transition':{duration:900}}});
   map.addLayer({id:'sel',type:'symbol',source:'sel',layout:{'icon-image':'plane','icon-rotate':['get','trk'],'icon-rotation-alignment':'map','icon-allow-overlap':true,'icon-ignore-placement':true,
@@ -262,8 +262,12 @@ const SRC={};function srcNote(name,ok,info){const x=SRC[name]||(SRC[name]={ok:0,
 function feedState(ok,err){if(ok){feedOk=Date.now();feedErr=''}else feedErr=err||'error'}
 // the whole world in 6 slices, cached by the CDN for a minute; refreshed while zoomed out
 const world={n:12,last:new Array(12).fill(0),busy:0,k:0};
+// Quiet mode: while a session runs only the boarded flight is tracked live (pollSel, every 8 s). Other planes
+// get one refresh of the map area every 10 minutes and are redrawn every 15 s: far fewer requests and less CPU.
+const QUIET_EVERY=600e3;let quietEnd=0;
+const quiet=()=>!!S.focus;
 async function pumpWorld(){
-  if(world.busy>=1||document.hidden)return;const now=Date.now(),z=map.getZoom(),boot=world.last.some(t=>!t);
+  if(world.busy>=1||document.hidden||quiet())return;const now=Date.now(),z=map.getZoom(),boot=world.last.some(t=>!t);
   const every=boot?0:z<4.5?90e3:300e3;// the rest of the world refreshes slowly while zoomed in (server requests cost money)
   for(let i=0;i<world.n;i++){const k=(world.k+i)%world.n;if(now-world.last[k]>every){world.k=(k+1)%world.n;world.busy++;world.last[k]=now;
     try{if(S.signedOut)throw new Error('Signed out');const r=await fetch('/api/world?s='+k+(world.n!==12?'&of='+world.n:''));if(r.status===401){signedOut();throw new Error('Signed out')}const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);ingest(j.ac,j.now);world.last[k]=Date.now();feedState(true);srcNote('World sweep',true,`${j.regions}/${j.regions+j.failed} regions, ${j.n} planes`)}
@@ -274,7 +278,7 @@ setInterval(pumpWorld,1200);
 // Anonymous use is rate-limited per visitor, so it runs only on the zoomed-out globe and backs off on errors.
 const osky={last:0,off:0,fails:0};
 async function pumpOpenSky(){
-  const now=Date.now();if(document.hidden||osky.last&&map.getZoom()>=4.5||now<osky.off||now-osky.last<100e3)return;osky.last=now;
+  const now=Date.now();if(document.hidden||quiet()||osky.last&&map.getZoom()>=4.5||now<osky.off||now-osky.last<100e3)return;osky.last=now;
   try{const r=await fetch('https://opensky-network.org/api/states/all?extended=1',{signal:AbortSignal.timeout(15000)});if(!r.ok)throw new Error(r.status);const j=await r.json();
     const t=(j.time||now/1000)*1000,arr=[];
     for(const s of j.states||[]){if(s[5]==null||s[6]==null)continue;const old=S.planes.get(s[0]);if(old&&!old.osky&&now-old.t<120e3)continue;
@@ -297,14 +301,14 @@ function wantedCenters(){
       const k=ctr.join(','),seen=tiles.get(k);out.push({k,c:ctr,d:gcd(ctr,[c.lng,c.lat])/(seen&&seen.n!=null?1+Math.min(seen.n,400)/40:1.5)});
     }
   }
-  return out.sort((a,b)=>a.d-b.d).slice(0,z<4.5?4:16);// every 250 nm circle covering the view
+  return out.sort((a,b)=>a.d-b.d).slice(0,quiet()?6:z<4.5?4:16);// every 250 nm circle covering the view
 }
 let tileBusy=0;
 async function pump(){
   if(tileBusy>=2||document.hidden||S.signedOut)return;const now=Date.now(),z=map.getZoom();
   // the browser-direct feed (free) refreshes the view every 30 s; the server only fills in what it can't, or when it fails
   const direct=SRC['airplanes.live']&&SRC['airplanes.live'].ok>0&&!dir.fails;
-  const age=direct?90e3:z<4.5?60e3:30e3,due=wantedCenters().filter(t=>!(tiles.get(t.k)?.last>now-age)&&!tiles.get(t.k)?.busy);
+  const age=quiet()?QUIET_EVERY:direct?90e3:z<4.5?60e3:30e3,due=wantedCenters().filter(t=>!(tiles.get(t.k)?.last>now-age)&&!tiles.get(t.k)?.busy);
   if(!due.length)return;tileBusy++;const t=due[0];tiles.set(t.k,{...(tiles.get(t.k)||{}),busy:1});
   try{const j=await api(`lat=${t.c[1]}&lon=${t.c[0]}`);ingest(j.ac,j.now);tiles.set(t.k,{last:Date.now(),n:j.ac.length});feedState(true);srcNote('Map area (server)',true,`${j.ac.length} planes`)}
   catch(e){tiles.set(t.k,{last:Date.now()-5e3,n:tiles.get(t.k)?.n});feedState(false,e.message);srcNote('Map area (server)',false,e.message)}
@@ -319,8 +323,8 @@ const dir={off:0,fails:0,i:0,last:new Map()};
 const packAc=a=>[String(a.hex||'').trim(),String(a.flight||'').trim(),a.lat,a.lon,a.alt_baro==='ground'?-1:typeof a.alt_baro==='number'?a.alt_baro:null,a.gs??null,a.track??null,a.baro_rate??a.geom_rate??null,a.t||'',a.r||'',a.seen_pos??0,a.category||'',a.desc||'',a.ownOp||'',a.squawk||''];
 async function pumpDirect(){
   const now=Date.now();if(document.hidden||S.signedOut||now<dir.off||dir.busy)return;const z=map.getZoom();
-  let t=wantedCenters().filter(x=>!(tiles.get(x.k)?.last>now-(z<4.5?45e3:30e3))&&!tiles.get(x.k)?.busy)[0]||null;
-  if(!t&&z<4.5){const c=map.getCenter();for(let j=0;j<WORLD_C.length;j++){const k=(dir.i+j)%WORLD_C.length,w=WORLD_C[k];
+  let t=wantedCenters().filter(x=>!(tiles.get(x.k)?.last>now-(quiet()?QUIET_EVERY:z<4.5?45e3:30e3))&&!tiles.get(x.k)?.busy)[0]||null;
+  if(!t&&z<4.5&&!quiet()){const c=map.getCenter();for(let j=0;j<WORLD_C.length;j++){const k=(dir.i+j)%WORLD_C.length,w=WORLD_C[k];
     if(now-(dir.last.get(k)||0)<120e3||gcd([c.lng,c.lat],[w[1],w[0]])>5400)continue;dir.i=k+1;dir.last.set(k,now);t={k:'w'+k,c:[w[1],w[0]]};break}}
   if(!t)return;dir.busy=1;if(t.k[0]!=='w')tiles.set(t.k,{last:now,n:tiles.get(t.k)?.n});
   try{const r=await fetch(`https://api.airplanes.live/v2/point/${t.c[1]}/${t.c[0]}/250`,{signal:AbortSignal.timeout(6000)});if(!r.ok)throw new Error(r.status);
@@ -332,10 +336,15 @@ setInterval(pumpDirect,1100);
 // the selected plane is polled directly, also while the tab is hidden during a session (the pop-out relies on it)
 async function pollSel(){
   const hex=S.sel;if(!hex||hex==='sim'||(document.hidden&&!S.focus))return;
-  try{const j=await api('hex='+hex);ingest(j.ac,j.now);const p=S.planes.get(hex);if(p&&S.sel===hex&&p.t>S.lastSelFix){S.lastSelFix=p.t;onFix(p)}}catch(e){}
+  // browser-direct first (free, own rate limit); the server only when the direct feed is failing
+  let ac=null,now=Date.now();
+  if(Date.now()>=dir.off)try{const r=await fetch(`https://api.airplanes.live/v2/hex/${hex}`,{signal:AbortSignal.timeout(6000)});if(!r.ok)throw new Error(r.status);
+    const j=await r.json();ac=(j.ac||[]).filter(a=>a&&typeof a.lat==='number').map(packAc);now=j.now||now;srcNote('airplanes.live',true,'your flight')}catch(e){ac=null}
+  if(!ac)try{const j=await api('hex='+hex);ac=j.ac;now=j.now}catch(e){}
+  if(!ac)return;ingest(ac,now);feedState(true);const p=S.planes.get(hex);if(p&&S.sel===hex&&p.t>S.lastSelFix){S.lastSelFix=p.t;onFix(p)}
 }
 setInterval(pollSel,8000);
-setInterval(()=>{const lim=Date.now()-300e3;for(const[h,p]of S.planes)if(p.t<lim&&h!==S.sel&&h!=='sim')S.planes.delete(h);
+setInterval(()=>{const lim=Date.now()-(quiet()||Date.now()-quietEnd<120e3?QUIET_EVERY+300e3:300e3);for(const[h,p]of S.planes)if(p.t<lim&&h!==S.sel&&h!=='sim')S.planes.delete(h);
   if(rinfo.size>3000)for(const k of [...rinfo.keys()].slice(0,1000))rinfo.delete(k)},15e3);
 
 // ---------- rendering ----------
@@ -343,22 +352,28 @@ let lastList=0,glow=0,listHover=false;
 function selTrk(now){const p=S.planes.get(S.sel);if(!p)return 0;
   // without a signal the plane is carried toward the destination, so point it that way
   if(S.route&&p.hex!=='sim'&&p.alt!==-1&&now-p.t>60e3&&!S.landedAt)return bearing(selPos(now),S.route.d.ll);return p.trk||0}
+let lastQuiet=false,lastPlanes=0;
+// the boarded/selected plane, its glow and the flown line: every second, in every mode
+function updateSel(now){
+  const sp=S.sel&&S.planes.get(S.sel);
+  map.getSource('sel').setData(sp?{type:'FeatureCollection',features:[{type:'Feature',geometry:{type:'Point',coordinates:selPos(now)},properties:{trk:selTrk(now)}}]}:EMPTY);
+  glow=1-glow;if(map.getLayer('sel-glow'))map.setPaintProperty('sel-glow','circle-radius',glow?26:16);
+  setFlown(now);feedPill()}
 function render(force){
   simTick(Date.now());
   if(document.hidden&&!force)return;
   if(!map.isStyleLoaded()||!map.getSource('planes'))return;
-  const now=Date.now(),feats=[];let n=0;
+  const now=Date.now(),q=quiet();
+  if(q!==lastQuiet){if(!q)quietEnd=now;lastQuiet=q;lastPlanes=0}
+  if(!force&&q&&now-lastPlanes<15e3){updateSel(now);return}
+  lastPlanes=now;const feats=[];let n=0;
   for(const p of S.planes.values()){
     if(p.hex===S.sel||p.hex==='sim')continue;if(!passes(p))continue;
     const k=/^A[45]/.test(p.cat)?1.22:/^A1|^B/.test(p.cat)||!AIRLINE_CS.test(p.cs||'')?.72:1;
-    feats.push({type:'Feature',geometry:{type:'Point',coordinates:pos(p,now)},properties:{hex:p.hex,trk:p.trk||0,cs:p.cs||p.reg||'',g:p.alt===-1||now-p.t>150e3?1:0,k}});n++;
+    feats.push({type:'Feature',geometry:{type:'Point',coordinates:pos(p,now)},properties:{hex:p.hex,trk:p.trk||0,cs:p.cs||p.reg||'',g:p.alt===-1||now-p.t>(q?QUIET_EVERY+60e3:150e3)?1:0,q:q?1:0,k}});n++;
   }
   map.getSource('planes').setData({type:'FeatureCollection',features:feats});
-  const sp=S.sel&&S.planes.get(S.sel);
-  map.getSource('sel').setData(sp?{type:'FeatureCollection',features:[{type:'Feature',geometry:{type:'Point',coordinates:selPos(now)},properties:{trk:selTrk(now)}}]}:EMPTY);
-  glow=1-glow;if(map.getLayer('sel-glow'))map.setPaintProperty('sel-glow','circle-radius',glow?26:16);
-  setFlown(now);
-  S.feed.n=n;feedPill();
+  S.feed.n=n;updateSel(now);
   if(force||now-lastList>3000&&!listHover){lastList=now;if(S.view==='home')renderList();if(S.view==='saved')renderSavedList()}
   feedRoutes();
 }
