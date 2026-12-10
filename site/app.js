@@ -9,7 +9,7 @@ const pad=n=>String(n).padStart(2,'0');
 const store={get(k,d){try{const v=localStorage.getItem('ft2.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ft2.'+k,JSON.stringify(v));return true}catch(e){return false}}};
 // ---------- backup / move between addresses ----------
 // Keys worth carrying to a new address or device. Tokens and caches stay behind.
-const KEEP=['log','saved','theme','units','chime','deck','noiseVol','showLog','fFam','sp','spCid','csv','hello'];
+const KEEP=['log','saved','goal','theme','units','chime','deck','noiseVol','showLog','fFam','sp','spCid','csv','hello'];
 function backupData(){const d={};for(const k of KEEP){const v=localStorage.getItem('ft2.'+k);if(v!=null)try{d[k]=JSON.parse(v)}catch(e){}}return {app:'flight-timer',v:1,at:Date.now(),data:d}}
 // Merge a backup: logbook and saved flights are unioned, settings only fill gaps.
 function mergeBackup(b){
@@ -94,7 +94,7 @@ const alName=p=>AIRLINES[alOf(p)]||'';
 const S={planes:new Map(),sel:null,route:null,ac:null,trail:[],alts:[],maxAlt:0,follow:false,focus:store.get('focus',null),dur:0,
   feed:{n:0},theme:store.get('theme',null),chime:store.get('chime',false),pip:null,wake:null,lastSelFix:0,
   units:store.get('units',0),tab:store.get('tab','near'),sim:null,custom:store.get('csv',null),sched:[],view:'home',sheet:'half',
-  log:store.get('log',[]),showLog:store.get('showLog',false),noise:false,noiseVol:store.get('noiseVol',40),saved:store.get('saved',[]),
+  log:store.get('log',[]),showLog:store.get('showLog',false),noise:false,noiseVol:store.get('noiseVol',40),saved:store.get('saved',[]),goal:store.get('goal',60),
   f:{fam:new Set(store.get('fFam',[])),ph:new Set(),al:new Set(),haul:'all',airliners:store.get('airliners2',false)},token:0,bad:0,warned:0};
 const SC=window.SCHED;
 const UNITS=[{lab:'NM',d:1,dl:'nm',s:1,sl:'kt',a:1,al:'ft'},{lab:'MI',d:1.15078,dl:'mi',s:1.15078,sl:'mph',a:1,al:'ft'},{lab:'KM',d:1.852,dl:'km',s:1.852,sl:'km/h',a:.3048,al:'m'}];
@@ -971,6 +971,7 @@ function renderFocus(){
     if(!f.chimed){f.chimed=true;store.set('focus',f);logSession('Landed');notify(`${fn} has landed`,`${(d=>d[0].toUpperCase()+d.slice(1))(dur(S.landedAt-f.start))} of focus. Welcome to ${r.d.city}.`,[523,659,784])}
     if(!$('xDone').dataset.on){$('xDone').dataset.on='1';
       $('xDone').innerHTML=`<div class="landed"><div class="k">Session complete</div><h2>Welcome to ${esc(r.d.city)}</h2><p>You focused for <b>${dur(S.landedAt-f.start)}</b> while ${esc(fn)} flew ${esc(r.o.code)} → ${esc(r.d.code)}.</p>
+      <div class="lgoal">${ringSVG(todayMins()/S.goal,36)}<span>${todayMins()>=S.goal?`Daily goal reached: ${durS(todayMins()*MIN)} today`:`${durS(todayMins()*MIN)} of your ${durS(S.goal*MIN)} goal today`}</span></div>
       ${S.lastLog?'<button class="go" data-share="last">Share boarding pass</button>':''}<button class="go conn" data-act="connect" data-ap="${esc(r.d.code)}" data-ll="${r.d.ll.join(',')}">Take a connecting flight from ${esc(r.d.code)}</button><div class="row2"><button data-act="again">Find another flight</button><button data-act="log">Logbook</button></div></div>`}
   }else delete $('xDone').dataset.on;
   $('xEnd').textContent=done?'Close session':endArm&&now-endArm<3500?'Tap again to end':'End session early';
@@ -1009,6 +1010,15 @@ function logStats(){
   const week=[];for(let i=6;i>=0;i--){const x=new Date();x.setHours(0,0,0,0);x.setDate(x.getDate()-i);const e=new Date(x);e.setDate(e.getDate()+1);week.push({d:x,m:L.filter(s=>s.start>=+x&&s.start<+e).reduce((a,s)=>a+s.minutes,0)})}
   return {mins,dist,aps:aps.size,als:als.size,n:L.length,streak,week,longest:L.reduce((a,x)=>Math.max(a,x.minutes),0)};
 }
+// ---------- daily goal ----------
+// Today's focus minutes (logged sessions plus the one in progress) against a goal, drawn as a ring.
+function todayMins(){const d0=new Date();d0.setHours(0,0,0,0);let m=S.log.filter(x=>x.start>=d0).reduce((a,x)=>a+x.minutes,0);
+  if(S.focus&&!S.focus.logged)m+=Math.max(0,Math.round((Date.now()-Math.max(S.focus.start,+d0))/MIN));return m}
+function ringSVG(frac,size=64){const r=size/2-6,c=2*Math.PI*r,f=Math.min(1,frac);
+  return `<svg class="ring" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true"><circle cx="${size/2}" cy="${size/2}" r="${r}" class="bg"/><circle cx="${size/2}" cy="${size/2}" r="${r}" class="fg" stroke-dasharray="${(c*f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${size/2} ${size/2})"/>${frac>1?`<circle cx="${size/2}" cy="${size/2}" r="${r}" class="fg over" stroke-dasharray="${(c*Math.min(1,frac-1)).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${size/2} ${size/2})"/>`:''}</svg>`}
+function goalHTML(){const g=S.goal,m=todayMins(),left=g-m;
+  return `<div class="card goal" role="group" aria-label="Daily goal">${ringSVG(m/g)}<div class="gt"><h3>Today</h3><b class="num">${durS(m*MIN)} <span>of ${durS(g*MIN)}</span></b><small>${left>0?`${durS(left*MIN)} to reach your goal`:'Goal reached. Nice flying.'}</small></div>
+    <div class="stp"><button class="ib" data-goal="-15" aria-label="Lower daily goal by 15 minutes" ${g<=15?'disabled':''}>−</button><button class="ib" data-goal="15" aria-label="Raise daily goal by 15 minutes" ${g>=600?'disabled':''}>+</button></div></div>`}
 function renderLog(){
   const el=$('logbook'),nav=$('nav');el.innerHTML='';el.append(nav);
   const L=S.log,st=logStats();
@@ -1019,6 +1029,7 @@ function renderLog(){
     <div><span>Distance</span><b class="num">${n0(st.dist*U().d)}</b><small>${U().dl}${earth>=.01?` · ${earth.toFixed(2)}× around Earth`:''}</small></div>
     <div><span>Airports</span><b class="num">${st.aps}</b><small>${st.als} airline${st.als===1?'':'s'}</small></div>
     <div><span>Streak</span><b class="num">${st.streak}</b><small>day${st.streak===1?'':'s'} in a row</small></div></div></div>
+  ${goalHTML()}
   <div class="card"><div class="hd"><h3>This week</h3><span class="num">${durS(st.week.reduce((a,w)=>a+w.m,0)*MIN)}</span></div>
     <div class="week">${st.week.map((w,i)=>`<div class="${i===6?'td':''}"><span class="v">${w.m?durS(w.m*MIN):''}</span><i style="height:${Math.round(w.m/mx*78)}%"></i>${w.d.toLocaleDateString([],{weekday:'narrow'})}</div>`).join('')}</div></div>
   <div class="group"><label class="sw">Show my routes on the map<input type="checkbox" class="tog" id="showLog" ${S.showLog?'checked':''}></label></div>
@@ -1306,6 +1317,7 @@ function setTheme(){applyTheme();map.setStyle(styleUrl());if(S.pip&&!S.pip.close
 $('thm').addEventListener('click',()=>{S.theme=dark()?'light':'dark';store.set('theme',S.theme);setTheme()});
 document.addEventListener('click',e=>{
   const sh=e.target.closest('[data-share]');if(sh){sharePass(sh.dataset.share==='last'?S.lastLog:S.log[+sh.dataset.share]);return}
+  const gb=e.target.closest('[data-goal]');if(gb){S.goal=Math.max(15,Math.min(600,S.goal+Number(gb.dataset.goal)));store.set('goal',S.goal);renderLog();$('logbook').querySelector(`[data-goal="${gb.dataset.goal}"]`)?.focus();return}
   const a=e.target.closest('[data-act]');if(a){if(a.dataset.act==='again'){if(S.focus)endFocus();deselect();show('home');surprise()}else if(a.dataset.act==='log'){if(S.focus)endFocus();deselect();show('logbook')}else if(a.dataset.act==='backup')downloadBackup();else if(a.dataset.act==='fitHits')fitHits();else if(a.dataset.act==='explore')show('home');else if(a.dataset.act==='connect')connectFrom(a.dataset.ap,a.dataset.ll.split(',').map(Number));return}
   if(e.target.id==='lClear'){if(e.target.dataset.arm){S.log=[];store.set('log',S.log);setLogLayer();renderLog();toast('Logbook cleared')}else{e.target.dataset.arm='1';e.target.textContent='Tap again to clear everything'}}
 });

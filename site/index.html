@@ -202,6 +202,10 @@ h2[tabindex="-1"]:focus{outline:none}
 .phases .done{color:var(--ink2);font-weight:600}.phases .done i{background:var(--blue)}
 .phases .now{color:var(--ink);font-weight:700}.phases .now i{background:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 30%,transparent)}
 .card{margin-top:12px;background:var(--s1);border-radius:16px;padding:14px}
+.goal{display:flex;align-items:center;gap:14px}.goal .gt{flex:1;min-width:0}.goal h3{font-size:13px;font-weight:600;color:var(--ink2);margin:0}
+.goal b{display:block;font-size:22px;font-weight:700;letter-spacing:-.02em}.goal b span{font-size:15px;font-weight:600;color:var(--ink2)}.goal small{font-size:13px;color:var(--ink2)}
+.goal .stp{display:flex;gap:8px}.goal .stp .ib{font-size:20px;font-weight:600;color:var(--ink)}.goal .stp .ib:disabled{opacity:.35}
+.ring{flex:none}.ring circle{fill:none;stroke-width:9;stroke-linecap:round}.ring .bg{stroke:color-mix(in srgb,var(--green) 20%,transparent)}.ring .fg{stroke:var(--green);transition:stroke-dasharray .8s var(--ease)}.ring .over{stroke:color-mix(in srgb,var(--green) 70%,#000)}
 .card .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .card h3{font-size:15px;font-weight:700;margin:0;letter-spacing:-.015em}
 .card .hd span{font-size:13px;color:var(--ink2)}
@@ -269,6 +273,8 @@ h2[tabindex="-1"]:focus{outline:none}
 .landed .k{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
 .landed h2{font-size:26px;font-weight:800;letter-spacing:-.03em;margin:4px 0 6px}
 .landed p{margin:0 0 14px;font-size:14.5px;opacity:.9}
+.landed .lgoal{display:flex;align-items:center;justify-content:center;gap:10px;margin:-4px 0 14px;font-size:13.5px;font-weight:600}
+.landed .ring .bg{stroke:rgba(255,255,255,.25)}.landed .ring .fg{stroke:#fff}.landed .ring circle{stroke-width:6}
 .landed .go{width:100%;min-height:48px;border:0;border-radius:13px;background:#fff;color:#16632F;font-size:16px;font-weight:700}
 .landed .go.conn{margin-top:8px;background:rgba(255,255,255,.22);color:#fff}
 .landed .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
