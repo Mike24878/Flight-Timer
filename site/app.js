@@ -902,7 +902,7 @@ function renderFocus(){
   const tk=ticketHTML(f,r);if($('xTicket').dataset.v!==tk){$('xTicket').dataset.v=tk;$('xTicket').innerHTML=tk}
   flaps($('xT'),`${h}:${pad(m)}:${pad(s)}`);
   $('xT').setAttribute('aria-label',done?'Landed':`${h} hours ${m} minutes ${s} seconds until landing`);
-  $('xSub').innerHTML=left>0?`until touchdown in <b>${esc(r.d.city)}</b> · ${esc(landLocal(r,S.eta||f.eta))}`:`Any moment now · waiting for touchdown in <b>${esc(r.d.city)}</b>`;
+  $('xSub').innerHTML=left>0?`until touchdown in <b>${esc(r.d.city)}</b> · <span style="white-space:nowrap">${esc(landLocal(r,S.eta||f.eta))}</span>`:`Any moment now · waiting for touchdown in <b>${esc(r.d.city)}</b>`;
   $('xAnn').lastChild.textContent=announce(p,r);
   $('xMid').innerHTML=p?midHTML(r,now):'';
   renderDeck(f,now,done);
@@ -955,10 +955,10 @@ function renderLog(){
   if(!L.length){el.insertAdjacentHTML('beforeend',`<div class="lgempty"><div class="ico"><svg viewBox="-15 -15 30 30"><use href="#pl"/></svg></div><b>Your logbook is empty</b>Board a flight and every study session lands here, with hours, miles and airports.<div style="margin-top:18px"><button class="btn pri" data-act="again">Find my first flight</button></div><div style="margin-top:10px"><label class="btn plain" for="restore" tabindex="0">Restore from a backup</label></div></div>`);return}
   const mx=Math.max(30,...st.week.map(w=>w.m)),earth=st.dist/21639;
   el.insertAdjacentHTML('beforeend',`<div class="pass" style="margin-top:14px"><div class="k">Flight Timer passport</div><h2>Your time in the air</h2><div class="g">
-    <div><span>Focus time</span><b class="num">${durS(st.mins*MIN)}</b><small>${st.n} session${st.n===1?'':'s'}</small></div>
+    <div><span>Focus time</span><b class="num">${durS(st.mins*MIN)}</b><small>${st.n} session${st.n===1?'':'s'} · longest ${durS(st.longest*MIN)}</small></div>
     <div><span>Distance</span><b class="num">${n0(st.dist*U().d)}</b><small>${U().dl}${earth>=.01?` · ${earth.toFixed(2)}× around Earth`:''}</small></div>
     <div><span>Airports</span><b class="num">${st.aps}</b><small>${st.als} airline${st.als===1?'':'s'}</small></div>
-    <div><span>Streak</span><b class="num">${st.streak}</b><small>day${st.streak===1?'':'s'} · longest ${durS(st.longest*MIN)}</small></div></div></div>
+    <div><span>Streak</span><b class="num">${st.streak}</b><small>day${st.streak===1?'':'s'} in a row</small></div></div></div>
   <div class="card"><div class="hd"><h3>This week</h3><span class="num">${durS(st.week.reduce((a,w)=>a+w.m,0)*MIN)}</span></div>
     <div class="week">${st.week.map((w,i)=>`<div class="${i===6?'td':''}"><span class="v">${w.m?durS(w.m*MIN):''}</span><i style="height:${Math.round(w.m/mx*78)}%"></i>${w.d.toLocaleDateString([],{weekday:'narrow'})}</div>`).join('')}</div></div>
   <div class="group"><label class="sw">Show my routes on the map<input type="checkbox" class="tog" id="showLog" ${S.showLog?'checked':''}></label></div>
