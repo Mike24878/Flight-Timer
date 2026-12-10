@@ -739,7 +739,7 @@ function show(which){
   if(['home','saved','logbook'].includes(which)){const nav=$('nav');el.prepend(nav);for(const b of nav.children)b.setAttribute('aria-pressed',String(b.dataset.v===which))}
   if(which==='home')$('home').insertBefore($('spot'),$('home').lastElementChild);if(which==='focus')$('focus').insertBefore($('spot'),$('xEnd').parentNode);
   $('pb').scrollTop=0;if(mobile()&&S.sheet==='peek')snap('half');
-  if(which==='logbook')renderLog();if(which==='home')renderList();if(which==='saved')renderSaved();if(which==='focus')spPoll();
+  if(which==='logbook')renderLog();if(which==='flight')fillTasks();if(which==='home')renderList();if(which==='saved')renderSaved();if(which==='focus')spPoll();
   // keyboard and screen-reader users land on the new view, not on <body>, when the control they used disappears
   if(prev!==which){const a=document.activeElement;if(!a||a===document.body||!a.offsetParent||!a.isConnected){
     const t=which==='flight'?$('fTitle'):which==='focus'?$('xTitle'):[...$('nav').children].find(b=>b.dataset.v===which);if(t)t.focus({preventScroll:true})}}
@@ -932,7 +932,8 @@ async function shareFlight(){const p=S.planes.get(S.sel);if(!p)return;const r=S.
 // ---------- focus session ----------
 function startFocus(){
   const p=S.planes.get(S.sel);if(!p||!S.route||!S.eta)return;
-  S.focus={hex:p.hex,cs:p.cs,fn:fnOf(S.route,p),route:S.route,start:Date.now(),eta:S.eta,landedAt:null,trail:S.trail.slice(-600),alts:S.alts.slice(-400),chimed:false,startFrac:progress(S.route,Date.now()).f,
+  const task=$('fTask').value.replace(/\s+/g,' ').trim().slice(0,60);
+  S.focus={hex:p.hex,cs:p.cs,fn:fnOf(S.route,p),route:S.route,start:Date.now(),task,eta:S.eta,landedAt:null,trail:S.trail.slice(-600),alts:S.alts.slice(-400),chimed:false,startFrac:progress(S.route,Date.now()).f,
     sim:S.sim?{m:S.sim.m,kind:S.sim.kind,desc:S.sim.desc}:null};store.set('focus',S.focus);
   S.follow=true;show('focus');if(mobile())snap('half');renderFocus();ensureAudio();chime([523,784]);
 }
@@ -950,7 +951,7 @@ function flaps(el,str){
 }
 function ticketHTML(f,r){const eta=S.landedAt||S.eta||f.eta;
   return `<div class="top"><div><div class="c">${esc(r.o.code)}</div><div class="city">${esc(r.o.city)}</div></div><div class="mid2"><svg viewBox="-15 -15 30 30"><use href="#pl"/></svg></div><div class="r"><div class="c">${esc(r.d.code)}</div><div class="city">${esc(r.d.city)}</div></div></div>
-  <div class="perf"></div><div class="bot"><div><span>Flight</span><b>${esc(f.fn||fmtFn(r.iata)||f.cs)}</b></div><div><span>Boarded</span><b class="num">${clock(f.start)}</b></div><div><span>${S.landedAt?'Landed':'Lands'} <i class="tz">${esc(myZone(eta))}</i></span><b class="num">${clock(eta)}</b></div><div><span>Seat</span><b>1A</b></div></div>`}
+  <div class="perf"></div><div class="bot"><div><span>Flight</span><b>${esc(f.fn||fmtFn(r.iata)||f.cs)}</b></div><div><span>Boarded</span><b class="num">${clock(f.start)}</b></div><div><span>${S.landedAt?'Landed':'Lands'} <i class="tz">${esc(myZone(eta))}</i></span><b class="num">${clock(eta)}</b></div><div><span>Seat</span><b>1A</b></div></div>${f.task?`<div class="tsk"><span>Working on</span><b>${esc(f.task)}</b></div>`:''}`}
 let endArm=0;
 // a pop-out needs Document Picture-in-Picture, or a desktop browser that can open a small window (phones open a full tab instead)
 const canPip=!!window.documentPictureInPicture||!matchMedia('(pointer:coarse)').matches;
@@ -973,7 +974,7 @@ function renderFocus(){
   if(done){
     if(!f.chimed){f.chimed=true;store.set('focus',f);logSession('Landed');notify(`${fn} has landed`,`${(d=>d[0].toUpperCase()+d.slice(1))(dur(S.landedAt-f.start))} of focus. Welcome to ${r.d.city}.`,[523,659,784])}
     if(!$('xDone').dataset.on){$('xDone').dataset.on='1';
-      $('xDone').innerHTML=`<div class="landed"><div class="k">Session complete</div><h2>Welcome to ${esc(r.d.city)}</h2><p>You focused for <b>${dur(S.landedAt-f.start)}</b> while ${esc(fn)} flew ${esc(r.o.code)} → ${esc(r.d.code)}.</p>
+      $('xDone').innerHTML=`<div class="landed"><div class="k">Session complete</div><h2>Welcome to ${esc(r.d.city)}</h2><p>You focused for <b>${dur(S.landedAt-f.start)}</b>${f.task?` on ${esc(f.task)}`:''} while ${esc(fn)} flew ${esc(r.o.code)} → ${esc(r.d.code)}.</p>
       <div class="lgoal">${ringSVG(todayMins()/S.goal,36)}<span>${todayMins()>=S.goal?`Daily goal reached: ${durS(todayMins()*MIN)} today`:`${durS(todayMins()*MIN)} of your ${durS(S.goal*MIN)} goal today`}</span></div>
       ${S.lastLog?'<button class="go" data-share="last">Share boarding pass</button>':''}<button class="go conn" data-act="connect" data-ap="${esc(r.d.code)}" data-ll="${r.d.ll.join(',')}">Take a connecting flight from ${esc(r.d.code)}</button><div class="row2"><button data-act="again">Find another flight</button><button data-act="log">Logbook</button></div></div>`}
   }else delete $('xDone').dataset.on;
@@ -1005,7 +1006,7 @@ function logSession(status){
   const f=S.focus;if(!f||f.logged)return;const r=f.route,end=status==='Landed'&&S.landedAt?S.landedAt:Date.now(),minutes=Math.round((end-f.start)/MIN);
   f.logged=true;store.set('focus',f);S.lastLog=null;if(minutes<1)return;
   const D=gcd(r.o.ll,r.d.ll),endFrac=status==='Landed'?1:(S.planes.get(f.hex)?progress(r,Date.now()).f:f.startFrac||0);
-  const e={id:f.start,from:r.o.code,fromCity:r.o.city,fromLL:r.o.ll,to:r.d.code,toCity:r.d.city,toLL:r.d.ll,flight:f.fn||fmtFn(r.iata)||f.cs,airline:r.airline||'',start:f.start,end,minutes,distanceNm:Math.round(Math.max(0,D*(endFrac-(f.startFrac||0)))),status};
+  const e={id:f.start,from:r.o.code,fromCity:r.o.city,fromLL:r.o.ll,to:r.d.code,toCity:r.d.city,toLL:r.d.ll,flight:f.fn||fmtFn(r.iata)||f.cs,airline:r.airline||'',start:f.start,end,minutes,distanceNm:Math.round(Math.max(0,D*(endFrac-(f.startFrac||0)))),status};if(f.task)e.task=f.task;
   S.log.unshift(e);S.log=S.log.slice(0,500);S.lastLog=e;if(!store.set('log',S.log))toast('Storage is full, so this flight may not be saved.');setLogLayer();
 }
 function logStats(){
@@ -1039,7 +1040,7 @@ function renderLog(){
     <div class="week">${st.week.map((w,i)=>`<div class="${i===6?'td':''}"><span class="v">${w.m?durS(w.m*MIN):''}</span><i style="height:${Math.round(w.m/mx*78)}%"></i>${w.d.toLocaleDateString([],{weekday:'narrow'})}</div>`).join('')}</div></div>
   <div class="group"><label class="sw">Show my routes on the map<input type="checkbox" class="tog" id="showLog" ${S.showLog?'checked':''}></label></div>
   <div class="ghead"><h3>Flights</h3><span>Tap to share</span></div>
-  <div class="group">${L.slice(0,100).map((x,i)=>{const [v,u]=bigNum(x.minutes*MIN);return `<button class="fl" data-share="${i}"><span class="big"><b class="num">${v}</b><small>${u}</small></span><span class="m"><small>${esc(x.flight)} · ${new Date(x.start).toLocaleDateString([],{month:'short',day:'numeric'})}</small><b>${esc(x.fromCity)} to ${esc(x.toCity)}</b></span><span class="rt"><span class="tag ${x.status==='Landed'?'ok':'warn'}">${x.status}</span></span></button>`}).join('')}</div>
+  <div class="group">${L.slice(0,100).map((x,i)=>{const [v,u]=bigNum(x.minutes*MIN);return `<button class="fl" data-share="${i}"><span class="big"><b class="num">${v}</b><small>${u}</small></span><span class="m"><small>${esc(x.flight)} · ${new Date(x.start).toLocaleDateString([],{month:'short',day:'numeric'})}</small><b>${esc(x.fromCity)} to ${esc(x.toCity)}</b>${x.task?`<span class="lgtask">${esc(x.task)}</span>`:''}</span><span class="rt"><span class="tag ${x.status==='Landed'?'ok':'warn'}">${x.status}</span></span></button>`}).join('')}</div>
   <div class="lgtools"><button class="btn plain" data-act="backup">Back up</button><label class="btn plain" for="restore" tabindex="0">Restore</label><button class="btn plain danger" id="lClear">Clear logbook</button></div>`);
 }
 function setLogLayer(){if(!map.getSource('logr'))return;map.getSource('logr').setData(S.showLog?{type:'FeatureCollection',features:S.log.filter(x=>x.fromLL&&x.toLL).map(x=>({type:'Feature',geometry:{type:'LineString',coordinates:arc(x.fromLL,x.toLL,48)},properties:{}}))}:EMPTY)}
@@ -1307,6 +1308,8 @@ $('csvReset').addEventListener('click',()=>{S.custom=null;store.set('csv',null);
 const unitsLab=()=>{$('units').textContent=U().lab;$('units').setAttribute('aria-label',`${U().lab}: change units`)};unitsLab();$('units').addEventListener('click',()=>{S.units=(S.units+1)%UNITS.length;store.set('units',S.units);unitsLab();toast(`Units: ${U().dl}, ${U().sl}, ${U().al}`);
   if(S.view==='home')renderList();if(S.view==='logbook')renderLog();if(S.sel&&S.view==='flight')renderFlight();if(S.focus)renderFocus()});
 $('fStart').addEventListener('click',startFocus);
+$('fTask').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('fStart').disabled){e.preventDefault();startFocus()}});
+function fillTasks(){const m=new Map();for(const x of S.log)if(x.task&&!m.has(x.task.toLowerCase()))m.set(x.task.toLowerCase(),x.task);$('taskList').innerHTML=[...m.values()].slice(0,8).map(t=>`<option value="${esc(t)}">`).join('')}
 $('fFollow').addEventListener('click',()=>{S.follow=!S.follow;renderFlight()});
 $('xFollow').addEventListener('click',()=>{S.follow=!S.follow;renderFocus()});
 $('xPip').addEventListener('click',popOut);
