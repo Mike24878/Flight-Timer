@@ -243,7 +243,7 @@ setInterval(pumpWorld,1200);
 // Anonymous use is rate-limited per visitor, so it runs only on the zoomed-out globe and backs off on errors.
 const osky={last:0,off:0,fails:0};
 async function pumpOpenSky(){
-  const now=Date.now();if(document.hidden||map.getZoom()>=4.5||now<osky.off||now-osky.last<100e3)return;osky.last=now;
+  const now=Date.now();if(document.hidden||osky.last&&map.getZoom()>=4.5||now<osky.off||now-osky.last<100e3)return;osky.last=now;
   try{const r=await fetch('https://opensky-network.org/api/states/all?extended=1',{signal:AbortSignal.timeout(15000)});if(!r.ok)throw new Error(r.status);const j=await r.json();
     const t=(j.time||now/1000)*1000,arr=[];
     for(const s of j.states||[]){if(s[5]==null||s[6]==null)continue;const old=S.planes.get(s[0]);if(old&&!old.osky&&now-old.t<120e3)continue;
@@ -278,6 +278,24 @@ async function pump(){
   finally{tileBusy=false}
 }
 setInterval(pump,400);
+const WORLD_C=[[47.5,-122.3],[37.6,-122.0],[34.0,-118.0],[33.4,-112.0],[39.8,-104.7],[32.9,-97.0],[29.8,-95.3],[44.9,-93.2],[41.9,-87.9],[39.0,-84.5],[33.6,-84.4],[35.2,-80.9],[27.9,-81.8],[25.8,-80.3],[38.9,-77.0],[40.7,-74.0],[42.4,-71.0],[45.5,-73.7],[43.7,-79.6],[49.2,-123.2],[51.1,-114.0],[36.1,-115.2],[40.8,-111.9],[30.0,-90.1],[19.4,-99.1],[21.0,-87.0],[18.4,-66.0],[53.0,-50.0],[55.0,-35.0],[55.0,-20.0],[51.5,-0.5],[53.4,-6.3],[48.9,2.4],[52.3,4.8],[50.0,8.6],[48.3,11.8],[47.4,8.5],[45.5,9.2],[41.8,12.3],[40.4,-3.6],[38.8,-9.1],[41.3,2.1],[52.5,13.4],[55.6,12.6],[59.6,17.9],[60.3,25.0],[52.2,21.0],[48.1,16.6],[44.5,26.1],[37.9,23.9],[41.3,28.8],[55.8,37.4],[43.0,5.0],[25.3,55.4],[25.3,51.6],[24.5,46.7],[32.0,35.0],[30.1,31.4],[35.7,51.4],[33.3,44.4],[-26.1,28.2],[-33.9,18.6],[6.6,3.3],[9.0,38.8],[-1.3,36.9],[36.7,3.2],[33.4,-7.6],[19.1,72.9],[28.6,77.1],[13.0,77.6],[22.6,88.4],[24.9,67.2],[13.7,100.7],[1.4,104.0],[3.1,101.6],[-6.1,106.7],[21.2,105.8],[10.8,106.7],[22.3,114.2],[31.2,121.5],[40.1,116.6],[30.6,104.0],[34.4,108.9],[37.5,127.0],[35.6,139.8],[34.4,135.2],[43.1,141.4],[25.1,121.2],[14.5,121.0],[43.3,76.9],[41.3,69.3],[55.0,82.9],[-33.9,151.2],[-37.7,144.8],[-27.4,153.1],[-31.9,116.0],[-36.9,174.8],[21.3,-157.9],[-23.4,-46.5],[-22.8,-43.2],[-15.8,-47.9],[-8.1,-34.9],[-34.8,-58.5],[4.7,-74.1],[10.6,-66.9],[-12.0,-77.1],[-33.4,-70.8],[-0.1,-78.4]];// [lat, lon] busy regions, same list as /api/world
+// Direct feed from the browser (airplanes.live allows it). The free feeds limit requests per IP address; our
+// server shares its addresses with many other sites and gets refused, while each visitor has their own quota.
+// One request every ~1.1 s: what's in view first, then on the zoomed-out globe the busy regions in turn.
+const dir={off:0,fails:0,i:0,last:new Map()};
+const packAc=a=>[String(a.hex||'').trim(),String(a.flight||'').trim(),a.lat,a.lon,a.alt_baro==='ground'?-1:typeof a.alt_baro==='number'?a.alt_baro:null,a.gs??null,a.track??null,a.baro_rate??a.geom_rate??null,a.t||'',a.r||'',a.seen_pos??0,a.category||'',a.desc||'',a.ownOp||'',a.squawk||''];
+async function pumpDirect(){
+  const now=Date.now();if(document.hidden||S.signedOut||now<dir.off||dir.busy)return;const z=map.getZoom();
+  let t=wantedCenters().filter(x=>!(tiles.get(x.k)?.last>now-(z<4.5?45e3:10e3)))[0]||null;
+  if(!t&&z<4.5){const c=map.getCenter();for(let j=0;j<WORLD_C.length;j++){const k=(dir.i+j)%WORLD_C.length,w=WORLD_C[k];
+    if(now-(dir.last.get(k)||0)<120e3||gcd([c.lng,c.lat],[w[1],w[0]])>5400)continue;dir.i=k+1;dir.last.set(k,now);t={k:'w'+k,c:[w[1],w[0]]};break}}
+  if(!t)return;dir.busy=1;if(t.k[0]!=='w')tiles.set(t.k,{last:now,n:tiles.get(t.k)?.n});
+  try{const r=await fetch(`https://api.airplanes.live/v2/point/${t.c[1]}/${t.c[0]}/250`,{signal:AbortSignal.timeout(6000)});if(!r.ok)throw new Error(r.status);
+    const j=await r.json(),arr=(j.ac||[]).filter(a=>a&&typeof a.lat==='number').map(packAc);ingest(arr,j.now||now);
+    if(t.k[0]!=='w')tiles.set(t.k,{last:Date.now(),n:arr.length});dir.fails=0;feedState(true)}
+  catch(e){if(t.k[0]!=='w')tiles.delete(t.k);dir.fails++;dir.off=Date.now()+Math.min(600e3,5e3*2**dir.fails)}
+  finally{dir.busy=0}}
+setInterval(pumpDirect,1100);
 // the selected plane is polled directly, also while the tab is hidden during a session (the pop-out relies on it)
 async function pollSel(){
   const hex=S.sel;if(!hex||hex==='sim'||(document.hidden&&!S.focus))return;

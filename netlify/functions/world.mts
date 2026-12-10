@@ -83,7 +83,7 @@ export default async (req: Request) => {
       } catch (e) { fails.push(String((e as Error).message)) }
     }
   }
-  await Promise.all(Array.from({ length: 3 }, work))
+  await Promise.all(Array.from({ length: 2 }, work))
   const complete = ok === mine.length
   console.log(JSON.stringify({ world: s, regions: ok, of: mine.length, aircraft: seen.size, fails: fails.slice(0, 4), feeds: used, ms: 8000 - (deadline - Date.now()) }))
   if (!ok) return new Response(JSON.stringify({ error: "Live data unavailable." }), { status: 502, headers: { "content-type": "application/json", "cache-control": "no-store" } })
