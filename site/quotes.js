@@ -19,7 +19,7 @@ window.QUOTES=[
 ["the strongest man in the world versus a man with a promise.",""],
 ["If I should fall even a thousand times a day... I will say immediately, Nunc Coepi [Now I begin].","Venerable Bruno Lanteri"],
 ["when life is hard, listen to Roger — usually it's the journey, you know that it's beautiful. Sure we remember moments when it's game, set, match, you win Wimbledon or Rotterdam or whatever tournament you want to play, but it's actually the hard moments that you were able to fight through and persevere that actually make you really proud and happy.","Roger Federer"],
-["'move the chains' (small efforts add up to something great)",""],
+["Move the chains. Small efforts add up to something great.",""],
 ["If you never take it serious you never get hurt... if you never get hurt you always have fun... and if you ever get lonely you just go to the record store and you visit your friends.","Almost Famous"],
 ["I’ve always heard that if you ever want to be faster you gotta run with a bunch of people who are way faster than you… you’re bound to be lifted up.",""],
 ["practice any art — music, singing, dancing, acting, drawing, painting, sculpture, poetry, fiction, essays, reportage — no matter how well or badly, not to get money and fame, but to experience becoming, to find out what's inside you, to make your soul grow.","Ian McKellen"],
