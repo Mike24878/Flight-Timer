@@ -3,7 +3,7 @@
  * - cache-first:   MapLibre from unpkg.com, Google Fonts CSS + font files
  * - pass-through:  /api/*, and every other cross-origin request (tiles, adsbdb, spotify, ...)
  */
-var CACHE = 'ft-v19';
+var CACHE = 'ft-v20';
 var PRECACHE = [
   '/', '/index.html', '/app.js', '/quotes.js', '/sched.js', '/pass.js', '/manifest.webmanifest',
   '/icons/icon.svg', '/icons/icon-192.png', '/icons/icon-512.png',
@@ -79,4 +79,13 @@ self.addEventListener('fetch', function (e) {
     e.respondWith(cacheFirst(req));
   }
   // any other cross-origin request: no respondWith, browser handles it
+});
+
+// tapping a landing or flight-deck notification brings the app back
+self.addEventListener('notificationclick', function (e) {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
+    for (var i = 0; i < list.length; i++) if ('focus' in list[i]) return list[i].focus();
+    return self.clients.openWindow('/');
+  }));
 });
