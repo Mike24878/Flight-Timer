@@ -233,8 +233,8 @@ function feedState(ok,err){if(ok){feedOk=Date.now();feedErr=''}else feedErr=err|
 const world={n:12,last:new Array(12).fill(0),busy:0,k:0};
 async function pumpWorld(){
   if(world.busy>=2||document.hidden)return;const now=Date.now(),z=map.getZoom(),boot=world.last.some(t=>!t);
-  if(!boot&&z>=4.5)return;
-  for(let i=0;i<world.n;i++){const k=(world.k+i)%world.n;if(now-world.last[k]>60e3){world.k=(k+1)%world.n;world.busy++;world.last[k]=now;
+  const every=boot||z<4.5?60e3:150e3;// keep the rest of the world fresh while zoomed in, just less often
+  for(let i=0;i<world.n;i++){const k=(world.k+i)%world.n;if(now-world.last[k]>every){world.k=(k+1)%world.n;world.busy++;world.last[k]=now;
     try{if(S.signedOut)throw new Error('Signed out');const r=await fetch('/api/world?s='+k);if(r.status===401){signedOut();throw new Error('Signed out')}const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);ingest(j.ac,j.now);world.last[k]=Date.now();feedState(true)}
     catch(e){world.last[k]=Date.now()-40e3;feedState(false,e.message)}finally{world.busy--}return}}
 }
@@ -266,16 +266,16 @@ function wantedCenters(){
       const k=ctr.join(','),seen=tiles.get(k);out.push({k,c:ctr,d:gcd(ctr,[c.lng,c.lat])/(seen&&seen.n!=null?1+Math.min(seen.n,400)/40:1.5)});
     }
   }
-  return out.sort((a,b)=>a.d-b.d).slice(0,z<4.5?3:z<6?8:6);
+  return out.sort((a,b)=>a.d-b.d).slice(0,z<4.5?4:16);// every 250 nm circle covering the view
 }
-let tileBusy=false;
+let tileBusy=0;
 async function pump(){
-  if(tileBusy||document.hidden)return;const now=Date.now(),z=map.getZoom();
-  const age=z<4.5?45e3:10e3,due=wantedCenters().filter(t=>!(tiles.get(t.k)?.last>now-age));
-  if(!due.length)return;tileBusy=true;const t=due[0];
+  if(tileBusy>=2||document.hidden||S.signedOut)return;const now=Date.now(),z=map.getZoom();
+  const age=z<4.5?45e3:12e3,due=wantedCenters().filter(t=>!(tiles.get(t.k)?.last>now-age)&&!tiles.get(t.k)?.busy);
+  if(!due.length)return;tileBusy++;const t=due[0];tiles.set(t.k,{...(tiles.get(t.k)||{}),busy:1});
   try{const j=await api(`lat=${t.c[1]}&lon=${t.c[0]}`);ingest(j.ac,j.now);tiles.set(t.k,{last:Date.now(),n:j.ac.length});feedState(true)}
   catch(e){tiles.set(t.k,{last:Date.now()-5e3,n:tiles.get(t.k)?.n});feedState(false,e.message)}
-  finally{tileBusy=false}
+  finally{tileBusy--}
 }
 setInterval(pump,400);
 const WORLD_C=[[47.5,-122.3],[37.6,-122.0],[34.0,-118.0],[33.4,-112.0],[39.8,-104.7],[32.9,-97.0],[29.8,-95.3],[44.9,-93.2],[41.9,-87.9],[39.0,-84.5],[33.6,-84.4],[35.2,-80.9],[27.9,-81.8],[25.8,-80.3],[38.9,-77.0],[40.7,-74.0],[42.4,-71.0],[45.5,-73.7],[43.7,-79.6],[49.2,-123.2],[51.1,-114.0],[36.1,-115.2],[40.8,-111.9],[30.0,-90.1],[19.4,-99.1],[21.0,-87.0],[18.4,-66.0],[53.0,-50.0],[55.0,-35.0],[55.0,-20.0],[51.5,-0.5],[53.4,-6.3],[48.9,2.4],[52.3,4.8],[50.0,8.6],[48.3,11.8],[47.4,8.5],[45.5,9.2],[41.8,12.3],[40.4,-3.6],[38.8,-9.1],[41.3,2.1],[52.5,13.4],[55.6,12.6],[59.6,17.9],[60.3,25.0],[52.2,21.0],[48.1,16.6],[44.5,26.1],[37.9,23.9],[41.3,28.8],[55.8,37.4],[43.0,5.0],[25.3,55.4],[25.3,51.6],[24.5,46.7],[32.0,35.0],[30.1,31.4],[35.7,51.4],[33.3,44.4],[-26.1,28.2],[-33.9,18.6],[6.6,3.3],[9.0,38.8],[-1.3,36.9],[36.7,3.2],[33.4,-7.6],[19.1,72.9],[28.6,77.1],[13.0,77.6],[22.6,88.4],[24.9,67.2],[13.7,100.7],[1.4,104.0],[3.1,101.6],[-6.1,106.7],[21.2,105.8],[10.8,106.7],[22.3,114.2],[31.2,121.5],[40.1,116.6],[30.6,104.0],[34.4,108.9],[37.5,127.0],[35.6,139.8],[34.4,135.2],[43.1,141.4],[25.1,121.2],[14.5,121.0],[43.3,76.9],[41.3,69.3],[55.0,82.9],[-33.9,151.2],[-37.7,144.8],[-27.4,153.1],[-31.9,116.0],[-36.9,174.8],[21.3,-157.9],[-23.4,-46.5],[-22.8,-43.2],[-15.8,-47.9],[-8.1,-34.9],[-34.8,-58.5],[4.7,-74.1],[10.6,-66.9],[-12.0,-77.1],[-33.4,-70.8],[-0.1,-78.4]];// [lat, lon] busy regions, same list as /api/world
@@ -302,7 +302,7 @@ async function pollSel(){
   try{const j=await api('hex='+hex);ingest(j.ac,j.now);const p=S.planes.get(hex);if(p&&S.sel===hex&&p.t>S.lastSelFix){S.lastSelFix=p.t;onFix(p)}}catch(e){}
 }
 setInterval(pollSel,5000);
-setInterval(()=>{const lim=Date.now()-240e3;for(const[h,p]of S.planes)if(p.t<lim&&h!==S.sel&&h!=='sim')S.planes.delete(h);
+setInterval(()=>{const lim=Date.now()-300e3;for(const[h,p]of S.planes)if(p.t<lim&&h!==S.sel&&h!=='sim')S.planes.delete(h);
   if(rinfo.size>3000)for(const k of [...rinfo.keys()].slice(0,1000))rinfo.delete(k)},15e3);
 
 // ---------- rendering ----------
