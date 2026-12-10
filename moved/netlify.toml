@@ -1,0 +1,3 @@
+# Final Netlify deploy after the move to Cloudflare: one static page, no functions.
+[build]
+  publish = "."

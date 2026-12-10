@@ -305,6 +305,7 @@ input[type=range]{width:100%;accent-color:var(--blue);margin-top:12px}
 .tag{font-size:11px;font-weight:700;padding:3px 7px;border-radius:6px}
 .tag.ok{background:color-mix(in srgb,var(--green) 18%,transparent);color:var(--green)}
 .tag.warn{background:color-mix(in srgb,var(--orange) 18%,transparent);color:var(--orange)}
+.lgtools{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin-top:14px}
 .lgempty{text-align:center;padding:34px 16px;color:var(--ink2)}
 .lgempty .ico{width:64px;height:64px;border-radius:18px;margin:0 auto 12px;background:linear-gradient(160deg,#7D7AFF,#3634A3);display:grid;place-items:center}
 .lgempty .ico svg{width:34px;height:34px;fill:#fff;transform:rotate(45deg)}
@@ -404,7 +405,7 @@ dialog::backdrop{background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(4px);ba
         <div class="ghead"><h3>Departing soon</h3><span>Next 3 hours</span></div>
         <div class="group"><div id="soon"></div></div>
         <div class="note" id="src"></div>
-        <div class="upl"><label class="btn" for="csv" tabindex="0">Load schedule (.csv)</label><input id="csv" type="file" accept=".csv,text/csv" hidden><button class="btn plain" id="csvReset" hidden>Use sample</button></div>
+        <div class="upl"><label class="btn" for="csv" tabindex="0">Load schedule (.csv)</label><input id="csv" type="file" accept=".csv,text/csv" hidden><input id="restore" type="file" accept=".json,application/json" hidden><button class="btn plain" id="csvReset" hidden>Use sample</button></div>
         <div class="note" id="skip"></div>
       </div>
       <p class="note" style="margin-top:18px">Positions from <a href="https://adsb.fi" target="_blank" rel="noopener">adsb.fi</a>, <a href="https://adsb.lol" target="_blank" rel="noopener">adsb.lol</a> and <a href="https://opensky-network.org" target="_blank" rel="noopener">OpenSky</a>. Routes from <a href="https://www.adsbdb.com" target="_blank" rel="noopener">adsbdb</a>. Weather from <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>. Times are estimates. <button class="btn link" id="keysBtn">Keyboard shortcuts</button></p>
