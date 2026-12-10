@@ -735,7 +735,7 @@ function show(which){
   const prev=S.view;
   for(const id of ['home','saved','logbook','flight','focus']){const el=$(id);el.hidden=id!==which;el.classList.remove('in','back')}
   const el=$(which);if(prev!==which){void el.offsetWidth;el.classList.add(ORDER[which]>=ORDER[prev]?'in':'back')}
-  S.view=which;
+  S.view=which;document.body.classList.toggle('v-focus',which==='focus');
   if(['home','saved','logbook'].includes(which)){const nav=$('nav');el.prepend(nav);for(const b of nav.children)b.setAttribute('aria-pressed',String(b.dataset.v===which))}
   if(which==='home')$('home').insertBefore($('spot'),$('home').lastElementChild);if(which==='focus')$('focus').insertBefore($('spot'),$('xEnd').parentNode);
   $('pb').scrollTop=0;if(mobile()&&S.sheet==='peek')snap('half');
@@ -934,7 +934,7 @@ function startFocus(){
   const p=S.planes.get(S.sel);if(!p||!S.route||!S.eta)return;
   S.focus={hex:p.hex,cs:p.cs,fn:fnOf(S.route,p),route:S.route,start:Date.now(),eta:S.eta,landedAt:null,trail:S.trail.slice(-600),alts:S.alts.slice(-400),chimed:false,startFrac:progress(S.route,Date.now()).f,
     sim:S.sim?{m:S.sim.m,kind:S.sim.kind,desc:S.sim.desc}:null};store.set('focus',S.focus);
-  S.follow=true;show('focus');renderFocus();ensureAudio();chime([523,784]);
+  S.follow=true;show('focus');if(mobile())snap('half');renderFocus();ensureAudio();chime([523,784]);
 }
 function endFocus(){S.badge=0;try{navigator.clearAppBadge?.()?.catch(()=>{})}catch(e){}const f=S.focus;if(f&&!f.logged)logSession(S.landedAt?'Landed':'Diverted');S.focus=null;S.lastLog=null;store.set('focus',null);releaseWake();closePip();noiseSet(false);S.follow=false;delete $('xDone').dataset.on;show('flight');renderFlight()}
 function announce(p,r){
@@ -948,10 +948,12 @@ function flaps(el,str){
   if(old.length!==str.length){el.innerHTML=[...str].map(c=>c===':'?'<i class="sep">:</i>':`<span class="fp"><b>${c}</b></span>`).join('');return}
   [...str].forEach((c,i)=>{if(c===':'||old[i]===c)return;const n=el.children[i];n.firstChild.textContent=c;n.classList.remove('flip');void n.offsetWidth;n.classList.add('flip')});
 }
-function ticketHTML(f,r){const eta=S.landedAt||S.eta||f.eta,loc=localAt(r.d.code,eta);
+function ticketHTML(f,r){const eta=S.landedAt||S.eta||f.eta;
   return `<div class="top"><div><div class="c">${esc(r.o.code)}</div><div class="city">${esc(r.o.city)}</div></div><div class="mid2"><svg viewBox="-15 -15 30 30"><use href="#pl"/></svg></div><div class="r"><div class="c">${esc(r.d.code)}</div><div class="city">${esc(r.d.city)}</div></div></div>
-  <div class="perf"></div><div class="bot"><div><span>Flight</span><b>${esc(f.fn||fmtFn(r.iata)||f.cs)}</b></div><div><span>Boarded</span><b class="num">${clock(f.start)}<small class="tz"> ${esc(myZone(f.start))}</small></b></div><div><span>${S.landedAt?'Landed':'Lands'}${loc?' local':''}</span><b class="num">${loc?esc(tsplit(loc).t):clock(eta)}</b></div><div><span>Seat</span><b>1A</b></div></div>`}
+  <div class="perf"></div><div class="bot"><div><span>Flight</span><b>${esc(f.fn||fmtFn(r.iata)||f.cs)}</b></div><div><span>Boarded</span><b class="num">${clock(f.start)}</b></div><div><span>${S.landedAt?'Landed':'Lands'} <i class="tz">${esc(myZone(eta))}</i></span><b class="num">${clock(eta)}</b></div><div><span>Seat</span><b>1A</b></div></div>`}
 let endArm=0;
+// a pop-out needs Document Picture-in-Picture, or a desktop browser that can open a small window (phones open a full tab instead)
+const canPip=!!window.documentPictureInPicture||!matchMedia('(pointer:coarse)').matches;
 function renderFocus(){
   const f=S.focus;if(!f)return;const now=Date.now(),p=S.planes.get(f.hex),r=f.route,fn=f.fn||fmtFn(r.iata)||f.cs;
   const left=S.landedAt?0:Math.max(0,(S.eta||f.eta)-now),[h,m,s]=hms(left),done=!!S.landedAt;
@@ -959,7 +961,7 @@ function renderFocus(){
   const img=S.ac&&(S.ac.url_photo||S.ac.url_photo_thumbnail),showImg=img&&!badImg.has(img);$('xPhoto').hidden=!showImg;
   if(showImg&&$('xImg').dataset.src!==img){$('xImg').dataset.src=img;$('xImg').classList.remove('on');$('xImg').src=img;$('xAcName').textContent=acName(p||{});$('xAcSub').textContent=[S.ac.registration,S.ac.registered_owner&&title(S.ac.registered_owner)].filter(Boolean).join(' · ')}
   const tk=ticketHTML(f,r);if($('xTicket').dataset.v!==tk){$('xTicket').dataset.v=tk;$('xTicket').innerHTML=tk}
-  flaps($('xT'),`${h}:${pad(m)}:${pad(s)}`);
+  const clk=`${+h?h+':':''}${pad(m)}:${pad(s)}`;flaps($('xT'),clk);$('xT').classList.toggle('mmss',!+h);
   $('xT').setAttribute('aria-label',done?'Landed':[[+h,'hour'],[+m,'minute'],[+s,'second']].filter(x=>x[0]).map(([v,u])=>`${v} ${u}${v===1?'':'s'}`).join(' ')+' until landing');
   $('xSub').innerHTML=left>0?`until touchdown in <b>${esc(r.d.city)}</b> · <span style="white-space:nowrap">${esc(landLocal(r,S.eta||f.eta))}</span>`:`Any moment now · waiting for touchdown in <b>${esc(r.d.city)}</b>`;
   $('xAnn').lastChild.textContent=announce(p,r);
@@ -967,7 +969,7 @@ function renderFocus(){
   renderDeck(f,now,done);
   $('xStats').innerHTML=p?statsHTML(p,r,now,true):'';
   setLive($('xLive'),p?liveState(p,now):['warn','Reconnecting']);
-  $('xDone').hidden=!done;$('xT').hidden=done;$('xSub').hidden=done;$('xAnn').hidden=done;
+  $('xDone').hidden=!done;$('xT').hidden=done;$('xSub').hidden=done;$('xAnn').hidden=done;$('xStats').hidden=done;$('xMid').hidden=done;$('xLive').hidden=done;$('xPip').parentNode.hidden=done||!canPip;
   if(done){
     if(!f.chimed){f.chimed=true;store.set('focus',f);logSession('Landed');notify(`${fn} has landed`,`${(d=>d[0].toUpperCase()+d.slice(1))(dur(S.landedAt-f.start))} of focus. Welcome to ${r.d.city}.`,[523,659,784])}
     if(!$('xDone').dataset.on){$('xDone').dataset.on='1';
@@ -979,7 +981,7 @@ function renderFocus(){
   $('xFollow').setAttribute('aria-pressed',String(S.follow));$('xChime').setAttribute('aria-pressed',String(S.chime));
   // installed app: minutes left on the app icon (Badging API; iOS 16.4+ home-screen apps, desktop PWAs)
   const bm=done?0:Math.max(1,Math.ceil(left/MIN));if(bm!==S.badge){S.badge=bm;try{(bm?navigator.setAppBadge?.(bm):navigator.clearAppBadge?.())?.catch(()=>{})}catch(e){}}
-  document.title=done?'Landed · Flight Timer':`${h}:${pad(m)}:${pad(s)} · ${r.o.code}→${r.d.code}`;
+  document.title=done?'Landed · Flight Timer':`${clk} · ${r.o.code}→${r.d.code}`;
   spTick();
   pipUpdate(h,m,s,r,p,now,done);
 }
@@ -1088,7 +1090,7 @@ function pipUpdate(h,m,s,r,p,now,done){
   const w=S.pip;if(!w||w.closed)return;const d=w.document,el=d.getElementById('pt');if(!el)return;
   d.getElementById('pr').textContent=`${S.focus.fn||S.focus.cs} · ${r.o.code} → ${r.d.code}`;
   const ls=p?liveState(p,now):['warn','Reconnecting'],pp=d.getElementById('pp');pp.className='live '+ls[0];pp.lastChild.textContent=ls[1];
-  el.hidden=done;if(!done)flaps(el,`${h}:${pad(m)}:${pad(s)}`);d.getElementById('pd').textContent=done?`Landed in ${r.d.city}`:'';
+  el.hidden=done;if(!done){flaps(el,`${+h?h+':':''}${pad(m)}:${pad(s)}`);el.classList.toggle('mmss',!+h)}d.getElementById('pd').textContent=done?`Landed in ${r.d.city}`:'';
   d.getElementById('pm').innerHTML=p?midHTML(r,now):'';
   const q=!done&&S.deck&&deckQuote(S.focus,now);d.getElementById('pq').textContent=q?`“${q[0]}”${q[1]?' — '+q[1]:''}`:'';
   d.getElementById('ps').textContent=done?`Session complete: ${dur(S.landedAt-S.focus.start)}`:p?`${p.alt===-1?'On ground':fA(p.alt||0)} · ${fS(p.gs||0)}`:'';

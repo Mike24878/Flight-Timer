@@ -233,14 +233,14 @@ h2[tabindex="-1"]:focus{outline:none}
 .tkt{margin-top:14px;border-radius:18px;background:color-mix(in srgb,var(--s1) 75%,transparent);position:relative}
 :root[data-theme=light] .tkt{background:var(--s1)}
 :root[data-theme=light] .apq .chip{color:#0060C0}
-.tkt .tz{font-size:.72em;font-weight:600;color:var(--ink2)}
+.tkt .tz{font-style:normal;font-weight:600;color:var(--ink3)}
 .tkt .top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:8px;padding:14px 16px 12px}
 .tkt .c{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1}
 .tkt .city{font-size:12.5px;color:var(--ink2);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tkt .r{text-align:right}
 .tkt .mid2{padding-bottom:18px}.tkt .mid2 svg{width:20px;height:20px;fill:var(--ink3);transform:rotate(90deg)}
 .tkt .perf{height:0;border-top:1.5px dashed var(--sep);margin:0 16px}
-.tkt .bot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:11px 16px 13px}
+.tkt .bot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1.25fr) minmax(0,.8fr);gap:6px;padding:11px 16px 13px}
 .tkt .bot span{display:block;font-size:11px;color:var(--ink2);font-weight:600}
 .tkt .bot b{display:block;font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .flaps{display:flex;justify-content:center;align-items:center;gap:4px;margin:22px 0 6px;perspective:500px}
@@ -250,6 +250,7 @@ h2[tabindex="-1"]:focus{outline:none}
 .fp.flip b{animation:flip .36s var(--ease)}
 @keyframes flip{0%{transform:rotateX(-80deg);opacity:.35}100%{transform:none;opacity:1}}
 .flaps .sep{font-size:clamp(32px,4.6vw,48px);font-weight:700;color:var(--ink3);font-style:normal;margin:0 1px;padding-bottom:6px}
+.flaps.mmss .fp{width:min(19%,72px)}
 .flaps.sm .fp{width:min(13%,40px);font-size:clamp(26px,8vw,40px);border-radius:7px}
 .sub{color:var(--ink2);font-size:14px;text-align:center}
 .sub b{color:var(--ink);font-weight:600}
@@ -283,7 +284,7 @@ h2[tabindex="-1"]:focus{outline:none}
 .tool{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:64px;border-radius:14px;border:0;background:var(--fill2);font-size:12px;font-weight:600;color:var(--ink);transition:transform .18s var(--ease),background .18s}
 .tool:active{transform:scale(.95)}
 .tool svg{width:21px;height:21px;fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.tool[aria-pressed=true]{background:var(--btn);color:#fff}.tool[aria-pressed=true] svg{stroke:#fff}
+.tool[aria-pressed=true]{background:color-mix(in srgb,var(--blue) 16%,transparent);color:var(--blue)}
 input[type=range]{width:100%;accent-color:var(--blue);margin-top:12px}
 .spot iframe{width:100%;height:152px;border:0;border-radius:12px;margin-top:12px;display:block;background:var(--fill2)}
 .spot form{display:flex;gap:8px;margin-top:10px}
@@ -346,7 +347,7 @@ input[type=range]{width:100%;accent-color:var(--blue);margin-top:12px}
 .mb .dot{position:absolute;margin:-14px 0 0 16px;width:8px;height:8px;border-radius:50%;background:var(--blue)}
 .tip{position:fixed;z-index:6;pointer-events:none;background:var(--mat);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);color:var(--ink);border-radius:12px;padding:8px 11px;font-size:13px;box-shadow:var(--shadow);white-space:nowrap;display:none}
 .tip small{display:block;color:var(--ink2);margin-top:1px}
-.toast{position:fixed;z-index:30;left:50%;top:14px;transform:translate(-50%,-160%);background:var(--mat);-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);color:var(--ink);padding:11px 18px;border-radius:22px;font-size:14px;font-weight:600;box-shadow:var(--shadow);transition:transform .5s var(--ease);max-width:calc(100vw - 32px);text-align:center}
+.toast{position:fixed;z-index:30;left:50%;top:14px;transform:translate(-50%,-160%);background:var(--mat);-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);color:var(--ink);padding:11px 18px;border-radius:22px;font-size:14px;font-weight:600;box-shadow:var(--shadow);transition:transform .5s var(--ease);width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;text-align:center}
 .toast.on{transform:translate(-50%,0)}
 dialog{border:0;padding:0;border-radius:24px;background:var(--s1);color:var(--ink);box-shadow:var(--shadow);max-width:min(420px,calc(100vw - 28px));width:100%;max-height:calc(100vh - 40px)}
 dialog[open]{animation:dlg .45s var(--ease)}
@@ -378,6 +379,7 @@ dialog::backdrop{background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(4px);ba
   .ph{padding-top:0;touch-action:none}
   .ctrls{bottom:auto;top:calc(10px + env(safe-area-inset-top));right:10px}
   .fp{font-size:clamp(40px,12.5vw,60px)}
+  body.v-focus .ph{display:none}
   .tip{display:none!important}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -468,12 +470,12 @@ dialog::backdrop{background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(4px);ba
         <div class="t"><div class="k" id="xKick"></div><h2 id="xTitle" tabindex="-1"></h2></div>
         <span class="live" id="xLive"><i></i><span></span></span>
       </div>
-      <div class="tkt" id="xTicket"></div>
-      <div class="photo" id="xPhoto" hidden><img alt="" id="xImg" referrerpolicy="no-referrer"><span class="cr">airport-data.com</span><div class="cap2"><b id="xAcName"></b><span id="xAcSub"></span></div></div>
       <div class="flaps" id="xT" role="timer" aria-live="off" aria-label="Time until landing"></div>
       <div class="sub" id="xSub"></div>
       <div class="ann" id="xAnn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span></span></div>
+      <div class="tkt" id="xTicket"></div>
       <div id="xMid"></div>
+      <div class="photo" id="xPhoto" hidden><img alt="" id="xImg" referrerpolicy="no-referrer"><span class="cr">airport-data.com</span><div class="cap2"><b id="xAcName"></b><span id="xAcSub"></span></div></div>
       <div class="deck" id="xDeck" hidden>
         <div class="dh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg><span class="k">Message from the flight deck</span><span class="at num" id="xDeckAt"></span></div>
         <div id="xDeckBody"><blockquote id="xDeckQ"></blockquote><div class="by" id="xDeckBy"></div>
@@ -482,7 +484,7 @@ dialog::backdrop{background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(4px);ba
       </div>
       <div class="grid c3" id="xStats"></div>
       <div id="xDone" hidden></div>
-      <div style="margin-top:14px"><button class="btn pri big" id="xPip"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1"/></svg>Pop out timer</button></div>
+      <div style="margin-top:14px"><button class="btn big" id="xPip"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1"/></svg>Pop out timer</button></div>
       <div class="tools">
         <button class="tool" id="xFollow" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z"/></svg>Follow</button>
         <button class="tool" id="xFit"><svg viewBox="0 0 24 24"><path d="M3 17c4-8 10-10 18-10"/><circle cx="3" cy="17" r="2"/><circle cx="21" cy="7" r="2"/></svg>Route</button>
