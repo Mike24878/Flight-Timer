@@ -764,7 +764,7 @@ function show(which){
   if(['home','saved','logbook'].includes(which)||which==='study'&&!S.focus){const nav=$('nav');el.prepend(nav);for(const b of nav.children)b.setAttribute('aria-pressed',String(b.dataset.v===which))}
   if(which==='home')$('home').insertBefore($('spot'),$('home').lastElementChild);if(which==='focus')$('focus').insertBefore($('spot'),$('xEnd').parentNode);
   $('pb').scrollTop=0;if(mobile()&&S.sheet==='peek')snap('half');
-  if(which==='logbook')renderLog();if(which==='flight')fillTasks();if(which==='home')renderList();if(which==='saved')renderSaved();if(which==='focus')spPoll();if(which==='study')mountStudyTab();if(which==='focus')mountScratch();
+  if(which==='logbook')renderLog();if(which==='flight')fillTasks();if(which==='home'){renderList();dueTick()}if(which==='saved')renderSaved();if(which==='focus')spPoll();if(which==='study')mountStudyTab();if(which==='focus')mountScratch();
   // keyboard and screen-reader users land on the new view, not on <body>, when the control they used disappears
   if(prev!==which){const a=document.activeElement;if(!a||a===document.body||!a.offsetParent||!a.isConnected){
     const t=which==='flight'?$('fTitle'):which==='focus'?$('xTitle'):which==='study'&&S.focus?$('studyBack'):[...$('nav').children].find(b=>b.dataset.v===which);if(t)t.focus({preventScroll:true})}}
@@ -1105,10 +1105,15 @@ function setLogLayer(){if(!map.getSource('logr'))return;map.getSource('logr').se
 function cardsSince(a,b=Date.now()){try{return window.STUDY?.stats?STUDY.stats(a).reviewed:0}catch(e){return 0}}
 // ---------- study (flashcards): study.js loads the first time it's opened ----------
 let studyReq=null;
-function openStudy(){if(!studyReq)studyReq=new Promise((ok,no)=>{const s=document.createElement('script');s.src='study.js';s.onload=ok;s.onerror=()=>{studyReq=null;no()};document.head.appendChild(s)});
+function loadStudy(){if(!studyReq)studyReq=new Promise((ok,no)=>{const s=document.createElement('script');s.src='study.js';s.onload=ok;s.onerror=()=>{studyReq=null;no()};document.head.appendChild(s)});return studyReq}
+// Home: flashcards due for review (study.js is preloaded at idle only when there are decks)
+function dueTick(){const el=$('due');let n=0;try{n=window.STUDY?.dueCount?STUDY.dueCount():0}catch(e){}if(!n||S.focus){el.hidden=true;return}$('dueN').textContent=n>99?'99+':n;$('dueT').textContent=`${n} flashcard${n===1?'':'s'} due`;el.setAttribute('aria-label',`${n} flashcard${n===1?'':'s'} due. Review now`);el.hidden=false}
+$('due').addEventListener('click',()=>{const u=store.get('study',{})||{};store.set('study',{...u,mode:'review'});S.studyTab='cards';store.set('studyTab','cards');show('study')});
+setInterval(()=>{if(S.view==='home')dueTick()},60e3);
+function openStudy(){loadStudy();
   studyReq.then(()=>{if(S.view!=='study'||S.studyTab!=='cards'||!window.STUDY)return;STUDY.mount($('studyMount'),{toast});
     // keyboard users start on the card (Space flips it), not on the back button
-    const a=document.activeElement;if(a===$('studyBack')||a===document.body)($('studyMount').querySelector('[data-k=flip]')||$('studyMount').querySelector('button'))?.focus({preventScroll:true})}).catch(()=>{$('studyMount').innerHTML='<p class="note">Couldn’t load flashcards. Check your connection and try again.</p>'})}
+    const a=document.activeElement;if(a===$('studyBack')||a===document.body||!a||$('nav').contains(a)||$('due').contains(a))($('studyMount').querySelector('[data-k=rv-show],[data-k=flip],[data-k=wr-in]')||$('studyMount').querySelector('button'))?.focus({preventScroll:true})}).catch(()=>{$('studyMount').innerHTML='<p class="note">Couldn’t load flashcards. Check your connection and try again.</p>'})}
 // ---------- planner (assignments + in-flight scratch pad): planner.js loads at idle ----------
 let planReq=null;function loadPlan(){if(window.PLAN)return Promise.resolve();if(!planReq)planReq=new Promise((ok,no)=>{const s=document.createElement('script');s.src='planner.js';s.onload=ok;s.onerror=()=>{planReq=null;no()};document.head.appendChild(s)});return planReq}
 S.studyTab=store.get('studyTab')==='plan'?'plan':'cards';
@@ -1122,7 +1127,7 @@ function planMatch(t){try{t=String(t||'').toLowerCase();return t&&window.PLAN?PL
 function scratchOpen(f){try{return window.PLAN&&f?PLAN.scratch(String(f.start)).length:0}catch(e){return 0}}
 $('xStudy').addEventListener('click',()=>show('study'));$('studyBack').addEventListener('click',()=>show('focus'));
 let passReq=null;function loadPass(){if(window.PASS||passReq)return passReq;passReq=new Promise(ok=>{const s=document.createElement('script');s.src='pass.js';s.onload=ok;s.onerror=()=>{passReq=null;ok()};document.head.appendChild(s)});return passReq}
-(window.requestIdleCallback||(f=>setTimeout(f,3000)))(()=>{loadPass();loadPlan().then(fillTasks).catch(()=>{})},{timeout:8000});
+(window.requestIdleCallback||(f=>setTimeout(f,3000)))(()=>{loadPass();loadPlan().then(fillTasks).catch(()=>{});try{if(localStorage.getItem('ft2.decks'))loadStudy().then(dueTick).catch(()=>{})}catch(e){}},{timeout:8000});
 async function sharePass(x){if(!x)return;if(!window.PASS){loadPass();toast('Sharing is still loading. Try again in a second.');return}
   try{const res=await PASS.share({from:x.from,fromCity:x.fromCity,to:x.to,toCity:x.toCity,flight:x.flight,airline:x.airline,start:x.start,end:x.end,minutes:x.minutes,distanceNm:x.distanceNm,status:x.status});
     if(res==='downloaded')toast('Boarding pass saved to Downloads')}catch(e){toast('Couldn’t make the boarding pass.')}}

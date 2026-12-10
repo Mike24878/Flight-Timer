@@ -291,6 +291,10 @@ h2[tabindex="-1"]:focus{outline:none}
 .landed .go.conn{margin-top:8px;background:rgba(255,255,255,.22);color:#fff}
 .landed .brk{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;font-size:13px;font-weight:600;color:rgba(255,255,255,.9)}
 .landed .brk button{min-height:36px;padding:0 12px;border:0;border-radius:18px;background:rgba(255,255,255,.2);color:#fff;font-size:13px;font-weight:700}
+.due{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:12px 14px;border:0;border-radius:16px;background:var(--s1);color:var(--ink);text-align:left}
+.due .dn{min-width:40px;height:40px;padding:0 8px;border-radius:12px;background:#FF9F0A;color:#fff;font-size:18px;font-weight:800;display:grid;place-items:center}
+.due .dt{flex:1;display:flex;flex-direction:column;gap:2px}.due .dt b{font-size:15px}.due .dt small{font-size:13px;color:var(--ink2)}
+.due svg{width:18px;height:18px;fill:none;stroke:var(--ink3,var(--ink2));stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .lay{margin-top:12px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#5E5CE6,#3634A3);color:#fff;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px}
 .lay .k{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
 .lay b{font-size:30px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
@@ -439,6 +443,7 @@ dialog::backdrop{background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(4px);ba
         <button data-v="study" aria-pressed="false">Study</button>
       </div>
       <div class="lay" id="lay" hidden></div>
+      <button class="due" id="due" hidden><span class="dn num" id="dueN"></span><span class="dt"><b id="dueT"></b><small>Review them before your next flight</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
       <div class="search" style="margin-top:12px">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="q" type="search" placeholder="Flight, airline, or “to JFK”" autocomplete="off" aria-label="Search flights">
