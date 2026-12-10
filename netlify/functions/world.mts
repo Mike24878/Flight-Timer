@@ -2,7 +2,7 @@ import type { Config } from "@netlify/functions"
 
 // Whole-world air traffic for zoomed-out map views.
 // The free feed only answers 250 nm circles and limits bursts, so the busiest regions
-// are split into SLICES interleaved groups: /api/world?s=0 .. s=5. Each slice spreads
+// are split into SLICES interleaved groups: /api/world?s=0 .. s=11. Each slice spreads
 // across the globe and is cached by the CDN for 60 s, shared by every visitor.
 // Reply: { now, n, regions, ac: [[hex, callsign, lat, lon, alt, gs, track, rate, type, reg, seenPos, category], ...] }
 
@@ -31,7 +31,7 @@ const C: [number, number][] = [
 const num = (v: unknown, d = 1) => (typeof v === "number" && isFinite(v) ? Math.round(v * d) / d : null)
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "")
 
-const SLICES = 6
+const SLICES = 12
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms))
 
 async function tile([la, lo]: [number, number], retry = true): Promise<{ now: number; ac: Record<string, unknown>[] }> {
@@ -69,6 +69,7 @@ export default async (req: Request) => {
   }
   await Promise.all(Array.from({ length: 3 }, work))
   const complete = ok === mine.length
+  console.log(JSON.stringify({ world: s, regions: ok, of: mine.length, aircraft: seen.size, fails: fails.slice(0, 4), ms: 8000 - (deadline - Date.now()) }))
   if (!ok) return new Response(JSON.stringify({ error: "Live data unavailable." }), { status: 502, headers: { "content-type": "application/json", "cache-control": "no-store" } })
   return new Response(JSON.stringify({ now: now || Date.now(), n: seen.size, slice: s, slices: SLICES, regions: ok, failed: fails.length, ac: [...seen.values()] }), {
     headers: {
