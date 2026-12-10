@@ -1,0 +1,4 @@
+{ "climbRate": 600, "lowClimbAlt": 12000, "coneClimbLow": 120, "cone60": 75, "cone150": 50, "cone400": 40, "coneFar": 35,
+  "minDist": 0, "rangeSlack": 1.1, "descAlt": 24000, "descNmPerKft": 6, "descPad": 60, "levelAlt": 30000, "levelMinDist": 50,
+  "climbMinDist": 40, "minNetRoutes": 15, "minAllNoNet": 3, "wideRange": 5500, "minAlt": 3000,
+  "trailSec": 600, "trailN": 10, "circCV": 0.25, "circSt": 0.6 }
