@@ -3,14 +3,14 @@
  * - cache-first:   MapLibre from unpkg.com, Google Fonts CSS + font files
  * - pass-through:  /api/*, and every other cross-origin request (tiles, adsbdb, spotify, ...)
  */
-var CACHE = 'ft-v22';
+var CACHE = 'ft-v24';
 var PRECACHE = [
-  '/', '/index.html', '/app.js', '/quotes.js', '/sched.js', '/pass.js', '/manifest.webmanifest',
+  '/', '/index.html', '/app.js', '/quotes.js', '/sched.js', '/pass.js', '/study.js', '/grid.json', '/manifest.webmanifest',
   '/icons/icon.svg', '/icons/icon-192.png', '/icons/icon-512.png',
   '/icons/icon-maskable-512.png', '/icons/apple-touch-icon.png'
 ];
 var STATIC_RE = /\.(?:html|js|css|webmanifest|json|png|svg|ico|jpg|jpeg|webp|woff2?)$/i;
-var CDN_HOSTS = ['unpkg.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
+var CDN_HOSTS = ['unpkg.com', 'fonts.googleapis.com', 'fonts.gstatic.com', 'cdnjs.cloudflare.com'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
@@ -76,6 +76,7 @@ self.addEventListener('fetch', function (e) {
 
   if (CDN_HOSTS.indexOf(url.hostname) !== -1) {
     if (url.hostname === 'unpkg.com' && !/maplibre/i.test(url.pathname)) return;
+    if (url.hostname === 'cdnjs.cloudflare.com' && !/\/pdf\.js\//.test(url.pathname)) return; // only pdf.js, for flashcard import
     e.respondWith(cacheFirst(req));
   }
   // any other cross-origin request: no respondWith, browser handles it

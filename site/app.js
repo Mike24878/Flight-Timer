@@ -152,7 +152,10 @@ function ingest(arr,now){
       desc:desc||(old&&old.desc)||'',op:op||(old&&old.op)||'',sq:sq||(old&&old.sq)||'',t,osky:old&&old.osky&&!type?1:0});
   }
 }
-function pos(p,now){if(p.alt===-1||!p.gs||p.trk==null)return [p.lon,p.lat];const dt=Math.min(Math.max(0,now-p.t),(quiet()||Date.now()-quietEnd<120e3)&&p.alt>8000&&p.gs>150?QUIET_EVERY:60e3);return along([p.lon,p.lat],p.trk,p.gs*dt/HR)}
+// how long a plane is projected forward along its track between refreshes: cruising planes fly straight for a long
+// time, climbing or descending ones don't
+const PROJ_CRUISE=20*MIN,PROJ_LOW=3*MIN;
+function pos(p,now){if(p.alt===-1||!p.gs||p.trk==null)return [p.lon,p.lat];const dt=Math.min(Math.max(0,now-p.t),p.alt>8000&&p.gs>150?PROJ_CRUISE:PROJ_LOW);return along([p.lon,p.lat],p.trk,p.gs*dt/HR)}
 const isAirliner=p=>AIRLINE_CS.test(p.cs||'')&&(p.cat?/^A[2-5]$/.test(p.cat):true);
 function passes(p){
   if(S.f.airliners&&!isAirliner(p))return false;
@@ -280,20 +283,51 @@ async function api(q){if(S.signedOut)throw new Error('Signed out');const r=await
 const SRC={};function srcNote(name,ok,info){const x=SRC[name]||(SRC[name]={ok:0,fail:0,last:''});ok?x.ok++:x.fail++;x.last=info;x.at=Date.now();
   $('feed').title=Object.entries(SRC).map(([k,v])=>`${k}: ${v.ok} ok, ${v.fail} failed (last: ${v.last})`).join('\n')}
 function feedState(ok,err){if(ok){feedOk=Date.now();feedErr=''}else feedErr=err||'error'}
-// the whole world in 6 slices, cached by the CDN for a minute; refreshed while zoomed out
-const world={n:12,last:new Array(12).fill(0),busy:0,k:0};
-// Quiet mode: while a session runs only the boarded flight is tracked live (pollSel, every 8 s). Other planes
-// get one refresh of the map area every 10 minutes and are redrawn every 15 s: far fewer requests and less CPU.
+// ---------- coverage grid ----------
+// The free feeds only answer 250 nm circles. grid.json is a gap-free hexagonal grid of circle centres (~400 nm apart)
+// over every area with traffic. Each cell has its own refresh time: cells on screen often, busy cells every few
+// minutes, empty ones rarely. Between refreshes planes are projected forward (pos()), so the map stays full of
+// real flights at a fraction of the requests. Two lanes fetch cells: airplanes.live straight from the browser
+// (each visitor has their own quota) and our server (up to 3 cells per request).
+// Quiet mode: while a session runs, only the boarded flight is tracked live (pollSel, every 8 s); every other
+// cell refreshes at most every 10 minutes and the map redraws every 15 s.
 const QUIET_EVERY=600e3;let quietEnd=0;
 const quiet=()=>!!S.focus;
-async function pumpWorld(){
-  if(world.busy>=1||document.hidden||quiet())return;const now=Date.now(),z=map.getZoom(),boot=world.last.some(t=>!t);
-  const every=boot?0:z<4.5?90e3:300e3;// the rest of the world refreshes slowly while zoomed in (server requests cost money)
-  for(let i=0;i<world.n;i++){const k=(world.k+i)%world.n;if(now-world.last[k]>every){world.k=(k+1)%world.n;world.busy++;world.last[k]=now;
-    try{if(S.signedOut)throw new Error('Signed out');const r=await fetch('/api/world?s='+k+(world.n!==12?'&of='+world.n:''));if(r.status===401){signedOut();throw new Error('Signed out')}const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);ingest(j.ac,j.now);world.last[k]=Date.now();feedState(true);srcNote('World sweep',true,`${j.regions}/${j.regions+j.failed} regions, ${j.n} planes`)}
-    catch(e){world.last[k]=Date.now()-40e3;feedState(false,e.message);srcNote('World sweep',false,e.message)}finally{world.busy--}return}}
-}
-setInterval(pumpWorld,1200);
+const G={c:[],w:[],last:[],n:[],busy:new Set(),srvBusy:0,srvOff:0,srvFails:0,srvAt:0};
+fetch('/grid.json').then(r=>r.json()).then(c=>{if(!Array.isArray(c)||!c.length)return;G.c=c.map(x=>[x[1],x[0]]);G.w=c.map(x=>x[2]||10);G.last=new Array(c.length).fill(0);
+  const n=store.get('gridn',null);G.n=Array.isArray(n)&&n.length===c.length?n.map(v=>typeof v==='number'?v:-1):new Array(c.length).fill(-1);gridPump()}).catch(()=>{});
+setInterval(()=>{if(G.n.length)store.set('gridn',G.n)},60e3);
+// a cell counts as on screen if its circle reaches the view
+function cellVis(xy,b){if(!b)return false;const S0=b.getSouth()-4.2,N0=b.getNorth()+4.2;if(xy[1]<S0||xy[1]>N0)return false;let W=b.getWest(),E=b.getEast();if(E-W>=350)return true;
+  const m=4.2/Math.max(.2,Math.cos(rad(xy[1])));for(const o of [0,360,-360]){const x=xy[0]+o;if(x>=W-m&&x<=E+m)return true}return false}
+function cellEvery(i,vis,z){
+  if(quiet())return vis?QUIET_EVERY:QUIET_EVERY*2;
+  if(vis&&z>=4.5)return z>=6?30e3:60e3;
+  const n=G.n[i]<0?G.w[i]:G.n[i];return n>=60?180e3:n>=15?300e3:n>0?600e3:1200e3}
+// due cells, most urgent first: on screen, then long overdue and busy
+function dueCells(){const now=Date.now(),b=map.getBounds(),z=map.getZoom(),out=[];
+  const q=quiet();for(let i=0;i<G.c.length;i++){if(G.busy.has(i))continue;const vis=cellVis(G.c[i],b);if(q&&!vis)continue;// a session never sweeps the world
+    const ev=cellEvery(i,vis,z),sc=(now-G.last[i])/ev;if(sc<1)continue;
+    const n=G.n[i]<0?G.w[i]:G.n[i];out.push([Math.min(sc,40)*(vis?(z>=4.5?400:20):1)*(1+Math.min(n,300)/30),i])}
+  return out.sort((x,y)=>y[0]-x[0]).map(x=>x[1])}
+function cellDone(i,n){G.busy.delete(i);G.last[i]=Date.now();if(n!=null)G.n[i]=n}
+function cellFail(i){G.busy.delete(i);const b=map.getBounds(),z=map.getZoom();G.last[i]=Date.now()-cellEvery(i,cellVis(G.c[i],b),z)+20e3}// try again in 20 s
+// server lane: up to 3 due cells per request
+// While many cells are due (first visit, back from a hidden tab) two requests run at once, one every half second;
+// after that one at a time, every 1.5 s at most.
+async function gridServer(){
+  const now=Date.now();if(G.srvBusy>=2||document.hidden||S.signedOut||now<G.srvOff||!G.c.length)return;
+  // while the browser-direct lane is healthy, the server takes only what that lane can't keep up with
+  const direct=SRC['airplanes.live']&&SRC['airplanes.live'].ok>0&&!dir.fails,due=dueCells(),rush=due.length>20;
+  if(!due.length||direct&&due.length<3||G.srvBusy&&!rush||now-G.srvAt<(rush?500:1500))return;G.srvAt=now;
+  const ids=(direct?due.slice(1):due).slice(0,3);if(!ids.length)return;G.srvBusy++;ids.forEach(i=>G.busy.add(i));
+  try{const r=await fetch('/api/world?c='+ids.join(','));if(r.status===401){signedOut();throw new Error('Signed out')}const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||r.status);
+    ingest(j.ac,j.now);
+    for(const i of ids){let n=0;for(const a of j.ac)if(a[2]!=null&&gcd(G.c[i],[a[3],a[2]])<250)n++;cellDone(i,n)}
+    G.srvFails=0;feedState(true);srcNote('Map (server)',true,`${j.ac.length} planes in ${ids.length} areas`)}
+  catch(e){ids.forEach(cellFail);G.srvFails++;G.srvOff=Date.now()+Math.min(120e3,4e3*2**G.srvFails);feedState(false,e.message);srcNote('Map (server)',false,e.message)}
+  finally{G.srvBusy--}}
+setInterval(gridServer,500);
 // OpenSky fills regions our feed reaches poorly (Asia, Africa, South America), straight from the browser.
 // Anonymous use is rate-limited per visitor, so it runs only on the zoomed-out globe and backs off on errors.
 const osky={last:0,off:0,fails:0};
@@ -307,52 +341,20 @@ async function pumpOpenSky(){
   catch(e){srcNote('OpenSky',false,e.message);osky.fails++;osky.off=now+Math.min(3600e3,120e3*2**osky.fails)}
 }
 setInterval(pumpOpenSky,5000);
-const tiles=new Map();
-function wantedCenters(){
-  const b=map.getBounds(),c=map.getCenter(),step=5.5,z=map.getZoom();
-  let S0=Math.max(-80,b.getSouth()),N0=Math.min(80,b.getNorth()),W=b.getWest(),E=b.getEast();
-  if(E-W>=360){W=-180;E=180}
-  const out=[],clamp=(v,a,zz)=>Math.max(a,Math.min(zz,v));
-  for(let la=Math.floor(S0/step)*step-step/2;la<=N0+step;la+=step){
-    const ls=Math.min(30,step/Math.max(.2,Math.cos(rad(la))));
-    for(let lo=Math.floor(W/ls)*ls;lo<=E+ls;lo+=ls){
-      const lon=((lo+540)%360)-180,ctr=[+lon.toFixed(1),+la.toFixed(1)];
-      if(gcd([lo,la],[clamp(lo,W,E),clamp(la,S0,N0)])>260)continue;
-      const k=ctr.join(','),seen=tiles.get(k);out.push({k,c:ctr,d:gcd(ctr,[c.lng,c.lat])/(seen&&seen.n!=null?1+Math.min(seen.n,400)/40:1.5)});
-    }
-  }
-  return out.sort((a,b)=>a.d-b.d).slice(0,quiet()?6:z<4.5?4:16);// every 250 nm circle covering the view
-}
-let tileBusy=0;
-async function pump(){
-  if(tileBusy>=2||document.hidden||S.signedOut)return;const now=Date.now(),z=map.getZoom();
-  // the browser-direct feed (free) refreshes the view every 30 s; the server only fills in what it can't, or when it fails
-  const direct=SRC['airplanes.live']&&SRC['airplanes.live'].ok>0&&!dir.fails;
-  const age=quiet()?QUIET_EVERY+(direct?90e3:0):direct?90e3:z<4.5?60e3:30e3,due=wantedCenters().filter(t=>!(tiles.get(t.k)?.last>now-age)&&!tiles.get(t.k)?.busy);
-  if(!due.length)return;tileBusy++;const t=due[0];tiles.set(t.k,{...(tiles.get(t.k)||{}),busy:1});
-  try{const j=await api(`lat=${t.c[1]}&lon=${t.c[0]}`);ingest(j.ac,j.now);tiles.set(t.k,{last:Date.now(),n:j.ac.length});feedState(true);srcNote('Map area (server)',true,`${j.ac.length} planes`)}
-  catch(e){tiles.set(t.k,{last:Date.now()-5e3,n:tiles.get(t.k)?.n});feedState(false,e.message);srcNote('Map area (server)',false,e.message)}
-  finally{tileBusy--}
-}
-setInterval(pump,400);
-const WORLD_C=[[47.5,-122.3],[37.6,-122.0],[34.0,-118.0],[33.4,-112.0],[39.8,-104.7],[32.9,-97.0],[29.8,-95.3],[44.9,-93.2],[41.9,-87.9],[39.0,-84.5],[33.6,-84.4],[35.2,-80.9],[27.9,-81.8],[25.8,-80.3],[38.9,-77.0],[40.7,-74.0],[42.4,-71.0],[45.5,-73.7],[43.7,-79.6],[49.2,-123.2],[51.1,-114.0],[36.1,-115.2],[40.8,-111.9],[30.0,-90.1],[19.4,-99.1],[21.0,-87.0],[18.4,-66.0],[53.0,-50.0],[55.0,-35.0],[55.0,-20.0],[51.5,-0.5],[53.4,-6.3],[48.9,2.4],[52.3,4.8],[50.0,8.6],[48.3,11.8],[47.4,8.5],[45.5,9.2],[41.8,12.3],[40.4,-3.6],[38.8,-9.1],[41.3,2.1],[52.5,13.4],[55.6,12.6],[59.6,17.9],[60.3,25.0],[52.2,21.0],[48.1,16.6],[44.5,26.1],[37.9,23.9],[41.3,28.8],[55.8,37.4],[43.0,5.0],[25.3,55.4],[25.3,51.6],[24.5,46.7],[32.0,35.0],[30.1,31.4],[35.7,51.4],[33.3,44.4],[-26.1,28.2],[-33.9,18.6],[6.6,3.3],[9.0,38.8],[-1.3,36.9],[36.7,3.2],[33.4,-7.6],[19.1,72.9],[28.6,77.1],[13.0,77.6],[22.6,88.4],[24.9,67.2],[13.7,100.7],[1.4,104.0],[3.1,101.6],[-6.1,106.7],[21.2,105.8],[10.8,106.7],[22.3,114.2],[31.2,121.5],[40.1,116.6],[30.6,104.0],[34.4,108.9],[37.5,127.0],[35.6,139.8],[34.4,135.2],[43.1,141.4],[25.1,121.2],[14.5,121.0],[43.3,76.9],[41.3,69.3],[55.0,82.9],[-33.9,151.2],[-37.7,144.8],[-27.4,153.1],[-31.9,116.0],[-36.9,174.8],[21.3,-157.9],[-23.4,-46.5],[-22.8,-43.2],[-15.8,-47.9],[-8.1,-34.9],[-34.8,-58.5],[4.7,-74.1],[10.6,-66.9],[-12.0,-77.1],[-33.4,-70.8],[-0.1,-78.4]];// [lat, lon] busy regions, same list as /api/world
-// Direct feed from the browser (airplanes.live allows it). The free feeds limit requests per IP address; our
-// server shares its addresses with many other sites and gets refused, while each visitor has their own quota.
-// One request every ~1.1 s: what's in view first, then on the zoomed-out globe the busy regions in turn.
-const dir={off:0,fails:0,i:0,last:new Map()};
+// browser-direct lane (airplanes.live allows it). The free feeds limit requests per IP address; our server shares
+// its addresses with many other sites and gets refused, while each visitor has their own quota. One cell every ~1.1 s.
+const dir={off:0,fails:0,busy:0};
 const packAc=a=>[String(a.hex||'').trim(),String(a.flight||'').trim(),a.lat,a.lon,a.alt_baro==='ground'?-1:typeof a.alt_baro==='number'?a.alt_baro:null,a.gs??null,a.track??null,a.baro_rate??a.geom_rate??null,a.t||'',a.r||'',a.seen_pos??0,a.category||'',a.desc||'',a.ownOp||'',a.squawk||''];
-async function pumpDirect(){
-  const now=Date.now();if(document.hidden||S.signedOut||now<dir.off||dir.busy)return;const z=map.getZoom();
-  let t=wantedCenters().filter(x=>!(tiles.get(x.k)?.last>now-(quiet()?QUIET_EVERY:z<4.5?45e3:30e3))&&!tiles.get(x.k)?.busy)[0]||null;
-  if(!t&&z<4.5&&!quiet()){const c=map.getCenter();for(let j=0;j<WORLD_C.length;j++){const k=(dir.i+j)%WORLD_C.length,w=WORLD_C[k];
-    if(now-(dir.last.get(k)||0)<120e3||gcd([c.lng,c.lat],[w[1],w[0]])>5400)continue;dir.i=k+1;dir.last.set(k,now);t={k:'w'+k,c:[w[1],w[0]]};break}}
-  if(!t)return;dir.busy=1;if(t.k[0]!=='w')tiles.set(t.k,{last:now,n:tiles.get(t.k)?.n});
-  try{const r=await fetch(`https://api.airplanes.live/v2/point/${t.c[1]}/${t.c[0]}/250`,{signal:AbortSignal.timeout(6000)});if(!r.ok)throw new Error(r.status);
+async function gridDirect(){
+  const now=Date.now();if(document.hidden||S.signedOut||now<dir.off||dir.busy||!G.c.length)return;
+  const i=dueCells()[0];if(i==null)return;dir.busy=1;G.busy.add(i);const [lo,la]=G.c[i];
+  try{const r=await fetch(`https://api.airplanes.live/v2/point/${la}/${lo}/250`,{signal:AbortSignal.timeout(6000)});if(!r.ok)throw new Error(r.status);
     const j=await r.json(),arr=(j.ac||[]).filter(a=>a&&typeof a.lat==='number').map(packAc);ingest(arr,j.now||now);
-    if(t.k[0]!=='w')tiles.set(t.k,{last:Date.now(),n:arr.length});dir.fails=0;feedState(true);srcNote('airplanes.live',true,`${arr.length} planes`)}
-  catch(e){srcNote('airplanes.live',false,e.message);if(t.k[0]!=='w')tiles.delete(t.k);dir.fails++;dir.off=Date.now()+Math.min(600e3,5e3*2**dir.fails)}
+    cellDone(i,arr.length);dir.fails=0;feedState(true);srcNote('airplanes.live',true,`${arr.length} planes`)}
+  catch(e){cellFail(i);srcNote('airplanes.live',false,e.message);dir.fails++;dir.off=Date.now()+Math.min(600e3,5e3*2**dir.fails)}
   finally{dir.busy=0}}
-setInterval(pumpDirect,1100);
+setInterval(gridDirect,1100);
+function gridPump(){gridDirect();gridServer()}
 // the selected plane is polled directly, also while the tab is hidden during a session (the pop-out relies on it)
 async function pollSel(){
   const hex=S.sel;if(!hex||hex==='sim'||(document.hidden&&!S.focus))return;
@@ -364,7 +366,7 @@ async function pollSel(){
   if(!ac)return;ingest(ac,now);feedState(true);const p=S.planes.get(hex);if(p&&S.sel===hex&&p.t>S.lastSelFix){S.lastSelFix=p.t;onFix(p)}
 }
 setInterval(pollSel,8000);
-setInterval(()=>{const lim=Date.now()-(quiet()||Date.now()-quietEnd<120e3?QUIET_EVERY+300e3:300e3);for(const[h,p]of S.planes)if(p.t<lim&&h!==S.sel&&h!=='sim')S.planes.delete(h);
+setInterval(()=>{const now=Date.now();for(const[h,p]of S.planes)if(h!==S.sel&&h!=='sim'&&now-p.t>(p.alt>8000&&p.gs>150?PROJ_CRUISE+5*MIN:PROJ_LOW+3*MIN))S.planes.delete(h);
   if(rinfo.size>3000)for(const k of [...rinfo.keys()].slice(0,1000))rinfo.delete(k)},15e3);
 
 // ---------- rendering ----------
@@ -396,7 +398,7 @@ function render(force){
     if(p.hex===S.sel||p.hex==='sim')continue;if(!passes(p))continue;
     const xy=pos(p,now);if(bb&&(xy[1]<bb.getSouth()-h||xy[1]>bb.getNorth()+h||xy[0]<bb.getWest()-w||xy[0]>bb.getEast()+w)){n++;continue}
     const k=/^A[45]/.test(p.cat)?1.22:/^A1|^B/.test(p.cat)||!AIRLINE_CS.test(p.cs||'')?.72:1;
-    feats.push({type:'Feature',geometry:{type:'Point',coordinates:xy},properties:{hex:p.hex,trk:p.trk||0,cs:p.cs||p.reg||'',g:p.alt===-1||now-p.t>(q||now-quietEnd<120e3?QUIET_EVERY+60e3:150e3)?1:0,q:q?1:0,k}});n++;
+    feats.push({type:'Feature',geometry:{type:'Point',coordinates:xy},properties:{hex:p.hex,trk:p.trk||0,cs:p.cs||p.reg||'',g:p.alt===-1||now-p.t>PROJ_CRUISE?1:0,q:q?1:0,k}});n++;
   }
   map.getSource('planes').setData({type:'FeatureCollection',features:feats});
   S.feed.n=n;updateSel(now);feedTick(now);
@@ -749,19 +751,22 @@ function takeoffEst(p,r,now){if(!p)return null;if(p.hex==='sim'&&S.sim)return S.
   const flown=gcd(r.o.ll,selPos(now)),v=Math.max(260,(p.gs&&p.alt>20000?p.gs:450)*.86);return now-flown/v*HR-8*MIN}
 
 // ---------- selection & views ----------
-const ORDER={home:0,saved:0,logbook:0,flight:1,focus:2};
+const ORDER={home:0,saved:0,logbook:0,study:0,flight:1,focus:2};
 function show(which){
   const prev=S.view;
-  for(const id of ['home','saved','logbook','flight','focus']){const el=$(id);el.hidden=id!==which;el.classList.remove('in','back')}
+  if(prev==='study'&&which!=='study')window.STUDY?.unmount();
+  for(const id of ['home','saved','logbook','study','flight','focus']){const el=$(id);el.hidden=id!==which;el.classList.remove('in','back')}
   const el=$(which);if(prev!==which){void el.offsetWidth;el.classList.add(ORDER[which]>=ORDER[prev]?'in':'back')}
   S.view=which;document.body.classList.toggle('v-focus',which==='focus');
-  if(['home','saved','logbook'].includes(which)){const nav=$('nav');el.prepend(nav);for(const b of nav.children)b.setAttribute('aria-pressed',String(b.dataset.v===which))}
+  // during a session Study is reached from the session screen and leads back to it, not to the other sections
+  $('studyBack').hidden=!(which==='study'&&S.focus);
+  if(['home','saved','logbook'].includes(which)||which==='study'&&!S.focus){const nav=$('nav');el.prepend(nav);for(const b of nav.children)b.setAttribute('aria-pressed',String(b.dataset.v===which))}
   if(which==='home')$('home').insertBefore($('spot'),$('home').lastElementChild);if(which==='focus')$('focus').insertBefore($('spot'),$('xEnd').parentNode);
   $('pb').scrollTop=0;if(mobile()&&S.sheet==='peek')snap('half');
-  if(which==='logbook')renderLog();if(which==='flight')fillTasks();if(which==='home')renderList();if(which==='saved')renderSaved();if(which==='focus')spPoll();
+  if(which==='logbook')renderLog();if(which==='flight')fillTasks();if(which==='home')renderList();if(which==='saved')renderSaved();if(which==='focus')spPoll();if(which==='study')openStudy();
   // keyboard and screen-reader users land on the new view, not on <body>, when the control they used disappears
   if(prev!==which){const a=document.activeElement;if(!a||a===document.body||!a.offsetParent||!a.isConnected){
-    const t=which==='flight'?$('fTitle'):which==='focus'?$('xTitle'):[...$('nav').children].find(b=>b.dataset.v===which);if(t)t.focus({preventScroll:true})}}
+    const t=which==='flight'?$('fTitle'):which==='focus'?$('xTitle'):which==='study'&&S.focus?$('studyBack'):[...$('nav').children].find(b=>b.dataset.v===which);if(t)t.focus({preventScroll:true})}}
 }
 async function select(hex,fly,opt={}){
   if(S.focus&&S.focus.hex!==hex){toast('End your focus session to pick another flight.');return}
@@ -999,7 +1004,7 @@ function renderFocus(){
   const img=S.ac&&(S.ac.url_photo||S.ac.url_photo_thumbnail),showImg=img&&!badImg.has(img);$('xPhoto').hidden=!showImg;
   if(showImg&&$('xImg').dataset.src!==img){$('xImg').dataset.src=img;$('xImg').classList.remove('on');$('xImg').src=img;$('xAcName').textContent=acName(p||{});$('xAcSub').textContent=[S.ac.registration,S.ac.registered_owner&&title(S.ac.registered_owner)].filter(Boolean).join(' · ')}
   const tk=ticketHTML(f,r);if($('xTicket').dataset.v!==tk){$('xTicket').dataset.v=tk;$('xTicket').innerHTML=tk}
-  const clk=`${+h?h+':':''}${pad(m)}:${pad(s)}`;flaps($('xT'),clk);$('xT').classList.toggle('mmss',!+h);
+  const clk=`${+h?h+':':''}${pad(m)}:${pad(s)}`;flaps($('xT'),clk);$('studyT').textContent=done?'Landed':clk;$('xT').classList.toggle('mmss',!+h);
   $('xT').setAttribute('aria-label',done?'Landed':[[+h,'hour'],[+m,'minute'],[+s,'second']].filter(x=>x[0]).map(([v,u])=>`${v} ${u}${v===1?'':'s'}`).join(' ')+' until landing');
   $('xSub').innerHTML=left>0?`until touchdown in <b>${esc(r.d.city)}</b> · <span style="white-space:nowrap">${esc(landLocal(r,S.eta||f.eta))}</span>`:`Any moment now · waiting for touchdown in <b>${esc(r.d.city)}</b>`;
   $('xAnn').lastChild.textContent=announce(p,r);
@@ -1007,7 +1012,7 @@ function renderFocus(){
   renderDeck(f,now,done);
   $('xStats').innerHTML=p?statsHTML(p,r,now,true):'';
   setLive($('xLive'),p?liveState(p,now):['warn','Reconnecting']);
-  $('xDone').hidden=!done;$('xT').hidden=done;$('xSub').hidden=done;$('xAnn').hidden=done;$('xStats').hidden=done;$('xMid').hidden=done;$('xLive').hidden=done;$('xPip').parentNode.hidden=done||!canPip;
+  $('xDone').hidden=!done;$('xT').hidden=done;$('xSub').hidden=done;$('xAnn').hidden=done;$('xStats').hidden=done;$('xMid').hidden=done;$('xLive').hidden=done;$('xPip').hidden=done||!canPip;
   if(done){
     if(!f.chimed){f.chimed=true;S.landSeen=Date.now();store.set('focus',f);logSession('Landed');notify(`${fn} has landed`,`${(d=>d[0].toUpperCase()+d.slice(1))(dur(S.landedAt-f.start))} of focus. Welcome to ${r.d.city}.`,[523,659,784])}
     if(!$('xDone').dataset.on){$('xDone').dataset.on='1';
@@ -1081,6 +1086,13 @@ function renderLog(){
   <div class="lgtools"><button class="btn plain" data-act="backup">Back up</button><label class="btn plain" for="restore" tabindex="0">Restore</label></div><div class="lgclear"><button class="btn plain danger" id="lClear">Clear logbook</button></div>`);
 }
 function setLogLayer(){if(!map.getSource('logr'))return;map.getSource('logr').setData(S.showLog?{type:'FeatureCollection',features:S.log.filter(x=>x.fromLL&&x.toLL).map(x=>({type:'Feature',geometry:{type:'LineString',coordinates:arc(x.fromLL,x.toLL,48)},properties:{}}))}:EMPTY)}
+// ---------- study (flashcards): study.js loads the first time it's opened ----------
+let studyReq=null;
+function openStudy(){if(!studyReq)studyReq=new Promise((ok,no)=>{const s=document.createElement('script');s.src='study.js';s.onload=ok;s.onerror=()=>{studyReq=null;no()};document.head.appendChild(s)});
+  studyReq.then(()=>{if(S.view!=='study'||!window.STUDY)return;STUDY.mount($('studyMount'),{toast});
+    // keyboard users start on the card (Space flips it), not on the back button
+    const a=document.activeElement;if(a===$('studyBack')||a===document.body)($('studyMount').querySelector('[data-k=flip]')||$('studyMount').querySelector('button'))?.focus({preventScroll:true})}).catch(()=>{$('studyMount').innerHTML='<p class="note">Couldn’t load flashcards. Check your connection and try again.</p>'})}
+$('xStudy').addEventListener('click',()=>show('study'));$('studyBack').addEventListener('click',()=>show('focus'));
 let passReq=null;function loadPass(){if(window.PASS||passReq)return passReq;passReq=new Promise(ok=>{const s=document.createElement('script');s.src='pass.js';s.onload=ok;s.onerror=()=>{passReq=null;ok()};document.head.appendChild(s)});return passReq}
 (window.requestIdleCallback||(f=>setTimeout(f,3000)))(()=>loadPass(),{timeout:8000});
 async function sharePass(x){if(!x)return;if(!window.PASS){loadPass();toast('Sharing is still loading. Try again in a second.');return}
@@ -1376,6 +1388,7 @@ document.addEventListener('change',e=>{if(e.target.id==='showLog'){S.showLog=e.t
 $('keysBtn').addEventListener('click',()=>$('keys').showModal());$('keysOk').addEventListener('click',()=>$('keys').close());
 document.addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return;const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);if(typing||document.querySelector('dialog[open]'))return;
+  if(S.view==='study'){if(window.STUDY?.handleKey(e))return;if(e.key==='Escape'&&S.focus){show('focus');return}}
   const k=e.key.toLowerCase();
   if(e.key==='/'){e.preventDefault();if(S.view!=='home'&&!S.focus){deselect();show('home')}if(!S.focus)$('q').focus()}
   else if(e.key==='Escape'){if(S.view==='flight')deselect();else if(S.view!=='home'&&!S.focus)show('home')}
@@ -1388,7 +1401,7 @@ document.addEventListener('keydown',e=>{
   else if(k==='t')$('thm').click();
   else if(e.key==='?')$('keys').showModal();
 });
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){render(true);pump();pumpWorld();pollSel();spPoll();if($('xWake').getAttribute('aria-pressed')==='true'&&!S.wake)getWake()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){render(true);gridPump();pollSel();spPoll();if($('xWake').getAttribute('aria-pressed')==='true'&&!S.wake)getWake()}});
 $('helloGo').addEventListener('click',()=>{store.set('hello',1);$('hello').close()});
 $('hello').addEventListener('close',()=>store.set('hello',1));
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d)d.close()});
@@ -1397,7 +1410,7 @@ for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=
 if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__ft={map,S,legsHTML,apFind,etaMin,ticketHTML,phaseOf,pickRoute,depWhy,lolLegs,takeoffOf,lolCache,along,arc,curve,routeWhy,resolveRoute,guessDest,routeFor,KNOWN,ingest};// test hook, local only
 (async()=>{
   snap('half');filtersChanged();
-  fetch('/api/config').then(r=>r.ok?r.json():{}).then(c=>{spA.cfg=c.spotifyClientId||'';if(c.worldSlices>world.n){world.n=c.worldSlices;world.last=new Array(world.n).fill(0)}}).catch(()=>{});
+  fetch('/api/config').then(r=>r.ok?r.json():{}).then(c=>{spA.cfg=c.spotifyClientId||'';}).catch(()=>{});
   if(spA.cid||new URL(location.href).searchParams.has('code')){if(!spA.cid){try{const c=await (await fetch('/api/config')).json();spA.cfg=c.spotifyClientId||''}catch(e){}}await spCallback()}
   const hash=/^#f=([0-9a-f]{6})$/i.exec(location.hash);
   if(!view&&!hash){try{const g=await (await fetch('/api/geo')).json();if(g&&g.lat!=null)map.jumpTo({center:[g.lon,g.lat],zoom:5.2})}catch(e){}}
@@ -1418,7 +1431,7 @@ if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__ft={map,S,legsH
     show('home');
     if(hash){try{const j=await api('hex='+hash[1].toLowerCase());ingest(j.ac,j.now);if(j.ac.length)select(hash[1].toLowerCase(),true);else toast('That flight isn’t broadcasting right now.')}catch(e){}}
   }
-  pumpWorld();pump();
+  gridPump();
   if(importNote){toast(importNote);if(S.log.length&&!S.focus)show('logbook')}
   else if(!store.get('hello',0)&&!S.focus&&!hash){flaps($('helloF'),'1:24:07');$('hello').showModal()}
   if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js').catch(()=>{});

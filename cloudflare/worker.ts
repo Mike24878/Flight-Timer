@@ -6,6 +6,7 @@
 // requests from the same region don't reach the free feeds again.
 import traffic from "../netlify/functions/traffic.mts"
 import world from "../netlify/functions/world.mts"
+import GRID from "../site/grid.json"
 import routeset from "../netlify/functions/routeset.mts"
 
 interface Env {
@@ -16,6 +17,8 @@ type Ctx = { waitUntil: (p: Promise<unknown>) => void }
 
 // Smaller world slices: Workers' free plan allows about 10 ms of CPU per request.
 const WORLD_SLICES = 36
+// the browser asks for up to 3 grid cells per /api/world request (see netlify/functions/world.mts)
+const GRID_CELLS = (GRID as unknown[]).length
 
 const json = (body: unknown, cache = "no-store", status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": cache } })
@@ -78,7 +81,7 @@ export default {
       case "/api/routeset":
         return req.method === "POST" ? routeset(req) : json({ error: "POST only" }, "no-store", 405)
       case "/api/config":
-        return json({ spotifyClientId: env.SPOTIFY_CLIENT_ID || "", worldSlices: WORLD_SLICES }, "public, max-age=300")
+        return json({ spotifyClientId: env.SPOTIFY_CLIENT_ID || "", worldSlices: WORLD_SLICES, gridCells: GRID_CELLS }, "public, max-age=300")
       case "/api/geo": {
         // Cloudflare's approximate visitor location (no permission prompt), like Netlify's context.geo
         const cf = (req as any).cf || {}
