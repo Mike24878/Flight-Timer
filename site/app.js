@@ -936,7 +936,7 @@ function startFocus(){
     sim:S.sim?{m:S.sim.m,kind:S.sim.kind,desc:S.sim.desc}:null};store.set('focus',S.focus);
   S.follow=true;show('focus');renderFocus();ensureAudio();chime([523,784]);
 }
-function endFocus(){const f=S.focus;if(f&&!f.logged)logSession(S.landedAt?'Landed':'Diverted');S.focus=null;S.lastLog=null;store.set('focus',null);releaseWake();closePip();noiseSet(false);S.follow=false;delete $('xDone').dataset.on;show('flight');renderFlight()}
+function endFocus(){S.badge=0;try{navigator.clearAppBadge?.()?.catch(()=>{})}catch(e){}const f=S.focus;if(f&&!f.logged)logSession(S.landedAt?'Landed':'Diverted');S.focus=null;S.lastLog=null;store.set('focus',null);releaseWake();closePip();noiseSet(false);S.follow=false;delete $('xDone').dataset.on;show('flight');renderFlight()}
 function announce(p,r){
   if(S.landedAt){const l=localAt(r.d.code,Date.now());return `Welcome to ${r.d.city}.${l?` Local time is ${tsplit(l).t}.`:''}`}
   if(!p)return 'Reconnecting to the aircraft…';
@@ -977,6 +977,8 @@ function renderFocus(){
   }else delete $('xDone').dataset.on;
   $('xEnd').textContent=done?'Close session':endArm&&now-endArm<3500?'Tap again to end':'End session early';
   $('xFollow').setAttribute('aria-pressed',String(S.follow));$('xChime').setAttribute('aria-pressed',String(S.chime));
+  // installed app: minutes left on the app icon (Badging API; iOS 16.4+ home-screen apps, desktop PWAs)
+  const bm=done?0:Math.max(1,Math.ceil(left/MIN));if(bm!==S.badge){S.badge=bm;try{(bm?navigator.setAppBadge?.(bm):navigator.clearAppBadge?.())?.catch(()=>{})}catch(e){}}
   document.title=done?'Landed · Flight Timer':`${h}:${pad(m)}:${pad(s)} · ${r.o.code}→${r.d.code}`;
   spTick();
   pipUpdate(h,m,s,r,p,now,done);
@@ -1094,7 +1096,7 @@ function pipUpdate(h,m,s,r,p,now,done){
 let actx=null;function ensureAudio(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume()}catch(e){}}
 addEventListener('pointerdown',()=>{if(S.focus)ensureAudio()},{capture:true});
 function chime(fr=[523,659,784]){if(!S.chime||!actx)return;try{let t=actx.currentTime;for(const f of fr){const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+1.1);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+1.2);t+=.28}}catch(e){}}
-function notify(head,body,tones){chime(tones);toast(`${head}. ${body}`);
+function notify(head,body,tones){chime(tones);if(S.chime)try{navigator.vibrate?.([70,50,70])}catch(e){}toast(`${head}. ${body}`);
   if(S.chime&&document.hidden&&'Notification' in window&&Notification.permission==='granted')try{new Notification(head,{body,icon:'/icons/icon-192.png',tag:'flight-timer'})}catch(e){}}
 const noise={src:null,g:null};
 function noiseSet(on){
