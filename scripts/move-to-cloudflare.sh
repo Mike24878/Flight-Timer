@@ -4,6 +4,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export WRANGLER_SEND_METRICS=false
+# In a Claude cloud session the proxy injects the real token for api.cloudflare.com; wrangler only needs a value set.
+export CLOUDFLARE_API_TOKEN="${CLOUDFLARE_API_TOKEN:-injected-by-proxy}"
 out=$(npx -y wrangler@4 deploy 2>&1 | tee /dev/stderr)
 url=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' <<<"$out" | head -1)
 [ -n "$url" ] || { echo "No workers.dev URL in wrangler output" >&2; exit 1; }
