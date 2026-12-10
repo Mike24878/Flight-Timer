@@ -18,13 +18,14 @@ const C: [number, number][] = [
   [51.5, -0.5], [53.4, -6.3], [48.9, 2.4], [52.3, 4.8], [50.0, 8.6], [48.3, 11.8], [47.4, 8.5], [45.5, 9.2],
   [41.8, 12.3], [40.4, -3.6], [38.8, -9.1], [41.3, 2.1], [52.5, 13.4], [55.6, 12.6], [59.6, 17.9], [60.3, 25.0],
   [52.2, 21.0], [48.1, 16.6], [44.5, 26.1], [37.9, 23.9], [41.3, 28.8], [55.8, 37.4], [43.0, 5.0],
-  // Middle East, Africa, Asia, Oceania
-  [25.3, 55.4], [25.3, 51.6], [24.5, 46.7], [32.0, 35.0], [30.1, 31.4], [-26.1, 28.2], [19.1, 72.9], [28.6, 77.1],
-  [13.7, 100.7], [1.4, 104.0], [3.1, 101.6], [22.3, 114.2], [31.2, 121.5], [40.1, 116.6], [37.5, 127.0],
-  [35.6, 139.8], [34.4, 135.2], [25.1, 121.2], [14.5, 121.0], [-33.9, 151.2], [-37.7, 144.8], [-27.4, 153.1],
-  [-36.9, 174.8],
+  // Middle East, Africa, South and East Asia, Oceania
+  [25.3, 55.4], [25.3, 51.6], [24.5, 46.7], [32.0, 35.0], [30.1, 31.4], [35.7, 51.4], [33.3, 44.4], [-26.1, 28.2], [-33.9, 18.6],
+  [6.6, 3.3], [9.0, 38.8], [-1.3, 36.9], [36.7, 3.2], [33.4, -7.6], [19.1, 72.9], [28.6, 77.1], [13.0, 77.6], [22.6, 88.4], [24.9, 67.2],
+  [13.7, 100.7], [1.4, 104.0], [3.1, 101.6], [-6.1, 106.7], [21.2, 105.8], [10.8, 106.7], [22.3, 114.2], [31.2, 121.5], [40.1, 116.6],
+  [30.6, 104.0], [34.4, 108.9], [37.5, 127.0], [35.6, 139.8], [34.4, 135.2], [43.1, 141.4], [25.1, 121.2], [14.5, 121.0],
+  [43.3, 76.9], [41.3, 69.3], [55.0, 82.9], [-33.9, 151.2], [-37.7, 144.8], [-27.4, 153.1], [-31.9, 116.0], [-36.9, 174.8], [21.3, -157.9],
   // South America
-  [-23.4, -46.5], [-22.8, -43.2], [-34.8, -58.5], [4.7, -74.1], [-12.0, -77.1], [-33.4, -70.8],
+  [-23.4, -46.5], [-22.8, -43.2], [-15.8, -47.9], [-8.1, -34.9], [-34.8, -58.5], [4.7, -74.1], [10.6, -66.9], [-12.0, -77.1], [-33.4, -70.8], [-0.1, -78.4],
 ]
 
 const num = (v: unknown, d = 1) => (typeof v === "number" && isFinite(v) ? Math.round(v * d) / d : null)
@@ -35,9 +36,9 @@ const sleep = (ms: number) => new Promise(r => setTimeout(r, ms))
 
 async function tile([la, lo]: [number, number], retry = true): Promise<{ now: number; ac: Record<string, unknown>[] }> {
   const r = await fetch(`https://opendata.adsb.fi/api/v2/lat/${la}/lon/${lo}/dist/250`, {
-    headers: { accept: "application/json", "user-agent": "flight-timer/3.0" }, signal: AbortSignal.timeout(7000),
+    headers: { accept: "application/json", "user-agent": "flight-timer/3.0" }, signal: AbortSignal.timeout(4000),
   })
-  if (r.status === 429 && retry) { await sleep(1200); return tile([la, lo], false) }
+  if (r.status === 429 && retry) { await sleep(900); return tile([la, lo], false) }
   if (!r.ok) throw new Error(String(r.status))
   const d = (await r.json()) as { now?: number; aircraft?: Record<string, unknown>[] }
   const n = d.now || Date.now()
@@ -45,13 +46,14 @@ async function tile([la, lo]: [number, number], retry = true): Promise<{ now: nu
 }
 
 export default async (req: Request) => {
+  const deadline = Date.now() + 8000 // Netlify cuts synchronous functions off at 10 s
   const s = Number(new URL(req.url).searchParams.get("s"))
   if (!(Number.isInteger(s) && s >= 0 && s < SLICES)) return new Response(JSON.stringify({ error: `Give s=0..${SLICES - 1}.`, slices: SLICES }), { status: 400, headers: { "content-type": "application/json" } })
   const mine = C.filter((_, k) => k % SLICES === s)
   const seen = new Map<string, unknown[]>()
   let now = 0, ok = 0, i = 0; const fails: string[] = []
   const work = async () => {
-    while (i < mine.length) {
+    while (i < mine.length && Date.now() < deadline - 1500) {
       const c = mine[i++]
       try {
         const t = await tile(c); ok++; now = Math.max(now, t.now)
@@ -65,13 +67,15 @@ export default async (req: Request) => {
       } catch (e) { fails.push(String((e as Error).message)) }
     }
   }
-  await Promise.all(Array.from({ length: 2 }, work))
+  await Promise.all(Array.from({ length: 3 }, work))
+  const complete = ok === mine.length
   if (!ok) return new Response(JSON.stringify({ error: "Live data unavailable." }), { status: 502, headers: { "content-type": "application/json", "cache-control": "no-store" } })
   return new Response(JSON.stringify({ now: now || Date.now(), n: seen.size, slice: s, slices: SLICES, regions: ok, failed: fails.length, ac: [...seen.values()] }), {
     headers: {
       "content-type": "application/json",
-      "cache-control": "public, max-age=30",
-      "netlify-cdn-cache-control": "public, durable, s-maxage=60, stale-while-revalidate=120",
+      // a partial sweep is kept only briefly so the missing regions get another try soon
+      "cache-control": `public, max-age=${complete ? 30 : 8}`,
+      "netlify-cdn-cache-control": complete ? "public, durable, s-maxage=60, stale-while-revalidate=120" : "public, durable, s-maxage=10",
     },
   })
 }

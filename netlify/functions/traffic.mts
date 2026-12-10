@@ -50,9 +50,10 @@ export default async (req: Request) => {
   } else return reply({ error: "Give lat and lon, hex, or cs." }, 400, 0)
 
   let last = "no source answered"
+  const deadline = Date.now() + 8500 // stay inside the 10 s function limit, leaving the fallback a fair share
   for (const s of SOURCES) {
     try {
-      const r = await fetch(pick(s), { headers: { accept: "application/json", "user-agent": "flight-timer/2.0" }, signal: AbortSignal.timeout(9000) })
+      const r = await fetch(pick(s), { headers: { accept: "application/json", "user-agent": "flight-timer/2.0" }, signal: AbortSignal.timeout(Math.max(1000, Math.min(4500, deadline - Date.now()))) })
       if (!r.ok) { last = `${s.name} ${r.status}`; continue }
       const d = (await r.json()) as Raw
       const list = (s.list(d) || []).filter(a => typeof a.lat === "number" && typeof a.lon === "number")
