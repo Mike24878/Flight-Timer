@@ -519,6 +519,9 @@ function routeSearch(rq){rsLoad(rq);
 function search(){
   const raw=$('q').value.trim(),q=raw.toUpperCase().replace(/\s+/g,''),cs=toCallsign(q),qw=raw.toUpperCase();$('resG').hidden=!q;if(!q){$('res').innerHTML='';S.rq=null;return}
   loadAirports();const rq=parseRouteQ(raw);S.rq=rq;
+  // a bare airport or city ("JFK", "Denver"): offer arrivals and departures as one tap each
+  const bare=!rq&&raw.length>=3&&!/^[A-Z0-9]{2,3}\s?\d{1,4}[A-Z]?$/i.test(raw)?apFind(raw):[];
+  const apChips=bare.length?`<div class="apq"><button class="chip" data-rq="to ${esc(raw)}">${ARR_DN}Landing at ${esc(apLabel(bare))}</button><button class="chip" data-rq="from ${esc(raw)}">${ARR_UP}Departing from ${esc(apLabel(bare))}</button></div>`:'';
   if(rq){const {hits,pending}=routeSearch(rq);S.hits=hits.slice(0,20).map(p=>p.hex);
     const what=`${rq.o?'from <b>'+esc(apLabel(rq.o))+'</b>':''}${rq.o&&rq.d?' ':''}${rq.d?'to <b>'+esc(apLabel(rq.d))+'</b>':''}`;
     const head=`<div class="rqh">Flights ${what}<span>${hits.length?n0(hits.length)+' in the air':''}${pending?(hits.length?' · ':'')+'checking nearby planes…':''}</span></div>`;
@@ -533,7 +536,7 @@ function search(){
   hits.sort((a,b)=>a[0]-b[0]);S.hits=hits.slice(0,8).map(x=>x[1].hex);
   let h=hits.slice(0,8).map(x=>rowHTML(x[1],Date.now())).join('');
   if(/^[A-Z0-9]{2,3}\d{1,4}[A-Z]?$/.test(q)&&!hits.some(x=>x[0]===0))h+=`<button class="fl" data-find="${esc(q)}"><span class="big"><span class="pl" style="background:var(--blue)"><svg viewBox="0 0 24 24" style="fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span></span><span class="m"><small>Search every plane in the air</small><b>Find ${esc(fmtFn(q))} anywhere</b></span><span class="rt"></span></button>`;
-  $('res').innerHTML=h||`<div class="empty">No match on the loaded map. Try a flight number like UA 916, a registration, an airline, or a route like “to JFK”, “from Chicago” or “ORD to LAX”.</div>`;
+  $('res').innerHTML=apChips+(h||(apChips?'':`<div class="empty">No match on the loaded map. Try a flight number like UA 916, a registration, an airline, or a route like “to JFK”, “from Chicago” or “ORD to LAX”.</div>`));
 }
 async function findAnywhere(q){
   toast(`Looking for ${fmtFn(q)}…`);let cs=toCallsign(q);
@@ -1164,6 +1167,7 @@ $('list').addEventListener('click',e=>{const k=e.target.closest('[data-sk]');if(
 $('soon').addEventListener('click',e=>{const b=e.target.closest('[data-sk]');if(b)openSched(b.dataset.sk)});
 $('res').addEventListener('click',e=>{const b=e.target.closest('[data-find]');if(b)findAnywhere(b.dataset.find)});
 $('q').addEventListener('input',search);
+$('res').addEventListener('click',e=>{const b=e.target.closest('[data-rq]');if(!b)return;$('q').value=b.dataset.rq;search();$('q').focus()});
 setInterval(()=>{if(S.rq&&$('q').value.trim()&&!$('resG').hidden)search()},2000);
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){const q=$('q').value.trim().toUpperCase().replace(/\s+/g,'');if(!q)return;if(S.hits&&S.hits.length){const h=S.hits[0];$('q').value='';search();$('q').blur();select(h,true)}else if(/^[A-Z0-9]{2,3}\d{1,4}[A-Z]?$/.test(q))findAnywhere(q)}if(e.key==='Escape'){$('q').value='';search();$('q').blur()}});
 $('dur').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;S.dur=+b.dataset.m;for(const c of $('dur').children)c.setAttribute('aria-pressed',String(c===b))});
