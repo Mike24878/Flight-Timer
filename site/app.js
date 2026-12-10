@@ -315,7 +315,11 @@ function feedPill(){const el=$('feed'),ok=Date.now()-feedOk<90e3;el.className='l
 
 // ---------- lists ----------
 const rinfo=new Map();
-function liveRoute(p){const x=p.cs&&rinfo.get(p.cs);return x&&x.r?resolveRoute(x.r,p).r:null}
+// The list's route for a plane: adsbdb's if it fits, else adsb.lol's (asked only when adsbdb's is missing or wrong).
+function liveRoute(p){const x=p.cs&&rinfo.get(p.cs);if(!x||x.pending)return null;
+  const r=x.r?resolveRoute(x.r,p).r:null;if(r)return r;
+  const l=lolCache.get(p.cs);if(!l){lolQueue(p);return null}if(!l.rs)return null;
+  for(const c of l.rs){const q=resolveRoute(c,p).r;if(q)return q}return null}
 // Minutes to touchdown. A plane still climbing or slowed by ATC will speed up to cruise, so far from the destination
 // we assume a typical cruise ground speed rather than today's speed; close in, the real speed (min 160 kt) is better.
 function cruiseKt(p){return famOf(p.type)==='prop'?270:famOf(p.type)==='crj'||famOf(p.type)==='emb'?410:450}
@@ -474,6 +478,51 @@ async function routeFor(cs){
   if(routeCache.size>400)routeCache.delete(routeCache.keys().next().value);
   clearTimeout(routeSave);routeSave=setTimeout(()=>store.set('routes2',Object.fromEntries(routeCache)),2000);return r;
 }
+// ---------- second route source: adsb.lol ----------
+// adsb.lol keeps its own callsign → route list (a different crowd-sourced set from adsbdb). Batched POSTs from the
+// browser; a callsign is only sent when adsbdb has no route for it or adsbdb's route doesn't fit the plane.
+// Multi-stop routes come back as a list of airports, so each leg is a candidate.
+const lolCache=new Map(),lolQ=new Map();let lolT=0,lolOff=0;
+const lolAp=a=>({code:a.iata||a.icao,icao:a.icao,city:a.location||a.name,name:a.name,ll:[+a.lon,+a.lat]});
+function lolLegs(x){const aps=(x._airports||[]).filter(a=>a&&a.lat!=null&&a.lon!=null&&(a.iata||a.icao)),out=[];
+  const al=(x.airline_code||'').trim(),num=(x.number||'').trim(),ia=ICAO2IATA[al]?ICAO2IATA[al]+num:/^[A-Z0-9]{2}$/.test(al)?al+num:'';
+  for(let i=0;i+1<aps.length;i++)out.push({o:lolAp(aps[i]),d:lolAp(aps[i+1]),airline:AIRLINES[al]||'',iata:IATA_FN.test(ia)?ia:'',icao:(x.callsign||'').trim(),src:'adsb.lol'});
+  return out}
+function lolQueue(p){if(!p.cs||p.hex==='sim'||lolCache.has(p.cs)||lolQ.has(p.cs)||Date.now()<lolOff)return;
+  lolQ.set(p.cs,{callsign:p.cs,lat:+p.lat.toFixed(3),lng:+p.lon.toFixed(3)});if(!lolT)lolT=setTimeout(lolFlush,500)}
+async function lolFlush(){lolT=0;const batch=[...lolQ.values()].slice(0,40);for(const b of batch){lolQ.delete(b.callsign);lolCache.set(b.callsign,{pending:true})}
+  if(!batch.length)return;
+  try{const res=await fetch('/api/routeset',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({planes:batch}),signal:AbortSignal.timeout(9000)});
+    if(!res.ok)throw new Error(res.status);const txt=await res.text(),j=txt?JSON.parse(txt):[],got=new Map();
+    for(const x of Array.isArray(j)?j:[])if(x&&x.callsign)got.set(String(x.callsign).trim(),lolLegs(x));
+    for(const b of batch){const rs=got.get(b.callsign)||[];lolCache.set(b.callsign,{ts:Date.now(),rs});for(const r of rs){noteAp(r.o);noteAp(r.d)}}}
+  catch(e){for(const b of batch)lolCache.delete(b.callsign);lolOff=Date.now()+90e3}
+  if(lolCache.size>3000)for(const k of [...lolCache.keys()].slice(0,1000))lolCache.delete(k);
+  if(lolQ.size&&!lolT)lolT=setTimeout(lolFlush,800)}
+async function lolFor(p){if(!p.cs||p.hex==='sim')return [];lolQueue(p);
+  for(let i=0;i<30;i++){const c=lolCache.get(p.cs);if(c&&c.rs)return c.rs;if(!c&&!lolQ.has(p.cs))return [];await new Promise(r=>setTimeout(r,300))}return []}
+
+// ---------- where the plane took off: OpenSky track ----------
+// OpenSky keeps the track of the flight in progress. If its first point is low (under ~5,000 ft), it shows where
+// this trip started, which confirms or rules out a route's origin. Asked once per selected plane.
+const trackCache=new Map();
+async function takeoffOf(hex){if(!hex||hex==='sim')return null;if(trackCache.has(hex))return trackCache.get(hex);let out=null;
+  try{const r=await fetch(`https://opensky-network.org/api/tracks/all?icao24=${hex.toLowerCase()}&time=0`,{signal:AbortSignal.timeout(5000)});
+    if(r.ok){const j=await r.json(),pt=j&&Array.isArray(j.path)&&j.path[0];// [time, lat, lon, baro alt (m), track, on ground]
+      if(pt&&pt[1]!=null&&pt[2]!=null&&(pt[5]||pt[3]!=null&&pt[3]<1500)&&Date.now()/1000-pt[0]<20*3600)out={ll:[pt[2],pt[1]],t:pt[0]*1000}}}catch(e){}
+  trackCache.set(hex,out);return out}
+function depWhy(r,ts){if(!ts||gcd(ts.ll,r.o.ll)<40)return null;
+  let near=null,bd=30;for(const a of KNOWN.values()){const x=gcd(ts.ll,a.ll);if(x<bd){bd=x;near=a}}
+  return `this plane took off from ${near?near.city:'somewhere else'}, not ${r.o.city}`}
+// First candidate that fits the plane now and (when known) where it took off. A route whose origin clashes with the
+// takeoff point is tried the other way round, since the databases often hold only one direction.
+function pickRoute(cands,p,ts){let miss=null;
+  for(const r of cands){if(!r)continue;const res=resolveRoute(r,p);
+    if(res.r){const w=depWhy(res.r,ts);if(!w)return {r:res.r,why:null};
+      const rev={...r,o:r.d,d:r.o,inferred:'reverse'};if(!routeWhy(rev,p)&&!depWhy(rev,ts))return {r:rev,why:null};
+      miss=miss||{r,why:w}}
+    else miss=miss||{r,why:res.why}}
+  return {r:null,why:miss&&miss.why,cand:miss&&miss.r}}
 const acCache=new Map();
 async function aircraftFor(hex){if(acCache.has(hex))return acCache.get(hex);let a=null;
   try{const r=await fetch('https://api.adsbdb.com/v0/aircraft/'+hex);if(r.ok){const j=await r.json();a=j&&j.response&&j.response.aircraft||null}else if(r.status!==404)return null}catch(e){return null}
@@ -539,10 +588,11 @@ async function select(hex,fly,opt={}){
   if(fly)map.flyTo({center:pos(p,Date.now()),zoom:Math.max(map.getZoom(),5.5),padding:camPad(),duration:1200});
   renderFlight();setRouteLayers();setHash(hex);
   if(!same){
-    const [r0,a]=await Promise.all([opt.route?opt.route:p.cs?routeFor(p.cs).catch(()=>null):null,aircraftFor(hex)]);if(S.token!==tok)return;
+    const [r0,a,ts]=await Promise.all([opt.route?opt.route:p.cs?routeFor(p.cs).catch(()=>null):null,aircraftFor(hex),p.stub?null:takeoffOf(hex)]);if(S.token!==tok)return;
     let r=r0;if(opt.route&&r0&&p.cs){const live=await routeFor(p.cs).catch(()=>null);if(S.token!==tok)return;if(live&&live.airline)r={...r0,airline:live.airline}}
-    const res=resolveRoute(r,p);
-    S.route=res.r;S.routeMismatch=res.why?r:null;S.mismatchWhy=res.why;S.ac=a;S.guess=S.route?null:guessDest(p);if(S.route){needTz(S.route.o);needTz(S.route.d)}
+    let res=pickRoute([r],p,ts);
+    if(!res.r&&!opt.route&&p.cs){const alt=await lolFor(p);if(S.token!==tok)return;if(alt.length){const res2=pickRoute(alt,p,ts);if(res2.r||!r)res=res2}}
+    S.takeoff=ts;S.route=res.r;S.routeMismatch=res.why?res.cand||r:null;S.mismatchWhy=res.why;S.ac=a;S.guess=S.route?null:guessDest(p);if(S.route){needTz(S.route.o);needTz(S.route.d)}
     S.lastSelFix=p.t;onFix(p);setRouteLayers();renderFlight();loadWx(S.route);
     if(S.route&&!fly&&!S.focus)fitRoute();
   }
@@ -1077,7 +1127,7 @@ $('hello').addEventListener('close',()=>store.set('hello',1));
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d)d.close()});
 
 // ---------- start ----------
-if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__ft={map,S,along,arc,curve,routeWhy,resolveRoute,guessDest,routeFor,KNOWN,ingest};// test hook, local only
+if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__ft={map,S,pickRoute,depWhy,lolLegs,takeoffOf,lolCache,along,arc,curve,routeWhy,resolveRoute,guessDest,routeFor,KNOWN,ingest};// test hook, local only
 (async()=>{
   snap('half');filtersChanged();
   fetch('/api/config').then(r=>r.ok?r.json():{}).then(c=>{spA.cfg=c.spotifyClientId||''}).catch(()=>{});
