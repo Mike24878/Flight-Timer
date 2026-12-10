@@ -486,8 +486,8 @@
 
   // ---------- deck model ----------
   function mkDeck(name, cards) {
-    return { id: uid(), name: clip(name || 'Untitled deck', MAX_NAME), at: Date.now(),
-      cards: cards.map(function (c) { return { id: cid(), t: c.t, d: c.d }; }),
+    return { id: uid(), name: clip(name || 'Untitled deck', MAX_NAME),
+      cards: cards.map(function (c) { return { id: cid(), t: c.t, d: c.d }; }), at: Date.now(),
       stats: { reps: cards.map(function () { return 0; }), wr: cards.map(function () { return 0; }), match: null, test: null },
       srs: cards.map(fresh), opt: { ans: 'd', star: false, np: 20 }, nd: { k: 0, n: 0 } };
   }
@@ -1564,6 +1564,7 @@
     '.st-improw .btn{padding:0 10px}',
     '.st-newb{align-self:center;min-height:32px}',
     '.st-paste{display:flex;flex-direction:column;gap:8px;margin-top:2px;text-align:left}',
+    '.st-paste .st-in,.st-cf .st-in{flex:none}',
     '.st-pfoot{display:flex;align-items:center;gap:6px}',
     '.st-count{flex:1;font-size:13px;color:var(--ink2)}',
     /* empty */
@@ -1716,11 +1717,11 @@
     injectCss();
     root = el; opts = o || {};
     decks = load();
-    try { if (decks.length && localStorage.getItem(KEY) !== serial()) save(); } catch (e) {}   // migrate/repair silently
     var u = loadUi();
     ui = { cur: typeof u.cur === 'string' ? u.cur : null, mode: MODES.some(function (m) { return m[0] === u.mode; }) ? u.mode : 'cards' };
     if (!deck() && decks[0]) ui.cur = decks[0].id;
     if (deck()) ui.cur = deck().id;
+    try { if (decks.length && localStorage.getItem(KEY) !== serial()) save(); } catch (e) {}   // migrate/repair silently
     showDecks = pasteOpen = newOpen = listOpen = addOpen = false; renaming = delArm = editId = null; busy = importErr = listQ = formMsg = '';
     draft = { t: '', d: '' };
     resetSessions();
