@@ -240,7 +240,7 @@ function feedState(ok,err){if(ok){feedOk=Date.now();feedErr=''}else feedErr=err|
 const world={n:12,last:new Array(12).fill(0),busy:0,k:0};
 async function pumpWorld(){
   if(world.busy>=1||document.hidden)return;const now=Date.now(),z=map.getZoom(),boot=world.last.some(t=>!t);
-  const every=boot||z<4.5?60e3:150e3;// keep the rest of the world fresh while zoomed in, just less often
+  const every=boot?0:z<4.5?90e3:300e3;// the rest of the world refreshes slowly while zoomed in (server requests cost money)
   for(let i=0;i<world.n;i++){const k=(world.k+i)%world.n;if(now-world.last[k]>every){world.k=(k+1)%world.n;world.busy++;world.last[k]=now;
     try{if(S.signedOut)throw new Error('Signed out');const r=await fetch('/api/world?s='+k);if(r.status===401){signedOut();throw new Error('Signed out')}const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);ingest(j.ac,j.now);world.last[k]=Date.now();feedState(true);srcNote('World sweep',true,`${j.regions}/${j.regions+j.failed} regions, ${j.n} planes`)}
     catch(e){world.last[k]=Date.now()-40e3;feedState(false,e.message);srcNote('World sweep',false,e.message)}finally{world.busy--}return}}
@@ -278,7 +278,9 @@ function wantedCenters(){
 let tileBusy=0;
 async function pump(){
   if(tileBusy>=2||document.hidden||S.signedOut)return;const now=Date.now(),z=map.getZoom();
-  const age=z<4.5?45e3:12e3,due=wantedCenters().filter(t=>!(tiles.get(t.k)?.last>now-age)&&!tiles.get(t.k)?.busy);
+  // the browser-direct feed (free) refreshes the view every 30 s; the server only fills in what it can't, or when it fails
+  const direct=SRC['airplanes.live']&&SRC['airplanes.live'].ok>0&&!dir.fails;
+  const age=direct?90e3:z<4.5?60e3:30e3,due=wantedCenters().filter(t=>!(tiles.get(t.k)?.last>now-age)&&!tiles.get(t.k)?.busy);
   if(!due.length)return;tileBusy++;const t=due[0];tiles.set(t.k,{...(tiles.get(t.k)||{}),busy:1});
   try{const j=await api(`lat=${t.c[1]}&lon=${t.c[0]}`);ingest(j.ac,j.now);tiles.set(t.k,{last:Date.now(),n:j.ac.length});feedState(true);srcNote('Map area (server)',true,`${j.ac.length} planes`)}
   catch(e){tiles.set(t.k,{last:Date.now()-5e3,n:tiles.get(t.k)?.n});feedState(false,e.message);srcNote('Map area (server)',false,e.message)}
@@ -293,7 +295,7 @@ const dir={off:0,fails:0,i:0,last:new Map()};
 const packAc=a=>[String(a.hex||'').trim(),String(a.flight||'').trim(),a.lat,a.lon,a.alt_baro==='ground'?-1:typeof a.alt_baro==='number'?a.alt_baro:null,a.gs??null,a.track??null,a.baro_rate??a.geom_rate??null,a.t||'',a.r||'',a.seen_pos??0,a.category||'',a.desc||'',a.ownOp||'',a.squawk||''];
 async function pumpDirect(){
   const now=Date.now();if(document.hidden||S.signedOut||now<dir.off||dir.busy)return;const z=map.getZoom();
-  let t=wantedCenters().filter(x=>!(tiles.get(x.k)?.last>now-(z<4.5?45e3:10e3)))[0]||null;
+  let t=wantedCenters().filter(x=>!(tiles.get(x.k)?.last>now-(z<4.5?45e3:30e3))&&!tiles.get(x.k)?.busy)[0]||null;
   if(!t&&z<4.5){const c=map.getCenter();for(let j=0;j<WORLD_C.length;j++){const k=(dir.i+j)%WORLD_C.length,w=WORLD_C[k];
     if(now-(dir.last.get(k)||0)<120e3||gcd([c.lng,c.lat],[w[1],w[0]])>5400)continue;dir.i=k+1;dir.last.set(k,now);t={k:'w'+k,c:[w[1],w[0]]};break}}
   if(!t)return;dir.busy=1;if(t.k[0]!=='w')tiles.set(t.k,{last:now,n:tiles.get(t.k)?.n});
@@ -308,7 +310,7 @@ async function pollSel(){
   const hex=S.sel;if(!hex||hex==='sim'||(document.hidden&&!S.focus))return;
   try{const j=await api('hex='+hex);ingest(j.ac,j.now);const p=S.planes.get(hex);if(p&&S.sel===hex&&p.t>S.lastSelFix){S.lastSelFix=p.t;onFix(p)}}catch(e){}
 }
-setInterval(pollSel,5000);
+setInterval(pollSel,8000);
 setInterval(()=>{const lim=Date.now()-300e3;for(const[h,p]of S.planes)if(p.t<lim&&h!==S.sel&&h!=='sim')S.planes.delete(h);
   if(rinfo.size>3000)for(const k of [...rinfo.keys()].slice(0,1000))rinfo.delete(k)},15e3);
 
@@ -373,7 +375,8 @@ function inViewAll(){const b=map.getBounds(),now=Date.now(),out=[];for(const p o
 let rq=[],rBusy=0;
 function feedRoutes(){
   if(S.view!=='home'||S.tab==='sched')return;
-  const want=inView().filter(p=>isAirliner(p)&&p.cs&&!rinfo.has(p.cs)).slice(0,S.tab==='time'||S.f.haul!=='all'?60:30);
+  // only the planes the list can show (nearest first): looking up every plane in view floods the free route service
+  const want=inView().filter(p=>isAirliner(p)&&p.cs).slice(0,S.tab==='time'||S.f.haul!=='all'?150:50).filter(p=>!rinfo.has(p.cs));
   rq=want.map(p=>p.cs);
   while(rBusy<4&&rq.length){const cs=rq.shift();rinfo.set(cs,{pending:true});rBusy++;
     routeFor(cs).then(r=>rinfo.set(cs,{r})).catch(()=>rinfo.delete(cs)).finally(()=>{rBusy--})}
