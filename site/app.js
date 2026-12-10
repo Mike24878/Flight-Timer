@@ -571,6 +571,10 @@ function routeSearch(rq){rsLoad(rq);
   hits.sort((a,b)=>a[0]-b[0]);const pending=rsQ.length+rsBusy;
   return {hits:hits.map(x=>x[1]),pending}}
 // Frame every plane in the current route search, plus the airports it names.
+// After landing: live departures from the arrival airport, newest first (the most flight left to focus on).
+function connectFrom(code,ll){if(S.focus)endFocus();deselect();show('home');
+  $('q').value='from '+code;search();map.flyTo({center:ll,zoom:6.2,padding:camPad(),duration:1400});
+  if(mobile())snap('half');toast(`Looking for flights leaving ${code}…`)}
 function fitHits(){const now=Date.now(),b=new maplibregl.LngLatBounds();let n=0;
   for(const h of S.hits||[]){const p=S.planes.get(h);if(p){b.extend(pos(p,now));n++}}
   for(const a of (S.rq&&[...(S.rq.o||[]),...(S.rq.d||[])])||[])b.extend(a.ll);
@@ -933,10 +937,10 @@ function renderFocus(){
   setLive($('xLive'),p?liveState(p,now):['warn','Reconnecting']);
   $('xDone').hidden=!done;$('xT').hidden=done;$('xSub').hidden=done;$('xAnn').hidden=done;
   if(done){
-    if(!f.chimed){f.chimed=true;store.set('focus',f);logSession('Landed');notify(`${fn} has landed`,`${dur(S.landedAt-f.start)} of focus. Welcome to ${r.d.city}.`,[523,659,784])}
+    if(!f.chimed){f.chimed=true;store.set('focus',f);logSession('Landed');notify(`${fn} has landed`,`${(d=>d[0].toUpperCase()+d.slice(1))(dur(S.landedAt-f.start))} of focus. Welcome to ${r.d.city}.`,[523,659,784])}
     if(!$('xDone').dataset.on){$('xDone').dataset.on='1';
       $('xDone').innerHTML=`<div class="landed"><div class="k">Session complete</div><h2>Welcome to ${esc(r.d.city)}</h2><p>You focused for <b>${dur(S.landedAt-f.start)}</b> while ${esc(fn)} flew ${esc(r.o.code)} → ${esc(r.d.code)}.</p>
-      ${S.lastLog?'<button class="go" data-share="last">Share boarding pass</button>':''}<div class="row2"><button data-act="again">Find another flight</button><button data-act="log">Logbook</button></div></div>`}
+      ${S.lastLog?'<button class="go" data-share="last">Share boarding pass</button>':''}<button class="go conn" data-act="connect" data-ap="${esc(r.d.code)}" data-ll="${r.d.ll.join(',')}">Take a connecting flight from ${esc(r.d.code)}</button><div class="row2"><button data-act="again">Find another flight</button><button data-act="log">Logbook</button></div></div>`}
   }else delete $('xDone').dataset.on;
   $('xEnd').textContent=done?'Close session':endArm&&now-endArm<3500?'Tap again to end':'End session early';
   $('xFollow').setAttribute('aria-pressed',String(S.follow));$('xChime').setAttribute('aria-pressed',String(S.chime));
@@ -1269,7 +1273,7 @@ function setTheme(){applyTheme();map.setStyle(styleUrl());if(S.pip&&!S.pip.close
 $('thm').addEventListener('click',()=>{S.theme=dark()?'light':'dark';store.set('theme',S.theme);setTheme()});
 document.addEventListener('click',e=>{
   const sh=e.target.closest('[data-share]');if(sh){sharePass(sh.dataset.share==='last'?S.lastLog:S.log[+sh.dataset.share]);return}
-  const a=e.target.closest('[data-act]');if(a){if(a.dataset.act==='again'){if(S.focus)endFocus();deselect();show('home');surprise()}else if(a.dataset.act==='log'){if(S.focus)endFocus();deselect();show('logbook')}else if(a.dataset.act==='backup')downloadBackup();else if(a.dataset.act==='fitHits')fitHits();return}
+  const a=e.target.closest('[data-act]');if(a){if(a.dataset.act==='again'){if(S.focus)endFocus();deselect();show('home');surprise()}else if(a.dataset.act==='log'){if(S.focus)endFocus();deselect();show('logbook')}else if(a.dataset.act==='backup')downloadBackup();else if(a.dataset.act==='fitHits')fitHits();else if(a.dataset.act==='connect')connectFrom(a.dataset.ap,a.dataset.ll.split(',').map(Number));return}
   if(e.target.id==='lClear'){if(e.target.dataset.arm){S.log=[];store.set('log',S.log);setLogLayer();renderLog();toast('Logbook cleared')}else{e.target.dataset.arm='1';e.target.textContent='Tap again to clear everything'}}
 });
 document.addEventListener('change',e=>{if(e.target.id==='showLog'){S.showLog=e.target.checked;store.set('showLog',S.showLog);setLogLayer();if(S.showLog&&S.log.length){const b=new maplibregl.LngLatBounds();for(const x of S.log)if(x.fromLL){b.extend(x.fromLL);b.extend(x.toLL)}const pd=camPad();map.fitBounds(b,{padding:{left:pd.left+60,right:pd.right+70,top:pd.top+60,bottom:pd.bottom+60},maxZoom:5,duration:1000})}}});
