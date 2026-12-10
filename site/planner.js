@@ -277,6 +277,9 @@
     return data().tasks.filter(function (t) { return (!t.done || pend[t.id]) && (!filter || t.course === filter); });
   }
 
+  // Undated tasks: newest first (array position breaks ties for tasks added in the same millisecond).
+  function newest(a, b) { return b.at - a.at || st.tasks.indexOf(b) - st.tasks.indexOf(a); }
+
   function buildView(w) {
     var d = data(), now = Date.now();
     if (filter && !findCourse(filter)) filter = null;
@@ -295,7 +298,7 @@
       var list = groups[g[0]];
       if (!list) return;
       any = true;
-      list.sort(g[0] === 'none' ? function (a, b) { return b.at - a.at; } : function (a, b) { return a.due - b.due || a.at - b.at; });
+      list.sort(g[0] === 'none' ? newest : function (a, b) { return a.due - b.due || a.at - b.at; });
       w.appendChild(groupView(g[0], g[1], list, now));
     });
     if (!any && all) {
@@ -575,9 +578,9 @@
 
     var dIn = h('input', { type: 'date', cls: 'pl-in pl-date', 'aria-label': 'Due date', 'data-k': 'ed-date', value: t.due != null ? dateVal(t.due) : null });
     var tIn = h('input', { type: 'time', cls: 'pl-in pl-time', 'aria-label': 'Due time', 'data-k': 'ed-time', value: t.due != null ? timeVal(t.due) : null });
-    var clr = btn('Clear', 'btn plain pl-clr', function () {
+    var clr = btn('', 'pl-ib pl-clr', function () {
       t.due = null; dIn.value = ''; tIn.value = ''; clr.disabled = true; changed(); refreshRow(li, t); dIn.focus();
-    }, { 'data-k': 'ed-clear', disabled: t.due == null ? true : null, 'aria-label': 'Clear due date' });
+    }, { icn: 'x', 'data-k': 'ed-clear', disabled: t.due == null ? true : null, 'aria-label': 'Clear due date' });
     var setDue = function () {
       t.due = parseDue(dIn.value, tIn.value);
       clr.disabled = t.due == null;
@@ -596,7 +599,7 @@
       }
       setDue();
     });
-    ed.appendChild(h('div', { cls: 'pl-field' }, [h('span', { cls: 'pl-lab', text: 'Due' }), h('div', { cls: 'pl-dt' }, [dIn, tIn, clr])]));
+    ed.appendChild(h('div', { cls: 'pl-dt' }, [dIn, tIn, clr]));
 
     var sel = h('select', { cls: 'pl-in pl-sel', 'aria-label': 'Course', 'data-k': 'ed-course' });
     sel.appendChild(h('option', { value: '', text: 'No course' }));
@@ -606,7 +609,7 @@
       sel.appendChild(o);
     });
     sel.addEventListener('change', function () { t.course = findCourse(sel.value) ? sel.value : null; changed(); refreshRow(li, t); });
-    ed.appendChild(h('label', { cls: 'pl-field' }, [h('span', { cls: 'pl-lab', text: 'Course' }), sel]));
+    ed.appendChild(sel);
 
     var note = h('textarea', { cls: 'pl-ta', rows: '2', maxlength: String(MAX_STR), placeholder: 'Add a note', 'aria-label': 'Note', 'data-k': 'ed-note' });
     note.value = t.note;
@@ -783,7 +786,7 @@
     try {
       n = Math.max(1, Math.min(50, Math.floor(+n) || 5));
       return data().tasks.filter(function (t) { return !t.done; }).sort(function (a, b) {
-        if (a.due == null || b.due == null) return a.due == null && b.due == null ? b.at - a.at : a.due == null ? 1 : -1;
+        if (a.due == null || b.due == null) return a.due == null && b.due == null ? newest(a, b) : a.due == null ? 1 : -1;
         return a.due - b.due || a.at - b.at;
       }).slice(0, n).map(function (t) {
         return { id: t.id, title: t.title, course: courseName(t.course), due: t.due, kind: t.kind };
@@ -968,7 +971,7 @@
     '.pl-empty p{margin:0 0 12px;font-size:15px;line-height:1.4;color:var(--ink2)}',
     /* exams */
     '.pl-exams{display:flex;flex-direction:column;gap:8px}',
-    '.pl-exam{--c:var(--purple);display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;border:0;border-radius:16px;text-align:left;color:var(--ink);background:color-mix(in srgb,var(--c) 15%,var(--s1));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 30%,transparent);transition:transform .18s var(--ease)}',
+    '.pl-exam{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;border:0;border-radius:16px;text-align:left;color:var(--ink);background:color-mix(in srgb,var(--c) 15%,var(--s1));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 30%,transparent);transition:transform .18s var(--ease)}',
     '.pl-exam:active{transform:scale(.98)}',
     '.pl-exam.pl-first{padding:16px}',
     '.pl-ex-l{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}',
@@ -1022,11 +1025,9 @@
     '.pl-ed{display:flex;flex-direction:column;gap:10px;padding:2px 14px 14px 48px}',
     '.pl-seg{grid-auto-columns:auto}',
     '.pl-seg button{padding:0 8px}',
-    '.pl-field{display:grid;grid-template-columns:56px 1fr;align-items:center;gap:8px}',
-    '.pl-lab{font-size:13px;font-weight:600;color:var(--ink2)}',
-    '.pl-dt{display:grid;grid-template-columns:1fr 92px auto;gap:6px;align-items:center}',
-    '.pl-clr{min-height:42px;padding:0 6px;font-size:14px}',
-    '.pl-clr:disabled{color:var(--ink3);cursor:default;transform:none}',
+    '.pl-dt{display:grid;grid-template-columns:1fr 118px 36px;gap:6px;align-items:center}',
+    '.pl-clr{min-width:36px;width:36px;height:42px;padding:0}',
+    '.pl-clr:disabled{opacity:.35;cursor:default}',
     '.pl-efoot{display:flex;gap:8px;margin-top:2px}',
     '.pl-focus{flex:1}',
     '.pl-del{padding:0 14px}',
@@ -1092,7 +1093,7 @@
     injectCss(el.ownerDocument || document);
     root = el; opts = o || {};
     st = load();
-    editId = null; adding = false; coursesOpen = false; cEdit = cDelArm = delArm = null; cNewColor = null;
+    editId = null; adding = false; coursesOpen = false; flashId = null; cEdit = cDelArm = delArm = null; cNewColor = null;
     root.textContent = '';
     var shell = h('div', { cls: 'pl' });
     wrapEl = h('div', { cls: 'pl-wrap' });
@@ -1107,7 +1108,7 @@
     pend = {};
     clearTimeout(delTimer); clearTimeout(statusTimer); clearTimeout(flashTimer); clearTimeout(clockTimer);
     if (root) root.textContent = '';
-    root = wrapEl = statusEl = null; opts = {}; editId = null;
+    root = wrapEl = statusEl = null; opts = {}; editId = null; flashId = null;
   }
 
   // Other tabs: pick up changes when nothing is being edited here.

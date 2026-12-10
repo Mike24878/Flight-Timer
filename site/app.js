@@ -754,7 +754,8 @@ function takeoffEst(p,r,now){if(!p)return null;if(p.hex==='sim'&&S.sim)return S.
 const ORDER={home:0,saved:0,logbook:0,study:0,flight:1,focus:2};
 function show(which){
   const prev=S.view;
-  if(prev==='study'&&which!=='study')window.STUDY?.unmount();
+  if(prev==='study'&&which!=='study'){window.STUDY?.unmount();window.PLAN?.unmount()}
+  if(prev==='focus'&&which!=='focus')window.PLAN?.unmountScratch();
   for(const id of ['home','saved','logbook','study','flight','focus']){const el=$(id);el.hidden=id!==which;el.classList.remove('in','back')}
   const el=$(which);if(prev!==which){void el.offsetWidth;el.classList.add(ORDER[which]>=ORDER[prev]?'in':'back')}
   S.view=which;document.body.classList.toggle('v-focus',which==='focus');
@@ -763,7 +764,7 @@ function show(which){
   if(['home','saved','logbook'].includes(which)||which==='study'&&!S.focus){const nav=$('nav');el.prepend(nav);for(const b of nav.children)b.setAttribute('aria-pressed',String(b.dataset.v===which))}
   if(which==='home')$('home').insertBefore($('spot'),$('home').lastElementChild);if(which==='focus')$('focus').insertBefore($('spot'),$('xEnd').parentNode);
   $('pb').scrollTop=0;if(mobile()&&S.sheet==='peek')snap('half');
-  if(which==='logbook')renderLog();if(which==='flight')fillTasks();if(which==='home')renderList();if(which==='saved')renderSaved();if(which==='focus')spPoll();if(which==='study')openStudy();
+  if(which==='logbook')renderLog();if(which==='flight')fillTasks();if(which==='home')renderList();if(which==='saved')renderSaved();if(which==='focus')spPoll();if(which==='study')mountStudyTab();if(which==='focus')mountScratch();
   // keyboard and screen-reader users land on the new view, not on <body>, when the control they used disappears
   if(prev!==which){const a=document.activeElement;if(!a||a===document.body||!a.offsetParent||!a.isConnected){
     const t=which==='flight'?$('fTitle'):which==='focus'?$('xTitle'):which==='study'&&S.focus?$('studyBack'):[...$('nav').children].find(b=>b.dataset.v===which);if(t)t.focus({preventScroll:true})}}
@@ -1012,13 +1013,13 @@ function renderFocus(){
   renderDeck(f,now,done);
   $('xStats').innerHTML=p?statsHTML(p,r,now,true):'';
   setLive($('xLive'),p?liveState(p,now):['warn','Reconnecting']);
-  $('xDone').hidden=!done;$('xT').hidden=done;$('xSub').hidden=done;$('xAnn').hidden=done;$('xStats').hidden=done;$('xMid').hidden=done;$('xLive').hidden=done;$('xPip').hidden=done||!canPip;
+  $('xDone').hidden=!done;$('xScratch').hidden=done;if(done&&!$('xDone').dataset.on)window.PLAN?.unmountScratch();$('xT').hidden=done;$('xSub').hidden=done;$('xAnn').hidden=done;$('xStats').hidden=done;$('xMid').hidden=done;$('xLive').hidden=done;$('xPip').hidden=done||!canPip;
   if(done){
     if(!f.chimed){f.chimed=true;S.landSeen=Date.now();store.set('focus',f);logSession('Landed');notify(`${fn} has landed`,`${(d=>d[0].toUpperCase()+d.slice(1))(dur(S.landedAt-f.start))} of focus. Welcome to ${r.d.city}.`,[523,659,784])}
     if(!$('xDone').dataset.on){$('xDone').dataset.on='1';
       $('xDone').innerHTML=`<div class="landed"><div class="k">Session complete</div><h2>Welcome to ${esc(r.d.city)}</h2><p>You focused for <b>${dur(S.landedAt-f.start)}</b>${f.task?` on ${esc(f.task)}`:''} while ${esc(fn)} flew ${esc(r.o.code)} → ${esc(r.d.code)}.${(c=>c?` You reviewed <b>${c} flashcard${c===1?'':'s'}</b>.`:'')(cardsSince(f.start,S.landedAt))}</p>
       <div class="lgoal">${ringSVG(todayMins()/S.goal,36)}<span>${todayMins()>=S.goal?`Daily goal reached: ${durS(todayMins()*MIN)} today`:`${durS(todayMins()*MIN)} of your ${durS(S.goal*MIN)} goal today`}</span></div>
-      ${S.lastLog?'<button class="go" data-share="last">Share boarding pass</button>':''}<button class="go conn" data-act="connect" data-ap="${esc(r.d.code)}" data-ll="${r.d.ll.join(',')}">Take a connecting flight from ${esc(r.d.code)}</button><div class="brk"><span>Layover:</span><button data-act="layover" data-m="5">5 min</button><button data-act="layover" data-m="10">10 min</button><button data-act="layover" data-m="15">15 min</button></div><div class="row2"><button data-act="again">Find another flight</button><button data-act="log">Logbook</button></div></div>`}
+      ${S.lastLog?'<button class="go" data-share="last">Share boarding pass</button>':''}${(m=>m?`<button class="go conn" data-act="planDone" data-id="${esc(m.id)}">Mark “${esc(f.task)}” done</button>`:'')(planMatch(f.task))}${(n=>n?`<button class="go conn" data-act="scratchPlan">Add ${n} scratch note${n===1?'':'s'} to your planner</button>`:'')(scratchOpen(f))}<button class="go conn" data-act="connect" data-ap="${esc(r.d.code)}" data-ll="${r.d.ll.join(',')}">Take a connecting flight from ${esc(r.d.code)}</button><div class="brk"><span>Layover:</span><button data-act="layover" data-m="5">5 min</button><button data-act="layover" data-m="10">10 min</button><button data-act="layover" data-m="15">15 min</button></div><div class="row2"><button data-act="again">Find another flight</button><button data-act="log">Logbook</button></div></div>`}
   }else delete $('xDone').dataset.on;
   $('xEnd').textContent=done?'Close session':endArm&&now-endArm<3500?'Tap again to end':'End session early';
   $('xFollow').setAttribute('aria-pressed',String(S.follow));$('xChime').setAttribute('aria-pressed',String(S.chime));
@@ -1105,12 +1106,23 @@ function cardsSince(a,b=Date.now()){try{return window.STUDY?.stats?STUDY.stats(a
 // ---------- study (flashcards): study.js loads the first time it's opened ----------
 let studyReq=null;
 function openStudy(){if(!studyReq)studyReq=new Promise((ok,no)=>{const s=document.createElement('script');s.src='study.js';s.onload=ok;s.onerror=()=>{studyReq=null;no()};document.head.appendChild(s)});
-  studyReq.then(()=>{if(S.view!=='study'||!window.STUDY)return;STUDY.mount($('studyMount'),{toast});
+  studyReq.then(()=>{if(S.view!=='study'||S.studyTab!=='cards'||!window.STUDY)return;STUDY.mount($('studyMount'),{toast});
     // keyboard users start on the card (Space flips it), not on the back button
     const a=document.activeElement;if(a===$('studyBack')||a===document.body)($('studyMount').querySelector('[data-k=flip]')||$('studyMount').querySelector('button'))?.focus({preventScroll:true})}).catch(()=>{$('studyMount').innerHTML='<p class="note">Couldn’t load flashcards. Check your connection and try again.</p>'})}
+// ---------- planner (assignments + in-flight scratch pad): planner.js loads at idle ----------
+let planReq=null;function loadPlan(){if(window.PLAN)return Promise.resolve();if(!planReq)planReq=new Promise((ok,no)=>{const s=document.createElement('script');s.src='planner.js';s.onload=ok;s.onerror=()=>{planReq=null;no()};document.head.appendChild(s)});return planReq}
+S.studyTab=store.get('studyTab')==='plan'?'plan':'cards';
+function mountStudyTab(){const m=$('studyMount');for(const b of $('stSeg').children)b.setAttribute('aria-pressed',String(b.dataset.st===S.studyTab));
+  window.STUDY?.unmount();window.PLAN?.unmount();m.innerHTML='<p class="note">Loading…</p>';
+  if(S.studyTab==='plan')loadPlan().then(()=>{if(S.view!=='study'||S.studyTab!=='plan')return;PLAN.mount(m,{toast,onChange:fillTasks,onFocus:t=>{$('fTask').value=String(t).slice(0,60);if(S.focus){toast('You’re already on a flight. Finish it to start this task.');return}show('home');toast(`Pick a flight for “${t}”`)}})}).catch(()=>{m.innerHTML='<p class="note">Couldn’t load the planner. Check your connection and try again.</p>'});
+  else openStudy()}
+$('stSeg').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b||b.dataset.st===S.studyTab)return;S.studyTab=b.dataset.st;store.set('studyTab',S.studyTab);mountStudyTab()});
+function mountScratch(){const f=S.focus;if(!f)return;loadPlan().then(()=>{if(S.view==='focus'&&S.focus===f&&!S.landedAt)PLAN.mountScratch($('xScratch'),String(f.start))}).catch(()=>{})}
+function planMatch(t){try{t=String(t||'').toLowerCase();return t&&window.PLAN?PLAN.upcoming(50).find(x=>x.title.slice(0,60).toLowerCase()===t):null}catch(e){return null}}
+function scratchOpen(f){try{return window.PLAN&&f?PLAN.scratch(String(f.start)).length:0}catch(e){return 0}}
 $('xStudy').addEventListener('click',()=>show('study'));$('studyBack').addEventListener('click',()=>show('focus'));
 let passReq=null;function loadPass(){if(window.PASS||passReq)return passReq;passReq=new Promise(ok=>{const s=document.createElement('script');s.src='pass.js';s.onload=ok;s.onerror=()=>{passReq=null;ok()};document.head.appendChild(s)});return passReq}
-(window.requestIdleCallback||(f=>setTimeout(f,3000)))(()=>loadPass(),{timeout:8000});
+(window.requestIdleCallback||(f=>setTimeout(f,3000)))(()=>{loadPass();loadPlan().then(fillTasks).catch(()=>{})},{timeout:8000});
 async function sharePass(x){if(!x)return;if(!window.PASS){loadPass();toast('Sharing is still loading. Try again in a second.');return}
   try{const res=await PASS.share({from:x.from,fromCity:x.fromCity,to:x.to,toCity:x.toCity,flight:x.flight,airline:x.airline,start:x.start,end:x.end,minutes:x.minutes,distanceNm:x.distanceNm,status:x.status});
     if(res==='downloaded')toast('Boarding pass saved to Downloads')}catch(e){toast('Couldn’t make the boarding pass.')}}
@@ -1393,7 +1405,7 @@ const unitsLab=()=>{$('units').textContent=U().lab;$('units').setAttribute('aria
   if(S.view==='home')renderList();if(S.view==='logbook')renderLog();if(S.sel&&S.view==='flight')renderFlight();if(S.focus)renderFocus()});
 $('fStart').addEventListener('click',startFocus);
 $('fTask').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('fStart').disabled){e.preventDefault();startFocus()}});
-function fillTasks(){const m=new Map();for(const x of S.log)if(x.task&&!m.has(x.task.toLowerCase()))m.set(x.task.toLowerCase(),x.task);$('taskList').innerHTML=[...m.values()].slice(0,8).map(t=>`<option value="${esc(t)}">`).join('')}
+function fillTasks(){const m=new Map();try{for(const t of window.PLAN?PLAN.upcoming(6):[])if(!m.has(t.title.toLowerCase()))m.set(t.title.toLowerCase(),t.title.slice(0,60))}catch(e){}for(const x of S.log)if(x.task&&!m.has(x.task.toLowerCase()))m.set(x.task.toLowerCase(),x.task);$('taskList').innerHTML=[...m.values()].slice(0,10).map(t=>`<option value="${esc(t)}">`).join('')}
 $('fFollow').addEventListener('click',()=>{S.follow=!S.follow;renderFlight()});
 $('xFollow').addEventListener('click',()=>{S.follow=!S.follow;renderFocus()});
 $('xPip').addEventListener('click',popOut);
@@ -1412,14 +1424,14 @@ $('thm').addEventListener('click',()=>{S.theme=dark()?'light':'dark';store.set('
 document.addEventListener('click',e=>{
   const sh=e.target.closest('[data-share]');if(sh){sharePass(sh.dataset.share==='last'?S.lastLog:S.log[+sh.dataset.share]);return}
   const gb=e.target.closest('[data-goal]');if(gb){S.goal=Math.max(15,Math.min(600,S.goal+Number(gb.dataset.goal)));store.set('goal',S.goal);renderLog();const nb=$('logbook').querySelector(`[data-goal="${gb.dataset.goal}"]`);(nb&&!nb.disabled?nb:$('logbook').querySelector('[data-goal]:not(:disabled)'))?.focus();return}
-  const a=e.target.closest('[data-act]');if(a){if(a.dataset.act==='again'){if(S.focus)endFocus();deselect();show('home');surprise()}else if(a.dataset.act==='log'){if(S.focus)endFocus();deselect();show('logbook')}else if(a.dataset.act==='backup')downloadBackup();else if(a.dataset.act==='fitHits')fitHits();else if(a.dataset.act==='explore')show('home');else if(a.dataset.act==='connect')connectFrom(a.dataset.ap,a.dataset.ll.split(',').map(Number));else if(a.dataset.act==='layover')startLayover(+a.dataset.m);else if(a.dataset.act==='logTask'){S.logTask=S.logTask&&S.logTask.toLowerCase()===a.dataset.t.toLowerCase()?null:a.dataset.t;renderLog()}else if(a.dataset.act==='logAll'){S.logTask=null;renderLog()}else if(a.dataset.act==='layEnd')endLayover();else if(a.dataset.act==='layConn'){const l=S.lay;endLayover();if(l)connectFrom(l.code,l.ll)}return}
+  const a=e.target.closest('[data-act]');if(a){if(a.dataset.act==='planDone'){const ok=window.PLAN?.complete(a.dataset.id);a.remove();toast(ok?'Nice work. Marked done.':'Already done');fillTasks()}else if(a.dataset.act==='scratchPlan'){const n=window.PLAN&&S.focus?PLAN.scratchToTasks(String(S.focus.start)):0;a.remove();toast(n?`Added ${n} to your planner`:'Nothing to add');fillTasks()}else if(a.dataset.act==='again'){if(S.focus)endFocus();deselect();show('home');surprise()}else if(a.dataset.act==='log'){if(S.focus)endFocus();deselect();show('logbook')}else if(a.dataset.act==='backup')downloadBackup();else if(a.dataset.act==='fitHits')fitHits();else if(a.dataset.act==='explore')show('home');else if(a.dataset.act==='connect')connectFrom(a.dataset.ap,a.dataset.ll.split(',').map(Number));else if(a.dataset.act==='layover')startLayover(+a.dataset.m);else if(a.dataset.act==='logTask'){S.logTask=S.logTask&&S.logTask.toLowerCase()===a.dataset.t.toLowerCase()?null:a.dataset.t;renderLog()}else if(a.dataset.act==='logAll'){S.logTask=null;renderLog()}else if(a.dataset.act==='layEnd')endLayover();else if(a.dataset.act==='layConn'){const l=S.lay;endLayover();if(l)connectFrom(l.code,l.ll)}return}
   if(e.target.id==='lClear'){if(e.target.dataset.arm){S.log=[];store.set('log',S.log);setLogLayer();renderLog();toast('Logbook cleared')}else{e.target.dataset.arm='1';e.target.textContent=`Tap again to delete ${S.log.length} flight${S.log.length===1?'':'s'}`;setTimeout(()=>{if(e.target.isConnected){delete e.target.dataset.arm;e.target.textContent='Clear logbook'}},4000)}}
 });
 document.addEventListener('change',e=>{if(e.target.id==='showLog'){S.showLog=e.target.checked;store.set('showLog',S.showLog);setLogLayer();if(S.showLog&&S.log.length){const b=new maplibregl.LngLatBounds();for(const x of S.log)if(x.fromLL&&x.toLL){b.extend(x.fromLL);b.extend(x.toLL)}const pd=camPad();map.fitBounds(b,{padding:{left:pd.left+60,right:pd.right+70,top:pd.top+60,bottom:pd.bottom+60},maxZoom:5,duration:1000})}}});
 $('keysBtn').addEventListener('click',()=>$('keys').showModal());$('keysOk').addEventListener('click',()=>$('keys').close());
 document.addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return;const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);if(typing||document.querySelector('dialog[open]'))return;
-  if(S.view==='study'){if(window.STUDY?.handleKey(e))return;if(e.key==='Escape'&&S.focus){show('focus');return}}
+  if(S.view==='study'){if(S.studyTab==='plan'?window.PLAN?.handleKey(e):window.STUDY?.handleKey(e))return;if(e.key==='Escape'&&S.focus){show('focus');return}}
   const k=e.key.toLowerCase();
   if(e.key==='/'){e.preventDefault();if(S.view!=='home'&&!S.focus){deselect();show('home')}if(!S.focus)$('q').focus()}
   else if(e.key==='Escape'){if(S.view==='flight')deselect();else if(S.view!=='home'&&!S.focus)show('home')}
