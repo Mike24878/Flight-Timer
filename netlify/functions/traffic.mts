@@ -15,6 +15,9 @@ const SOURCES = [
   { name: "airplanes.live", point: (la: string, lo: string) => `https://api.airplanes.live/v2/point/${la}/${lo}/250`, hex: (h: string) => `https://api.airplanes.live/v2/hex/${h}`, cs: (c: string) => `https://api.airplanes.live/v2/callsign/${c}`, list: (d: Raw) => d.ac as Raw[] | undefined },
 ]
 
+// source name -> when it last answered (per instance; resets when the instance restarts)
+const lastOk = new Map<string, number>()
+
 const reply = (body: unknown, status: number, cache: number) =>
   new Response(JSON.stringify(body), {
     status,
@@ -50,22 +53,29 @@ export default async (req: Request) => {
     pick = s => s.point(la, lo); cache = 8
   } else return reply({ error: "Give lat and lon, hex, or cs." }, 400, 0)
 
-  let last = "no source answered"
   const deadline = Date.now() + 8500 // stay inside the 10 s function limit, leaving the fallback a fair share
-  for (const s of SOURCES) {
+  // The source that answered most recently goes first: from Cloudflare, adsb.fi times out and
+  // airplanes.live answers 403, and trying them first would cost seconds on every request.
+  const order = [...SOURCES].sort((a, b) => (lastOk.get(b.name) || 0) - (lastOk.get(a.name) || 0))
+  const errs: string[] = []
+  // one retry of a source that has worked before: a single blip shouldn't blank the map
+  const tries = lastOk.has(order[0].name) ? [...order, order[0]] : order
+  for (const s of tries) {
+    if (deadline - Date.now() < 800) break
     try {
       const r = await fetch(pick(s), { headers: { accept: "application/json", "user-agent": "flight-timer/2.0" }, signal: AbortSignal.timeout(Math.max(1000, Math.min(4500, deadline - Date.now()))) })
-      if (!r.ok) { last = `${s.name} ${r.status}`; continue }
+      if (!r.ok) { errs.push(`${s.name} ${r.status}`); continue }
       const d = (await r.json()) as Raw
       const list = (s.list(d) || []).filter(a => typeof a.lat === "number" && typeof a.lon === "number")
       const n = num(d.now) || Date.now()
+      lastOk.set(s.name, Date.now())
       // adsb.fi reports seconds, adsb.lol milliseconds
       return reply({ now: n < 1e11 ? Math.round(n * 1000) : n, src: s.name, ac: list.map(pack) }, 200, cache)
     } catch (e) {
-      last = `${s.name} ${(e as Error).name}`
+      errs.push(`${s.name} ${(e as Error).name}`)
     }
   }
-  return reply({ error: `Live data unavailable (${last}).` }, 502, 0)
+  return reply({ error: `Live data unavailable (${errs.join(", ") || "no source answered"}).` }, 502, 0)
 }
 
 export const config: Config = { path: "/api/traffic", method: "GET" }
