@@ -437,8 +437,51 @@ function fitRoute(){const r=S.route;if(!r)return;S.follow=false;const D=gcd(r.o.
 function topOfDescent(p){const f=S.focus;if(!f||!p||f.tod||f.hex!==p.hex)return;
   if(p.rate<-800&&p.alt>16000&&phaseOf(p)==='Descending'){f.tod=true;store.set('focus',f);notify('Top of descent',`About ${dur((S.eta||f.eta)-Date.now())} to go. Start wrapping up.`,[660,880])}}
 
+// ---------- airport searches: "to JFK", "from Chicago", "ORD to LAX", "JFK-LHR" ----------
+function knownAps(){if(typeof SC!=='undefined'&&SC&&!KNOWN.has('ORD'))for(const c in SC.AP)noteAp({code:c,city:SC.AP[c][3],name:SC.AP[c][3],ll:SC.ll(c)});return KNOWN}
+// Airports a phrase names: an exact IATA/ICAO code, else every airport whose city or name starts with it (up to 6).
+function apFind(t){const T=t.trim().toUpperCase().replace(/\s+(AIRPORT|INTL|INTERNATIONAL)$/,'');if(T.length<3)return [];const all=[...knownAps().values()];
+  const ex=all.filter(a=>a.code===T||a.icao===T);if(ex.length)return ex.slice(0,1);
+  const word=new RegExp('(^|[^A-Z])'+T.replace(/[^A-Z0-9 ]/g,''));
+  const m=all.filter(a=>(a.city||'').toUpperCase().startsWith(T)||word.test((a.name||'').toUpperCase()));
+  return m.slice(0,6)}
+function parseRouteQ(raw){const s=raw.trim().replace(/^flights?\s+/i,'');let m,o=null,d=null;
+  if(m=s.match(/^(?:from|leaving|departing(?:\s+from)?)\s+(.+?)(?:\s+(?:to|into)\s+(.+))?$/i)){o=m[1];d=m[2]||null}
+  else if(m=s.match(/^(?:to|into|arriving(?:\s+(?:at|in))?|landing\s+(?:at|in)|going\s+to)\s+(.+)$/i))d=m[1];
+  else if(m=s.match(/^([A-Za-z]{3,4})\s*(?:-+|–|—|>|→|->)\s*([A-Za-z]{3,4})$/))[o,d]=[m[1],m[2]];
+  else if(m=s.match(/^(.+?)\s+(?:to|→|->|>)\s+(.+)$/i)){o=m[1];d=m[2]}
+  else return null;
+  const O=o?apFind(o):null,D=d?apFind(d):null;if(o&&!O.length||d&&!D.length)return null;return {o:O,d:D}}
+const apLabel=a=>a.length===1?`${a[0].city} (${a[0].code})`:`${a[0].city} (${a.map(x=>x.code).join(', ')})`;
+// Planes we haven't looked up yet that could be on this route: near the airport and pointing the right way.
+// Their routes are fetched in the background and the results refresh as answers arrive.
+let rsQ=[],rsBusy=0;
+function rsPump(){while(rsBusy<6&&rsQ.length){const cs=rsQ.shift();if(rinfo.has(cs))continue;rinfo.set(cs,{pending:true});rsBusy++;
+  routeFor(cs).then(r=>rinfo.set(cs,{r})).catch(()=>rinfo.delete(cs)).finally(()=>{rsBusy--;rsPump()})}}
+const rsLoaded=new Map();
+function rsLoad(rq){const pts=[...(rq.o||[]),...(rq.d||[])].slice(0,4).map(a=>a.ll);
+  if(rq.o&&rq.d){const D=gcd(rq.o[0].ll,rq.d[0].ll);if(D>500)pts.push(interp(rq.o[0].ll,rq.d[0].ll,.5))}
+  for(const ll of pts){const k=ll.map(v=>v.toFixed(1)).join(',');if(Date.now()-(rsLoaded.get(k)||0)<60e3)continue;rsLoaded.set(k,Date.now());
+    api(`lat=${ll[1].toFixed(2)}&lon=${ll[0].toFixed(2)}`).then(j=>{ingest(j.ac,j.now);feedState(true)}).catch(()=>rsLoaded.delete(k))}}
+function routeSearch(rq){rsLoad(rq);
+  const now=Date.now(),inSet=(set,a)=>set.some(x=>x.code===a.code),hits=[],cand=[];
+  for(const p of S.planes.values()){if(p.hex==='sim'||!p.cs||p.alt===-1)continue;const r=liveRoute(p),q=pos(p,now);
+    if(r){if((!rq.o||inSet(rq.o,r.o))&&(!rq.d||inSet(rq.d,r.d)))hits.push([rq.d?minsLeft(p,r,now):gcd(q,r.o.ll),p]);continue}
+    if(rinfo.has(p.cs)||!isAirliner(p))continue;
+    // nearest named airport, and whether the plane points toward it (arrivals) or away from it (departures)
+    let best=1e9;for(const a of rq.d||rq.o){const dd=gcd(q,a.ll);if(dd>2500)continue;
+      const off=p.trk==null?0:angDiff(p.trk,bearing(q,a.ll));if(rq.d?off<60:off>100||dd<30)best=Math.min(best,dd)}
+    if(best<1e9)cand.push([best,p.cs])}
+  cand.sort((a,b)=>a[0]-b[0]);rsQ=cand.slice(0,80).map(x=>x[1]);rsPump();
+  hits.sort((a,b)=>a[0]-b[0]);const pending=rsQ.length+rsBusy;
+  return {hits:hits.map(x=>x[1]),pending}}
 function search(){
-  const raw=$('q').value.trim(),q=raw.toUpperCase().replace(/\s+/g,''),cs=toCallsign(q),qw=raw.toUpperCase();$('resG').hidden=!q;if(!q){$('res').innerHTML='';return}
+  const raw=$('q').value.trim(),q=raw.toUpperCase().replace(/\s+/g,''),cs=toCallsign(q),qw=raw.toUpperCase();$('resG').hidden=!q;if(!q){$('res').innerHTML='';S.rq=null;return}
+  const rq=parseRouteQ(raw);S.rq=rq;
+  if(rq){const {hits,pending}=routeSearch(rq);S.hits=hits.slice(0,20).map(p=>p.hex);
+    const what=`${rq.o?'from <b>'+esc(apLabel(rq.o))+'</b>':''}${rq.o&&rq.d?' ':''}${rq.d?'to <b>'+esc(apLabel(rq.d))+'</b>':''}`;
+    const head=`<div class="rqh">Flights ${what}<span>${hits.length?n0(hits.length)+' in the air':''}${pending?(hits.length?' · ':'')+'checking nearby planes…':''}</span></div>`;
+    setHTML($('res'),head+(hits.slice(0,20).map(p=>rowHTML(p,Date.now())).join('')||(pending?SKEL:`<div class="empty">No flights ${what} in the air right now that we can see.</div>`)));return}
   const hits=[];for(const p of S.planes.values()){if(p.hex==='sim')continue;const r=liveRoute(p),pc=p.cs||'';
     // flight number in either form: callsign UAL916 or marketing UA916
     const iata=r&&r.iata||(ICAO2IATA[pc.slice(0,3)]&&/^[A-Z]{3}\d/.test(pc)?ICAO2IATA[pc.slice(0,3)]+pc.slice(3):'');
@@ -449,7 +492,7 @@ function search(){
   hits.sort((a,b)=>a[0]-b[0]);S.hits=hits.slice(0,8).map(x=>x[1].hex);
   let h=hits.slice(0,8).map(x=>rowHTML(x[1],Date.now())).join('');
   if(/^[A-Z0-9]{2,3}\d{1,4}[A-Z]?$/.test(q)&&!hits.some(x=>x[0]===0))h+=`<button class="fl" data-find="${esc(q)}"><span class="big"><span class="pl" style="background:var(--blue)"><svg viewBox="0 0 24 24" style="fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span></span><span class="m"><small>Search every plane in the air</small><b>Find ${esc(fmtFn(q))} anywhere</b></span><span class="rt"></span></button>`;
-  $('res').innerHTML=h||`<div class="empty">No match on the loaded map. Try a flight number like UA 916, a registration, an airline or a city.</div>`;
+  $('res').innerHTML=h||`<div class="empty">No match on the loaded map. Try a flight number like UA 916, a registration, an airline, or a route like “to JFK”, “from Chicago” or “ORD to LAX”.</div>`;
 }
 async function findAnywhere(q){
   toast(`Looking for ${fmtFn(q)}…`);let cs=toCallsign(q);
@@ -588,15 +631,23 @@ async function select(hex,fly,opt={}){
   if(fly)map.flyTo({center:pos(p,Date.now()),zoom:Math.max(map.getZoom(),5.5),padding:camPad(),duration:1200});
   renderFlight();setRouteLayers();setHash(hex);
   if(!same){
-    const [r0,a,ts]=await Promise.all([opt.route?opt.route:p.cs?routeFor(p.cs).catch(()=>null):null,aircraftFor(hex),p.stub?null:takeoffOf(hex)]);if(S.token!==tok)return;
+    const tsP=p.stub?Promise.resolve(null):takeoffOf(hex);
+    const [r0,a]=await Promise.all([opt.route?opt.route:p.cs?routeFor(p.cs).catch(()=>null):null,aircraftFor(hex)]);if(S.token!==tok)return;
+    const ts=await Promise.race([tsP,new Promise(r=>setTimeout(()=>r(undefined),600))]);if(S.token!==tok)return;
+    if(ts===undefined)tsP.then(t=>{if(t&&S.token===tok&&!S.focus)recheckTakeoff(t,p)});
     let r=r0;if(opt.route&&r0&&p.cs){const live=await routeFor(p.cs).catch(()=>null);if(S.token!==tok)return;if(live&&live.airline)r={...r0,airline:live.airline}}
-    let res=pickRoute([r],p,ts);
-    if(!res.r&&!opt.route&&p.cs){const alt=await lolFor(p);if(S.token!==tok)return;if(alt.length){const res2=pickRoute(alt,p,ts);if(res2.r||!r)res=res2}}
-    S.takeoff=ts;S.route=res.r;S.routeMismatch=res.why?res.cand||r:null;S.mismatchWhy=res.why;S.ac=a;S.guess=S.route?null:guessDest(p);if(S.route){needTz(S.route.o);needTz(S.route.d)}
+    let res=pickRoute([r],p,ts||null);
+    if(!res.r&&!opt.route&&p.cs){const alt=await lolFor(p);if(S.token!==tok)return;if(alt.length){const res2=pickRoute(alt,p,ts||null);if(res2.r||!r)res=res2}}
+    S.takeoff=ts||null;S.route=res.r;S.routeMismatch=res.why?res.cand||r:null;S.mismatchWhy=res.why;S.ac=a;S.guess=S.route?null:guessDest(p);if(S.route){needTz(S.route.o);needTz(S.route.d)}
     S.lastSelFix=p.t;onFix(p);setRouteLayers();renderFlight();loadWx(S.route);
     if(S.route&&!fly&&!S.focus)fitRoute();
   }
 }
+// OpenSky answered after the route was shown: drop or flip a route whose origin clashes with the takeoff point.
+function recheckTakeoff(ts,p){S.takeoff=ts;const r=S.route;if(!r||!depWhy(r,ts))return;
+  const res=pickRoute([r],S.planes.get(p.hex)||p,ts);S.route=res.r;S.routeMismatch=res.r?null:r;S.mismatchWhy=res.why;S.eta=null;
+  if(!S.route)S.guess=guessDest(p);else{needTz(S.route.o);needTz(S.route.d)}
+  onFix(S.planes.get(p.hex)||p);setRouteLayers();renderFlight()}
 function deselect(){if(S.focus)return;S.token++;if(S.sim){S.sim=null;S.planes.delete('sim')}S.sel=null;S.route=null;S.follow=false;S.trail=[];S.alts=[];setRouteLayers();setHash('');show('home')}
 function setHash(h){try{history.replaceState(null,'',h&&h!=='sim'?'#f='+h:location.pathname+location.search)}catch(e){}}
 function setRouteLayers(){
@@ -1068,6 +1119,7 @@ $('list').addEventListener('click',e=>{const k=e.target.closest('[data-sk]');if(
 $('soon').addEventListener('click',e=>{const b=e.target.closest('[data-sk]');if(b)openSched(b.dataset.sk)});
 $('res').addEventListener('click',e=>{const b=e.target.closest('[data-find]');if(b)findAnywhere(b.dataset.find)});
 $('q').addEventListener('input',search);
+setInterval(()=>{if(S.rq&&$('q').value.trim()&&!$('resG').hidden)search()},2000);
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){const q=$('q').value.trim().toUpperCase().replace(/\s+/g,'');if(!q)return;if(S.hits&&S.hits.length){const h=S.hits[0];$('q').value='';search();$('q').blur();select(h,true)}else if(/^[A-Z0-9]{2,3}\d{1,4}[A-Z]?$/.test(q))findAnywhere(q)}if(e.key==='Escape'){$('q').value='';search();$('q').blur()}});
 $('dur').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;S.dur=+b.dataset.m;for(const c of $('dur').children)c.setAttribute('aria-pressed',String(c===b))});
 $('surprise').addEventListener('click',surprise);
