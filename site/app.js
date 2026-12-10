@@ -52,7 +52,7 @@ const dur=ms=>{const m=Math.max(0,Math.round(ms/MIN));if(m<1)return 'under a min
 const durS=ms=>{const m=Math.max(0,Math.round(ms/MIN));return m>=60?`${Math.floor(m/60)}h ${pad(m%60)}m`:`${m}m`};
 const hms=ms=>{const s=Math.max(0,Math.floor(ms/1000));return [Math.floor(s/3600),Math.floor(s%3600/60),s%60]};
 const clock=ms=>new Date(ms).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
-const title=s=>String(s||'').toLowerCase().replace(/\b(inc|llc|corp|corporation|co|ltd|plc|sa|ag)\b\.?/g,'').replace(/\s+/g,' ').trim().replace(/\b\w/g,c=>c.toUpperCase());
+const title=s=>String(s||'').toLowerCase().replace(/\b(inc|llc|corp|corporation|co|ltd|plc|sa|ag)\b\.?/g,'').replace(/\s+/g,' ').trim().replace(/\b\w/g,c=>c.toUpperCase()).replace(/\b([A-Za-z]{1,3})(-?\d)/g,(m,a,b)=>a.toUpperCase()+b).replace(/\bMc([a-z])/g,(m,c)=>'Mc'+c.toUpperCase());// model codes stay capitals (EC-145, MD-11); McDonnell
 let toastT;function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),3800)}
 const AIRLINE_CS=/^[A-Z]{3}\d{1,4}[A-Z]{0,2}$/;
 const IATA_FN=/^([A-Z][A-Z0-9]|[0-9][A-Z])\d{1,4}[A-Z]?$/;
@@ -136,7 +136,7 @@ function ingest(arr,now){
       desc:desc||(old&&old.desc)||'',op:op||(old&&old.op)||'',sq:sq||(old&&old.sq)||'',t,osky:old&&old.osky&&!type?1:0});
   }
 }
-function pos(p,now){if(p.alt===-1||!p.gs||p.trk==null)return [p.lon,p.lat];const dt=Math.min(Math.max(0,now-p.t),quiet()&&p.alt>8000&&p.gs>150?QUIET_EVERY:60e3);return along([p.lon,p.lat],p.trk,p.gs*dt/HR)}
+function pos(p,now){if(p.alt===-1||!p.gs||p.trk==null)return [p.lon,p.lat];const dt=Math.min(Math.max(0,now-p.t),(quiet()||Date.now()-quietEnd<120e3)&&p.alt>8000&&p.gs>150?QUIET_EVERY:60e3);return along([p.lon,p.lat],p.trk,p.gs*dt/HR)}
 const isAirliner=p=>AIRLINE_CS.test(p.cs||'')&&(p.cat?/^A[2-5]$/.test(p.cat):true);
 function passes(p){
   if(S.f.airliners&&!isAirliner(p))return false;
@@ -312,7 +312,7 @@ async function pump(){
   if(tileBusy>=2||document.hidden||S.signedOut)return;const now=Date.now(),z=map.getZoom();
   // the browser-direct feed (free) refreshes the view every 30 s; the server only fills in what it can't, or when it fails
   const direct=SRC['airplanes.live']&&SRC['airplanes.live'].ok>0&&!dir.fails;
-  const age=quiet()?QUIET_EVERY:direct?90e3:z<4.5?60e3:30e3,due=wantedCenters().filter(t=>!(tiles.get(t.k)?.last>now-age)&&!tiles.get(t.k)?.busy);
+  const age=quiet()?QUIET_EVERY+(direct?90e3:0):direct?90e3:z<4.5?60e3:30e3,due=wantedCenters().filter(t=>!(tiles.get(t.k)?.last>now-age)&&!tiles.get(t.k)?.busy);
   if(!due.length)return;tileBusy++;const t=due[0];tiles.set(t.k,{...(tiles.get(t.k)||{}),busy:1});
   try{const j=await api(`lat=${t.c[1]}&lon=${t.c[0]}`);ingest(j.ac,j.now);tiles.set(t.k,{last:Date.now(),n:j.ac.length});feedState(true);srcNote('Map area (server)',true,`${j.ac.length} planes`)}
   catch(e){tiles.set(t.k,{last:Date.now()-5e3,n:tiles.get(t.k)?.n});feedState(false,e.message);srcNote('Map area (server)',false,e.message)}
@@ -344,7 +344,7 @@ async function pollSel(){
   let ac=null,now=Date.now();
   if(Date.now()>=dir.off)try{const r=await fetch(`https://api.airplanes.live/v2/hex/${hex}`,{signal:AbortSignal.timeout(6000)});if(!r.ok)throw new Error(r.status);
     const j=await r.json();ac=(j.ac||[]).filter(a=>a&&typeof a.lat==='number').map(packAc);now=j.now||now;srcNote('airplanes.live',true,'your flight')}catch(e){ac=null}
-  if(!ac)try{const j=await api('hex='+hex);ac=j.ac;now=j.now}catch(e){}
+  if(!ac||!ac.length)try{const j=await api('hex='+hex);ac=j.ac;now=j.now}catch(e){}
   if(!ac)return;ingest(ac,now);feedState(true);const p=S.planes.get(hex);if(p&&S.sel===hex&&p.t>S.lastSelFix){S.lastSelFix=p.t;onFix(p)}
 }
 setInterval(pollSel,8000);
@@ -378,9 +378,9 @@ function render(force){
   const w=bb&&(bb.getEast()-bb.getWest())*.6,h=bb&&(bb.getNorth()-bb.getSouth())*.6;
   for(const p of S.planes.values()){
     if(p.hex===S.sel||p.hex==='sim')continue;if(!passes(p))continue;
-    if(bb&&(p.lat<bb.getSouth()-h||p.lat>bb.getNorth()+h||p.lon<bb.getWest()-w||p.lon>bb.getEast()+w)){n++;continue}
+    const xy=pos(p,now);if(bb&&(xy[1]<bb.getSouth()-h||xy[1]>bb.getNorth()+h||xy[0]<bb.getWest()-w||xy[0]>bb.getEast()+w)){n++;continue}
     const k=/^A[45]/.test(p.cat)?1.22:/^A1|^B/.test(p.cat)||!AIRLINE_CS.test(p.cs||'')?.72:1;
-    feats.push({type:'Feature',geometry:{type:'Point',coordinates:pos(p,now)},properties:{hex:p.hex,trk:p.trk||0,cs:p.cs||p.reg||'',g:p.alt===-1||now-p.t>(q?QUIET_EVERY+60e3:150e3)?1:0,q:q?1:0,k}});n++;
+    feats.push({type:'Feature',geometry:{type:'Point',coordinates:xy},properties:{hex:p.hex,trk:p.trk||0,cs:p.cs||p.reg||'',g:p.alt===-1||now-p.t>(q||now-quietEnd<120e3?QUIET_EVERY+60e3:150e3)?1:0,q:q?1:0,k}});n++;
   }
   map.getSource('planes').setData({type:'FeatureCollection',features:feats});
   S.feed.n=n;updateSel(now);feedTick(now);
@@ -389,7 +389,7 @@ function render(force){
 // a periodic redraw must not pull keyboard focus out of a list: wait while focus is inside it
 const kbIn=sel=>{const a=document.activeElement;return !!(a&&a!==document.body&&a.closest&&a.closest(sel))};
 function feedTick(now){
-  if(now-lastList>3000&&!listHover&&!kbIn('#list,#fams,#saved')){lastList=now;if(S.view==='home')renderList();if(S.view==='saved')renderSavedList()}
+  if(now-lastList>3000&&!listHover&&!kbIn('#list,#fams,#saved,#soon')){lastList=now;if(S.view==='home')renderList();if(S.view==='saved')renderSavedList()}
   feedRoutes()}
 setInterval(()=>render(false),1000);
 function feedPill(){const el=$('feed'),ok=Date.now()-feedOk<90e3;el.className='live '+(ok?'ok':feedErr?'warn':'');
@@ -527,7 +527,7 @@ let scAps=false;function knownAps(){if(!scAps&&typeof SC!=='undefined'&&SC){scAp
 let apLoad=0;
 // Airport tables name cities like "Chicago/Rockford" or "Oslo (Gardermoen)". Show the one name a traveller would say.
 const CITY_FIX={RFD:'Rockford',RDU:'Raleigh-Durham',DFW:'Dallas-Fort Worth',MSP:'Minneapolis',HHN:'Frankfurt-Hahn',CGN:'Cologne',ABE:'Allentown',AVP:'Scranton',BMI:'Bloomington',GSP:'Greenville',PVD:'Providence',SRQ:'Sarasota',NBJ:'Luanda',PLZ:'Gqeberha',VST:'Västerås'};
-const cityName=(c,code)=>CITY_FIX[code]||String(c||'').replace(/\s*\([^)]*\)\s*/g,' ').split(/\s*\/\s*/)[0].trim()||c;
+const cityName=(c,code)=>CITY_FIX[code]||String(c||'').replace(/\s*\([^)]*\)\s*/g,' ').split(/\s*\/\s*/)[0].trim().replace(/ (De|Da|Do|Dos|Das|Del|La|Le) /g,m=>m.toLowerCase())||c;
 function loadAirports(){if(apLoad)return;apLoad=1;fetch('/airports.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(rows=>{knownAps();
   for(const [c,i,la,lo,city,name,t,tz] of rows){const a=KNOWN.get(c);if(a){a.big=t==='l';if(!a.icao)a.icao=i;if(tz)a.tz=tz}else KNOWN.set(c,{code:c,icao:i,city:cityName(city||name,c),name,ll:[lo,la],big:t==='l',tz})}
   apLoad=2}).then(()=>{try{if($('q').value.trim())search();if(S.view==='flight')renderFlight();else if(S.view==='focus')renderFocus();renderList()}catch(e){console.error(e)}},()=>{apLoad=3;setTimeout(()=>{if(apLoad===3)apLoad=0},60e3)})}
@@ -747,7 +747,7 @@ function show(which){
 async function select(hex,fly,opt={}){
   if(S.focus&&S.focus.hex!==hex){toast('End your focus session to pick another flight.');return}
   if(S.sim&&hex!=='sim'){S.sim=null;S.planes.delete('sim')}
-  const p=S.planes.get(hex);if(!p)return;const same=S.sel===hex;S.sel=hex;const tok=++S.token;
+  const p=S.planes.get(hex);if(!p)return;const same=S.sel===hex;S.sel=hex;lastPlanes=0;const tok=++S.token;
   if(!same){S.route=null;S.ac=null;S.eta=null;S.landedAt=null;S.trail=[];S.alts=[];S.maxAlt=0;S.lastSelFix=0;S.routeMismatch=null;S.mismatchWhy=null;S.wx=null;S.bad=0;S.warned=0;S.guess=null;S.takeoff=null}
   if(!S.focus)show('flight');
   if(fly)map.flyTo({center:pos(p,Date.now()),zoom:Math.max(map.getZoom(),5.5),padding:camPad(),duration:1200});
@@ -770,7 +770,7 @@ function recheckTakeoff(ts,p){S.takeoff=ts;const r=S.route;if(!r||!depWhy(r,ts))
   const res=pickRoute([r],S.planes.get(p.hex)||p,ts);S.route=res.r;S.routeMismatch=res.r?null:r;S.mismatchWhy=res.why;S.eta=null;
   if(!S.route)S.guess=guessDest(p);else{needTz(S.route.o);needTz(S.route.d)}
   onFix(S.planes.get(p.hex)||p);setRouteLayers();renderFlight()}
-function deselect(){if(S.focus)return;S.token++;if(S.sim){S.sim=null;S.planes.delete('sim')}S.sel=null;S.route=null;S.follow=false;S.trail=[];S.alts=[];setRouteLayers();setHash('');show('home')}
+function deselect(){if(S.focus)return;S.token++;if(S.sim){S.sim=null;S.planes.delete('sim')}S.sel=null;S.route=null;S.follow=false;S.trail=[];S.alts=[];setRouteLayers();setHash('');show('home');lastPlanes=0}
 function setHash(h){try{history.replaceState(null,'',h&&h!=='sim'?'#f='+h:location.pathname+location.search)}catch(e){}}
 function setRouteLayers(){
   if(!map.getSource('apts'))return;const r=S.route;
@@ -1013,7 +1013,7 @@ function logStats(){
 }
 // ---------- daily goal ----------
 // Today's focus minutes (logged sessions plus the one in progress) against a goal, drawn as a ring.
-function todayMins(){const d0=new Date();d0.setHours(0,0,0,0);let m=S.log.filter(x=>x.start>=d0).reduce((a,x)=>a+x.minutes,0);
+function todayMins(){const d0=new Date();d0.setHours(0,0,0,0);let m=S.log.reduce((a,x)=>a+Math.max(0,Math.round((Math.min(x.end||x.start+x.minutes*MIN,Date.now())-Math.max(x.start,+d0))/MIN)),0);
   if(S.focus&&!S.focus.logged)m+=Math.max(0,Math.round((Date.now()-Math.max(S.focus.start,+d0))/MIN));return m}
 function ringSVG(frac,size=64){const r=size/2-6,c=2*Math.PI*r,f=Math.min(1,frac);
   return `<svg class="ring" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true"><circle cx="${size/2}" cy="${size/2}" r="${r}" class="bg"/><circle cx="${size/2}" cy="${size/2}" r="${r}" class="fg" stroke-dasharray="${(c*f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${size/2} ${size/2})"/>${frac>1?`<circle cx="${size/2}" cy="${size/2}" r="${r}" class="fg over" stroke-dasharray="${(c*Math.min(1,frac-1)).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${size/2} ${size/2})"/>`:''}</svg>`}
@@ -1268,7 +1268,7 @@ map.on('mousemove',e=>{const f=hitPlane(e.point),tip=$('tip');map.getCanvas().st
   const x=e.originalEvent.clientX,y=e.originalEvent.clientY;tip.style.left=Math.min(x+14,innerWidth-tip.offsetWidth-8)+'px';tip.style.top=(y+14)+'px'});
 map.on('mouseout',()=>{$('tip').style.display='none'});
 map.on('dragstart',()=>{if(S.follow){S.follow=false;if(S.view==='flight')renderFlight()}});
-map.on('moveend',()=>{render(true);const c=map.getCenter();store.set('view',{c:[c.lng,c.lat],z:map.getZoom()});if(S.view==='home'&&!listHover)renderList()});
+map.on('moveend',e=>{if(e.originalEvent||!S.follow)render(true);const c=map.getCenter();store.set('view',{c:[c.lng,c.lat],z:map.getZoom()});if(S.view==='home'&&!listHover)renderList()});
 $('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)show(b.dataset.v)});
 for(const id of ['list','soon','res','listG'])$(id).addEventListener('pointerenter',()=>listHover=true),$(id).addEventListener('pointerleave',()=>listHover=false);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hex]');if(b&&!e.target.closest('dialog')){if(b.closest('#res')){$('q').value='';search()}
@@ -1318,7 +1318,7 @@ function setTheme(){applyTheme();map.setStyle(styleUrl());if(S.pip&&!S.pip.close
 $('thm').addEventListener('click',()=>{S.theme=dark()?'light':'dark';store.set('theme',S.theme);setTheme()});
 document.addEventListener('click',e=>{
   const sh=e.target.closest('[data-share]');if(sh){sharePass(sh.dataset.share==='last'?S.lastLog:S.log[+sh.dataset.share]);return}
-  const gb=e.target.closest('[data-goal]');if(gb){S.goal=Math.max(15,Math.min(600,S.goal+Number(gb.dataset.goal)));store.set('goal',S.goal);renderLog();$('logbook').querySelector(`[data-goal="${gb.dataset.goal}"]`)?.focus();return}
+  const gb=e.target.closest('[data-goal]');if(gb){S.goal=Math.max(15,Math.min(600,S.goal+Number(gb.dataset.goal)));store.set('goal',S.goal);renderLog();const nb=$('logbook').querySelector(`[data-goal="${gb.dataset.goal}"]`);(nb&&!nb.disabled?nb:$('logbook').querySelector('[data-goal]:not(:disabled)'))?.focus();return}
   const a=e.target.closest('[data-act]');if(a){if(a.dataset.act==='again'){if(S.focus)endFocus();deselect();show('home');surprise()}else if(a.dataset.act==='log'){if(S.focus)endFocus();deselect();show('logbook')}else if(a.dataset.act==='backup')downloadBackup();else if(a.dataset.act==='fitHits')fitHits();else if(a.dataset.act==='explore')show('home');else if(a.dataset.act==='connect')connectFrom(a.dataset.ap,a.dataset.ll.split(',').map(Number));return}
   if(e.target.id==='lClear'){if(e.target.dataset.arm){S.log=[];store.set('log',S.log);setLogLayer();renderLog();toast('Logbook cleared')}else{e.target.dataset.arm='1';e.target.textContent='Tap again to clear everything'}}
 });
