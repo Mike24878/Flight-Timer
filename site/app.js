@@ -668,7 +668,7 @@ async function select(hex,fly,opt={}){
   if(S.focus&&S.focus.hex!==hex){toast('End your focus session to pick another flight.');return}
   if(S.sim&&hex!=='sim'){S.sim=null;S.planes.delete('sim')}
   const p=S.planes.get(hex);if(!p)return;const same=S.sel===hex;S.sel=hex;const tok=++S.token;
-  if(!same){S.route=null;S.ac=null;S.eta=null;S.landedAt=null;S.trail=[];S.alts=[];S.maxAlt=0;S.lastSelFix=0;S.routeMismatch=null;S.mismatchWhy=null;S.wx=null;S.bad=0;S.warned=0;S.guess=null}
+  if(!same){S.route=null;S.ac=null;S.eta=null;S.landedAt=null;S.trail=[];S.alts=[];S.maxAlt=0;S.lastSelFix=0;S.routeMismatch=null;S.mismatchWhy=null;S.wx=null;S.bad=0;S.warned=0;S.guess=null;S.takeoff=null}
   if(!S.focus)show('flight');
   if(fly)map.flyTo({center:pos(p,Date.now()),zoom:Math.max(map.getZoom(),5.5),padding:camPad(),duration:1200});
   renderFlight();setRouteLayers();setHash(hex);
@@ -723,13 +723,15 @@ function phIdx(p){if(S.landedAt)return 4;const ph=phaseOf(p);if(/gate|Taxi out|O
 const ARR_UP='<svg viewBox="0 0 12 12"><path d="M3 9 9 3M4 3h5v5"/></svg>',ARR_DN='<svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 4v5H4"/></svg>';
 function midHTML(r,now,lead){const g=progress(r,now),pct=S.landedAt?100:+(g.f*100).toFixed(1);
   return `<div class="mid num">${lead?`<span>${lead}</span>`:''}<span>${fD(S.landedAt?g.total:g.flown)}</span><span class="ln" role="progressbar" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100" aria-label="Route progress"><i style="width:${pct}%"></i><svg viewBox="-15 -15 30 30" style="left:${Math.min(96,Math.max(4,pct))}%"><use href="#pl"/></svg></span><span>${S.landedAt?'0 '+U().dl:fD(g.left)}</span></div>`}
+// The airport this trip started at, from OpenSky's track (selected plane only), if one is within 12 nm of the first point.
+function takeoffAp(){const t=S.takeoff;if(!t)return null;let best=null,bd=12;for(const a of KNOWN.values()){const d=gcd(t.ll,a.ll);if(d<bd){bd=d;best=a}}return best}
 function legsHTML(r,p,now){
   if(!r&&S.guess&&p.alt>0){const g=S.guess,left=gcd(selPos(now),g.ll),eta=now+left/Math.max(p.gs,140)*HR+Math.min(6,left/20)*MIN,A=tsplit(localAt(g.code,eta)||clock(eta));
     return `<div class="legs"><div class="leg"><div class="lh"><span class="ar">${ARR_DN}</span>${esc(g.code)}<span>· ${esc(g.name||g.city)}</span></div>
     <div class="lr"><div class="tbig num">${esc(A.t)}${A.z?`<small> ${esc(A.z)}</small>`:''}</div><span class="gate">${ARR_DN}${esc(g.code)}</span></div>
-    <div class="ls">Probably landing here in about <b>${durS(eta-now)}</b>. ${S.routeMismatch?'Its flight number is listed for another trip, so this':'This'} is worked out from its descent and heading.</div></div></div>`}
-  if(!r){const m=S.routeMismatch;
-    return `<div class="card"><h3>${m?'Different trip today':'Route unknown'}</h3><p>${m?`Our route database lists ${esc(fnOf(m,p))} as ${esc(m.o.code)} → ${esc(m.d.code)}, but ${esc(S.mismatchWhy||'the plane doesn’t match it')}. Airlines reuse flight numbers, so this plane is flying a different leg and we don’t know where it will land.`:'This flight isn’t in our route database, so we don’t know where it will land.'} You can still follow it live. To study, pick another flight or tap Find a flight.</p></div>`}
+    <div class="ls">Probably landing here in about <b>${durS(eta-now)}</b>.${takeoffAp()?` Took off from ${esc(takeoffAp().city)}.`:''} ${S.routeMismatch?'Its flight number is listed for another trip, so this':'This'} is worked out from its descent and heading.</div></div></div>`}
+  if(!r){const m=S.routeMismatch,dep=takeoffAp();
+    return `<div class="card"><h3>${m?'Different trip today':'Route unknown'}</h3>${dep?`<p><b>Took off from ${esc(dep.city||dep.name)} (${esc(dep.code)})</b>, ${esc(durS(now-S.takeoff.t))} ago.</p>`:''}<p>${m?`Our route database lists ${esc(fnOf(m,p))} as ${esc(m.o.code)} → ${esc(m.d.code)}, but ${esc(S.mismatchWhy||'the plane doesn’t match it')}. Airlines reuse flight numbers, so this plane is flying a different leg and we don’t know where it will land.`:'This flight isn’t in our route database, so we don’t know where it will land.'} You can still follow it live. To study, pick another flight or tap Find a flight.</p></div>`}
   const tko=takeoffEst(p,r,now),eta=S.landedAt||S.eta;
   const D=tsplit(tko?localAt(r.o.code,tko)||clock(tko):''),A=tsplit(eta?localAt(r.d.code,eta)||clock(eta):'');
   const zD=D.z||(tko&&!tzAt(r.o.code)?'your time':''),zA=A.z||(eta&&!tzAt(r.d.code)?'your time':'');
@@ -1222,7 +1224,7 @@ $('hello').addEventListener('close',()=>store.set('hello',1));
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d)d.close()});
 
 // ---------- start ----------
-if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__ft={map,S,apFind,etaMin,ticketHTML,phaseOf,pickRoute,depWhy,lolLegs,takeoffOf,lolCache,along,arc,curve,routeWhy,resolveRoute,guessDest,routeFor,KNOWN,ingest};// test hook, local only
+if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__ft={map,S,legsHTML,apFind,etaMin,ticketHTML,phaseOf,pickRoute,depWhy,lolLegs,takeoffOf,lolCache,along,arc,curve,routeWhy,resolveRoute,guessDest,routeFor,KNOWN,ingest};// test hook, local only
 (async()=>{
   snap('half');filtersChanged();
   fetch('/api/config').then(r=>r.ok?r.json():{}).then(c=>{spA.cfg=c.spotifyClientId||''}).catch(()=>{});
