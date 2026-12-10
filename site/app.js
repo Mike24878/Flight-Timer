@@ -622,10 +622,11 @@ async function findAnywhere(q){
 
 // ---------- routes, aircraft, weather ----------
 const routeCache=new Map(Object.entries(store.get('routes2',{})));
-for(const c of routeCache.values())if(c.r){noteAp(c.r.o);noteAp(c.r.d)}
+for(const c of routeCache.values())if(c.r){for(const a of [c.r.o,c.r.d])a.city=cityName(a.city,a.code);noteAp(c.r.o);noteAp(c.r.d)}
 let routeSave=0;
 async function routeFor(cs){
-  const c=routeCache.get(cs);if(c&&c.ts>Date.now()-12*HR)return c.r;
+  // a flight number keeps its route day to day; the plausibility checks catch the ones that change
+  const c=routeCache.get(cs);if(c&&c.ts>Date.now()-(c.r?24:6)*HR)return c.r;
   let r=null;
   const res=await fetch('https://api.adsbdb.com/v0/callsign/'+encodeURIComponent(cs));
   if(!res.ok&&res.status!==404)throw new Error('route lookup '+res.status);// temporary failures are not remembered
@@ -634,8 +635,8 @@ async function routeFor(cs){
       const iata=fr.callsign_iata||'';
       r={o:ap(fr.origin),d:ap(fr.destination),airline:fr.airline&&fr.airline.name||'',iata:IATA_FN.test(iata)?iata:'',icao:fr.callsign_icao||fr.callsign||cs}}}catch(e){}
   if(r){noteAp(r.o);noteAp(r.d)}
-  routeCache.set(cs,{ts:Date.now(),r});
-  if(routeCache.size>400)routeCache.delete(routeCache.keys().next().value);
+  routeCache.delete(cs);routeCache.set(cs,{ts:Date.now(),r});// newest last, so the oldest is evicted first
+  while(routeCache.size>1500)routeCache.delete(routeCache.keys().next().value);
   clearTimeout(routeSave);routeSave=setTimeout(()=>store.set('routes2',Object.fromEntries(routeCache)),2000);return r;
 }
 // ---------- second route source: adsb.lol ----------
