@@ -716,6 +716,7 @@ function renderFocus(){
   $('xSub').innerHTML=left>0?`until touchdown in <b>${esc(r.d.city)}</b> · ${esc(landLocal(r,S.eta||f.eta))}`:`Any moment now · waiting for touchdown in <b>${esc(r.d.city)}</b>`;
   $('xAnn').lastChild.textContent=announce(p,r);
   $('xMid').innerHTML=p?midHTML(r,now):'';
+  renderDeck(f,now,done);
   $('xStats').innerHTML=p?statsHTML(p,r,now,true):'';
   setLive($('xLive'),p?liveState(p,now):['warn','Reconnecting']);
   $('xDone').hidden=!done;$('xT').hidden=done;$('xSub').hidden=done;$('xAnn').hidden=done;
@@ -781,14 +782,40 @@ async function sharePass(x){if(!x)return;if(!window.PASS){toast('Sharing is stil
   try{const res=await PASS.share({from:x.from,fromCity:x.fromCity,to:x.to,toCity:x.toCity,flight:x.flight,airline:x.airline,start:x.start,end:x.end,minutes:x.minutes,distanceNm:x.distanceNm,status:x.status});
     if(res==='downloaded')toast('Boarding pass saved to Downloads')}catch(e){toast('Couldn’t make the boarding pass.')}}
 
+// ---------- messages from the flight deck ----------
+// One of the owner's quotes every 10 minutes. The order is a shuffle seeded by the
+// session start, so a reload shows the same message; "Next" moves ahead by one.
+const QS=window.QUOTES||[],DECK_EVERY=10*MIN;S.deck=store.get('deck',true);
+let deckOrd=null,deckSeed=0,deckShown=-1;
+function deckOrder(seed){if(deckSeed===seed&&deckOrd)return deckOrd;const a=QS.map((_,i)=>i);let x=(seed%2147483647)||1;
+  for(let i=a.length-1;i>0;i--){x=x*16807%2147483647;const j=x%(i+1);[a[i],a[j]]=[a[j],a[i]]}deckSeed=seed;return deckOrd=a}
+function deckN(f,now){return Math.max(0,Math.floor((now-f.start)/DECK_EVERY))+(f.qOff||0)}
+function deckQuote(f,now){if(!QS.length||!f)return null;const o=deckOrder(f.start);return QS[o[deckN(f,now)%o.length]]}
+function renderDeck(f,now,done){
+  const box=$('xDeck');box.hidden=done||!QS.length;if(box.hidden)return;
+  $('xDeckBody').hidden=!S.deck;$('xDeckMuted').hidden=S.deck;if(!S.deck){deckShown=-1;return}
+  const n=deckN(f,now);if(n===deckShown)return;
+  const q=deckQuote(f,now),slot=f.start+Math.floor((now-f.start)/DECK_EVERY)*DECK_EVERY;
+  $('xDeckQ').textContent=q[0];$('xDeckQ').classList.remove('open');$('xDeckBy').textContent=q[1]?'— '+q[1]:'';
+  $('xDeckAt').textContent=clock(Math.max(slot,f.qAt||0));
+  if(deckShown>=0){box.classList.remove('new');void box.offsetWidth;box.classList.add('new');
+    if(!f.qAt||now-f.qAt>2000){chime([659,880]);
+      if(S.chime&&document.hidden&&'Notification' in window&&Notification.permission==='granted')try{new Notification('Message from the flight deck',{body:q[0]+(q[1]?' — '+q[1]:''),icon:'/icons/icon-192.png',tag:'flight-deck'})}catch(e){}}}
+  deckShown=n}
+$('xDeckQ').addEventListener('click',e=>e.currentTarget.classList.toggle('open'));
+$('xDeckQ').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.currentTarget.classList.toggle('open')}});
+$('xDeckNext').addEventListener('click',()=>{const f=S.focus;if(!f)return;f.qOff=(f.qOff||0)+1;f.qAt=Date.now();store.set('focus',f);renderFocus()});
+$('xDeckOff').addEventListener('click',()=>{S.deck=false;store.set('deck',false);renderFocus()});
+$('xDeckOn').addEventListener('click',()=>{S.deck=true;store.set('deck',true);deckShown=-1;renderFocus()});
+
 // ---------- pop-out timer ----------
-const PIP_HTML=`<div class="pip"><div class="pr"><b id="pr"></b><span class="live ok" id="pp"><i></i><span>Live</span></span></div><div class="flaps sm" id="pt"></div><div class="pd" id="pd"></div><div id="pm"></div><div class="ps num" id="ps"></div></div>`;
-const PIP_CSS=`body{margin:0;background:var(--s1);color:var(--ink);font:14px/1.4 var(--font);display:grid;place-items:center;height:100vh;overflow:hidden}.pip{width:100%;padding:12px 16px}.pr{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}.pip .flaps{margin:12px 0 4px}.pip .fp{width:min(14.5%,46px);font-size:min(12.5vw,44px)}.pd{text-align:center;font-size:24px;font-weight:800;color:var(--green);margin:14px 0 6px;letter-spacing:-.02em}.pd:empty{display:none}.pip .mid{margin:8px 0 2px}.ps{color:var(--ink2);font-size:12.5px;text-align:center}`;
+const PIP_HTML=`<div class="pip"><div class="pr"><b id="pr"></b><span class="live ok" id="pp"><i></i><span>Live</span></span></div><div class="flaps sm" id="pt"></div><div class="pd" id="pd"></div><div id="pm"></div><div class="ps num" id="ps"></div><div class="pq" id="pq"></div></div>`;
+const PIP_CSS=`body{margin:0;background:var(--s1);color:var(--ink);font:14px/1.4 var(--font);display:grid;place-items:center;height:100vh;overflow:hidden}.pip{width:100%;padding:12px 16px}.pr{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}.pip .flaps{margin:12px 0 4px}.pip .fp{width:min(14.5%,46px);font-size:min(12.5vw,44px)}.pd{text-align:center;font-size:24px;font-weight:800;color:var(--green);margin:14px 0 6px;letter-spacing:-.02em}.pd:empty{display:none}.pip .mid{margin:8px 0 2px}.ps{color:var(--ink2);font-size:12.5px;text-align:center}.pq{margin-top:8px;font-size:12.5px;line-height:1.35;text-align:center;color:var(--ink);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.pq:empty{display:none}`;
 async function popOut(){
   if(S.pip&&!S.pip.closed){S.pip.focus();return}
   let w=null;
-  try{if(window.documentPictureInPicture)w=await documentPictureInPicture.requestWindow({width:340,height:220})}catch(e){}
-  if(!w){w=window.open('','ftpip','popup,width=360,height=250');if(!w){toast('Your browser blocked the pop-out window.');return}}
+  try{if(window.documentPictureInPicture)w=await documentPictureInPicture.requestWindow({width:340,height:260})}catch(e){}
+  if(!w){w=window.open('','ftpip','popup,width=360,height=290');if(!w){toast('Your browser blocked the pop-out window.');return}}
   const d=w.document;d.title='Flight Timer';d.documentElement.dataset.theme=document.documentElement.dataset.theme;
   d.head.innerHTML=`<meta name="viewport" content="width=device-width"><style>${$('appcss').textContent}${PIP_CSS}</style>`;
   d.body.innerHTML=PIP_HTML;S.pip=w;w.addEventListener('pagehide',()=>{if(S.pip===w)S.pip=null});renderFocus();
@@ -800,6 +827,7 @@ function pipUpdate(h,m,s,r,p,now,done){
   const ls=p?liveState(p,now):['warn','Reconnecting'],pp=d.getElementById('pp');pp.className='live '+ls[0];pp.lastChild.textContent=ls[1];
   el.hidden=done;if(!done)flaps(el,`${h}:${pad(m)}:${pad(s)}`);d.getElementById('pd').textContent=done?`Landed in ${r.d.city}`:'';
   d.getElementById('pm').innerHTML=p?midHTML(r,now):'';
+  const q=!done&&S.deck&&deckQuote(S.focus,now);d.getElementById('pq').textContent=q?`“${q[0]}”${q[1]?' — '+q[1]:''}`:'';
   d.getElementById('ps').textContent=done?`Session complete: ${dur(S.landedAt-S.focus.start)}`:p?`${p.alt===-1?'On ground':fA(p.alt||0)} · ${fS(p.gs||0)}`:'';
 }
 
