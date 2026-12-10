@@ -83,6 +83,10 @@ function phaseOf(p){if(p.simPh)return p.simPh;if(p.alt===-1)return 'On ground';i
   if(p.rate<-500){// a short step-down at cruise height, far from the destination, is not the descent
     if(p.alt>24000&&p.hex===S.sel&&S.route&&gcd([p.lon,p.lat],S.route.d.ll)>250)return 'Cruising';
     return p.alt!=null&&p.alt<4000?'Final approach':'Descending'}
+  // level below cruise height: near which end of the trip? (only known for the selected plane)
+  const r=p.hex===S.sel&&S.route;
+  if(r&&p.alt!=null&&p.alt<18000){const q=[p.lon,p.lat],toD=gcd(q,r.d.ll),toO=gcd(q,r.o.ll);
+    if(toD<80&&toD<toO)return p.alt<4000?'Final approach':'Approach';if(toO<60)return 'Departing'}
   return p.alt!=null&&p.alt<10000?'Low level':'Cruising'}
 // airport time zones: built-in table first, then looked up once per airport and remembered
 const TZC=store.get('tz',{});let tzQ=[],tzBusy=0,tzSave=0;
@@ -158,12 +162,12 @@ const KNOWN=new Map();
 const noteAp=a=>{if(a&&a.code&&a.ll&&!KNOWN.has(a.code))KNOWN.set(a.code,a)};
 function guessDest(p){
   if(p.alt==null||p.alt<=0||p.alt>14000||p.rate>-300||!(p.gs>100))return null;const t=trkOf(p);if(t==null)return null;
-  if(SC&&!KNOWN.has('ORD'))for(const c in SC.AP)noteAp({code:c,city:SC.AP[c][3],name:SC.AP[c][3],ll:SC.ll(c)});
+  knownAps();
   const q=[p.lon,p.lat];let best=null,bs=1e9;
   for(const a of KNOWN.values()){const d=gcd(q,a.ll);
     // the airport must be ahead, and reachable on a normal descent from this height (150 to 550 ft per nm)
     if(d<1||d>p.alt/150+15||d<p.alt/550-5)continue;const off=angDiff(t,bearing(q,a.ll));if(off>(d<15?80:35))continue;
-    const sc=d*(1+off/20);if(sc<bs){bs=sc;best=a}}
+    const sc=d*(1+off/20)*(a.big===false?1.25:1);/* airliners favour the big airports */if(sc<bs){bs=sc;best=a}}
   return best}
 const fnOf=(r,p)=>r&&r.iata?fmtFn(r.iata):(p&&(p.cs||p.reg||p.hex.toUpperCase()))||'';
 
@@ -346,7 +350,7 @@ function liveRoute(p){const x=p.cs&&rinfo.get(p.cs);if(!x||x.pending)return null
 // Minutes to touchdown. A plane still climbing or slowed by ATC will speed up to cruise, so far from the destination
 // we assume a typical cruise ground speed rather than today's speed; close in, the real speed (min 160 kt) is better.
 function cruiseKt(p){return famOf(p.type)==='prop'?270:famOf(p.type)==='crj'||famOf(p.type)==='emb'?410:450}
-function etaMin(p,left){const v=left>150?Math.max(p.gs||0,cruiseKt(p)*Math.min(1,.75+left/2000)):Math.max(p.gs||0,160);return left/v*60+Math.min(10,left/20)}
+function etaMin(p,left){const far=Math.max(p.gs||0,cruiseKt(p)*Math.min(1,.75+left/2000)),near=Math.max(p.gs||0,160),w=Math.min(1,Math.max(0,(left-150)/100)),v=near+(far-near)*w;return left/v*60+Math.min(10,left/20)}
 function minsLeft(p,r,now){return etaMin(p,gcd(pos(p,now),r.d.ll))}
 function bigNum(ms){const m=Math.max(0,Math.round(ms/MIN));return m<60?[m,'MIN']:m<600?[`${Math.floor(m/60)}:${pad(m%60)}`,'HRS']:[Math.round(m/60),'HRS']}
 const planeBadge='<span class="pl"><svg viewBox="-15 -15 30 30"><use href="#pl"/></svg></span>';
@@ -461,13 +465,27 @@ function topOfDescent(p){const f=S.focus;if(!f||!p||f.tod||f.hex!==p.hex)return;
   if(p.rate<-800&&p.alt>16000&&phaseOf(p)==='Descending'){f.tod=true;store.set('focus',f);notify('Top of descent',`About ${dur((S.eta||f.eta)-Date.now())} to go. Start wrapping up.`,[660,880])}}
 
 // ---------- airport searches: "to JFK", "from Chicago", "ORD to LAX", "JFK-LHR" ----------
-function knownAps(){if(typeof SC!=='undefined'&&SC&&!KNOWN.has('ORD'))for(const c in SC.AP)noteAp({code:c,city:SC.AP[c][3],name:SC.AP[c][3],ll:SC.ll(c)});return KNOWN}
+let scAps=false;function knownAps(){if(!scAps&&typeof SC!=='undefined'&&SC){scAps=true;for(const c in SC.AP){const a=KNOWN.get(c),city=SC.AP[c][3];if(a)a.city=city;else noteAp({code:c,city,name:city,ll:SC.ll(c)})}}return KNOWN}
+// Full airport table (3,245 airports with scheduled service, from OurAirports), loaded after start or on first search.
+let apLoad=0;
+function loadAirports(){if(apLoad)return;apLoad=1;fetch('/airports.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(rows=>{knownAps();
+  for(const [c,i,la,lo,city,name,t] of rows){const a=KNOWN.get(c);if(a){a.big=t==='l';if(!a.icao)a.icao=i}else KNOWN.set(c,{code:c,icao:i,city:city||name,name,ll:[lo,la],big:t==='l'})}
+  apLoad=2;if($('q').value.trim())search()}).catch(()=>{apLoad=0})}
+setTimeout(loadAirports,4000);
 // Airports a phrase names: an exact IATA/ICAO code, else every airport whose city or name starts with it (up to 6).
-function apFind(t){const T=t.trim().toUpperCase().replace(/\s+(AIRPORT|INTL|INTERNATIONAL)$/,'');if(T.length<3)return [];const all=[...knownAps().values()];
+const fold=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
+// Cities whose airports sit under different town names in airport tables.
+const METRO={'NEW YORK':'JFK LGA EWR','LONDON':'LHR LGW STN LTN LCY','WASHINGTON':'IAD DCA BWI','TOKYO':'HND NRT','PARIS':'CDG ORY','SAN FRANCISCO':'SFO OAK SJC','BAY AREA':'SFO OAK SJC',
+  'LOS ANGELES':'LAX BUR LGB SNA ONT','MILAN':'MXP LIN BGY','MOSCOW':'SVO DME VKO','SHANGHAI':'PVG SHA','BEIJING':'PEK PKX','SEOUL':'ICN GMP','SAO PAULO':'GRU CGH VCP',
+  'BUENOS AIRES':'EZE AEP','DALLAS':'DFW DAL','HOUSTON':'IAH HOU','MIAMI':'MIA FLL','TORONTO':'YYZ YTZ','STOCKHOLM':'ARN BMA','ISTANBUL':'IST SAW','BANGKOK':'BKK DMK',
+  'OSAKA':'KIX ITM','DUBAI':'DXB DWC','ROME':'FCO CIA','CHICAGO':'ORD MDW','RIO DE JANEIRO':'GIG SDU','MEXICO CITY':'MEX NLU','ORLANDO':'MCO SFB','DETROIT':'DTW','BOSTON':'BOS'};
+function apFind(t){const T=fold(t.trim()).replace(/\s+(AIRPORT|INTL|INTERNATIONAL)$/,'');if(T.length<3)return [];const all=[...knownAps().values()];
   const ex=all.filter(a=>a.code===T||a.icao===T);if(ex.length)return ex.slice(0,1);
+  const mk=T.length>=4&&Object.keys(METRO).find(k=>k.startsWith(T));if(mk){const g=METRO[mk].split(' ').map(c=>KNOWN.get(c)).filter(Boolean);if(g.length)return g}
   const word=new RegExp('(^|[^A-Z])'+T.replace(/[^A-Z0-9 ]/g,''));
-  const m=all.filter(a=>(a.city||'').toUpperCase().startsWith(T)||word.test((a.name||'').toUpperCase()));
-  return m.slice(0,6)}
+  let m=all.filter(a=>fold(a.city).startsWith(T)||word.test(fold(a.name)));
+  if(m.some(a=>a.big!==false))m=m.filter(a=>a.big!==false);// a city's main airports, not every airstrip near it
+  m.sort((a,b)=>(b.big?1:0)-(a.big?1:0));return m.slice(0,6)}
 function parseRouteQ(raw){const s=raw.trim().replace(/^flights?\s+/i,'');let m,o=null,d=null;
   if(m=s.match(/^(?:from|leaving|departing(?:\s+from)?)\s+(.+?)(?:\s+(?:to|into)\s+(.+))?$/i)){o=m[1];d=m[2]||null}
   else if(m=s.match(/^(?:to|into|arriving(?:\s+(?:at|in))?|landing\s+(?:at|in)|going\s+to)\s+(.+)$/i))d=m[1];
@@ -500,7 +518,7 @@ function routeSearch(rq){rsLoad(rq);
   return {hits:hits.map(x=>x[1]),pending}}
 function search(){
   const raw=$('q').value.trim(),q=raw.toUpperCase().replace(/\s+/g,''),cs=toCallsign(q),qw=raw.toUpperCase();$('resG').hidden=!q;if(!q){$('res').innerHTML='';S.rq=null;return}
-  const rq=parseRouteQ(raw);S.rq=rq;
+  loadAirports();const rq=parseRouteQ(raw);S.rq=rq;
   if(rq){const {hits,pending}=routeSearch(rq);S.hits=hits.slice(0,20).map(p=>p.hex);
     const what=`${rq.o?'from <b>'+esc(apLabel(rq.o))+'</b>':''}${rq.o&&rq.d?' ':''}${rq.d?'to <b>'+esc(apLabel(rq.d))+'</b>':''}`;
     const head=`<div class="rqh">Flights ${what}<span>${hits.length?n0(hits.length)+' in the air':''}${pending?(hits.length?' · ':'')+'checking nearby planes…':''}</span></div>`;
@@ -604,6 +622,7 @@ async function loadWx(r){if(!r)return;const k=r.d.code,c=wxCache.get(k);if(c&&Da
 // ---------- arrival estimate ----------
 function rawEta(p,r,now){
   const q=selPos(now),left=gcd(q,r.d.ll);
+  if(p.alt!==-1&&p.gs!=null&&p.gs<60&&left<8)return {landed:true,eta:p.t};
   if(p.alt===-1)return left<8?{landed:true,eta:p.t}:{eta:now+20*MIN+gcd(r.o.ll,r.d.ll)/440*HR,ground:true};
   return {eta:now+etaMin(p,left)*MIN};
 }
@@ -617,10 +636,10 @@ function onFix(p){
     if(S.bad>=3){if(!S.focus){S.routeMismatch=r;S.mismatchWhy=why;S.route=null;S.eta=null;S.guess=guessDest(p);setRouteLayers();renderFlight();return}
       if(!S.warned){S.warned=1;toast('This plane no longer matches its listed route, so the landing time may be off.')}}}
   // flying again: it had not landed after all (go-around or a coverage gap)
-  if(S.landedAt&&p.alt>2500&&p.hex!=='sim'&&gcd([p.lon,p.lat],r.d.ll)>3){S.landedAt=null;if(S.focus){S.focus.landedAt=null;S.focus.chimed=false;S.focus.logged=false}}
+  if(S.landedAt&&Date.now()-S.landedAt<10*MIN&&p.alt>2500&&p.hex!=='sim'&&gcd([p.lon,p.lat],r.d.ll)>3){S.landedAt=null;if(S.focus){S.focus.landedAt=null;S.focus.chimed=false}}// a go-around, not the next leg
   const e=rawEta(p,r,now);
   if(p.alt>0){S.alts.push([fracAt(r,[p.lon,p.lat]),p.alt]);if(S.alts.length>1500)S.alts.shift();S.maxAlt=Math.max(S.maxAlt,p.alt)}
-  if(e.landed){if(!S.landedAt)S.landedAt=e.eta;S.eta=S.landedAt}
+  if(e.landed){if(!S.landedAt)S.landedAt=S.focus&&S.focus.eta&&S.focus.eta<e.eta?Math.max(S.focus.start,S.focus.eta):e.eta;S.eta=S.landedAt}
   else S.eta=S.eta&&!e.ground?S.eta+.35*(e.eta-S.eta):e.eta;
   saveFocus();
 }
@@ -699,7 +718,8 @@ function liveState(p,now){if(p.hex==='sim')return S.sim&&S.sim.kind==='sched'?['
 function setLive(el,[c,t]){el.className='live '+c;el.lastChild.textContent=t}
 function progress(r,now){const q=selPos(now),a=gcd(r.o.ll,q),b=gcd(q,r.d.ll);return {f:Math.min(1,Math.max(0,a/(a+b||1))),left:b,flown:a,total:gcd(r.o.ll,r.d.ll)}}
 const PH=['Gate','Climb','Cruise','Descent','Landed'];
-function phIdx(p){if(S.landedAt)return 4;const ph=phaseOf(p);return /gate|Taxi out|On ground/i.test(ph)?0:/Climb/.test(ph)?1:/Descen|Final/.test(ph)?3:/Taxi in|Arrived/.test(ph)?4:2}
+function phIdx(p){if(S.landedAt)return 4;const ph=phaseOf(p);if(/gate|Taxi out|On ground/i.test(ph))return 0;if(/Climb|Departing/.test(ph))return 1;if(/Descen|Final|Approach/.test(ph))return 3;if(/Taxi in|Arrived/.test(ph))return 4;
+  if(ph==='Low level'&&S.route){const q=[p.lon,p.lat];return gcd(q,S.route.d.ll)<gcd(q,S.route.o.ll)?3:1}return 2}
 const ARR_UP='<svg viewBox="0 0 12 12"><path d="M3 9 9 3M4 3h5v5"/></svg>',ARR_DN='<svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 4v5H4"/></svg>';
 function midHTML(r,now,lead){const g=progress(r,now),pct=S.landedAt?100:+(g.f*100).toFixed(1);
   return `<div class="mid num">${lead?`<span>${lead}</span>`:''}<span>${fD(S.landedAt?g.total:g.flown)}</span><span class="ln" role="progressbar" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100" aria-label="Route progress"><i style="width:${pct}%"></i><svg viewBox="-15 -15 30 30" style="left:${Math.min(96,Math.max(4,pct))}%"><use href="#pl"/></svg></span><span>${S.landedAt?'0 '+U().dl:fD(g.left)}</span></div>`}
@@ -764,7 +784,7 @@ const badImg=new Set();
 function acName(p){const a=S.ac;return a?`${a.manufacturer} ${a.type}`.replace(/\s+/g,' ').trim():p.desc?title(p.desc):p.type||''}
 function renderFlight(){
   const p=S.planes.get(S.sel);if(!p)return;const r=S.route,now=Date.now();
-  const al=(r&&r.airline)||alName(p)||'',fn=fnOf(r,p),code=alOf(p)||(r&&r.iata||'').slice(0,2);
+  const al=(r&&r.airline)||alName(p)||'',fn=fnOf(r,p),code=(r&&r.iata||'').slice(0,2)||ICAO2IATA[alOf(p)]||alOf(p);
   $('fKick').innerHTML=`${al?`<span class="alc" style="--h:${hue(code||al)}">${esc((code||al).slice(0,2))}</span>`:''}${esc(fn)}${al?' · '+esc(al):''}`;
   $('fTitle').textContent=r?`${r.o.city} to ${r.d.city}`:(acName(p)||'Aircraft');
   const [c,a,b]=bannerOf(p,r,now);$('fBanner').className='banner '+c;$('fBanner').innerHTML=`${a}${b?`<small>${b}</small>`:''}`;
@@ -824,9 +844,9 @@ function flaps(el,str){
   if(old.length!==str.length){el.innerHTML=[...str].map(c=>c===':'?'<i class="sep">:</i>':`<span class="fp"><b>${c}</b></span>`).join('');return}
   [...str].forEach((c,i)=>{if(c===':'||old[i]===c)return;const n=el.children[i];n.firstChild.textContent=c;n.classList.remove('flip');void n.offsetWidth;n.classList.add('flip')});
 }
-function ticketHTML(f,r){const eta=S.landedAt||S.eta||f.eta;
+function ticketHTML(f,r){const eta=S.landedAt||S.eta||f.eta,loc=localAt(r.d.code,eta);
   return `<div class="top"><div><div class="c">${esc(r.o.code)}</div><div class="city">${esc(r.o.city)}</div></div><div class="mid2"><svg viewBox="-15 -15 30 30"><use href="#pl"/></svg></div><div class="r"><div class="c">${esc(r.d.code)}</div><div class="city">${esc(r.d.city)}</div></div></div>
-  <div class="perf"></div><div class="bot"><div><span>Flight</span><b>${esc(f.fn||fmtFn(r.iata)||f.cs)}</b></div><div><span>Boarded</span><b class="num">${clock(f.start)}</b></div><div><span>${S.landedAt?'Landed':'Lands'}</span><b class="num">${clock(eta)}</b></div><div><span>Seat</span><b>1A</b></div></div>`}
+  <div class="perf"></div><div class="bot"><div><span>Flight</span><b>${esc(f.fn||fmtFn(r.iata)||f.cs)}</b></div><div><span>Boarded</span><b class="num">${clock(f.start)}</b></div><div><span>${S.landedAt?'Landed':'Lands'}${loc?' local':''}</span><b class="num">${loc?esc(tsplit(loc).t):clock(eta)}</b></div><div><span>Seat</span><b>1A</b></div></div>`}
 let endArm=0;
 function renderFocus(){
   const f=S.focus;if(!f)return;const now=Date.now(),p=S.planes.get(f.hex),r=f.route,fn=f.fn||fmtFn(r.iata)||f.cs;
@@ -862,7 +882,7 @@ setInterval(()=>{const now=Date.now();
   // landing fallback for when the feed never reports "on ground" (coverage gaps, ocean arrivals)
   if(S.sel&&S.route&&!S.landedAt&&S.sel!=='sim'){const p=S.planes.get(S.sel);
     if(p&&!p.stub){const near=gcd([p.lon,p.lat],S.route.d.ll),silent=now-p.t;
-      if((silent>120e3&&p.alt!=null&&p.alt<4000&&near<25)||(S.eta&&now>S.eta+5*MIN&&(silent>120e3||p.alt!=null&&p.alt<300&&p.gs<60&&near<10))){S.landedAt=Math.min(S.eta||p.t,Math.max(p.t,S.focus?S.focus.start:0));S.eta=S.landedAt;saveFocus()}}
+      if((silent>120e3&&p.alt!=null&&p.alt<4000&&near<25)||(S.eta&&now>S.eta+5*MIN&&(silent>120e3||p.alt!=null&&p.alt<300&&p.gs<60&&near<10))){S.landedAt=Math.max(S.focus?S.focus.start:0,near<25?Math.min(S.eta||Infinity,p.t+near/Math.max(p.gs||0,140)*HR):(S.eta||p.t));S.eta=S.landedAt;saveFocus()}}
     else if(p&&p.stub&&S.eta&&now>S.eta+15*MIN){S.landedAt=S.eta;saveFocus()}}
   if(S.focus)renderFocus();
   if(S.follow&&S.sel&&!map.isMoving())map.easeTo({center:selPos(now),padding:camPad(),duration:900,easing:t=>t});
@@ -1202,7 +1222,7 @@ $('hello').addEventListener('close',()=>store.set('hello',1));
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d)d.close()});
 
 // ---------- start ----------
-if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__ft={map,S,pickRoute,depWhy,lolLegs,takeoffOf,lolCache,along,arc,curve,routeWhy,resolveRoute,guessDest,routeFor,KNOWN,ingest};// test hook, local only
+if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__ft={map,S,apFind,etaMin,ticketHTML,phaseOf,pickRoute,depWhy,lolLegs,takeoffOf,lolCache,along,arc,curve,routeWhy,resolveRoute,guessDest,routeFor,KNOWN,ingest};// test hook, local only
 (async()=>{
   snap('half');filtersChanged();
   fetch('/api/config').then(r=>r.ok?r.json():{}).then(c=>{spA.cfg=c.spotifyClientId||''}).catch(()=>{});
