@@ -31,7 +31,7 @@ const C: [number, number][] = [
 const num = (v: unknown, d = 1) => (typeof v === "number" && isFinite(v) ? Math.round(v * d) / d : null)
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "")
 
-const SLICES = 12
+const SLICES = 12 // default; ?of=N (12..48) asks for smaller slices, for hosts with a tight per-request CPU limit
 
 // Two free community feeds with the same data format (airplanes.live refuses Netlify's addresses, so the browser
 // asks it directly). Each limits bursts, so regions alternate between them, a refused region tries the other,
@@ -62,9 +62,10 @@ async function tile([la, lo]: [number, number], k: number, deadline: number): Pr
 
 export default async (req: Request) => {
   const deadline = Date.now() + 8000 // Netlify cuts synchronous functions off at 10 s
-  const s = Number(new URL(req.url).searchParams.get("s"))
-  if (!(Number.isInteger(s) && s >= 0 && s < SLICES)) return new Response(JSON.stringify({ error: `Give s=0..${SLICES - 1}.`, slices: SLICES }), { status: 400, headers: { "content-type": "application/json" } })
-  const mine = C.map((c, k) => [c, k] as const).filter(([, k]) => k % SLICES === s)
+  const q = new URL(req.url).searchParams, s = Number(q.get("s")), of = Number(q.get("of"))
+  const SL = Number.isInteger(of) && of >= SLICES && of <= 48 ? of : SLICES
+  if (!(Number.isInteger(s) && s >= 0 && s < SL)) return new Response(JSON.stringify({ error: `Give s=0..${SL - 1}.`, slices: SL }), { status: 400, headers: { "content-type": "application/json" } })
+  const mine = C.map((c, k) => [c, k] as const).filter(([, k]) => k % SL === s)
   for (const k of Object.keys(used)) delete used[k]
   const seen = new Map<string, unknown[]>()
   let now = 0, ok = 0, i = 0; const fails: string[] = [], retry: [[number, number], number][] = []
@@ -94,7 +95,7 @@ export default async (req: Request) => {
   const complete = ok === mine.length
   console.log(JSON.stringify({ world: s, regions: ok, of: mine.length, aircraft: seen.size, fails: fails.slice(0, 4), feeds: used, ms: 8000 - (deadline - Date.now()) }))
   if (!ok) return new Response(JSON.stringify({ error: "Live data unavailable." }), { status: 502, headers: { "content-type": "application/json", "cache-control": "no-store" } })
-  return new Response(JSON.stringify({ now: now || Date.now(), n: seen.size, slice: s, slices: SLICES, regions: ok, failed: fails.length, ac: [...seen.values()] }), {
+  return new Response(JSON.stringify({ now: now || Date.now(), n: seen.size, slice: s, slices: SL, regions: ok, failed: fails.length, ac: [...seen.values()] }), {
     headers: {
       "content-type": "application/json",
       // a partial sweep is kept only briefly so the missing regions get another try soon

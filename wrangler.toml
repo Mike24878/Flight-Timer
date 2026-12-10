@@ -1,0 +1,15 @@
+# Cloudflare Workers config for Flight Timer.
+# Deploy:  npx wrangler deploy        (first time: npx wrangler login, or set CLOUDFLARE_API_TOKEN)
+# Optional Spotify app id:  npx wrangler secret put SPOTIFY_CLIENT_ID   (or set it as a plain variable in the dashboard)
+name = "flight-timer"
+main = "cloudflare/worker.ts"
+compatibility_date = "2026-11-01"
+
+[assets]
+directory = "./site"
+binding = "ASSETS"
+# Only API paths run the Worker; every other path is a static file, served free without running code.
+run_worker_first = ["/api/*"]
+
+[observability]
+enabled = true

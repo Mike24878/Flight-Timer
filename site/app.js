@@ -242,7 +242,7 @@ async function pumpWorld(){
   if(world.busy>=1||document.hidden)return;const now=Date.now(),z=map.getZoom(),boot=world.last.some(t=>!t);
   const every=boot?0:z<4.5?90e3:300e3;// the rest of the world refreshes slowly while zoomed in (server requests cost money)
   for(let i=0;i<world.n;i++){const k=(world.k+i)%world.n;if(now-world.last[k]>every){world.k=(k+1)%world.n;world.busy++;world.last[k]=now;
-    try{if(S.signedOut)throw new Error('Signed out');const r=await fetch('/api/world?s='+k);if(r.status===401){signedOut();throw new Error('Signed out')}const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);ingest(j.ac,j.now);world.last[k]=Date.now();feedState(true);srcNote('World sweep',true,`${j.regions}/${j.regions+j.failed} regions, ${j.n} planes`)}
+    try{if(S.signedOut)throw new Error('Signed out');const r=await fetch('/api/world?s='+k+(world.n!==12?'&of='+world.n:''));if(r.status===401){signedOut();throw new Error('Signed out')}const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);ingest(j.ac,j.now);world.last[k]=Date.now();feedState(true);srcNote('World sweep',true,`${j.regions}/${j.regions+j.failed} regions, ${j.n} planes`)}
     catch(e){world.last[k]=Date.now()-40e3;feedState(false,e.message);srcNote('World sweep',false,e.message)}finally{world.busy--}return}}
 }
 setInterval(pumpWorld,1200);
@@ -1234,7 +1234,7 @@ for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=
 if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__ft={map,S,legsHTML,apFind,etaMin,ticketHTML,phaseOf,pickRoute,depWhy,lolLegs,takeoffOf,lolCache,along,arc,curve,routeWhy,resolveRoute,guessDest,routeFor,KNOWN,ingest};// test hook, local only
 (async()=>{
   snap('half');filtersChanged();
-  fetch('/api/config').then(r=>r.ok?r.json():{}).then(c=>{spA.cfg=c.spotifyClientId||''}).catch(()=>{});
+  fetch('/api/config').then(r=>r.ok?r.json():{}).then(c=>{spA.cfg=c.spotifyClientId||'';if(c.worldSlices>world.n){world.n=c.worldSlices;world.last=new Array(world.n).fill(0)}}).catch(()=>{});
   if(spA.cid||new URL(location.href).searchParams.has('code')){if(!spA.cid){try{const c=await (await fetch('/api/config')).json();spA.cfg=c.spotifyClientId||''}catch(e){}}await spCallback()}
   const hash=/^#f=([0-9a-f]{6})$/i.exec(location.hash);
   if(!view&&!hash){try{const g=await (await fetch('/api/geo')).json();if(g&&g.lat!=null)map.jumpTo({center:[g.lon,g.lat],zoom:5.2})}catch(e){}}

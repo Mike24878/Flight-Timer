@@ -1,0 +1,69 @@
+// Flight Timer on Cloudflare Workers.
+// Static files in /site are served by Workers Static Assets (free, not counted as Worker requests);
+// only /api/* runs this code. The handlers are the same ones the Netlify functions use: they take a
+// standard Request and return a Response. Responses that say they may be shared are kept in
+// Cloudflare's edge cache for as long as their netlify-cdn-cache-control header allows, so repeat
+// requests from the same region don't reach the free feeds again.
+import traffic from "../netlify/functions/traffic.mts"
+import world from "../netlify/functions/world.mts"
+import routeset from "../netlify/functions/routeset.mts"
+
+interface Env {
+  ASSETS: { fetch: (req: Request) => Promise<Response> }
+  SPOTIFY_CLIENT_ID?: string
+}
+type Ctx = { waitUntil: (p: Promise<unknown>) => void }
+
+// Smaller world slices: Workers' free plan allows about 10 ms of CPU per request.
+const WORLD_SLICES = 36
+
+const json = (body: unknown, cache = "no-store", status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": cache } })
+
+// Seconds a response may sit in the shared cache, read from the header the handlers already set for Netlify's CDN.
+function edgeTtl(res: Response): number {
+  const h = res.headers.get("netlify-cdn-cache-control") || ""
+  const m = /s-maxage=(\d+)/.exec(h)
+  return res.ok && m ? Number(m[1]) : 0
+}
+
+async function cached(req: Request, ctx: Ctx, run: () => Promise<Response>): Promise<Response> {
+  const cache = (globalThis as any).caches?.default as Cache | undefined
+  if (!cache || req.method !== "GET") return run()
+  const key = new Request(new URL(req.url).toString(), { method: "GET" })
+  const hit = await cache.match(key)
+  if (hit) return hit
+  const res = await run()
+  const ttl = edgeTtl(res)
+  if (ttl > 0) {
+    const copy = new Response(res.clone().body, res)
+    copy.headers.set("cache-control", `public, max-age=${ttl}`) // what the edge cache obeys
+    copy.headers.delete("netlify-cdn-cache-control")
+    ctx.waitUntil(cache.put(key, copy).catch(() => {}))
+  }
+  return res
+}
+
+export default {
+  async fetch(req: Request, env: Env, ctx: Ctx): Promise<Response> {
+    const url = new URL(req.url)
+    switch (url.pathname) {
+      case "/api/traffic":
+        return cached(req, ctx, () => traffic(req))
+      case "/api/world":
+        return cached(req, ctx, () => world(req))
+      case "/api/routeset":
+        return req.method === "POST" ? routeset(req) : json({ error: "POST only" }, "no-store", 405)
+      case "/api/config":
+        return json({ spotifyClientId: env.SPOTIFY_CLIENT_ID || "", worldSlices: WORLD_SLICES }, "public, max-age=300")
+      case "/api/geo": {
+        // Cloudflare's approximate visitor location (no permission prompt), like Netlify's context.geo
+        const cf = (req as any).cf || {}
+        const n = (v: unknown) => (v == null || v === "" ? null : Number(v))
+        return json({ lat: n(cf.latitude), lon: n(cf.longitude), city: cf.city ?? null, country: cf.country ?? null })
+      }
+    }
+    if (url.pathname.startsWith("/api/")) return json({ error: "Not found" }, "no-store", 404)
+    return env.ASSETS.fetch(req)
+  },
+}
