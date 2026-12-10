@@ -27,19 +27,42 @@ function edgeTtl(res: Response): number {
   return res.ok && m ? Number(m[1]) : 0
 }
 
+// Small per-isolate memory cache. caches.default does nothing on *.workers.dev addresses, so this is what
+// dedupes repeat requests there; on a custom domain the edge cache below shares responses across visitors too.
+const mem = new Map<string, { exp: number; body: ArrayBuffer; status: number; headers: [string, string][] }>()
+const MEM_MAX = 200
+
 async function cached(req: Request, ctx: Ctx, run: () => Promise<Response>): Promise<Response> {
+  if (req.method !== "GET") return run()
+  const url = new URL(req.url).toString()
+  const m = mem.get(url)
+  if (m && m.exp > Date.now()) return new Response(m.body, { status: m.status, headers: m.headers })
   const cache = (globalThis as any).caches?.default as Cache | undefined
-  if (!cache || req.method !== "GET") return run()
-  const key = new Request(new URL(req.url).toString(), { method: "GET" })
-  const hit = await cache.match(key)
-  if (hit) return hit
+  const key = new Request(url, { method: "GET" })
+  if (cache) {
+    const hit = await cache.match(key)
+    if (hit) {
+      // the stored copy carries the edge TTL; give browsers the handler's own header back
+      const out = new Response(hit.body, hit)
+      const client = hit.headers.get("x-client-cache-control")
+      if (client) out.headers.set("cache-control", client)
+      out.headers.delete("x-client-cache-control")
+      return out
+    }
+  }
   const res = await run()
   const ttl = edgeTtl(res)
   if (ttl > 0) {
-    const copy = new Response(res.clone().body, res)
-    copy.headers.set("cache-control", `public, max-age=${ttl}`) // what the edge cache obeys
-    copy.headers.delete("netlify-cdn-cache-control")
-    ctx.waitUntil(cache.put(key, copy).catch(() => {}))
+    const body = await res.clone().arrayBuffer()
+    const headers = [...res.headers].filter(([k]) => k !== "netlify-cdn-cache-control") as [string, string][]
+    if (mem.size >= MEM_MAX) for (const [k, v] of mem) if (v.exp <= Date.now() || mem.size >= MEM_MAX) mem.delete(k)
+    mem.set(url, { exp: Date.now() + ttl * 1000, body, status: res.status, headers })
+    if (cache) {
+      const copy = new Response(body, { status: res.status, headers })
+      copy.headers.set("x-client-cache-control", res.headers.get("cache-control") || "no-store")
+      copy.headers.set("cache-control", `public, max-age=${ttl}`) // what the edge cache obeys
+      ctx.waitUntil(cache.put(key, copy).catch(() => {}))
+    }
   }
   return res
 }

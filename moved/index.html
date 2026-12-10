@@ -33,13 +33,15 @@ small{display:block;margin-top:14px;color:var(--ink2);font-size:13px}
 // The fragment never reaches any server. Spotify tokens and caches stay behind.
 (function(){
   var NEW = '__NEW_URL__';
-  var KEEP = ['log','saved','theme','units','tz','chime','deck','noiseVol','showLog','fFam','sp','spCid','csv','hello'];
+  var KEEP = ['log','saved','theme','units','chime','deck','noiseVol','showLog','fFam','sp','spCid','csv','hello'];
   var data = {}, n = 0;
   try { KEEP.forEach(function(k){ var v = localStorage.getItem('ft2.' + k); if (v != null) { data[k] = JSON.parse(v); n++ } }) } catch (e) {}
   var flights = Array.isArray(data.log) ? data.log.length : 0;
   var go = document.getElementById('go');
   if (n) {
     var json = JSON.stringify({ app: 'flight-timer', v: 1, at: Date.now(), data: data });
+    // Browsers cap URL length (Firefox about 1 MB). A loaded timetable CSV can be large: leave it behind if so.
+    if (json.length > 400000 && data.csv) { delete data.csv; json = JSON.stringify({ app: 'flight-timer', v: 1, at: Date.now(), data: data }); }
     var b64 = btoa(unescape(encodeURIComponent(json))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
     go.href = NEW + '/#import=' + b64;
     document.getElementById('msg').textContent = flights

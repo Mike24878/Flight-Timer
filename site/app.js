@@ -9,7 +9,7 @@ const pad=n=>String(n).padStart(2,'0');
 const store={get(k,d){try{const v=localStorage.getItem('ft2.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ft2.'+k,JSON.stringify(v));return true}catch(e){return false}}};
 // ---------- backup / move between addresses ----------
 // Keys worth carrying to a new address or device. Tokens and caches stay behind.
-const KEEP=['log','saved','theme','units','tz','chime','deck','noiseVol','showLog','fFam','sp','spCid','csv','hello'];
+const KEEP=['log','saved','theme','units','chime','deck','noiseVol','showLog','fFam','sp','spCid','csv','hello'];
 function backupData(){const d={};for(const k of KEEP){const v=localStorage.getItem('ft2.'+k);if(v!=null)try{d[k]=JSON.parse(v)}catch(e){}}return {app:'flight-timer',v:1,at:Date.now(),data:d}}
 // Merge a backup: logbook and saved flights are unioned, settings only fill gaps.
 function mergeBackup(b){
@@ -394,7 +394,7 @@ function fracAt(r,q){const a=gcd(r.o.ll,q),b=gcd(q,r.d.ll);return Math.min(1,Mat
 function inBounds(b,q){return b.contains(q)||b.contains([q[0]+360,q[1]])||b.contains([q[0]-360,q[1]])}
 function inView(){const b=map.getBounds(),now=Date.now(),c=map.getCenter(),out=[];
   // Nearest first, but flights before ground traffic: parked and taxiing planes sort as if 400 nm away, unknown types 150 nm.
-  for(const p of S.planes.values()){if(p.hex==='sim'||!passes(p)||/^C/.test(p.cat))continue;const q=pos(p,now);if(inBounds(b,q))out.push([gcd(q,[c.lng,c.lat])+(p.alt===-1||p.gs<50?400:0)+(p.type||isAirliner(p)?0:150),p])}
+  for(const p of S.planes.values()){if(p.hex==='sim'||!passes(p)||/^C/.test(p.cat))continue;const q=pos(p,now);if(inBounds(b,q))out.push([gcd(q,[c.lng,c.lat])+(p.alt===-1||p.gs>0&&p.gs<50&&(p.alt??0)<2000?400:0)+(p.type||isAirliner(p)?0:150),p])}
   return out.sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
 function inViewAll(){const b=map.getBounds(),now=Date.now(),out=[];for(const p of S.planes.values()){if(p.hex==='sim'||(S.f.airliners&&!isAirliner(p)))continue;if(inBounds(b,pos(p,now)))out.push(p)}return out}
 let rq=[],rBusy=0;
@@ -497,11 +497,11 @@ let scAps=false;function knownAps(){if(!scAps&&typeof SC!=='undefined'&&SC){scAp
 // Full airport table (3,245 airports with scheduled service, from OurAirports), loaded after start or on first search.
 let apLoad=0;
 // Airport tables name cities like "Chicago/Rockford" or "Oslo (Gardermoen)". Show the one name a traveller would say.
-const CITY_FIX={RFD:'Rockford',RDU:'Raleigh-Durham',DFW:'Dallas-Fort Worth',MSP:'Minneapolis',HHN:'Frankfurt-Hahn',CGN:'Cologne',ABE:'Allentown',AVP:'Scranton',BMI:'Bloomington',GSP:'Greenville',PVD:'Providence',SRQ:'Sarasota',NBJ:'Luanda',PLZ:'Gqeberha'};
+const CITY_FIX={RFD:'Rockford',RDU:'Raleigh-Durham',DFW:'Dallas-Fort Worth',MSP:'Minneapolis',HHN:'Frankfurt-Hahn',CGN:'Cologne',ABE:'Allentown',AVP:'Scranton',BMI:'Bloomington',GSP:'Greenville',PVD:'Providence',SRQ:'Sarasota',NBJ:'Luanda',PLZ:'Gqeberha',VST:'Västerås'};
 const cityName=(c,code)=>CITY_FIX[code]||String(c||'').replace(/\s*\([^)]*\)\s*/g,' ').split(/\s*\/\s*/)[0].trim()||c;
 function loadAirports(){if(apLoad)return;apLoad=1;fetch('/airports.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(rows=>{knownAps();
   for(const [c,i,la,lo,city,name,t,tz] of rows){const a=KNOWN.get(c);if(a){a.big=t==='l';if(!a.icao)a.icao=i;if(tz)a.tz=tz}else KNOWN.set(c,{code:c,icao:i,city:cityName(city||name,c),name,ll:[lo,la],big:t==='l',tz})}
-  apLoad=2;if($('q').value.trim())search();if(S.view==='flight')renderFlight();else if(S.view==='focus')renderFocus();renderList()}).catch(()=>{apLoad=3;setTimeout(()=>{if(apLoad===3)apLoad=0},60e3)})}
+  apLoad=2}).then(()=>{try{if($('q').value.trim())search();if(S.view==='flight')renderFlight();else if(S.view==='focus')renderFocus();renderList()}catch(e){console.error(e)}},()=>{apLoad=3;setTimeout(()=>{if(apLoad===3)apLoad=0},60e3)})}
 setTimeout(loadAirports,4000);
 // Airports a phrase names: an exact IATA/ICAO code, else every airport whose city or name starts with it (up to 6).
 const fold=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
@@ -547,6 +547,12 @@ function routeSearch(rq){rsLoad(rq);
   cand.sort((a,b)=>a[0]-b[0]);rsQ=cand.slice(0,80).map(x=>x[1]);rsPump();
   hits.sort((a,b)=>a[0]-b[0]);const pending=rsQ.length+rsBusy;
   return {hits:hits.map(x=>x[1]),pending}}
+// Frame every plane in the current route search, plus the airports it names.
+function fitHits(){const now=Date.now(),b=new maplibregl.LngLatBounds();let n=0;
+  for(const h of S.hits||[]){const p=S.planes.get(h);if(p){b.extend(pos(p,now));n++}}
+  for(const a of (S.rq&&[...(S.rq.o||[]),...(S.rq.d||[])])||[])b.extend(a.ll);
+  if(!n)return;const pd=camPad();if(mobile())snap('peek');
+  map.fitBounds(b,{padding:{left:pd.left+60,right:pd.right+70,top:pd.top+60,bottom:(mobile()?sheetH('peek'):pd.bottom)+40},maxZoom:8,duration:1000})}
 function search(){
   const raw=$('q').value.trim(),q=raw.toUpperCase().replace(/\s+/g,''),cs=toCallsign(q),qw=raw.toUpperCase();$('resG').hidden=!q;if(!q){$('res').innerHTML='';S.rq=null;return}
   loadAirports();const rq=parseRouteQ(raw);S.rq=rq;
@@ -555,7 +561,10 @@ function search(){
   const apChips=bare.length?`<div class="apq"><button class="chip" data-rq="to ${esc(raw)}">${ARR_DN}Landing at ${esc(apLabel(bare))}</button><button class="chip" data-rq="from ${esc(raw)}">${ARR_UP}Departing from ${esc(apLabel(bare))}</button></div>`:'';
   if(rq){const {hits,pending}=routeSearch(rq);S.hits=hits.slice(0,20).map(p=>p.hex);
     const what=`${rq.o?'from <b>'+esc(apLabel(rq.o))+'</b>':''}${rq.o&&rq.d?' ':''}${rq.d?'to <b>'+esc(apLabel(rq.d))+'</b>':''}`;
-    const head=`<div class="rqh">Flights ${what}<span>${hits.length?n0(hits.length)+' in the air':''}${pending?(hits.length?' · ':'')+'checking nearby planes…':''}</span></div>`;
+    const cityOf=a=>esc(a[0].city),codes=a=>a.map(x=>x.code).join(', ');
+    const title=rq.o&&rq.d?`${cityOf(rq.o)} to ${cityOf(rq.d)}`:rq.d?`Flights to ${cityOf(rq.d)}`:`Flights from ${cityOf(rq.o)}`;
+    const sub=[rq.o&&rq.d?`${codes(rq.o)} → ${codes(rq.d)}`:codes(rq.d||rq.o),hits.length?n0(hits.length)+' in the air':'',pending?'checking nearby planes…':''].filter(Boolean).join(' · ');
+    const head=`<div class="rqh"><div><b>${title}</b><span class="num">${sub}</span></div>${hits.length?'<button class="lnk" data-act="fitHits">Show on map</button>':''}</div>`;
     setHTML($('res'),head+(hits.slice(0,20).map(p=>rowHTML(p,Date.now())).join('')||(pending?SKEL:`<div class="empty">No flights ${what} in the air right now that we can see.</div>`)));return}
   const hits=[];for(const p of S.planes.values()){if(p.hex==='sim')continue;const r=liveRoute(p),pc=p.cs||'';
     // flight number in either form: callsign UAL916 or marketing UA916
@@ -1237,7 +1246,7 @@ function setTheme(){applyTheme();map.setStyle(styleUrl());if(S.pip&&!S.pip.close
 $('thm').addEventListener('click',()=>{S.theme=dark()?'light':'dark';store.set('theme',S.theme);setTheme()});
 document.addEventListener('click',e=>{
   const sh=e.target.closest('[data-share]');if(sh){sharePass(sh.dataset.share==='last'?S.lastLog:S.log[+sh.dataset.share]);return}
-  const a=e.target.closest('[data-act]');if(a){if(a.dataset.act==='again'){if(S.focus)endFocus();deselect();show('home');surprise()}else if(a.dataset.act==='log'){if(S.focus)endFocus();deselect();show('logbook')}else if(a.dataset.act==='backup')downloadBackup();return}
+  const a=e.target.closest('[data-act]');if(a){if(a.dataset.act==='again'){if(S.focus)endFocus();deselect();show('home');surprise()}else if(a.dataset.act==='log'){if(S.focus)endFocus();deselect();show('logbook')}else if(a.dataset.act==='backup')downloadBackup();else if(a.dataset.act==='fitHits')fitHits();return}
   if(e.target.id==='lClear'){if(e.target.dataset.arm){S.log=[];store.set('log',S.log);setLogLayer();renderLog();toast('Logbook cleared')}else{e.target.dataset.arm='1';e.target.textContent='Tap again to clear everything'}}
 });
 document.addEventListener('change',e=>{if(e.target.id==='showLog'){S.showLog=e.target.checked;store.set('showLog',S.showLog);setLogLayer();if(S.showLog&&S.log.length){const b=new maplibregl.LngLatBounds();for(const x of S.log)if(x.fromLL){b.extend(x.fromLL);b.extend(x.toLL)}const pd=camPad();map.fitBounds(b,{padding:{left:pd.left+60,right:pd.right+70,top:pd.top+60,bottom:pd.bottom+60},maxZoom:5,duration:1000})}}});
