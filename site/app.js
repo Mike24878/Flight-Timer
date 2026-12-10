@@ -365,18 +365,26 @@ function render(force){
   if(!map.isStyleLoaded()||!map.getSource('planes'))return;
   const now=Date.now(),q=quiet();
   if(q!==lastQuiet){if(!q)quietEnd=now;lastQuiet=q;lastPlanes=0}
-  if(!force&&q&&now-lastPlanes<15e3){updateSel(now);return}
+  // A plane at 450 kt moves under a pixel per second below zoom 7: redraw the crowd only as often as it visibly moves.
+  const z=map.getZoom(),every=q?15e3:z<5?10e3:z<7?3e3:1e3;
+  if(!force&&now-lastPlanes<every-50){updateSel(now);feedTick(now);return}
   lastPlanes=now;const feats=[];let n=0;
+  // zoomed in, only planes near the view go to the map (the rest still count as live)
+  let bb=z>=5&&map.getBounds();if(bb&&(bb.getWest()<-180||bb.getEast()>180))bb=null;// no culling across the date line
+  const w=bb&&(bb.getEast()-bb.getWest())*.6,h=bb&&(bb.getNorth()-bb.getSouth())*.6;
   for(const p of S.planes.values()){
     if(p.hex===S.sel||p.hex==='sim')continue;if(!passes(p))continue;
+    if(bb&&(p.lat<bb.getSouth()-h||p.lat>bb.getNorth()+h||p.lon<bb.getWest()-w||p.lon>bb.getEast()+w)){n++;continue}
     const k=/^A[45]/.test(p.cat)?1.22:/^A1|^B/.test(p.cat)||!AIRLINE_CS.test(p.cs||'')?.72:1;
     feats.push({type:'Feature',geometry:{type:'Point',coordinates:pos(p,now)},properties:{hex:p.hex,trk:p.trk||0,cs:p.cs||p.reg||'',g:p.alt===-1||now-p.t>(q?QUIET_EVERY+60e3:150e3)?1:0,q:q?1:0,k}});n++;
   }
   map.getSource('planes').setData({type:'FeatureCollection',features:feats});
-  S.feed.n=n;updateSel(now);
-  if(force||now-lastList>3000&&!listHover){lastList=now;if(S.view==='home')renderList();if(S.view==='saved')renderSavedList()}
-  feedRoutes();
+  S.feed.n=n;updateSel(now);feedTick(now);
 }
+// list and route lookups keep their own pace, whatever the map redraw rate
+function feedTick(now){
+  if(now-lastList>3000&&!listHover){lastList=now;if(S.view==='home')renderList();if(S.view==='saved')renderSavedList()}
+  feedRoutes()}
 setInterval(()=>render(false),1000);
 function feedPill(){const el=$('feed'),ok=Date.now()-feedOk<90e3;el.className='live '+(ok?'ok':feedErr?'warn':'');
   el.lastChild.textContent=S.signedOut?'Reload to sign in':ok?`${n0(S.feed.n)} live`:feedErr?'Reconnecting':'Connecting'}
@@ -1211,7 +1219,7 @@ map.on('mousemove',e=>{const f=hitPlane(e.point),tip=$('tip');map.getCanvas().st
   const x=e.originalEvent.clientX,y=e.originalEvent.clientY;tip.style.left=Math.min(x+14,innerWidth-tip.offsetWidth-8)+'px';tip.style.top=(y+14)+'px'});
 map.on('mouseout',()=>{$('tip').style.display='none'});
 map.on('dragstart',()=>{if(S.follow){S.follow=false;if(S.view==='flight')renderFlight()}});
-map.on('moveend',()=>{const c=map.getCenter();store.set('view',{c:[c.lng,c.lat],z:map.getZoom()});if(S.view==='home'&&!listHover)renderList()});
+map.on('moveend',()=>{render(true);const c=map.getCenter();store.set('view',{c:[c.lng,c.lat],z:map.getZoom()});if(S.view==='home'&&!listHover)renderList()});
 $('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)show(b.dataset.v)});
 for(const id of ['list','soon','res','listG'])$(id).addEventListener('pointerenter',()=>listHover=true),$(id).addEventListener('pointerleave',()=>listHover=false);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hex]');if(b&&!e.target.closest('dialog')){if(b.closest('#res')){$('q').value='';search()}
