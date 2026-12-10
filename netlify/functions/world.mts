@@ -32,31 +32,47 @@ const num = (v: unknown, d = 1) => (typeof v === "number" && isFinite(v) ? Math.
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "")
 
 const SLICES = 12
-const sleep = (ms: number) => new Promise(r => setTimeout(r, ms))
 
-async function tile([la, lo]: [number, number], retry = true): Promise<{ now: number; ac: Record<string, unknown>[] }> {
-  const r = await fetch(`https://opendata.adsb.fi/api/v2/lat/${la}/lon/${lo}/dist/250`, {
-    headers: { accept: "application/json", "user-agent": "flight-timer/3.0" }, signal: AbortSignal.timeout(4000),
-  })
-  if (r.status === 429 && retry) { await sleep(900); return tile([la, lo], false) }
-  if (!r.ok) throw new Error(String(r.status))
-  const d = (await r.json()) as { now?: number; aircraft?: Record<string, unknown>[] }
-  const n = d.now || Date.now()
-  return { now: n < 1e11 ? Math.round(n * 1000) : n, ac: d.aircraft || [] } // adsb.fi reports seconds
+// Three free community feeds with the same data format. Each one rate-limits bursts, so regions are spread
+// across them (region k starts on feed k % 3) and a refused or failed region moves on to the next feed.
+const FEEDS = [
+  { name: "adsb.fi", url: (la: number, lo: number) => `https://opendata.adsb.fi/api/v2/lat/${la}/lon/${lo}/dist/250` },
+  { name: "adsb.lol", url: (la: number, lo: number) => `https://api.adsb.lol/v2/point/${la}/${lo}/250` },
+  { name: "airplanes.live", url: (la: number, lo: number) => `https://api.airplanes.live/v2/point/${la}/${lo}/250` },
+]
+const used: Record<string, number> = {}
+async function tile([la, lo]: [number, number], k: number, deadline: number): Promise<{ now: number; ac: Record<string, unknown>[] }> {
+  let last = "no feed"
+  for (let j = 0; j < FEEDS.length; j++) {
+    if (Date.now() > deadline - 1200) break
+    const f = FEEDS[(k + j) % FEEDS.length]
+    try {
+      const r = await fetch(f.url(la, lo), { headers: { accept: "application/json", "user-agent": "flight-timer/3.0" }, signal: AbortSignal.timeout(3500) })
+      if (!r.ok) { last = `${f.name} ${r.status}`; continue }
+      const d = (await r.json()) as { now?: number; aircraft?: Record<string, unknown>[]; ac?: Record<string, unknown>[] }
+      const list = d.aircraft || d.ac
+      if (!Array.isArray(list)) { last = `${f.name} empty`; continue }
+      used[f.name] = (used[f.name] || 0) + 1
+      const n = d.now || Date.now()
+      return { now: n < 1e11 ? Math.round(n * 1000) : n, ac: list } // some feeds report seconds
+    } catch (e) { last = `${f.name} ${(e as Error).name === "TimeoutError" ? "timeout" : "error"}` }
+  }
+  throw new Error(last)
 }
 
 export default async (req: Request) => {
   const deadline = Date.now() + 8000 // Netlify cuts synchronous functions off at 10 s
   const s = Number(new URL(req.url).searchParams.get("s"))
   if (!(Number.isInteger(s) && s >= 0 && s < SLICES)) return new Response(JSON.stringify({ error: `Give s=0..${SLICES - 1}.`, slices: SLICES }), { status: 400, headers: { "content-type": "application/json" } })
-  const mine = C.filter((_, k) => k % SLICES === s)
+  const mine = C.map((c, k) => [c, k] as const).filter(([, k]) => k % SLICES === s)
+  for (const k of Object.keys(used)) delete used[k]
   const seen = new Map<string, unknown[]>()
   let now = 0, ok = 0, i = 0; const fails: string[] = []
   const work = async () => {
     while (i < mine.length && Date.now() < deadline - 1500) {
-      const c = mine[i++]
+      const n = i, [c] = mine[i++]
       try {
-        const t = await tile(c); ok++; now = Math.max(now, t.now)
+        const t = await tile(c, n + s, deadline); ok++; now = Math.max(now, t.now)
         for (const a of t.ac) {
           if (typeof a.lat !== "number" || typeof a.lon !== "number") continue
           const hex = str(a.hex), seenPos = num(a.seen_pos, 10) ?? 0, old = seen.get(hex)
@@ -69,7 +85,7 @@ export default async (req: Request) => {
   }
   await Promise.all(Array.from({ length: 3 }, work))
   const complete = ok === mine.length
-  console.log(JSON.stringify({ world: s, regions: ok, of: mine.length, aircraft: seen.size, fails: fails.slice(0, 4), ms: 8000 - (deadline - Date.now()) }))
+  console.log(JSON.stringify({ world: s, regions: ok, of: mine.length, aircraft: seen.size, fails: fails.slice(0, 4), feeds: used, ms: 8000 - (deadline - Date.now()) }))
   if (!ok) return new Response(JSON.stringify({ error: "Live data unavailable." }), { status: 502, headers: { "content-type": "application/json", "cache-control": "no-store" } })
   return new Response(JSON.stringify({ now: now || Date.now(), n: seen.size, slice: s, slices: SLICES, regions: ok, failed: fails.length, ac: [...seen.values()] }), {
     headers: {

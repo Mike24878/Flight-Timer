@@ -225,7 +225,9 @@ function camPad(){return mobile()?{left:0,right:0,top:0,bottom:sheetH(S.sheet)}:
 
 // ---------- live traffic ----------
 let feedOk=0,feedErr='';
-async function api(q){const r=await fetch('/api/traffic?'+q,{cache:'no-store'});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j}
+// The site sits behind a login; once it expires every call returns 401. Stop polling and say so, once.
+function signedOut(){if(S.signedOut)return;S.signedOut=true;feedState(false,'Signed out');toast('Your sign-in to this site expired. Reload the page to continue.')}
+async function api(q){if(S.signedOut)throw new Error('Signed out');const r=await fetch('/api/traffic?'+q,{cache:'no-store'});if(r.status===401){signedOut();throw new Error('Signed out')}const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j}
 function feedState(ok,err){if(ok){feedOk=Date.now();feedErr=''}else feedErr=err||'error'}
 // the whole world in 6 slices, cached by the CDN for a minute; refreshed while zoomed out
 const world={n:12,last:new Array(12).fill(0),busy:0,k:0};
@@ -233,7 +235,7 @@ async function pumpWorld(){
   if(world.busy>=2||document.hidden)return;const now=Date.now(),z=map.getZoom(),boot=world.last.some(t=>!t);
   if(!boot&&z>=4.5)return;
   for(let i=0;i<world.n;i++){const k=(world.k+i)%world.n;if(now-world.last[k]>60e3){world.k=(k+1)%world.n;world.busy++;world.last[k]=now;
-    try{const r=await fetch('/api/world?s='+k);const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);ingest(j.ac,j.now);world.last[k]=Date.now();feedState(true)}
+    try{if(S.signedOut)throw new Error('Signed out');const r=await fetch('/api/world?s='+k);if(r.status===401){signedOut();throw new Error('Signed out')}const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);ingest(j.ac,j.now);world.last[k]=Date.now();feedState(true)}
     catch(e){world.last[k]=Date.now()-40e3;feedState(false,e.message)}finally{world.busy--}return}}
 }
 setInterval(pumpWorld,1200);
@@ -311,7 +313,7 @@ function render(force){
 }
 setInterval(()=>render(false),1000);
 function feedPill(){const el=$('feed'),ok=Date.now()-feedOk<90e3;el.className='live '+(ok?'ok':feedErr?'warn':'');
-  el.lastChild.textContent=ok?`${n0(S.feed.n)} live`:feedErr?'Reconnecting':'Connecting'}
+  el.lastChild.textContent=S.signedOut?'Reload to sign in':ok?`${n0(S.feed.n)} live`:feedErr?'Reconnecting':'Connecting'}
 
 // ---------- lists ----------
 const rinfo=new Map();

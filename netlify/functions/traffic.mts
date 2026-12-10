@@ -12,6 +12,7 @@ type Raw = Record<string, unknown>
 const SOURCES = [
   { name: "adsb.fi", point: (la: string, lo: string) => `https://opendata.adsb.fi/api/v2/lat/${la}/lon/${lo}/dist/250`, hex: (h: string) => `https://opendata.adsb.fi/api/v2/hex/${h}`, cs: (c: string) => `https://opendata.adsb.fi/api/v2/callsign/${c}`, list: (d: Raw) => (d.aircraft || d.ac) as Raw[] | undefined },
   { name: "adsb.lol", point: (la: string, lo: string) => `https://api.adsb.lol/v2/point/${la}/${lo}/250`, hex: (h: string) => `https://api.adsb.lol/v2/hex/${h}`, cs: (c: string) => `https://api.adsb.lol/v2/callsign/${c}`, list: (d: Raw) => d.ac as Raw[] | undefined },
+  { name: "airplanes.live", point: (la: string, lo: string) => `https://api.airplanes.live/v2/point/${la}/${lo}/250`, hex: (h: string) => `https://api.airplanes.live/v2/hex/${h}`, cs: (c: string) => `https://api.airplanes.live/v2/callsign/${c}`, list: (d: Raw) => d.ac as Raw[] | undefined },
 ]
 
 const reply = (body: unknown, status: number, cache: number) =>
