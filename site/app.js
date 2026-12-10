@@ -101,7 +101,9 @@ const UNITS=[{lab:'NM',d:1,dl:'nm',s:1,sl:'kt',a:1,al:'ft'},{lab:'MI',d:1.15078,
 const U=()=>UNITS[S.units]||UNITS[0];
 const fD=nm=>n0(nm*U().d)+' '+U().dl,fS=kt=>n0(kt*U().s)+' '+U().sl,fA=ft=>n0(ft*U().a)+' '+U().al;
 const haulOf=nm=>nm<800?'s':nm<2500?'m':'l';
-function phaseOf(p){if(p.simPh)return p.simPh;if(p.alt===-1)return 'On ground';if(p.rate>500)return 'Climbing';
+function phaseOf(p){if(p.simPh)return p.simPh;if(p.alt===-1)return 'On ground';
+  // climbing close to the destination is a level-off or go-around on approach, not the climb-out
+  if(p.rate>500)return p.hex===S.sel&&S.route&&p.alt<10000&&gcd([p.lon,p.lat],S.route.d.ll)<40&&gcd([p.lon,p.lat],S.route.o.ll)>60?'Approach':'Climbing';
   if(p.rate<-500){// a short step-down at cruise height, far from the destination, is not the descent
     if(p.alt>24000&&p.hex===S.sel&&S.route&&gcd([p.lon,p.lat],S.route.d.ll)>250)return 'Cruising';
     return p.alt!=null&&p.alt<4000?'Final approach':'Descending'}
@@ -240,6 +242,8 @@ function addLayers(){
   setRouteLayers();setLogLayer();render(true);
 }
 map.on('style.load',addLayers);
+// phones: map credits start folded into the (i) button instead of a bar across the map
+map.once('load',()=>{if(!mobile())return;const a=document.querySelector('.maplibregl-ctrl-attrib');if(a){a.classList.remove('maplibregl-compact-show');a.removeAttribute('open')}});
 function nightPoly(now){
   const d=new Date(now),doy=(now-Date.UTC(d.getUTCFullYear(),0,0))/864e5,decl=-23.44*Math.cos(2*Math.PI/365*(doy+10)),dd=Math.abs(decl)<.1?.1*(decl<0?-1:1):decl;
   const sunLon=-((d.getUTCHours()+d.getUTCMinutes()/60)-12)*15,pts=[];
@@ -382,8 +386,10 @@ function render(force){
   S.feed.n=n;updateSel(now);feedTick(now);
 }
 // list and route lookups keep their own pace, whatever the map redraw rate
+// a periodic redraw must not pull keyboard focus out of a list: wait while focus is inside it
+const kbIn=sel=>{const a=document.activeElement;return !!(a&&a!==document.body&&a.closest&&a.closest(sel))};
 function feedTick(now){
-  if(now-lastList>3000&&!listHover){lastList=now;if(S.view==='home')renderList();if(S.view==='saved')renderSavedList()}
+  if(now-lastList>3000&&!listHover&&!kbIn('#list,#fams,#saved')){lastList=now;if(S.view==='home')renderList();if(S.view==='saved')renderSavedList()}
   feedRoutes()}
 setInterval(()=>render(false),1000);
 function feedPill(){const el=$('feed'),ok=Date.now()-feedOk<90e3;el.className='live '+(ok?'ok':feedErr?'warn':'');
@@ -410,7 +416,7 @@ function rowHTML(p,now){
     const m=minsLeft(p,r,now),[v,u]=bigNum(m*MIN),eta=now+m*MIN,tko=takeoffEstFor(p,r,now);
     return `<button class="fl" data-hex="${esc(p.hex)}"><span class="big"><b class="num">${v}</b><small>${u}</small></span><span class="m"><small>${esc(name)}${al?' · '+esc(al):''}</small><b>${esc(r.o.city)} to ${esc(r.d.city)}</b><span class="tm num"><span><i>${esc(r.o.code)}</i> ${lt(r.o.code,tko)}</span><span><i>${esc(r.d.code)}</i> ${lt(r.d.code,eta)}</span></span></span><span class="rt"><b class="st-ok">Arriving</b>${esc(p.type||'')}</span></button>`;
   }
-  const sub=[al,p.desc?title(p.desc):p.type].filter(Boolean).join(' · ')||'Aircraft';
+  const sub=[al,typeName(p)].filter(Boolean).join(' · ')||'Aircraft';
   return `<button class="fl" data-hex="${esc(p.hex)}"><span class="big">${planeBadge}</span><span class="m"><small>${esc(sub)}</small><b>${esc(name)}</b></span><span class="rt num"><b>${p.alt===-1?'Ground':p.alt!=null?fA(p.alt):'—'}</b>${p.gs?fS(p.gs):''}</span></button>`;
 }
 function fracAt(r,q){const a=gcd(r.o.ll,q),b=gcd(q,r.d.ll);return Math.min(1,Math.max(0,a/(a+b||1)))}
@@ -733,6 +739,9 @@ function show(which){
   if(which==='home')$('home').insertBefore($('spot'),$('home').lastElementChild);if(which==='focus')$('focus').insertBefore($('spot'),$('xEnd').parentNode);
   $('pb').scrollTop=0;if(mobile()&&S.sheet==='peek')snap('half');
   if(which==='logbook')renderLog();if(which==='home')renderList();if(which==='saved')renderSaved();if(which==='focus')spPoll();
+  // keyboard and screen-reader users land on the new view, not on <body>, when the control they used disappears
+  if(prev!==which){const a=document.activeElement;if(!a||a===document.body||!a.offsetParent||!a.isConnected){
+    const t=which==='flight'?$('fTitle'):which==='focus'?$('xTitle'):[...$('nav').children].find(b=>b.dataset.v===which);if(t)t.focus({preventScroll:true})}}
 }
 async function select(hex,fly,opt={}){
   if(S.focus&&S.focus.hex!==hex){toast('End your focus session to pick another flight.');return}
@@ -850,10 +859,32 @@ function bannerOf(p,r,now){
   if(p.alt===-1)return ['mute','Waiting to depart',`At ${esc(r.o.city)}`];
   if(now-p.t>120e3)return ['warn','Signal lost','Position and arrival are estimated until it reappears'];
   if(!S.eta)return ['blue','In flight',''];
-  return ['blue',`Lands in ${dur(S.eta-now)}`,`${esc(phaseOf(p))} at ${fA(p.alt||0)} · ${fD(progress(r,now).left)} to go`];
+  return ['blue',`Lands in ${durS(S.eta-now)}`,`${esc(phaseOf(p))} at ${fA(p.alt||0)} · ${fD(progress(r,now).left)} to go`];
 }
 const badImg=new Set();
-function acName(p){const a=S.ac;return a?`${a.manufacturer} ${a.type}`.replace(/\s+/g,' ').trim():p.desc?title(p.desc):p.type||''}
+// the aircraft database writes variants with a space ("787 9", "A320 214"); the usual form has a hyphen
+// Readable names for common ICAO type codes, for planes whose feed sends no description.
+const TYPE_NAME=Object.fromEntries(('A318:Airbus A318|A319:Airbus A319|A320:Airbus A320|A321:Airbus A321|A19N:Airbus A319neo|A20N:Airbus A320neo|A21N:Airbus A321neo|'+
+ 'A306:Airbus A300-600|A332:Airbus A330-200|A333:Airbus A330-300|A338:Airbus A330-800neo|A339:Airbus A330-900neo|A343:Airbus A340-300|A346:Airbus A340-600|'+
+ 'A359:Airbus A350-900|A35K:Airbus A350-1000|A388:Airbus A380|BCS1:Airbus A220-100|BCS3:Airbus A220-300|B712:Boeing 717|B733:Boeing 737-300|B734:Boeing 737-400|'+
+ 'B735:Boeing 737-500|B736:Boeing 737-600|B737:Boeing 737-700|B738:Boeing 737-800|B739:Boeing 737-900|B37M:Boeing 737 MAX 7|B38M:Boeing 737 MAX 8|B39M:Boeing 737 MAX 9|'+
+ 'B3XM:Boeing 737 MAX 10|B744:Boeing 747-400|B748:Boeing 747-8|B752:Boeing 757-200|B753:Boeing 757-300|B762:Boeing 767-200|B763:Boeing 767-300|B764:Boeing 767-400|'+
+ 'B772:Boeing 777-200|B77L:Boeing 777-200LR|B773:Boeing 777-300|B77W:Boeing 777-300ER|B778:Boeing 777-8|B779:Boeing 777-9|B788:Boeing 787-8|B789:Boeing 787-9|B78X:Boeing 787-10|'+
+ 'MD11:McDonnell Douglas MD-11|MD88:McDonnell Douglas MD-88|MD90:McDonnell Douglas MD-90|A124:Antonov An-124|'+
+ 'E170:Embraer E170|E75L:Embraer E175|E75S:Embraer E175|E190:Embraer E190|E195:Embraer E195|E290:Embraer E190-E2|E295:Embraer E195-E2|E135:Embraer ERJ 135|E145:Embraer ERJ 145|'+
+ 'E50P:Embraer Phenom 100|E55P:Embraer Phenom 300|E545:Embraer Praetor 500|E550:Embraer Praetor 600|E35L:Embraer Legacy 600|'+
+ 'CRJ2:Bombardier CRJ200|CRJ7:Bombardier CRJ700|CRJ9:Bombardier CRJ900|CRJX:Bombardier CRJ1000|CL30:Bombardier Challenger 300|CL35:Bombardier Challenger 350|'+
+ 'CL60:Bombardier Challenger 600|GL5T:Bombardier Global 5000|GLEX:Bombardier Global Express|GL7T:Bombardier Global 7500|'+
+ 'DH8A:De Havilland Dash 8-100|DH8B:De Havilland Dash 8-200|DH8C:De Havilland Dash 8-300|DH8D:De Havilland Dash 8-400|'+
+ 'AT43:ATR 42-300|AT45:ATR 42-500|AT46:ATR 42-600|AT72:ATR 72|AT75:ATR 72-500|AT76:ATR 72-600|'+
+ 'C172:Cessna 172|C182:Cessna 182|C208:Cessna Caravan|C510:Cessna Citation Mustang|C525:Cessna CitationJet|C25A:Cessna Citation CJ2|C25B:Cessna Citation CJ3|C25C:Cessna Citation CJ4|'+
+ 'C560:Cessna Citation V|C56X:Cessna Citation Excel|C680:Cessna Citation Sovereign|C68A:Cessna Citation Latitude|C700:Cessna Citation Longitude|C750:Cessna Citation X|'+
+ 'GLF4:Gulfstream IV|GLF5:Gulfstream V|GLF6:Gulfstream G650|G280:Gulfstream G280|F2TH:Dassault Falcon 2000|FA7X:Dassault Falcon 7X|FA8X:Dassault Falcon 8X|F900:Dassault Falcon 900|'+
+ 'LJ45:Learjet 45|LJ60:Learjet 60|LJ75:Learjet 75|H25B:Hawker 800|PC12:Pilatus PC-12|PC24:Pilatus PC-24|BE20:Beechcraft King Air 200|B350:Beechcraft King Air 350|BE9L:Beechcraft King Air 90|'+
+ 'SR22:Cirrus SR22|SF50:Cirrus Vision Jet|P28A:Piper Cherokee|EC35:Airbus H135|EC45:Airbus H145|AS50:Airbus AS350|B407:Bell 407|S76:Sikorsky S-76'
+ ).split('|').map(x=>x.split(':')));
+const typeName=p=>p.desc?title(p.desc):TYPE_NAME[p.type]||p.type||'';
+function acName(p){const a=S.ac;return a?`${a.manufacturer} ${String(a.type||'').replace(/^([A-Z]?\d{3}) (\d{1,3}[A-Z]*)\b/,'$1-$2')}`.replace(/\s+/g,' ').trim():typeName(p)}
 function renderFlight(){
   const p=S.planes.get(S.sel);if(!p)return;const r=S.route,now=Date.now();
   const al=(r&&r.airline)||alName(p)||'',fn=fnOf(r,p),code=(r&&r.iata||'').slice(0,2)||ICAO2IATA[alOf(p)]||alOf(p);
@@ -883,7 +914,7 @@ function toggleSave(){const p=S.planes.get(S.sel);if(!p||p.hex==='sim')return;co
 let savedPoll=0;
 function renderSaved(){
   const el=$('saved'),nav=$('nav');el.innerHTML='';el.append(nav);
-  if(!S.saved.length){el.insertAdjacentHTML('beforeend',`<div class="lgempty"><div class="ico" style="background:linear-gradient(160deg,#FFD60A,#FF9F0A)"><svg viewBox="0 0 24 24" style="transform:none"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></div><b>No saved flights</b>Tap the star on any flight to keep an eye on it here.</div>`);return}
+  if(!S.saved.length){el.insertAdjacentHTML('beforeend',`<div class="lgempty"><div class="ico" style="background:linear-gradient(160deg,#FFD60A,#FF9F0A)"><svg viewBox="0 0 24 24" style="transform:none"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></div><b>No saved flights</b>Select the star on any flight to keep an eye on it here.<div style="margin-top:18px"><button class="btn pri" data-act="explore">Explore flights</button></div></div>`);return}
   el.insertAdjacentHTML('beforeend',`<div class="ghead"><h3>Saved flights</h3><span>${S.saved.length}</span></div><div class="group"><div id="savedL"></div></div><p class="note">Live status updates every 30 seconds while this tab is open.</p>`);
   renderSavedList();
 }
@@ -918,7 +949,7 @@ function flaps(el,str){
 }
 function ticketHTML(f,r){const eta=S.landedAt||S.eta||f.eta,loc=localAt(r.d.code,eta);
   return `<div class="top"><div><div class="c">${esc(r.o.code)}</div><div class="city">${esc(r.o.city)}</div></div><div class="mid2"><svg viewBox="-15 -15 30 30"><use href="#pl"/></svg></div><div class="r"><div class="c">${esc(r.d.code)}</div><div class="city">${esc(r.d.city)}</div></div></div>
-  <div class="perf"></div><div class="bot"><div><span>Flight</span><b>${esc(f.fn||fmtFn(r.iata)||f.cs)}</b></div><div><span>Boarded</span><b class="num">${clock(f.start)}</b></div><div><span>${S.landedAt?'Landed':'Lands'}${loc?' local':''}</span><b class="num">${loc?esc(tsplit(loc).t):clock(eta)}</b></div><div><span>Seat</span><b>1A</b></div></div>`}
+  <div class="perf"></div><div class="bot"><div><span>Flight</span><b>${esc(f.fn||fmtFn(r.iata)||f.cs)}</b></div><div><span>Boarded</span><b class="num">${clock(f.start)}<small class="tz"> ${esc(myZone(f.start))}</small></b></div><div><span>${S.landedAt?'Landed':'Lands'}${loc?' local':''}</span><b class="num">${loc?esc(tsplit(loc).t):clock(eta)}</b></div><div><span>Seat</span><b>1A</b></div></div>`}
 let endArm=0;
 function renderFocus(){
   const f=S.focus;if(!f)return;const now=Date.now(),p=S.planes.get(f.hex),r=f.route,fn=f.fn||fmtFn(r.iata)||f.cs;
@@ -928,7 +959,7 @@ function renderFocus(){
   if(showImg&&$('xImg').dataset.src!==img){$('xImg').dataset.src=img;$('xImg').classList.remove('on');$('xImg').src=img;$('xAcName').textContent=acName(p||{});$('xAcSub').textContent=[S.ac.registration,S.ac.registered_owner&&title(S.ac.registered_owner)].filter(Boolean).join(' · ')}
   const tk=ticketHTML(f,r);if($('xTicket').dataset.v!==tk){$('xTicket').dataset.v=tk;$('xTicket').innerHTML=tk}
   flaps($('xT'),`${h}:${pad(m)}:${pad(s)}`);
-  $('xT').setAttribute('aria-label',done?'Landed':`${h} hours ${m} minutes ${s} seconds until landing`);
+  $('xT').setAttribute('aria-label',done?'Landed':[[+h,'hour'],[+m,'minute'],[+s,'second']].filter(x=>x[0]).map(([v,u])=>`${v} ${u}${v===1?'':'s'}`).join(' ')+' until landing');
   $('xSub').innerHTML=left>0?`until touchdown in <b>${esc(r.d.city)}</b> · <span style="white-space:nowrap">${esc(landLocal(r,S.eta||f.eta))}</span>`:`Any moment now · waiting for touchdown in <b>${esc(r.d.city)}</b>`;
   $('xAnn').lastChild.textContent=announce(p,r);
   $('xMid').innerHTML=p?midHTML(r,now):'';
@@ -948,6 +979,8 @@ function renderFocus(){
   spTick();
   pipUpdate(h,m,s,r,p,now,done);
 }
+// the viewer's own time-zone abbreviation ("CST"), for times shown in their clock next to airport-local ones
+const myZone=ms=>{try{return new Intl.DateTimeFormat([],{timeZoneName:'short'}).formatToParts(ms).find(x=>x.type==='timeZoneName').value}catch(e){return ''}};
 function landLocal(r,ms){const l=localAt(r.d.code,ms);return l?`${tsplit(l).t} local`:`${clock(ms)} your time`}
 setInterval(()=>{const now=Date.now();
   if(S.sel&&S.view==='flight')renderFlight();
@@ -1233,7 +1266,7 @@ $('soon').addEventListener('click',e=>{const b=e.target.closest('[data-sk]');if(
 $('res').addEventListener('click',e=>{const b=e.target.closest('[data-find]');if(b)findAnywhere(b.dataset.find)});
 $('q').addEventListener('input',search);
 $('res').addEventListener('click',e=>{const b=e.target.closest('[data-rq]');if(!b)return;$('q').value=b.dataset.rq;search();$('q').focus()});
-setInterval(()=>{if(S.rq&&$('q').value.trim()&&!$('resG').hidden)search()},2000);
+setInterval(()=>{if(S.rq&&$('q').value.trim()&&!$('resG').hidden&&!kbIn('#res'))search()},2000);
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){const q=$('q').value.trim().toUpperCase().replace(/\s+/g,'');if(!q)return;if(S.hits&&S.hits.length){const h=S.hits[0];$('q').value='';search();$('q').blur();select(h,true)}else if(/^[A-Z0-9]{2,3}\d{1,4}[A-Z]?$/.test(q))findAnywhere(q)}if(e.key==='Escape'){$('q').value='';search();$('q').blur()}});
 $('dur').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;S.dur=+b.dataset.m;for(const c of $('dur').children)c.setAttribute('aria-pressed',String(c===b))});
 $('surprise').addEventListener('click',surprise);
@@ -1253,7 +1286,7 @@ $('restore').addEventListener('change',e=>{const file=e.target.files[0];e.target
   rd.onload=()=>{try{const n=mergeBackup(JSON.parse(rd.result));S.log=store.get('log',[]);S.saved=store.get('saved',[]);setLogLayer();renderLog();toast(n?`Restored ${n} flight${n===1?'':'s'}`:'Nothing new in that backup')}catch(err){toast(err instanceof SyntaxError?'This file is not a Flight Timer backup.':err.message)}};rd.readAsText(file)});
 document.addEventListener('keydown',e=>{const l=e.target.closest&&e.target.closest('label[for=restore]');if(l&&(e.key==='Enter'||e.key===' ')){e.preventDefault();$('restore').click()}});
 $('csvReset').addEventListener('click',()=>{S.custom=null;store.set('csv',null);loadSched();renderList()});
-$('units').textContent=U().lab;$('units').addEventListener('click',()=>{S.units=(S.units+1)%UNITS.length;store.set('units',S.units);$('units').textContent=U().lab;toast(`Units: ${U().dl}, ${U().sl}, ${U().al}`);
+const unitsLab=()=>{$('units').textContent=U().lab;$('units').setAttribute('aria-label',`${U().lab}: change units`)};unitsLab();$('units').addEventListener('click',()=>{S.units=(S.units+1)%UNITS.length;store.set('units',S.units);unitsLab();toast(`Units: ${U().dl}, ${U().sl}, ${U().al}`);
   if(S.view==='home')renderList();if(S.view==='logbook')renderLog();if(S.sel&&S.view==='flight')renderFlight();if(S.focus)renderFocus()});
 $('fStart').addEventListener('click',startFocus);
 $('fFollow').addEventListener('click',()=>{S.follow=!S.follow;renderFlight()});
@@ -1273,7 +1306,7 @@ function setTheme(){applyTheme();map.setStyle(styleUrl());if(S.pip&&!S.pip.close
 $('thm').addEventListener('click',()=>{S.theme=dark()?'light':'dark';store.set('theme',S.theme);setTheme()});
 document.addEventListener('click',e=>{
   const sh=e.target.closest('[data-share]');if(sh){sharePass(sh.dataset.share==='last'?S.lastLog:S.log[+sh.dataset.share]);return}
-  const a=e.target.closest('[data-act]');if(a){if(a.dataset.act==='again'){if(S.focus)endFocus();deselect();show('home');surprise()}else if(a.dataset.act==='log'){if(S.focus)endFocus();deselect();show('logbook')}else if(a.dataset.act==='backup')downloadBackup();else if(a.dataset.act==='fitHits')fitHits();else if(a.dataset.act==='connect')connectFrom(a.dataset.ap,a.dataset.ll.split(',').map(Number));return}
+  const a=e.target.closest('[data-act]');if(a){if(a.dataset.act==='again'){if(S.focus)endFocus();deselect();show('home');surprise()}else if(a.dataset.act==='log'){if(S.focus)endFocus();deselect();show('logbook')}else if(a.dataset.act==='backup')downloadBackup();else if(a.dataset.act==='fitHits')fitHits();else if(a.dataset.act==='explore')show('home');else if(a.dataset.act==='connect')connectFrom(a.dataset.ap,a.dataset.ll.split(',').map(Number));return}
   if(e.target.id==='lClear'){if(e.target.dataset.arm){S.log=[];store.set('log',S.log);setLogLayer();renderLog();toast('Logbook cleared')}else{e.target.dataset.arm='1';e.target.textContent='Tap again to clear everything'}}
 });
 document.addEventListener('change',e=>{if(e.target.id==='showLog'){S.showLog=e.target.checked;store.set('showLog',S.showLog);setLogLayer();if(S.showLog&&S.log.length){const b=new maplibregl.LngLatBounds();for(const x of S.log)if(x.fromLL){b.extend(x.fromLL);b.extend(x.toLL)}const pd=camPad();map.fitBounds(b,{padding:{left:pd.left+60,right:pd.right+70,top:pd.top+60,bottom:pd.bottom+60},maxZoom:5,duration:1000})}}});
