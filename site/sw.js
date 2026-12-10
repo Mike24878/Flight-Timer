@@ -3,7 +3,7 @@
  * - cache-first:   MapLibre from unpkg.com, Google Fonts CSS + font files
  * - pass-through:  /api/*, and every other cross-origin request (tiles, adsbdb, spotify, ...)
  */
-var CACHE = 'ft-v10';
+var CACHE = 'ft-v11';
 var PRECACHE = [
   '/', '/index.html', '/app.js', '/quotes.js', '/sched.js', '/pass.js', '/manifest.webmanifest',
   '/icons/icon.svg', '/icons/icon-192.png', '/icons/icon-512.png',

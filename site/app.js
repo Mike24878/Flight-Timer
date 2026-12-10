@@ -228,15 +228,18 @@ let feedOk=0,feedErr='';
 // The site sits behind a login; once it expires every call returns 401. Stop polling and say so, once.
 function signedOut(){if(S.signedOut)return;S.signedOut=true;feedState(false,'Signed out');toast('Your sign-in to this site expired. Reload the page to continue.')}
 async function api(q){if(S.signedOut)throw new Error('Signed out');const r=await fetch('/api/traffic?'+q,{cache:'no-store'});if(r.status===401){signedOut();throw new Error('Signed out')}const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j}
+// Per-source health, shown when hovering the live pill (helps tell which feeds work in this browser).
+const SRC={};function srcNote(name,ok,info){const x=SRC[name]||(SRC[name]={ok:0,fail:0,last:''});ok?x.ok++:x.fail++;x.last=info;x.at=Date.now();
+  $('feed').title=Object.entries(SRC).map(([k,v])=>`${k}: ${v.ok} ok, ${v.fail} failed (last: ${v.last})`).join('\n')}
 function feedState(ok,err){if(ok){feedOk=Date.now();feedErr=''}else feedErr=err||'error'}
 // the whole world in 6 slices, cached by the CDN for a minute; refreshed while zoomed out
 const world={n:12,last:new Array(12).fill(0),busy:0,k:0};
 async function pumpWorld(){
-  if(world.busy>=2||document.hidden)return;const now=Date.now(),z=map.getZoom(),boot=world.last.some(t=>!t);
+  if(world.busy>=1||document.hidden)return;const now=Date.now(),z=map.getZoom(),boot=world.last.some(t=>!t);
   const every=boot||z<4.5?60e3:150e3;// keep the rest of the world fresh while zoomed in, just less often
   for(let i=0;i<world.n;i++){const k=(world.k+i)%world.n;if(now-world.last[k]>every){world.k=(k+1)%world.n;world.busy++;world.last[k]=now;
-    try{if(S.signedOut)throw new Error('Signed out');const r=await fetch('/api/world?s='+k);if(r.status===401){signedOut();throw new Error('Signed out')}const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);ingest(j.ac,j.now);world.last[k]=Date.now();feedState(true)}
-    catch(e){world.last[k]=Date.now()-40e3;feedState(false,e.message)}finally{world.busy--}return}}
+    try{if(S.signedOut)throw new Error('Signed out');const r=await fetch('/api/world?s='+k);if(r.status===401){signedOut();throw new Error('Signed out')}const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);ingest(j.ac,j.now);world.last[k]=Date.now();feedState(true);srcNote('World sweep',true,`${j.regions}/${j.regions+j.failed} regions, ${j.n} planes`)}
+    catch(e){world.last[k]=Date.now()-40e3;feedState(false,e.message);srcNote('World sweep',false,e.message)}finally{world.busy--}return}}
 }
 setInterval(pumpWorld,1200);
 // OpenSky fills regions our feed reaches poorly (Asia, Africa, South America), straight from the browser.
@@ -248,8 +251,8 @@ async function pumpOpenSky(){
     const t=(j.time||now/1000)*1000,arr=[];
     for(const s of j.states||[]){if(s[5]==null||s[6]==null)continue;const old=S.planes.get(s[0]);if(old&&!old.osky&&now-old.t<120e3)continue;
       const c=s[17];arr.push([s[0],(s[1]||'').trim(),s[6],s[5],s[8]?-1:s[7]!=null?Math.round(s[7]*3.28084):null,s[9]!=null?Math.round(s[9]*1.94384):0,s[10],s[11]!=null?Math.round(s[11]*196.85):0,'','',Math.max(0,(t-(s[3]||s[4]||t/1000)*1000)/1000),c>=2&&c<=7?'A'+(c-1):''])}
-    ingest(arr,t);for(const a of arr){const p=S.planes.get(a[0]);if(p&&!p.type)p.osky=1}osky.fails=0;feedState(true)}
-  catch(e){osky.fails++;osky.off=now+Math.min(3600e3,120e3*2**osky.fails)}
+    ingest(arr,t);for(const a of arr){const p=S.planes.get(a[0]);if(p&&!p.type)p.osky=1}osky.fails=0;feedState(true);srcNote('OpenSky',true,`${arr.length} new planes`)}
+  catch(e){srcNote('OpenSky',false,e.message);osky.fails++;osky.off=now+Math.min(3600e3,120e3*2**osky.fails)}
 }
 setInterval(pumpOpenSky,5000);
 const tiles=new Map();
@@ -273,8 +276,8 @@ async function pump(){
   if(tileBusy>=2||document.hidden||S.signedOut)return;const now=Date.now(),z=map.getZoom();
   const age=z<4.5?45e3:12e3,due=wantedCenters().filter(t=>!(tiles.get(t.k)?.last>now-age)&&!tiles.get(t.k)?.busy);
   if(!due.length)return;tileBusy++;const t=due[0];tiles.set(t.k,{...(tiles.get(t.k)||{}),busy:1});
-  try{const j=await api(`lat=${t.c[1]}&lon=${t.c[0]}`);ingest(j.ac,j.now);tiles.set(t.k,{last:Date.now(),n:j.ac.length});feedState(true)}
-  catch(e){tiles.set(t.k,{last:Date.now()-5e3,n:tiles.get(t.k)?.n});feedState(false,e.message)}
+  try{const j=await api(`lat=${t.c[1]}&lon=${t.c[0]}`);ingest(j.ac,j.now);tiles.set(t.k,{last:Date.now(),n:j.ac.length});feedState(true);srcNote('Map area (server)',true,`${j.ac.length} planes`)}
+  catch(e){tiles.set(t.k,{last:Date.now()-5e3,n:tiles.get(t.k)?.n});feedState(false,e.message);srcNote('Map area (server)',false,e.message)}
   finally{tileBusy--}
 }
 setInterval(pump,400);
@@ -292,8 +295,8 @@ async function pumpDirect(){
   if(!t)return;dir.busy=1;if(t.k[0]!=='w')tiles.set(t.k,{last:now,n:tiles.get(t.k)?.n});
   try{const r=await fetch(`https://api.airplanes.live/v2/point/${t.c[1]}/${t.c[0]}/250`,{signal:AbortSignal.timeout(6000)});if(!r.ok)throw new Error(r.status);
     const j=await r.json(),arr=(j.ac||[]).filter(a=>a&&typeof a.lat==='number').map(packAc);ingest(arr,j.now||now);
-    if(t.k[0]!=='w')tiles.set(t.k,{last:Date.now(),n:arr.length});dir.fails=0;feedState(true)}
-  catch(e){if(t.k[0]!=='w')tiles.delete(t.k);dir.fails++;dir.off=Date.now()+Math.min(600e3,5e3*2**dir.fails)}
+    if(t.k[0]!=='w')tiles.set(t.k,{last:Date.now(),n:arr.length});dir.fails=0;feedState(true);srcNote('airplanes.live',true,`${arr.length} planes`)}
+  catch(e){srcNote('airplanes.live',false,e.message);if(t.k[0]!=='w')tiles.delete(t.k);dir.fails++;dir.off=Date.now()+Math.min(600e3,5e3*2**dir.fails)}
   finally{dir.busy=0}}
 setInterval(pumpDirect,1100);
 // the selected plane is polled directly, also while the tab is hidden during a session (the pop-out relies on it)

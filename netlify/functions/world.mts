@@ -33,12 +33,12 @@ const str = (v: unknown) => (typeof v === "string" ? v.trim() : "")
 
 const SLICES = 12
 
-// Three free community feeds with the same data format. Each one rate-limits bursts, so regions are spread
-// across them (region k starts on feed k % 3) and a refused or failed region moves on to the next feed.
+// Two free community feeds with the same data format (airplanes.live refuses Netlify's addresses, so the browser
+// asks it directly). Each limits bursts, so regions alternate between them, a refused region tries the other,
+// and regions refused by both get one more try after a short pause.
 const FEEDS = [
   { name: "adsb.fi", url: (la: number, lo: number) => `https://opendata.adsb.fi/api/v2/lat/${la}/lon/${lo}/dist/250` },
   { name: "adsb.lol", url: (la: number, lo: number) => `https://api.adsb.lol/v2/point/${la}/${lo}/250` },
-  { name: "airplanes.live", url: (la: number, lo: number) => `https://api.airplanes.live/v2/point/${la}/${lo}/250` },
 ]
 const used: Record<string, number> = {}
 async function tile([la, lo]: [number, number], k: number, deadline: number): Promise<{ now: number; ac: Record<string, unknown>[] }> {
@@ -67,23 +67,30 @@ export default async (req: Request) => {
   const mine = C.map((c, k) => [c, k] as const).filter(([, k]) => k % SLICES === s)
   for (const k of Object.keys(used)) delete used[k]
   const seen = new Map<string, unknown[]>()
-  let now = 0, ok = 0, i = 0; const fails: string[] = []
+  let now = 0, ok = 0, i = 0; const fails: string[] = [], retry: [[number, number], number][] = []
+  const add = (list: Record<string, unknown>[]) => {
+    for (const a of list) {
+      if (typeof a.lat !== "number" || typeof a.lon !== "number") continue
+      const hex = str(a.hex), seenPos = num(a.seen_pos, 10) ?? 0, old = seen.get(hex)
+      if (old && (old[10] as number) <= seenPos) continue
+      seen.set(hex, [hex, str(a.flight), num(a.lat, 1e3), num(a.lon, 1e3), a.alt_baro === "ground" ? -1 : num(a.alt_baro, 0.01),
+        num(a.gs), num(a.track), num(a.baro_rate ?? a.geom_rate, 0.01), str(a.t), str(a.r), seenPos, str(a.category)])
+    }
+  }
   const work = async () => {
     while (i < mine.length && Date.now() < deadline - 1500) {
       const n = i, [c] = mine[i++]
-      try {
-        const t = await tile(c, n + s, deadline); ok++; now = Math.max(now, t.now)
-        for (const a of t.ac) {
-          if (typeof a.lat !== "number" || typeof a.lon !== "number") continue
-          const hex = str(a.hex), seenPos = num(a.seen_pos, 10) ?? 0, old = seen.get(hex)
-          if (old && (old[10] as number) <= seenPos) continue
-          seen.set(hex, [hex, str(a.flight), num(a.lat, 1e3), num(a.lon, 1e3), a.alt_baro === "ground" ? -1 : num(a.alt_baro, 0.01),
-            num(a.gs), num(a.track), num(a.baro_rate ?? a.geom_rate, 0.01), str(a.t), str(a.r), seenPos, str(a.category)])
-        }
-      } catch (e) { fails.push(String((e as Error).message)) }
+      try { const t = await tile(c, n + s, deadline); ok++; now = Math.max(now, t.now); add(t.ac) }
+      catch (e) { fails.push(String((e as Error).message)); retry.push([c, n]) }
     }
   }
   await Promise.all(Array.from({ length: 2 }, work))
+  // second chance for refused regions, one at a time, once the feeds' short rate windows have passed
+  for (const [c, n] of retry) {
+    if (Date.now() > deadline - 2500) break
+    await new Promise(r => setTimeout(r, 700))
+    try { const t = await tile(c, n + s + 1, deadline); ok++; now = Math.max(now, t.now); add(t.ac) } catch {}
+  }
   const complete = ok === mine.length
   console.log(JSON.stringify({ world: s, regions: ok, of: mine.length, aircraft: seen.size, fails: fails.slice(0, 4), feeds: used, ms: 8000 - (deadline - Date.now()) }))
   if (!ok) return new Response(JSON.stringify({ error: "Live data unavailable." }), { status: 502, headers: { "content-type": "application/json", "cache-control": "no-store" } })
