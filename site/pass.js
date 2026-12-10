@@ -8,13 +8,14 @@
 
   var W = 1080, H = 1350;
   var C = {
-    bg: '#0B0D10', yellow: '#FFC72C', ink: '#111111', paper: '#F4F1EA',
-    label: '#7A7468', rule: '#D8D2C4', muted: '#8A8F98', white: '#F2EFE8',
+    // matches the app: system blue header, white card, iOS greys
+    bg: '#0B0B0F', yellow: '#0A84FF', blueDeep: '#0B3BB0', ink: '#1C1C1E', paper: '#FFFFFF',
+    label: '#8E8E93', rule: '#E5E5EA', muted: '#8E8E93', white: '#F2F2F7',
     // stamp inks: deepened versions of the palette green/amber so they read on paper
     green: '#1E9E5E', amber: '#D98A00'
   };
-  var COND = '"Barlow Condensed", "Arial Narrow", Arial, sans-serif';
-  var SANS = 'Barlow, "Arial Narrow", Arial, sans-serif';
+  var COND = '-apple-system, "SF Pro Display", BlinkMacSystemFont, Inter, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+  var SANS = '-apple-system, "SF Pro Text", BlinkMacSystemFont, Inter, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
   var PLANE = 'M0,-14C1.6,-14 2.2,-12 2.2,-9L2.2,-3L13,3L13,6L2.2,3.2L1.8,9L5.5,12L5.5,14L0,12.6L-5.5,14L-5.5,12L-1.8,9L-2.2,3.2L-13,6L-13,3L-2.2,-3L-2.2,-9C-2.2,-12 -1.6,-14 0,-14Z';
 
   // ---------- helpers ----------
@@ -118,6 +119,14 @@
     try { return new Date(ms).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }); }
     catch (e) { return '—'; }
   }
+  // the grid cell is narrow: drop the year when it is this year
+  function fmtDateShort(ms) {
+    try {
+      var o = { month: 'short', day: 'numeric' };
+      if (new Date(ms).getFullYear() !== new Date().getFullYear()) o.year = '2-digit';
+      return new Date(ms).toLocaleDateString([], o);
+    } catch (e) { return '—'; }
+  }
   function fmtFocus(min) {
     min = Math.max(0, Math.round(Number(min) || 0));
     if (min < 60) return min + ' min';
@@ -161,8 +170,8 @@
     ctx.fillStyle = C.bg;
     ctx.fillRect(0, 0, W, H);
     var g = ctx.createRadialGradient(W / 2, 560, 80, W / 2, 560, 900);
-    g.addColorStop(0, 'rgba(255,199,44,0.10)');
-    g.addColorStop(1, 'rgba(255,199,44,0)');
+    g.addColorStop(0, 'rgba(10,132,255,0.16)');
+    g.addColorStop(1, 'rgba(10,132,255,0)');
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, H);
 
@@ -181,23 +190,27 @@
     ctx.clip();
 
     // ---- header band ----
-    ctx.fillStyle = C.yellow;
+    var hg = ctx.createLinearGradient(TX, TY, TX + TW, TY + HEAD_H);
+    hg.addColorStop(0, C.blueDeep);
+    hg.addColorStop(1, C.yellow);
+    ctx.fillStyle = hg;
     ctx.fillRect(TX, TY, TW, HEAD_H);
-    ctx.fillStyle = C.ink;
     ctx.textBaseline = 'alphabetic';
     var hMid = TY + HEAD_H / 2;
-    // plane mark in a black square, signage style
-    ctx.fillStyle = C.ink;
-    rrect(ctx, L, hMid - 28, 56, 56, 8);
+    // app mark: white rounded square with the blue plane
+    ctx.fillStyle = '#FFFFFF';
+    rrect(ctx, L, hMid - 28, 56, 56, 14);
     ctx.fill();
     plane(ctx, L + 28, hMid, 1.45, Math.PI / 4, C.yellow);
-    ctx.fillStyle = C.ink;
-    ctx.font = font(700, 48, COND);
-    spacedText(ctx, 'FLIGHT TIMER', L + 80, hMid + 17, 5, 'left');
-    ctx.font = font(600, 18, COND);
-    spacedText(ctx, 'BOARDING PASS', R, hMid - 10, 3.5, 'right');
-    ctx.font = font(700, 36, COND);
-    spacedText(ctx, 'FOCUS PASS', R, hMid + 26, 3, 'right');
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = font(700, 44, COND);
+    spacedText(ctx, 'Flight Timer', L + 80, hMid + 15, 0, 'left');
+    ctx.globalAlpha = 0.8;
+    ctx.font = font(600, 17, COND);
+    spacedText(ctx, 'BOARDING PASS', R, hMid - 10, 2.5, 'right');
+    ctx.globalAlpha = 1;
+    ctx.font = font(700, 32, COND);
+    spacedText(ctx, 'Focus Pass', R, hMid + 24, 0, 'right');
 
     // ---- route ----
     var yLbl = TY + HEAD_H + 72;       // 288
@@ -255,7 +268,7 @@
     // ---- field grid: 4 cols x 2 rows, + passenger row ----
     var colW = (R - L) / 4;            // 198
     var fields = [
-      ['FLIGHT', d.flight], ['DATE', fmtDate(d.start)],
+      ['FLIGHT', d.flight], ['DATE', fmtDateShort(d.start)],
       ['BOARDED', fmtTime(d.start)], ['ARRIVED', fmtTime(d.end)],
       ['FOCUS', fmtFocus(d.minutes)], ['DISTANCE', fmtMiles(d.distanceNm)],
       ['CLASS', 'Deep Work'], ['SEAT', '1A']
