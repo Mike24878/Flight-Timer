@@ -112,8 +112,10 @@ function phaseOf(p){if(p.simPh)return p.simPh;if(p.alt===-1)return 'On ground';i
   return p.alt!=null&&p.alt<10000?'Low level':'Cruising'}
 // airport time zones: built-in table first, then looked up once per airport and remembered
 const TZC=store.get('tz',{});let tzQ=[],tzBusy=0,tzSave=0;
-const tzAt=code=>SC&&SC.tzOf(code)||TZC[code]||null;
-function needTz(a){if(!a||!a.code||!a.ll||tzAt(a.code)||tzQ.some(x=>x.code===a.code)||TZC['?'+a.code]>Date.now())return;tzQ.push(a);tzPump()}
+const tzAt=code=>SC&&SC.tzOf(code)||KNOWN.get(code)?.tz||TZC[code]||null;
+// Time zones come with the airport table; the weather service is only asked about airports missing from it.
+function needTz(a){if(!a||!a.code||!a.ll||tzAt(a.code))return;if(apLoad<2){loadAirports();return}if(
+  tzQ.some(x=>x.code===a.code)||TZC['?'+a.code]>Date.now())return;tzQ.push(a);tzPump()}
 async function tzPump(){if(tzBusy||!tzQ.length)return;tzBusy=1;const a=tzQ.shift();
   try{const j=await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${a.ll[1].toFixed(3)}&longitude=${a.ll[0].toFixed(3)}&timezone=auto&forecast_days=1&current=temperature_2m`)).json();
     if(j&&j.timezone&&j.timezone!=='GMT'){TZC[a.code]=j.timezone;clearTimeout(tzSave);tzSave=setTimeout(()=>store.set('tz',TZC),1500);if(S.sel&&S.view==='flight')renderFlight()}else TZC['?'+a.code]=Date.now()+HR}
@@ -498,8 +500,8 @@ let apLoad=0;
 const CITY_FIX={RFD:'Rockford',RDU:'Raleigh-Durham',DFW:'Dallas-Fort Worth',MSP:'Minneapolis',HHN:'Frankfurt-Hahn',CGN:'Cologne',ABE:'Allentown',AVP:'Scranton',BMI:'Bloomington',GSP:'Greenville',PVD:'Providence',SRQ:'Sarasota',NBJ:'Luanda',PLZ:'Gqeberha'};
 const cityName=(c,code)=>CITY_FIX[code]||String(c||'').replace(/\s*\([^)]*\)\s*/g,' ').split(/\s*\/\s*/)[0].trim()||c;
 function loadAirports(){if(apLoad)return;apLoad=1;fetch('/airports.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(rows=>{knownAps();
-  for(const [c,i,la,lo,city,name,t] of rows){const a=KNOWN.get(c);if(a){a.big=t==='l';if(!a.icao)a.icao=i}else KNOWN.set(c,{code:c,icao:i,city:cityName(city||name,c),name,ll:[lo,la],big:t==='l'})}
-  apLoad=2;if($('q').value.trim())search()}).catch(()=>{apLoad=0})}
+  for(const [c,i,la,lo,city,name,t,tz] of rows){const a=KNOWN.get(c);if(a){a.big=t==='l';if(!a.icao)a.icao=i;if(tz)a.tz=tz}else KNOWN.set(c,{code:c,icao:i,city:cityName(city||name,c),name,ll:[lo,la],big:t==='l',tz})}
+  apLoad=2;if($('q').value.trim())search();if(S.view==='flight')renderFlight();else if(S.view==='focus')renderFocus();renderList()}).catch(()=>{apLoad=3;setTimeout(()=>{if(apLoad===3)apLoad=0},60e3)})}
 setTimeout(loadAirports,4000);
 // Airports a phrase names: an exact IATA/ICAO code, else every airport whose city or name starts with it (up to 6).
 const fold=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
