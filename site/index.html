@@ -245,8 +245,9 @@ a{color:var(--blue)}
 .deck .dh{display:flex;align-items:center;gap:8px;color:var(--ink2);font-size:12px;font-weight:600}
 .deck .dh svg{width:16px;height:16px;flex:none;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .deck .dh .k{flex:1;text-transform:uppercase;letter-spacing:.04em}
-.deck blockquote{margin:10px 0 0;font-size:16px;line-height:1.45;font-weight:500;letter-spacing:-.01em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;cursor:pointer;outline:none}
-.deck blockquote.open{-webkit-line-clamp:unset;display:block}
+.deck blockquote{margin:10px 0 0;font-size:16px;line-height:1.45;font-weight:500;letter-spacing:-.01em;text-wrap:pretty}
+/* long messages step down a size instead of being cut off mid-sentence */
+.deck blockquote.long{font-size:14.5px;line-height:1.5}
 .deck blockquote::before{content:"\201C"}.deck blockquote::after{content:"\201D"}
 .deck .by{margin-top:6px;color:var(--ink2);font-size:13px}.deck .by:empty{display:none}
 .deck .row{display:flex;justify-content:space-between;margin-top:10px}
@@ -318,6 +319,8 @@ input[type=range]{width:100%;accent-color:var(--blue);margin-top:12px}
 .mb svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 .mgrp{display:flex;flex-direction:column;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);background:var(--mat);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8)}
 .mgrp .mb+.mb{box-shadow:0 -.5px 0 var(--sep)}
+/* touch screens pinch to zoom, so the zoom buttons only add clutter there (as in Apple Maps) */
+@media (pointer:coarse){.mgrp.zoom{display:none}}
 .mb .dot{position:absolute;margin:-14px 0 0 16px;width:8px;height:8px;border-radius:50%;background:var(--blue)}
 .tip{position:fixed;z-index:6;pointer-events:none;background:var(--mat);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);color:var(--ink);border-radius:12px;padding:8px 11px;font-size:13px;box-shadow:var(--shadow);white-space:nowrap;display:none}
 .tip small{display:block;color:var(--ink2);margin-top:1px}
@@ -450,7 +453,7 @@ dialog::backdrop{background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(4px);ba
       <div id="xMid"></div>
       <div class="deck" id="xDeck" hidden>
         <div class="dh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg><span class="k">Message from the flight deck</span><span class="at num" id="xDeckAt"></span></div>
-        <div id="xDeckBody"><blockquote id="xDeckQ" tabindex="0" title="Tap to read it all"></blockquote><div class="by" id="xDeckBy"></div>
+        <div id="xDeckBody"><blockquote id="xDeckQ"></blockquote><div class="by" id="xDeckBy"></div>
         <div class="row"><button class="lnk" id="xDeckOff">Turn off</button><button class="lnk" id="xDeckNext">Next message</button></div></div>
         <div id="xDeckMuted" hidden><span>Flight deck messages are off.</span><button class="lnk" id="xDeckOn">Turn on</button></div>
       </div>
@@ -501,7 +504,7 @@ dialog::backdrop{background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(4px);ba
 </aside>
 
 <div class="ctrls">
-  <div class="mgrp">
+  <div class="mgrp zoom">
     <button class="mb" id="zIn" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
     <button class="mb" id="zOut" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
   </div>

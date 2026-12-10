@@ -391,7 +391,8 @@ function rowHTML(p,now){
 function fracAt(r,q){const a=gcd(r.o.ll,q),b=gcd(q,r.d.ll);return Math.min(1,Math.max(0,a/(a+b||1)))}
 function inBounds(b,q){return b.contains(q)||b.contains([q[0]+360,q[1]])||b.contains([q[0]-360,q[1]])}
 function inView(){const b=map.getBounds(),now=Date.now(),c=map.getCenter(),out=[];
-  for(const p of S.planes.values()){if(p.hex==='sim'||!passes(p))continue;const q=pos(p,now);if(inBounds(b,q))out.push([gcd(q,[c.lng,c.lat]),p])}
+  // Nearest first, but flights before ground traffic: parked and taxiing planes sort as if 400 nm away, unknown types 150 nm.
+  for(const p of S.planes.values()){if(p.hex==='sim'||!passes(p)||/^C/.test(p.cat))continue;const q=pos(p,now);if(inBounds(b,q))out.push([gcd(q,[c.lng,c.lat])+(p.alt===-1||p.gs<50?400:0)+(p.type||isAirliner(p)?0:150),p])}
   return out.sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
 function inViewAll(){const b=map.getBounds(),now=Date.now(),out=[];for(const p of S.planes.values()){if(p.hex==='sim'||(S.f.airliners&&!isAirliner(p)))continue;if(inBounds(b,pos(p,now)))out.push(p)}return out}
 let rq=[],rBusy=0;
@@ -493,8 +494,11 @@ function topOfDescent(p){const f=S.focus;if(!f||!p||f.tod||f.hex!==p.hex)return;
 let scAps=false;function knownAps(){if(!scAps&&typeof SC!=='undefined'&&SC){scAps=true;for(const c in SC.AP){const a=KNOWN.get(c),city=SC.AP[c][3];if(a)a.city=city;else noteAp({code:c,city,name:city,ll:SC.ll(c)})}}return KNOWN}
 // Full airport table (3,245 airports with scheduled service, from OurAirports), loaded after start or on first search.
 let apLoad=0;
+// Airport tables name cities like "Chicago/Rockford" or "Oslo (Gardermoen)". Show the one name a traveller would say.
+const CITY_FIX={RFD:'Rockford',RDU:'Raleigh-Durham',DFW:'Dallas-Fort Worth',MSP:'Minneapolis',HHN:'Frankfurt-Hahn',CGN:'Cologne',ABE:'Allentown',AVP:'Scranton',BMI:'Bloomington',GSP:'Greenville',PVD:'Providence',SRQ:'Sarasota',NBJ:'Luanda',PLZ:'Gqeberha'};
+const cityName=(c,code)=>CITY_FIX[code]||String(c||'').replace(/\s*\([^)]*\)\s*/g,' ').split(/\s*\/\s*/)[0].trim()||c;
 function loadAirports(){if(apLoad)return;apLoad=1;fetch('/airports.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(rows=>{knownAps();
-  for(const [c,i,la,lo,city,name,t] of rows){const a=KNOWN.get(c);if(a){a.big=t==='l';if(!a.icao)a.icao=i}else KNOWN.set(c,{code:c,icao:i,city:city||name,name,ll:[lo,la],big:t==='l'})}
+  for(const [c,i,la,lo,city,name,t] of rows){const a=KNOWN.get(c);if(a){a.big=t==='l';if(!a.icao)a.icao=i}else KNOWN.set(c,{code:c,icao:i,city:cityName(city||name,c),name,ll:[lo,la],big:t==='l'})}
   apLoad=2;if($('q').value.trim())search()}).catch(()=>{apLoad=0})}
 setTimeout(loadAirports,4000);
 // Airports a phrase names: an exact IATA/ICAO code, else every airport whose city or name starts with it (up to 6).
@@ -582,7 +586,7 @@ async function routeFor(cs){
   const res=await fetch('https://api.adsbdb.com/v0/callsign/'+encodeURIComponent(cs));
   if(!res.ok&&res.status!==404)throw new Error('route lookup '+res.status);// temporary failures are not remembered
   try{const j=await res.json();const fr=j&&j.response&&j.response.flightroute;
-    if(fr&&fr.origin&&fr.destination){const ap=a=>({code:a.iata_code||a.icao_code,icao:a.icao_code,city:a.municipality||a.name,name:a.name,ll:[a.longitude,a.latitude]});
+    if(fr&&fr.origin&&fr.destination){const ap=a=>({code:a.iata_code||a.icao_code,icao:a.icao_code,city:cityName(a.municipality||a.name,a.iata_code),name:a.name,ll:[a.longitude,a.latitude]});
       const iata=fr.callsign_iata||'';
       r={o:ap(fr.origin),d:ap(fr.destination),airline:fr.airline&&fr.airline.name||'',iata:IATA_FN.test(iata)?iata:'',icao:fr.callsign_icao||fr.callsign||cs}}}catch(e){}
   if(r){noteAp(r.o);noteAp(r.d)}
@@ -970,14 +974,12 @@ function renderDeck(f,now,done){
   $('xDeckBody').hidden=!S.deck;$('xDeckMuted').hidden=S.deck;if(!S.deck){deckShown=-1;return}
   const n=deckN(f,now);if(n===deckShown)return;
   const q=deckQuote(f,now),slot=f.start+Math.floor((now-f.start)/DECK_EVERY)*DECK_EVERY;
-  $('xDeckQ').textContent=q[0];$('xDeckQ').classList.remove('open');$('xDeckBy').textContent=q[1]?'— '+q[1]:'';
+  $('xDeckQ').textContent=q[0];$('xDeckQ').classList.toggle('long',q[0].length>180);$('xDeckBy').textContent=q[1]?'— '+q[1]:'';
   $('xDeckAt').textContent=clock(Math.max(slot,f.qAt||0));
   if(deckShown>=0){box.classList.remove('new');void box.offsetWidth;box.classList.add('new');
     if(!f.qAt||now-f.qAt>2000){chime([659,880]);
       if(S.chime&&document.hidden&&'Notification' in window&&Notification.permission==='granted')try{new Notification('Message from the flight deck',{body:q[0]+(q[1]?' — '+q[1]:''),icon:'/icons/icon-192.png',tag:'flight-deck'})}catch(e){}}}
   deckShown=n}
-$('xDeckQ').addEventListener('click',e=>e.currentTarget.classList.toggle('open'));
-$('xDeckQ').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.currentTarget.classList.toggle('open')}});
 $('xDeckNext').addEventListener('click',()=>{const f=S.focus;if(!f)return;f.qOff=(f.qOff||0)+1;f.qAt=Date.now();store.set('focus',f);renderFocus()});
 $('xDeckOff').addEventListener('click',()=>{S.deck=false;store.set('deck',false);renderFocus()});
 $('xDeckOn').addEventListener('click',()=>{S.deck=true;store.set('deck',true);deckShown=-1;renderFocus()});
