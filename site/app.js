@@ -9,7 +9,11 @@ const pad=n=>String(n).padStart(2,'0');
 const store={get(k,d){try{const v=localStorage.getItem('ft2.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ft2.'+k,JSON.stringify(v));return true}catch(e){return false}}};
 // ---------- backup / move between addresses ----------
 // Keys worth carrying to a new address or device. Tokens and caches stay behind.
-const KEEP=['log','saved','goal','theme','units','chime','deck','noiseVol','showLog','fFam','sp','spCid','csv','hello','decks','studylog','study','plan','scratch','planned'];
+// Foqos (iOS app blocker): its profile link toggles the profile, so one tap starts blocking and another stops it
+const FQ_RE=/^(?:https:\/\/foqos\.app\/profile\/)?([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\/?$/i;
+function fqNorm(s){const m=typeof s==='string'&&FQ_RE.exec(s.trim());return m?'https://foqos.app/profile/'+m[1].toLowerCase():''}
+function fqOpen(u){u=fqNorm(u);if(!u)return false;try{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener noreferrer';a.style.display='none';document.body.appendChild(a);a.click();a.remove();return true}catch(e){return false}}
+const KEEP=['log','saved','goal','theme','units','chime','deck','noiseVol','showLog','fFam','sp','spCid','csv','hello','decks','studylog','study','plan','scratch','planned','foqos','foqosOn'];
 function backupData(){const d={};for(const k of KEEP){const v=localStorage.getItem('ft2.'+k);if(v!=null)try{d[k]=JSON.parse(v)}catch(e){}}return {app:'flight-timer',v:1,at:Date.now(),data:d}}
 // Imported data comes from a file or a link anyone can craft: keep only well-formed values.
 const isN=v=>typeof v==='number'&&isFinite(v),str=(v,n)=>typeof v==='string'&&v.length<=n?v:'';
@@ -32,7 +36,7 @@ function cleanPlanned(x){if(!x||typeof x!=='object')return null;const fn=str(x.f
 const SETTING_OK={goal:v=>isN(v)&&v>=15&&v<=600,theme:v=>v===null||v==='light'||v==='dark',units:v=>v===0||v===1||v===2,
   chime:v=>typeof v==='boolean',deck:v=>typeof v==='boolean',showLog:v=>typeof v==='boolean',noiseVol:v=>isN(v)&&v>=0&&v<=100,
   fFam:v=>Array.isArray(v)&&v.length<=40&&v.every(x=>typeof x==='string'&&x.length<=24),sp:v=>typeof v==='string'&&/^(playlist|album|artist|show|episode|track)\/[A-Za-z0-9]{10,40}$/.test(v),
-  spCid:v=>typeof v==='string'&&/^[0-9a-f]{32}$/i.test(v),csv:v=>v===null||typeof v==='string'&&v.length<1e6,hello:v=>v===1||v===true||v==='1'};
+  spCid:v=>typeof v==='string'&&/^[0-9a-f]{32}$/i.test(v),csv:v=>v===null||typeof v==='string'&&v.length<1e6,hello:v=>v===1||v===true||v==='1',foqos:v=>v===''||typeof v==='string'&&fqNorm(v)===v,foqosOn:v=>typeof v==='boolean'};
 // Merge a backup: logbook and saved flights are unioned, settings only fill gaps.
 function mergeBackup(b){
   if(!b||b.app!=='flight-timer'||!b.data||typeof b.data!=='object')throw new Error('This file is not a Flight Timer backup.');
@@ -125,7 +129,7 @@ const alOf=p=>AIRLINE_CS.test(p.cs||'')?p.cs.slice(0,3):'';
 const alName=p=>AIRLINES[alOf(p)]||'';
 
 // ---------- state ----------
-const S={planes:new Map(),sel:null,route:null,ac:null,trail:[],alts:[],maxAlt:0,follow:false,focus:store.get('focus',null),dur:0,
+const S={planes:new Map(),sel:null,route:null,ac:null,trail:[],alts:[],maxAlt:0,follow:false,focus:store.get('focus',null),fq:fqNorm(store.get('foqos','')),fqOn:store.get('foqosOn',true)!==false,dur:0,
   feed:{n:0},theme:store.get('theme',null),chime:store.get('chime',false),pip:null,wake:null,lastSelFix:0,
   units:store.get('units',0),tab:store.get('tab','near'),sim:null,custom:store.get('csv',null),sched:[],view:'home',sheet:'half',
   log:store.get('log',[]),showLog:store.get('showLog',false),noise:false,noiseVol:store.get('noiseVol',40),saved:store.get('saved',[]),planned:(v=>Array.isArray(v)?v.map(cleanPlanned).filter(Boolean).slice(0,50):[])(store.get('planned',[])),goal:store.get('goal',60),
@@ -1180,7 +1184,7 @@ async function planStudy(id){const x=S.planned.find(q=>q.id===id);if(!x)return;
   await select(st.hex,true,st.route?{route:st.route}:{});
   for(let i=0;i<40&&!(S.sel===st.hex&&S.route&&S.eta);i++)await new Promise(r=>setTimeout(r,200));
   if(S.focus||S.sel!==st.hex)return;if(!S.route||!S.eta||S.landedAt){toast('Couldn’t work out when that flight lands yet. Try again in a moment.');return}
-  $('fTask').value=x.label?`Until ${x.label} lands`.slice(0,60):'';startFocus()}
+  $('fTask').value=x.label?`Until ${x.label} lands`.slice(0,60):'';startFocus(1)}
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
   const a=t.closest('[data-padd]');if(a){planOpenForm();return}
   if(t.closest('[data-pcancel]')){planFormOpen=false;renderPlanned(true);return}
@@ -1202,16 +1206,16 @@ async function shareFlight(){const p=S.planes.get(S.sel);if(!p)return;const r=S.
   try{await navigator.clipboard.writeText(url);toast('Link copied')}catch(e){toast(url)}}
 
 // ---------- focus session ----------
-function startFocus(){
+function startFocus(noFq){
   const p=S.planes.get(S.sel);if(!p||!S.route||!S.eta)return;
   const task=$('fTask').value.replace(/\s+/g,' ').trim().slice(0,60);
   S.focus={hex:p.hex,cs:p.cs,fn:fnOf(S.route,p),route:S.route,start:Date.now(),seen:Date.now(),maxAlt:S.maxAlt,preds:S.eta&&!S.sim?[[Date.now(),S.eta]]:[],task,eta:S.eta,landedAt:null,trail:S.trail.slice(-600),alts:S.alts.slice(-400),chimed:false,startFrac:progress(S.route,Date.now()).f,
-    sim:S.sim?{m:S.sim.m,kind:S.sim.kind,desc:S.sim.desc}:null};store.set('focus',S.focus);
+    sim:S.sim?{m:S.sim.m,kind:S.sim.kind,desc:S.sim.desc}:null};const fqPend=fqNorm(store.get('fqPend',''));if(!noFq&&S.fq&&S.fqOn){S.focus.foqos=1;S.focus.fql=S.fq;if(fqPend)fqDone();else fqOpen(S.fq)}else if(fqPend)fqDone();store.set('focus',S.focus);fqBar();
   if(S.lay)endLayover();S.follow=true;deckShown=-1;show('focus');
   // first flight: turn landing alerts on (the Board tap allows the notification prompt); Alerts turns them off
   if(store.get('chime',null)===null){S.chime=true;store.set('chime',true);if('Notification' in window&&Notification.permission==='default')Notification.requestPermission().catch(()=>{});setTimeout(()=>toast('Landing alerts are on. Tap Alerts to turn them off.'),1200)}if(mobile())snap('half');renderFocus();ensureAudio();chime([523,784]);
 }
-function endFocus(){S.badge=0;deckShown=-1;try{navigator.clearAppBadge?.()?.catch(()=>{})}catch(e){}const f=S.focus;if(f&&!f.logged)logSession(S.landedAt?S.diverted?'Diverted':'Landed':'Ended early');if(f&&S.shortNote)toast('Sessions under a minute aren’t logged.');S.focus=null;S.lastLog=null;store.set('focus',null);releaseWake();closePip();noiseSet(false);S.follow=false;delete $('xDone').dataset.on;show('flight');renderFlight()}
+function endFocus(){S.badge=0;deckShown=-1;try{navigator.clearAppBadge?.()?.catch(()=>{})}catch(e){}const f=S.focus;if(f&&!f.logged)logSession(S.landedAt?S.diverted?'Diverted':'Landed':'Ended early');if(f&&S.shortNote)toast('Sessions under a minute aren’t logged.');if(f&&f.foqos&&fqNorm(f.fql||S.fq)){store.set('fqPend',fqNorm(f.fql||S.fq))}S.focus=null;S.lastLog=null;store.set('focus',null);fqBar();releaseWake();closePip();noiseSet(false);S.follow=false;delete $('xDone').dataset.on;show('flight');renderFlight()}
 function announce(p,r){
   if(S.landedAt){const l=localAt(r.d.code,Date.now());return `Welcome to ${r.d.city}.${l?` Local time is ${tsplit(l).t}.`:''}`}
   if(!p)return 'Reconnecting to the aircraft…';
@@ -1227,8 +1231,19 @@ function ticketHTML(f,r){const eta=S.landedAt||S.eta||f.eta;
   return `<div class="top"><div><div class="c">${esc(r.o.code)}</div><div class="city">${esc(r.o.city)}</div></div><div class="mid2"><svg viewBox="-15 -15 30 30"><use href="#pl"/></svg></div><div class="r"><div class="c">${esc(r.d.code)}</div><div class="city">${esc(r.d.city)}</div></div></div>
   <div class="perf"></div><div class="bot"><div><span>Flight</span><b>${esc(f.fn||fmtFn(r.iata)||f.cs)}</b></div><div><span>Boarded</span><b class="num">${clock(f.start)}</b></div><div><span>${S.landedAt?'Landed':'Lands'} <i class="tz">${esc(myZone(eta))}</i></span><b class="num">${clock(eta)}</b></div><div><span>Seat</span><b>1A</b></div></div>${f.task?`<div class="tsk"><span>Working on</span><b>${esc(f.task)}</b></div>`:''}`}
 let endArm=0;
+function fqRender(f,done){const el=$('xFq');if(!el)return;const u=fqNorm(f.fql||S.fq);let h='';
+  if(!done){if(f.foqos)h='<button class="chip fq on" data-fq="chip">Apps blocked · Foqos</button>';else if(S.fq)h=`<a class="chip fq" data-fq="block" href="${esc(S.fq)}" target="_blank" rel="noopener noreferrer">Block apps</a>`}
+  if(el.dataset.v!==h){el.dataset.v=h;el.innerHTML=h}el.hidden=!h}
+// persistent "unblock" bar for when a session closes with apps still blocked
+function fqBar(){const el=$('fqBar');if(!el)return;const u=fqNorm(store.get('fqPend',''));
+  el.hidden=!u||!!S.focus;el.innerHTML=u?`<span>Your apps may still be blocked.</span><a class="go fqun" data-fq="unblock" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Unblock apps</a><button class="lnk" data-fq="dismiss" aria-label="Dismiss">Done</button>`:''}
+function fqDone(){store.set('fqPend','');fqBar()}
+function fqSave(v){v=String(v||'').trim();if(!v){S.fq='';store.set('foqos','');return ''}const u=fqNorm(v);if(!u)return null;S.fq=u;store.set('foqos',u);if(store.get('foqosOn',null)===null){S.fqOn=true;store.set('foqosOn',true)}return u}
+function fqCard(){return `<div class="card fqc"><div class="hd"><h3>Block distracting apps with Foqos</h3></div><form id="fqForm"><input id="fqIn" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://foqos.app/profile/…" aria-label="Foqos profile link" value="${esc(S.fq)}"><button class="btn">Save</button></form><div class="fqerr" id="fqErr" role="alert"></div>
+  <label class="sw">Start blocking when I board<input type="checkbox" class="tog" id="fqOn" ${S.fqOn?'checked':''}></label>
+  <p>In Foqos, open your profile and copy its link. Uses a manual or NFC/QR profile; a tap starts blocking and a tap after landing stops it. Get <a href="https://foqos.app" target="_blank" rel="noopener">Foqos</a>.</p></div>`}
 // ---------- layover: a short break between flights ----------
-S.lay=store.get('lay',null);
+S.lay=store.get('lay',null);fqBar();
 function startLayover(m){const f=S.focus,r=f&&f.route;if(!r||!(m>0))return;
   S.lay={end:Date.now()+m*MIN,mins:m,code:r.d.code,city:r.d.city,ll:r.d.ll,done:false};store.set('lay',S.lay);
   endFocus();deselect();show('home');layTick(Date.now());$('lay').querySelector('button')?.focus({preventScroll:true});
@@ -1298,18 +1313,18 @@ function renderFocus(){
   const clk=`${+h?h+':':''}${pad(m)}:${pad(s)}`;flaps($('xT'),clk);$('studyT').textContent=done?'Landed':clk;{const c=cardsSince(f.start),t=c?`Flashcards · ${c}`:'Flashcards';if($('xStudyL').textContent!==t)$('xStudyL').textContent=t}$('xT').classList.toggle('mmss',!+h);
   $('xT').setAttribute('aria-label',done?'Landed':[[+h,'hour'],[+m,'minute'],[+s,'second']].filter(x=>x[0]).map(([v,u])=>`${v} ${u}${v===1?'':'s'}`).join(' ')+' until landing');
   $('xSub').innerHTML=left>0?`until touchdown in <b>${esc(r.d.city)}</b> · <span style="white-space:nowrap">${esc(landLocal(r,S.eta||f.eta))}</span>`:`Any moment now · waiting for touchdown in <b>${esc(r.d.city)}</b>`;
-  $('xAnn').lastChild.textContent=announce(p,r);
+  $('xAnn').lastChild.textContent=announce(p,r);fqRender(f,done);
   $('xMid').innerHTML=p?midHTML(r,now):'';
   renderDeck(f,now,done);
   $('xStats').innerHTML=p?statsHTML(p,r,now,true):'';
   setLive($('xLive'),p?liveState(p,now):['warn','Reconnecting']);
   $('xDone').hidden=!done;$('xScratch').hidden=done;if(done&&!$('xDone').dataset.on)window.PLAN?.unmountScratch();$('xT').hidden=done;$('xSub').hidden=done;$('xAnn').hidden=done;$('xStats').hidden=done;$('xMid').hidden=done;$('xLive').hidden=done;$('xPip').hidden=done||!canPip;
   if(done){
-    if(!f.chimed){f.chimed=true;S.landSeen=Date.now();store.set('focus',f);logSession(S.diverted?'Diverted':'Landed');notify(`${fn} has landed${S.diverted?' away from '+r.d.city:''}`,`${(d=>d[0].toUpperCase()+d.slice(1))(dur(S.landedAt-f.start))} of focus. Welcome to ${r.d.city}.`,[523,659,784])}
+    if(!f.chimed){f.chimed=true;S.landSeen=Date.now();store.set('focus',f);logSession(S.diverted?'Diverted':'Landed');notify(`${fn} has landed${S.diverted?' away from '+r.d.city:''}`,`${(d=>d[0].toUpperCase()+d.slice(1))(dur(S.landedAt-f.start))} of focus. Welcome to ${r.d.city}.${f.foqos?' Tap to unblock your apps.':''}`,[523,659,784])}
     if(!$('xDone').dataset.on){$('xDone').dataset.on='1';
       $('xDone').innerHTML=`<div class="landed${S.diverted?' div':''}">${S.diverted?'':`<div class="lhero" hidden data-code="${esc(r.d.code)}" data-city="${esc(r.d.city)}"></div>`}<div class="k">${S.diverted?'Diverted · session complete':'Session complete'}</div><h2>${S.diverted?esc(S.diverted.city?`Landed in ${S.diverted.city} instead of ${r.d.city}`:`Landed away from ${r.d.city}`):`Welcome to ${esc(r.d.city)}`}</h2><p>You focused for <b>${dur(S.landedAt-f.start)}</b>${f.task?` on ${esc(f.task)}`:''} while ${esc(fn)} flew ${esc(r.o.code)} → ${esc(r.d.code)}.${(c=>c?` You reviewed <b>${c} flashcard${c===1?'':'s'}</b>.`:'')(cardsSince(f.start,S.landedAt))}${(t=>t?` ${esc(t)}`:'')(predLine(S.lastLog&&S.lastLog.pred))}${S.shortNote?' Sessions under a minute aren’t logged.':''}</p>
       <div class="lgoal">${ringSVG(todayMins()/S.goal,36)}<span>${todayMins()>=S.goal?`Daily goal reached: ${durS(todayMins()*MIN)} today`:`${durS(todayMins()*MIN)} of your ${durS(S.goal*MIN)} goal today`}</span></div>
-      ${S.lastLog?'<button class="go" data-share="last">Share boarding pass</button>':''}${(m=>m?`<button class="go conn" data-act="planDone" data-id="${esc(m.id)}">Mark “${esc(f.task)}” done</button>`:'')(planMatch(f.task))}${(n=>n?`<button class="go conn" data-act="scratchPlan">Add ${n} scratch note${n===1?'':'s'} to your planner</button>`:'')(scratchOpen(f))}${(a=>!a?'':`<button class="go conn" data-act="connect" data-ap="${esc(a.code)}" data-ll="${a.ll.join(',')}">Take a connecting flight from ${esc(a.code)}</button>`)(S.diverted?S.diverted.code&&KNOWN.get(S.diverted.code):r.d)}<div class="brk"><span>Layover:</span><button data-act="layover" data-m="5">5 min</button><button data-act="layover" data-m="10">10 min</button><button data-act="layover" data-m="15">15 min</button></div><div class="row2"><button data-act="again">Find another flight</button><button data-act="log">Logbook</button></div></div>`;cityHeroFill(r.d.code)}
+      ${f.foqos&&fqNorm(f.fql||S.fq)?`<a class="go fqun" data-fq="unblock" href="${esc(fqNorm(f.fql||S.fq))}" target="_blank" rel="noopener noreferrer">Unblock apps</a>`:''}${S.lastLog?'<button class="go" data-share="last">Share boarding pass</button>':''}${(m=>m?`<button class="go conn" data-act="planDone" data-id="${esc(m.id)}">Mark “${esc(f.task)}” done</button>`:'')(planMatch(f.task))}${(n=>n?`<button class="go conn" data-act="scratchPlan">Add ${n} scratch note${n===1?'':'s'} to your planner</button>`:'')(scratchOpen(f))}${(a=>!a?'':`<button class="go conn" data-act="connect" data-ap="${esc(a.code)}" data-ll="${a.ll.join(',')}">Take a connecting flight from ${esc(a.code)}</button>`)(S.diverted?S.diverted.code&&KNOWN.get(S.diverted.code):r.d)}<div class="brk"><span>Layover:</span><button data-act="layover" data-m="5">5 min</button><button data-act="layover" data-m="10">10 min</button><button data-act="layover" data-m="15">15 min</button></div><div class="row2"><button data-act="again">Find another flight</button><button data-act="log">Logbook</button></div></div>`;cityHeroFill(r.d.code)}
   }else delete $('xDone').dataset.on;
   $('xEnd').textContent=done?'Close session':endArm&&now-endArm<3500?'Tap again to end':'End session early';
   $('xFollow').setAttribute('aria-pressed',String(S.follow));$('xChime').setAttribute('aria-pressed',String(S.chime));
@@ -1394,7 +1409,7 @@ function tasksHTML(){const since=Date.now()-30*864e5,m=new Map();for(const x of 
 function renderLog(){
   const el=$('logbook'),nav=$('nav');el.innerHTML='';el.append(nav);
   const L=S.log,st=logStats();
-  if(!L.length){el.insertAdjacentHTML('beforeend',`<div class="lgempty"><div class="ico"><svg viewBox="-15 -15 30 30"><use href="#pl"/></svg></div><b>Your logbook is empty</b>Board a flight and every study session lands here, with hours, miles and airports.<div style="margin-top:18px"><button class="btn pri" data-act="again">Find my first flight</button></div><div style="margin-top:10px"><label class="btn plain" for="restore" tabindex="0">Restore from a backup</label></div></div>`);return}
+  if(!L.length){el.insertAdjacentHTML('beforeend',`<div class="lgempty"><div class="ico"><svg viewBox="-15 -15 30 30"><use href="#pl"/></svg></div><b>Your logbook is empty</b>Board a flight and every study session lands here, with hours, miles and airports.<div style="margin-top:18px"><button class="btn pri" data-act="again">Find my first flight</button></div><div style="margin-top:10px"><label class="btn plain" for="restore" tabindex="0">Restore from a backup</label></div></div>${fqCard()}`);return}
   const mx=Math.max(30,...st.week.map(w=>w.m)),earth=st.dist/21639;
   el.insertAdjacentHTML('beforeend',`<div class="pass" style="margin-top:14px"><div class="k">Flight Timer passport</div><h2>Your time in the air</h2><div class="g">
     <div><span>Focus time</span><b class="num">${durS(st.mins*MIN)}</b><small>${st.n} session${st.n===1?'':'s'} · longest ${durS(st.longest*MIN)}</small></div>
@@ -1405,7 +1420,7 @@ function renderLog(){
   <div class="card"><div class="hd"><h3>This week</h3><span class="num">${durS(st.week.reduce((a,w)=>a+w.m,0)*MIN)}</span></div>
     <div class="week">${st.week.map((w,i)=>`<div class="${i===6?'td':''}"><span class="v">${w.m?durS(w.m*MIN):''}</span><i class="${w.m?'':'z'}" style="height:${w.m?Math.max(4,Math.round(w.m/mx*78))+'%':'2px'}"></i>${w.d.toLocaleDateString([],{weekday:'narrow'})}</div>`).join('')}</div></div>
   ${heatHTML()}${tasksHTML()}${accHTML()}
-  <div class="group"><label class="sw">Show my routes on the map<input type="checkbox" class="tog" id="showLog" ${S.showLog?'checked':''}></label></div>
+  ${fqCard()}<div class="group"><label class="sw">Show my routes on the map<input type="checkbox" class="tog" id="showLog" ${S.showLog?'checked':''}></label></div>
   <div class="ghead"><h3>${S.logTask?`Flights · ${esc(S.logTask)}`:'Flights'}</h3>${S.logTask?'<button class="btn link" data-act="logAll">Show all</button>':'<span>Tap to share</span>'}</div>
   <div class="group">${L.map((x,i)=>[x,i]).filter(([x])=>!S.logTask||(x.task||'').toLowerCase()===S.logTask.toLowerCase()).slice(0,100).map(([x,i])=>{const [v,u]=bigNum(x.minutes*MIN);return `<button class="fl" data-share="${i}"><span class="big"><b class="num">${v}</b><small>${u}</small></span><span class="m"><small>${esc(x.flight)} · ${new Date(x.start).toLocaleDateString([],{month:'short',day:'numeric'})}</small><b>${esc(x.fromCity)} to ${esc(x.toCity)}</b>${x.task||x.cards?`<span class="lgtask">${[x.task&&esc(x.task),x.cards&&`${x.cards} card${x.cards===1?'':'s'}`].filter(Boolean).join(' · ')}</span>`:''}</span><span class="rt">${x.sim?'<span class="tag neu">Simulated</span> ':''}<span class="tag ${x.status==='Landed'?'ok':x.status==='Ended early'?'neu':'warn'}">${esc(x.status)}</span></span></button>`}).join('')}</div>
   <div class="lgtools"><button class="btn plain" data-act="backup">Back up</button><label class="btn plain" for="restore" tabindex="0">Restore</label></div><div class="lgclear"><button class="btn plain danger" id="lClear">Clear logbook</button></div>`);
@@ -1718,7 +1733,15 @@ document.addEventListener('keydown',e=>{const l=e.target.closest&&e.target.close
 $('csvReset').addEventListener('click',()=>{S.custom=null;store.set('csv',null);loadSched();renderList()});
 const unitsLab=()=>{$('units').textContent=U().lab;$('units').setAttribute('aria-label',`${U().lab}: change units`)};unitsLab();$('units').addEventListener('click',()=>{S.units=(S.units+1)%UNITS.length;store.set('units',S.units);unitsLab();toast(`Units: ${U().dl}, ${U().sl}, ${U().al}`);
   if(S.view==='home')renderList();if(S.view==='logbook')renderLog();if(S.sel&&S.view==='flight')renderFlight();if(S.focus)renderFocus()});
-$('fStart').addEventListener('click',startFocus);
+$('fStart').addEventListener('click',()=>startFocus());
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-fq]');if(!t)return;const k=t.dataset.fq;
+  if(k==='chip'){toast('Foqos is blocking apps until landing');return}
+  if(k==='block'){if(S.focus){S.focus.foqos=1;S.focus.fql=S.fq;store.set('focus',S.focus);setTimeout(()=>renderFocus(),0)}return}
+  if(k==='dismiss'){fqDone();return}
+  if(k==='unblock'){if(S.focus){S.focus.foqos=0;delete S.focus.fql;store.set('focus',S.focus)}fqDone();setTimeout(()=>{const n=document.createElement('span');n.className='fqok';n.textContent='Apps unblocked';t.replaceWith(n)},0)}});
+document.addEventListener('submit',e=>{if(e.target.id!=='fqForm')return;e.preventDefault();const r=fqSave($('fqIn').value);if(r===null){$('fqErr').textContent='That isn’t a Foqos profile link. Use https://foqos.app/profile/ followed by the profile ID.';return}
+  $('fqErr').textContent='';$('fqIn').value=r;toast(r?'Foqos link saved':'Foqos link removed')});
+document.addEventListener('change',e=>{if(e.target.id==='fqOn'){S.fqOn=e.target.checked;store.set('foqosOn',S.fqOn)}});
 $('fTask').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('fStart').disabled){e.preventDefault();startFocus()}});
 function fillTasks(){const m=new Map();try{for(const t of window.PLAN?PLAN.upcoming(6):[])if(!m.has(t.title.toLowerCase()))m.set(t.title.toLowerCase(),t.title.slice(0,60))}catch(e){}for(const x of S.log)if(x.task&&!m.has(x.task.toLowerCase()))m.set(x.task.toLowerCase(),x.task);$('taskList').innerHTML=[...m.values()].slice(0,10).map(t=>`<option value="${esc(t)}">`).join('')}
 $('fFollow').addEventListener('click',()=>{S.follow=!S.follow;renderFlight()});
@@ -1765,7 +1788,7 @@ $('hello').addEventListener('close',()=>store.set('hello',1));
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d)d.close()});
 
 // ---------- start ----------
-if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__ft={windEta,tailAt,loadWind,windUrl,windLine,planTick,planNorm,planAdd,cleanPlanned,pst,planPrune,logStats,rawEta,onFix,gsAvg,scorePreds,predLine,accHTML,logSession,renderFocus,saveFocus,map,S,legsHTML,apFind,etaMin,ticketHTML,phaseOf,pickRoute,depWhy,lolLegs,takeoffOf,lolCache,along,arc,curve,routeWhy,resolveRoute,guessDest,routeFor,KNOWN,ingest,select,TUNE,whyAll,matchRoute,routeCands,routeScore,lolFor,motion,trkOf,departAp,loadAirports,onFix,setRoute};// test hook, local only
+if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__ft={fqNorm,fqOpen,fqSave,fqCard,fqBar,fqRender,windEta,tailAt,loadWind,windUrl,windLine,planTick,planNorm,planAdd,cleanPlanned,pst,planPrune,logStats,rawEta,onFix,gsAvg,scorePreds,predLine,accHTML,logSession,renderFocus,saveFocus,map,S,legsHTML,apFind,etaMin,ticketHTML,phaseOf,pickRoute,depWhy,lolLegs,takeoffOf,lolCache,along,arc,curve,routeWhy,resolveRoute,guessDest,routeFor,KNOWN,ingest,select,TUNE,whyAll,matchRoute,routeCands,routeScore,lolFor,motion,trkOf,departAp,loadAirports,onFix,setRoute};// test hook, local only
 (async()=>{
   snap('half');filtersChanged();
   fetch('/api/config').then(r=>r.ok?r.json():{}).then(c=>{spA.cfg=c.spotifyClientId||'';}).catch(()=>{});
