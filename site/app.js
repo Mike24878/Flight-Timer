@@ -380,10 +380,14 @@ let lastQuiet=false,lastPlanes=0,lowPow=false;
   if(navigator.getBattery)navigator.getBattery().then(b=>{bat=b;set(b);b.addEventListener('chargingchange',()=>set(b))}).catch(()=>{})}
 // the boarded/selected plane, its glow and the flown line: every second, in every mode
 // nothing selected: the empty layers were set once, so the per-second pass only refreshes the pill
-let selIdle=false,glowN=0;
+let selIdle=false,glowN=0,selLast=null,flownLast=null;
 function updateSel(now){
   const sp=S.sel&&S.planes.get(S.sel);
   if(!S.sel&&selIdle){feedPill();return}selIdle=!S.sel;
+  // skip updates that would move the plane less than half a pixel (zoomed out that is several seconds of flight): each setData repaints the map several times
+  if(sp){const c=selPos(now),t=selTrk(now),xy=map.project(c),L=selLast,key=S.sel+'|'+map.getZoom().toFixed(2);
+    if(L&&L.key===key&&Math.hypot(xy.x-L.x,xy.y-L.y)<.5&&Math.abs(((t-L.t+540)%360)-180)<1&&now-L.at<30e3){feedPill();return}
+    selLast={key,x:xy.x,y:xy.y,t,at:now}}else selLast=null;
   map.getSource('sel').setData(sp?{type:'FeatureCollection',features:[{type:'Feature',geometry:{type:'Point',coordinates:selPos(now)},properties:{trk:selTrk(now)}}]}:EMPTY);
   // the pulse is a 900 ms transition, so it keeps the map repainting: only while a plane is selected, every 4th second in a session or on low power
   if(sp&&(!(lowPow||S.focus)||++glowN%4===0)&&map.getLayer('sel-glow')){glow=1-glow;map.setPaintProperty('sel-glow','circle-radius',glow?26:16)}
@@ -812,8 +816,11 @@ function setRouteLayers(){
 }
 // Flown path: the real track we saw, led in from the origin by a smooth estimate that arrives on the plane's first heading.
 // Path ahead: a smooth curve that leaves along the plane's current heading and ends at the destination.
-function setFlown(now){
+function setFlown(now,force){
   if(!map.getSource('flown'))return;const r=S.route,p=S.sel&&S.planes.get(S.sel);
+  // the lines end at the plane: redraw them only when it has moved a pixel on screen or the route/state changed
+  if(p&&!force){const xy=map.project(selPos(now)),key=[S.sel,r&&r.o.code,r&&r.d.code,S.guess&&S.guess.code,!!S.landedAt,S.trail.length>1,map.getZoom().toFixed(2)].join('|'),L=flownLast;
+    if(L&&L.key===key&&Math.hypot(xy.x-L.x,xy.y-L.y)<1&&now-L.at<30e3)return;flownLast={key,x:xy.x,y:xy.y,at:now}}else flownLast=null;
   if(!r&&p&&S.guess&&p.alt>0){const here=selPos(now);map.getSource('flown').setData(S.trail.length>1?{type:'Feature',geometry:{type:'LineString',coordinates:unwrap([...S.trail.map(q=>[q[0],q[1]]),here])},properties:{}}:EMPTY);
     map.getSource('route').setData({type:'Feature',geometry:{type:'LineString',coordinates:curve(here,trkOf(p),S.guess.ll,null)},properties:{}});
     map.getSource('apts').setData({type:'FeatureCollection',features:[{type:'Feature',geometry:{type:'Point',coordinates:S.guess.ll},properties:{code:S.guess.code}}]});return}
