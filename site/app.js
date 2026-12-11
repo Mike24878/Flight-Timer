@@ -166,8 +166,10 @@ function ingest(arr,now){
     const t=now-(seen||0)*1000,old=S.planes.get(hex);if(old&&old.t>=t)continue;
     // some aircraft report no track: work it out from the movement since the last fix
     let trk=trk0;if(trk==null&&old){trk=gcd([old.lon,old.lat],[lon,lat])>.3?bearing([old.lon,old.lat],[lon,lat]):old.trk}
+    // the last ~6 minutes of fixes, for a running direction (planes hold, get vectored and turn)
+    const h=old&&old.h||[];while(h.length&&t-h[0][3]>6*MIN)h.shift();const lh=h[h.length-1];if(!lh||t-lh[3]>=8e3){h.push([lon,lat,trk,t]);if(h.length>40)h.shift()}
     S.planes.set(hex,{hex,cs:cs||(old&&old.cs)||'',lat,lon,alt,gs:gs||0,trk,rate:rate||0,type:type||(old&&old.type)||'',reg:reg||(old&&old.reg)||'',cat:cat||(old&&old.cat)||'',
-      desc:desc||(old&&old.desc)||'',op:op||(old&&old.op)||'',sq:sq||(old&&old.sq)||'',t,osky:old&&old.osky&&!type?1:0});
+      desc:desc||(old&&old.desc)||'',op:op||(old&&old.op)||'',sq:sq||(old&&old.sq)||'',t,h,osky:old&&old.osky&&!type?1:0});
   }
 }
 // how long a plane is projected forward along its track between refreshes: cruising planes fly straight for a long
@@ -193,31 +195,46 @@ function xtat(r,q){const d13=gcd(r.o.ll,q)/NM;if(d13<1e-7)return {x:0,a:0};const
   const x=Math.asin(Math.sin(d13)*Math.sin(dt)),a=Math.acos(Math.max(-1,Math.min(1,Math.cos(d13)/Math.cos(x))))*(Math.cos(dt)<0?-1:1);return {x:Math.abs(x)*NM,a:a*NM}}
 // Real tracks wander off the great circle (airways, oceanic tracks, weather), more on long routes.
 function fits(r,q){const D=gcd(r.o.ll,r.d.ll);if(gcd(q,r.o.ll)<30||gcd(q,r.d.ll)<30)return true;const {x,a}=xtat(r,q);return x<=Math.min(420,70+.12*D)&&a>-40&&a<D+40}
-// Heading smoothed over the last few fixes of the selected plane, so one noisy report can't flip the verdict.
-function trkOf(p){if(p.hex!==S.sel||S.trail.length<3)return p.trk;let x=0,y=0,n=0;
-  for(const t of S.trail.slice(-4))if(t[2]!=null){x+=Math.cos(rad(t[2]));y+=Math.sin(rad(t[2]));n++}
-  if(p.trk!=null){x+=Math.cos(rad(p.trk));y+=Math.sin(rad(p.trk));n++}return n?(deg(Math.atan2(y,x))+360)%360:p.trk}
-function routeWhy(r,p){
-  const q=[p.lon,p.lat],D=gcd(r.o.ll,r.d.ll),toO=gcd(q,r.o.ll),toD=gcd(q,r.d.ll),alt=p.alt,trk=trkOf(p);
-  if(!fits(r,q))return 'this plane is nowhere near that path';
-  if(D>maxRange(p.type))return `a ${famName(p.type)} can't fly ${fD(D)} nonstop`;
-  if(alt===-1)return toO<15||toD<15?null:'this plane is on the ground at another airport';
+// Direction over the last few minutes, not one report: planes hold, circle, get vectored and turn. The net
+// displacement over the window is blended with the circular mean of the reported tracks. turn: the plane is turning
+// or circling (tracks spread out, or its path is much longer than the ground it covered), so its heading says little
+// about where it is going and heading checks are skipped. back: where it was at the start of the window.
+const motC=new WeakMap();
+function motion(p){let m=motC.get(p);if(m)return m;
+  const H=(p.h||[]).filter(x=>x[3]<p.t-4e3&&p.t-x[3]<=5*MIN);H.push([p.lon,p.lat,p.trk,p.t]);
+  if(H.length<3||p.t-H[0][3]<75e3)m={trk:p.trk,turn:false,back:H.length>1?H[0]:null};
+  else{let x=0,y=0,n=0,path=0,tc=0;
+    for(let i=0;i<H.length;i++){const t=H[i][2];if(t!=null){const w=i>=H.length/2?2:1;x+=w*Math.cos(rad(t));y+=w*Math.sin(rad(t));n+=w}
+      if(i){path+=gcd(H[i-1],H[i]);if(t!=null&&H[i-1][2]!=null)tc+=angDiff(t,H[i-1][2])}}
+    const R=n?Math.hypot(x,y)/n:1,net=gcd(H[0],H[H.length-1]),st=path>2?net/path:1,turn=1-R>.15||st<.8||tc>100;
+    if(net>2){const b=rad(bearing(H[0],H[H.length-1])),w=Math.min(1,net/8);x=x/(n||1)+w*Math.cos(b);y=y/(n||1)+w*Math.sin(b)}
+    m={trk:n||net>2?(deg(Math.atan2(y,x))+360)%360:p.trk,turn,back:H[0],R,st}}
+  motC.set(p,m);return m}
+const trkOf=p=>motion(p).trk;
+const turning=p=>motion(p).turn;
+// Every rule this plane breaks for that route, as [rule number, reason]; routeWhy is the first. Rules 0-2 are firm (nowhere near the path, too far for the type, on the ground elsewhere); the rest only count in routeScore.
+function whyAll(r,p){const out=[],q=[p.lon,p.lat],D=gcd(r.o.ll,r.d.ll),toO=gcd(q,r.o.ll),toD=gcd(q,r.d.ll),alt=p.alt,trk=trkOf(p),add=(i,m)=>out.push([i,m]);
+  if(!fits(r,q))add(0,'this plane is nowhere near that path');
+  if(D>maxRange(p.type))add(1,`a ${famName(p.type)} can't fly ${fD(D)} nonstop`);
+  if(alt===-1){if(!(toO<15||toD<15))add(2,'this plane is on the ground at another airport');return out}
   // no airliner climbs or descends steeper than about 600 ft per nm, so cruise height close to an airport means it's passing over
   const over=n=>alt!=null&&alt>n*600+9000;
-  if(toO<=toD&&toO<100&&over(toO)&&!(p.rate<-500))return `this plane is cruising over ${r.o.city}, not departing from it`;
-  if(toD<toO&&toD<100&&over(toD))return `this plane is cruising past ${r.d.city}, not landing there`;
-  if(trk!=null&&p.gs>80&&toD>150&&toO>60&&angDiff(trk,bearing(q,r.d.ll))>70)return `this plane is heading away from ${r.d.city}`;
-  if(trk!=null&&p.gs>80&&toD<=150&&toD>30&&alt!=null&&alt<15000&&angDiff(trk,bearing(q,r.d.ll))>110)return `this plane is flying away from ${r.d.city}`;
-  if(p.rate<-600&&alt!=null&&alt<12000&&toD>80)return `this plane is coming in to land far from ${r.d.city}`;
+  if(toO<=toD&&toO<100&&over(toO)&&!(p.rate<-500))add(3,`this plane is cruising over ${r.o.city}, not departing from it`);
+  if(toD<toO&&toD<100&&over(toD))add(4,`this plane is cruising past ${r.d.city}, not landing there`);
+  // heading rules only for a plane flying a steady course: one that is holding, circling or being vectored can point anywhere
+  const hd=trk!=null&&p.gs>80&&!turning(p);
+  if(hd&&toD>150&&toO>60&&angDiff(trk,bearing(q,r.d.ll))>70)add(5,`this plane is heading away from ${r.d.city}`);
+  if(hd&&toD<=150&&toD>30&&toO>45&&alt!=null&&alt<15000&&angDiff(trk,bearing(q,r.d.ll))>110)add(6,`this plane is flying away from ${r.d.city}`);
+  if(p.rate<-600&&alt!=null&&alt<12000&&toD>80)add(7,`this plane is coming in to land far from ${r.d.city}`);
   // airliners are only this low near an airport: low and level far from both ends means it's on another trip
-  if(alt!=null&&alt<9000&&toO>70&&toD>70&&D>250)return `this plane is too low to be between ${r.o.city} and ${r.d.city}`;
-  if(p.rate>1000&&alt!=null&&alt<10000&&toO>100&&toD>100)return `this plane just took off far from ${r.o.city}`;
-  return null;
-}
+  if(alt!=null&&alt<9000&&toO>70&&toD>70&&D>250)add(8,`this plane is too low to be between ${r.o.city} and ${r.d.city}`);
+  if(p.rate>1000&&alt!=null&&alt<10000&&toO>100&&toD>100)add(9,`this plane just took off far from ${r.o.city}`);
+  return out}
+function routeWhy(r,p){const h=whyAll(r,p);return h.length?h[0][1]:null}
 // Accept the listed route, or its return leg when the plane fits that instead (the database often holds one direction).
 function resolveRoute(r,p){if(!r)return {r:null,why:null};const why=routeWhy(r,p);if(!why)return {r,why:null};
   const rev={...r,o:r.d,d:r.o,inferred:'reverse'},t=trkOf(p),q=[p.lon,p.lat];
-  if(!routeWhy(rev,p)&&p.alt!==-1&&t!=null&&(angDiff(t,bearing(q,rev.d.ll))<35||gcd(q,rev.d.ll)<60)&&gcd(q,rev.o.ll)>40)return {r:rev,why:null};
+  if(!routeWhy(rev,p)&&p.alt!==-1&&t!=null&&(angDiff(t,bearing(q,rev.d.ll))<35&&!turning(p)||gcd(q,rev.d.ll)<60)&&gcd(q,rev.o.ll)>40)return {r:rev,why:null};
   return {r:null,why}}
 const plausible=(r,p)=>!!r&&!routeWhy(r,p);
 // Airports we have seen in any route, plus the timetable's, used to guess where an unmatched plane is landing.
@@ -225,13 +242,82 @@ const KNOWN=new Map();
 const noteAp=a=>{if(a&&a.code&&a.ll&&!KNOWN.has(a.code))KNOWN.set(a.code,a)};
 function guessDest(p){
   if(p.alt==null||p.alt<=0||p.alt>14000||p.rate>-300||!(p.gs>100))return null;const t=trkOf(p);if(t==null)return null;
-  knownAps();
   const q=[p.lon,p.lat];let best=null,bs=1e9;
-  for(const a of KNOWN.values()){const d=gcd(q,a.ll);
-    // the airport must be ahead, and reachable on a normal descent from this height (150 to 550 ft per nm)
-    if(d<1||d>p.alt/150+15||d<p.alt/550-5)continue;const off=angDiff(t,bearing(q,a.ll));if(off>(d<15?80:35))continue;
+  for(const [d,a] of apNear(q,p.alt/150+15)){
+    // the airport must be ahead (any direction while holding close in), and reachable on a normal descent from this height (150 to 550 ft per nm)
+    if(d<1||d<p.alt/550-5)continue;const off=angDiff(t,bearing(q,a.ll));if(off>(d<15||turning(p)&&d<45?80:35)&&!(turning(p)&&d<30))continue;
     const sc=d*(1+off/20)*(a.big===false?1.25:1);/* airliners favour the big airports */if(sc<bs){bs=sc;best=a}}
   return best}
+// Nearest-airport lookups over every known airport (the full table once loaded), via 2-degree cells.
+let apIdx=null,apIdxN=0;
+function apNear(q,nm){knownAps();if(!apIdx||apIdxN!==KNOWN.size){apIdx=new Map();apIdxN=KNOWN.size;
+    for(const a of KNOWN.values()){const k=Math.floor(a.ll[1]/2)*1000+Math.floor(a.ll[0]/2);let c=apIdx.get(k);if(!c)apIdx.set(k,c=[]);c.push(a)}}
+  const out=[],cy=Math.floor(q[1]/2),cx=Math.floor(q[0]/2),dy=Math.ceil(nm/120),dx=Math.min(90,Math.ceil(nm/(120*Math.max(.1,Math.cos(rad(q[1]))))));
+  for(let i=cy-dy;i<=cy+dy;i++)for(let j=cx-dx;j<=cx+dx;j++){const c=apIdx.get(i*1000+(((j+90)%180+180)%180-90));if(c)for(const a of c){const d=gcd(q,a.ll);if(d<=nm)out.push([d,a])}}
+  return out}
+// The airport a plane is just leaving: low, climbing, and moving away from it.
+function departAp(p){if(p.alt==null||p.alt<=0||p.alt>10000||!(p.rate>300))return null;const q=[p.lon,p.lat],t=trkOf(p);let best=null,bs=1e9;
+  for(const [d,a] of apNear(q,25)){const off=d<3||t==null?0:angDiff(t,bearing(a.ll,q));if(off>70||p.alt>d*700+3000)continue;const s=d*(1+off/30)*(a.big===false?1.5:1);if(s<bs){bs=s;best=a}}
+  return best}
+const nearAp=(ll,nm)=>{let b=null,bd=nm;for(const [d,a] of apNear(ll,nm))if(d<bd){bd=d;b=a}return b};
+
+// ---------- route matching ----------
+// Both databases (adsbdb and adsb.lol) are often wrong for today's flight: airlines fly one flight number over several
+// legs a day and the databases store only the end points, or an old route. So every route either offers is a
+// candidate, each way round, plus legs through a hidden stop: when the plane took off from, or is landing at, an
+// airport S that lies on the listed trip o→d (or the plane is plainly flying S→d / o→S), o→S and S→d are candidates
+// too. Candidates that can't be this plane (routeWhy, depWhy) are out; the rest are scored and the best one wins.
+const rkey=r=>r.o.code+'>'+r.d.code;
+// S is a believable stop on o→d: a real leg away from either end, and not much of a detour
+const onWay=(o,S,d)=>{const D=gcd(o.ll,d.ll),a=gcd(o.ll,S.ll),b=gcd(S.ll,d.ll),m=Math.max(80,.15*D);return a>m&&b>m&&a+b<=D*1.15+50};
+// anchors: where this trip started (OpenSky's takeoff point, or an airport it is climbing out of) and where it is landing
+function anchors(p,ts){return {dep:ts?nearAp(ts.ll,12):departAp(p),arr:guessDest(p)}}
+function routeCands(list,p,ts,an){const base=new Map();
+  for(const r of list){if(!r||!r.o||!r.d||!r.o.ll||!r.d.ll||r.o.code===r.d.code)continue;const src=r.src||'adsbdb',k=rkey(r),b=base.get(k);
+    if(b){if(!b.srcs.includes(src))b.srcs.push(src)}else base.set(k,{...r,srcs:[src]})}
+  const out=new Map(base);
+  for(const r of base.values()){const k=r.d.code+'>'+r.o.code;if(!out.has(k))out.set(k,{...r,o:r.d,d:r.o,inferred:'reverse'})}
+  an=an||anchors(p,ts);if(!an.dep&&!an.arr)return [...out.values()];
+  const q=[p.lon,p.lat],m=motion(p),steady=m.trk!=null&&!m.turn&&p.gs>80,add=(r,o,d,via)=>{if(o.code===d.code||gcd(o.ll,d.ll)<40)return;const k=o.code+'>'+d.code,x=out.get(k);
+    if(x&&!x.inferred)return;if(!x||x.inferred==='track'&&via)out.set(k,{...r,o,d,inferred:via?'stop':'track',via:via?{o:r.o,d:r.d}:null})};
+  // a plane coming down within reach of a listed destination is most likely landing there, whatever airport it points at
+  // during vectors: then the landing guess makes no new legs
+  const reach=p.alt>0?p.alt/150+30:30,nearEnd=[...out.values()].some(r=>gcd(q,r.d.ll)<reach&&!routeWhy(r,p));
+  for(const r of [...out.values()]){if(r.inferred==='stop'||r.inferred==='track')continue;
+    const S=an.dep;// took off from S: the trip is S→d, if S is on the way or the plane is plainly heading for d
+    if(S&&gcd(S.ll,r.o.ll)>25&&gcd(S.ll,r.d.ll)>40){const w=onWay(r.o,S,r.d);if(w||steady&&gcd(q,r.d.ll)>60&&angDiff(m.trk,bearing(q,r.d.ll))<20)add(r,S,r.d,w)}
+    const L=nearEnd?null:an.arr;// landing at L: the trip is o→L, if L is on the way or the plane plainly came from o
+    if(L&&gcd(L.ll,r.d.ll)>25&&gcd(L.ll,r.o.ll)>100){const w=onWay(r.o,L,r.d),b=m.back;
+      if(w||!m.turn&&b&&gcd(b,q)>5&&gcd(q,r.o.ll)>100&&gcd(q,r.o.ll)-gcd(b,r.o.ll)>.7*gcd(b,q)&&xtat({o:r.o,d:L},q).x<30+.04*gcd(r.o.ll,L.ll))add(r,r.o,L,w)}}
+  // took off from A and landing at L: that is the trip, whatever the databases say
+  if(an.dep&&an.arr&&!nearEnd&&base.size){const r=base.values().next().value;add(r,an.dep,an.arr,false)}
+  return [...out.values()]}
+// Higher is better. Hard limits are applied before this; this ranks the routes that could all be right.
+function routeScore(r,p,ts,an){const q=[p.lon,p.lat],D=gcd(r.o.ll,r.d.ll),toO=gcd(q,r.o.ll),toD=gcd(q,r.d.ll),m=motion(p),t=m.trk,alt=p.alt;let s=0;
+  if(toO>30&&toD>30)s-=TUNE.xt*xtat(r,q).x/Math.min(420,70+.12*D);// off the great circle, as a share of what fits() allows
+  if(t!=null&&p.gs>80&&!m.turn){if(toD>30)s-=angDiff(t,bearing(q,r.d.ll))/45;if(toO>30)s-=Math.max(0,angDiff(t,bearing(r.o.ll,q))-60)/40}
+  const b=m.back;if(b&&gcd(b,q)>5){const g=gcd(b,q);if(toO>20)s-=Math.max(0,gcd(b,r.o.ll)-toO)/g*1.5;if(toD>20)s-=Math.max(0,toD-gcd(b,r.d.ll))/g*1.5}// moving toward the origin or away from the destination
+  if(alt!=null&&alt>0&&alt<14000){if(toD<60&&p.rate>800)s-=2;if(toO<60&&p.rate<-800)s-=2}// phase: climbing near the destination or descending near the origin means that end is the other one
+  if(alt!=null&&alt>0){if(p.rate<-800&&alt<20000&&toD>200)s-=1.5;if(p.rate>800&&alt<20000&&toO>150)s-=1.5;
+    if(alt<12000&&Math.min(toO,toD)>alt/250+25)s-=1;if(alt>28000&&Math.min(toO,toD)<40)s-=1}
+  if(ts&&gcd(ts.ll,r.o.ll)<25)s+=3;else if(an.dep&&gcd(an.dep.ll,r.o.ll)<15)s+=2;
+  if(an.arr){if(gcd(an.arr.ll,r.d.ll)<15)s+=1.5;else if(toD>(alt>0?alt/150+25:40))s-=TUNE.am}
+  if((r.srcs||[]).length>1)s+=TUNE.mu;
+  s-=r.inferred==='reverse'?TUNE.rp:r.inferred==='stop'?.8:r.inferred==='track'?1.5:0;
+  return s}
+// The best candidate that fits the plane now: {r, why, cand} like pickRoute; why/cand describe the listed route when none fits.
+// matcher settings: score weights (xt cross-track, am landing airport mismatch, mu both databases agree, rp flipped route) and the lowest score each kind of candidate may be shown at (below it: no route, so "Probably" or unknown)
+const TUNE={xt:1.5,am:1,mu:1,rp:.4,gate:1,min:-2.5,rev:-1,trk:-.5,stp:-1};
+// opt.not: leave this route out; opt.cur: also report its score (curScore, -1e9 when it no longer fits).
+function matchRoute(list,p,ts,opt={}){list=(list||[]).filter(Boolean);if(!list.length||!p)return {r:null,why:null,cand:null};
+  const an=anchors(p,ts),C=routeCands(list,p,ts,an),q=[p.lon,p.lat],t=trkOf(p),all=[];let best=null,bs=-1e9,cur=-1e9;
+  for(const r of C){if(opt.not&&rkey(r)===rkey(opt.not))continue;if(routeWhy(r,p)||depWhy(r,ts))continue;
+    // a database route flipped round needs the plane to be clearly flying it, unless the takeoff point or landing airport says so
+    if(TUNE.gate&&r.inferred==='reverse'&&!(ts&&gcd(ts.ll,r.o.ll)<25||an.arr&&gcd(an.arr.ll,r.d.ll)<15||an.dep&&gcd(an.dep.ll,r.o.ll)<15)&&
+      !(p.alt!==-1&&t!=null&&(angDiff(t,bearing(q,r.d.ll))<35&&!turning(p)||gcd(q,r.d.ll)<60&&p.rate<500)&&gcd(q,r.o.ll)>40))continue;
+    const sc=routeScore(r,p,ts,an);if(opt.cur&&rkey(r)===rkey(opt.cur))cur=sc;if(sc<(r.inferred==='reverse'?TUNE.rev:r.inferred==='track'?TUNE.trk:r.inferred==='stop'?TUNE.stp:TUNE.min))continue;all.push([sc,r]);if(sc>bs){bs=sc;best=r}}
+  if(best){let s2=-1e9;for(const [sc,r] of all)if(r!==best&&r.d.code!==best.d.code&&sc>s2)s2=sc;return {r:best,why:null,score:bs,margin:bs-s2,n:all.length,cur}}
+  const l=list[0];return {r:null,why:routeWhy(l,p)||depWhy(l,ts)||'the plane doesn’t match it',cand:l}}
 const fnOf=(r,p)=>r&&r.iata?fmtFn(r.iata):(p&&(p.cs||p.reg||p.hex.toUpperCase()))||'';
 
 // ---------- map ----------
@@ -445,11 +531,13 @@ function feedPill(){const el=$('feed'),ok=Date.now()-feedOk<90e3;el.className='l
 
 // ---------- lists ----------
 const rinfo=new Map();
-// The list's route for a plane: adsbdb's if it fits, else adsb.lol's (asked only when adsbdb's is missing or wrong).
-function liveRoute(p){const x=p.cs&&rinfo.get(p.cs);if(!x||x.pending)return null;
-  const r=x.r?resolveRoute(x.r,p).r:null;if(r)return r;
-  const l=lolCache.get(p.cs);if(!l){lolQueue(p);return null}if(!l.rs)return null;
-  for(const c of l.rs){const q=resolveRoute(c,p).r;if(q)return q}return null}
+// The list's route for a plane: the best fit among adsbdb's route and adsb.lol's legs (same matcher as the flight
+// view, without the OpenSky takeoff point). Remembered per position fix.
+const lrC=new WeakMap();
+function liveRoute(p){const x=p.cs&&rinfo.get(p.cs);if(!x||x.pending)return null;const l=lolCache.get(p.cs),ls=l&&l.rs||null,c=lrC.get(p);
+  if(c&&c.x===x&&c.l===ls&&c.n===KNOWN.size)return c.r;
+  let r=matchRoute([x.r,...(ls||[])],p,null).r;if(!r&&!l)lolQueue(p);// adsb.lol is only asked when adsbdb's route is missing or doesn't fit
+  lrC.set(p,{x,l:ls,n:KNOWN.size,r});return r}
 // Minutes to touchdown. A plane still climbing or slowed by ATC will speed up to cruise, so far from the destination
 // we assume a typical cruise ground speed rather than today's speed; close in, the real speed (min 160 kt) is better.
 function cruiseKt(p){return famOf(p.type)==='prop'?270:famOf(p.type)==='crj'||famOf(p.type)==='emb'?410:450}
@@ -580,11 +668,11 @@ function topOfDescent(p){const f=S.focus;if(!f||!p||f.tod||f.hex!==p.hex)return;
 // ---------- airport searches: "to JFK", "from Chicago", "ORD to LAX", "JFK-LHR" ----------
 let scAps=false;function knownAps(){if(!scAps&&typeof SC!=='undefined'&&SC){scAps=true;for(const c in SC.AP){const a=KNOWN.get(c),city=SC.AP[c][3];if(a)a.city=city;else noteAp({code:c,city,name:city,ll:SC.ll(c)})}}return KNOWN}
 // Full airport table (3,245 airports with scheduled service, from OurAirports), loaded after start or on first search.
-let apLoad=0;
+let apLoad=0,apP=null;
 // Airport tables name cities like "Chicago/Rockford" or "Oslo (Gardermoen)". Show the one name a traveller would say.
 const CITY_FIX={RFD:'Rockford',RDU:'Raleigh-Durham',DFW:'Dallas-Fort Worth',MSP:'Minneapolis',HHN:'Frankfurt-Hahn',CGN:'Cologne',ABE:'Allentown',AVP:'Scranton',BMI:'Bloomington',GSP:'Greenville',PVD:'Providence',SRQ:'Sarasota',NBJ:'Luanda',PLZ:'Gqeberha',VST:'Västerås'};
 const cityName=(c,code)=>CITY_FIX[code]||String(c||'').replace(/\s*\([^)]*\)\s*/g,' ').split(/\s*\/\s*/)[0].trim().replace(/ (De|Da|Do|Dos|Das|Del|La|Le) /g,m=>m.toLowerCase())||c;
-function loadAirports(){if(apLoad)return;apLoad=1;fetch('/airports.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(rows=>{knownAps();
+function loadAirports(){if(apLoad)return apP;apLoad=1;return apP=fetch('/airports.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(rows=>{knownAps();
   for(const [c,i,la,lo,city,name,t,tz] of rows){const a=KNOWN.get(c);if(a){a.big=t==='l';if(!a.icao)a.icao=i;if(tz)a.tz=tz}else KNOWN.set(c,{code:c,icao:i,city:cityName(city||name,c),name,ll:[lo,la],big:t==='l',tz})}
   apLoad=2}).then(()=>{try{if($('q').value.trim())search();if(S.view==='flight')renderFlight();else if(S.view==='focus')renderFocus();renderList()}catch(e){console.error(e)}},()=>{apLoad=3;setTimeout(()=>{if(apLoad===3)apLoad=0},60e3)})}
 setTimeout(loadAirports,4000);
@@ -792,10 +880,18 @@ function rawEta(p,r,now){
 function onFix(p){
   if(!p.stub){const T=S.trail,l=T[T.length-1];if(!l||gcd([l[0],l[1]],[p.lon,p.lat])>.05){T.push([p.lon,p.lat,p.trk,p.t]);if(T.length>2000)T.shift()}}
   topOfDescent(p);
-  if(!S.route&&!p.stub&&p.hex!=='sim'){S.guess=guessDest(p);return}
+  if(!S.route&&!p.stub&&p.hex!=='sim'){S.guess=guessDest(p);
+    // no route yet: as the plane climbs out or starts down, one of the candidates (or a leg through a stop) may now fit
+    if(S.cands&&S.cands.length&&!S.focus&&Date.now()-(S.rematchT||0)>20e3){S.rematchT=Date.now();const m=matchRoute(S.cands,p,S.takeoff);if(m.r)setRoute(m.r,p)}return}
   const r=S.route;if(!r||p.stub)return;const now=Date.now();
-  // keep checking the route: if the plane stops matching it, it is on another leg
+  // keep checking the route: if the plane stops matching it, it is on another leg. Heading checks are skipped while
+  // it turns or holds (routeWhy), so a hold near the destination doesn't count against it.
   if(p.hex!=='sim'&&!S.landedAt&&!r.fixed){const why=routeWhy(r,p);S.bad=why?S.bad+1:0;
+    // Another candidate must beat the current route clearly (score) and keep doing so for three checks a minute apart, and a
+    // switch is final for 3 minutes, so a plane that wanders (a hold, a vector) doesn't flip the route back and forth.
+    if(S.cands&&S.cands.length&&(S.bad>=3||now-(S.rematchT||0)>20e3&&now-(S.swT||0)>3*MIN)){S.rematchT=now;const m=matchRoute(S.cands,p,S.takeoff,{cur:r});
+      if(m.r&&rkey(m.r)!==rkey(r)&&(S.bad>=3||m.score-m.cur>=1.5)){const k=rkey(m.r);S.altN=S.altK===k?(S.altN||0)+1:1;S.altK=k;
+        if(S.altN>=3||S.bad>=3){S.altN=0;S.altK='';S.swT=now;setRoute(m.r,p);toast(`Updated route: ${m.r.o.code} → ${m.r.d.code}`);return}}else{S.altN=0;S.altK=''}}
     if(S.bad>=3){if(!S.focus){S.routeMismatch=r;S.mismatchWhy=why;S.route=null;S.eta=null;S.guess=guessDest(p);setRouteLayers();renderFlight();return}
       if(!S.warned){S.warned=1;toast('This plane no longer matches its listed route, so the landing time may be off.')}}}
   // flying again: it had not landed after all (go-around or a coverage gap)
@@ -842,28 +938,36 @@ async function select(hex,fly,opt={}){
   if(S.focus&&S.focus.hex!==hex){toast('End your focus session to pick another flight.');return}
   if(S.sim&&hex!=='sim'){S.sim=null;S.planes.delete('sim')}
   const p=S.planes.get(hex);if(!p)return;const same=S.sel===hex;S.sel=hex;lastPlanes=0;const tok=same?S.token:++S.token;
-  if(!same){S.route=null;S.ac=null;S.eta=null;S.landedAt=null;S.trail=[];S.alts=[];S.maxAlt=0;S.airT=0;S.diverted=null;S.lastSelFix=0;S.routeMismatch=null;S.mismatchWhy=null;S.wx=null;S.wind=null;S.wmode=null;S.bad=0;S.warned=0;S.guess=null;S.takeoff=null;S.landSeen=0}
+  if(!same){S.cands=null;S.rematchT=0;S.swT=0;S.altN=0;S.altK='';S.route=null;S.ac=null;S.eta=null;S.landedAt=null;S.trail=[];S.alts=[];S.maxAlt=0;S.airT=0;S.diverted=null;S.lastSelFix=0;S.routeMismatch=null;S.mismatchWhy=null;S.wx=null;S.wind=null;S.wmode=null;S.bad=0;S.warned=0;S.guess=null;S.takeoff=null;S.landSeen=0}
   if(!S.focus)show('flight');
   if(fly)map.flyTo({center:pos(p,Date.now()),zoom:Math.max(map.getZoom(),5.5),padding:camPad(),duration:1200});
   renderFlight();setRouteLayers();setHash(hex);
   if(!same){
-    const tsP=p.stub?Promise.resolve(null):takeoffOf(hex);
-    const [r0,a]=await Promise.all([opt.route?opt.route:p.cs?routeFor(p.cs).catch(()=>null):null,aircraftFor(hex)]);if(S.token!==tok)return;
-    const ts=await Promise.race([tsP,new Promise(r=>setTimeout(()=>r(undefined),600))]);if(S.token!==tok)return;
-    if(ts===undefined)tsP.then(t=>{if(t&&S.token===tok&&!S.focus)recheckTakeoff(t,p)});
+    // both route databases, the takeoff point and the airport table, all at once
+    const tsP=p.stub?Promise.resolve(null):takeoffOf(hex),lolP=!opt.route&&p.cs?lolFor(p):Promise.resolve([]),wait=(x,ms)=>Promise.race([x,new Promise(r=>setTimeout(()=>r(undefined),ms))]);
+    const [r0,a]=await Promise.all([opt.route?opt.route:p.cs?routeFor(p.cs).catch(()=>null):null,aircraftFor(hex),wait(loadAirports(),1500)]);if(S.token!==tok)return;
+    const ts=await wait(tsP,600);if(S.token!==tok)return;
     let r=r0;if(opt.route&&r0&&p.cs){const live=await routeFor(p.cs).catch(()=>null);if(S.token!==tok)return;if(live&&live.airline)r={...r0,airline:live.airline}}
-    let res=pickRoute([r],p,ts||null);
-    if(!res.r&&!opt.route&&p.cs){const alt=await lolFor(p);if(S.token!==tok)return;if(alt.length){const res2=pickRoute(alt,p,ts||null);if(res2.r||!r)res=res2}}
+    // adsb.lol is slower: don't hold up a route that already fits for it
+    let lol=await wait(lolP,r&&plausible(r,p)?1500:9500);if(S.token!==tok)return;
+    if(lol===undefined)lolP.then(l=>{if(S.token!==tok||!l.length)return;S.cands=[r,...l];if(!S.route&&!S.focus){const m=matchRoute(S.cands,S.planes.get(hex)||p,S.takeoff);if(m.r)setRoute(m.r,p)}});
+    S.cands=opt.route?null:[r,...(lol||[])];const res=opt.route?pickRoute([r],p,ts||null):matchRoute(S.cands,p,ts||null);
+    if(ts===undefined)tsP.then(t=>{if(t&&S.token===tok&&!S.focus)recheckTakeoff(t,p)});
     S.takeoff=ts||null;S.route=res.r;S.routeMismatch=res.why?res.cand||r:null;S.mismatchWhy=res.why;S.ac=a;S.guess=S.route?null:guessDest(p);if(S.route){needTz(S.route.o);needTz(S.route.d)}
     S.lastSelFix=p.t;onFix(p);setRouteLayers();renderFlight();loadWx(S.route);
     if(S.route&&!fly&&!S.focus)fitRoute();
   }
 }
 // OpenSky answered after the route was shown: drop or flip a route whose origin clashes with the takeoff point.
-function recheckTakeoff(ts,p){S.takeoff=ts;const r=S.route;if(!r||!depWhy(r,ts))return;
-  const res=pickRoute([r],S.planes.get(p.hex)||p,ts);S.route=res.r;S.routeMismatch=res.r?null:r;S.mismatchWhy=res.why;S.eta=null;
+function recheckTakeoff(ts,p){S.takeoff=ts;const r=S.route,q=S.planes.get(p.hex)||p;if(!S.cands||!S.cands.length){if(!r||!depWhy(r,ts))return}
+  const res=S.cands&&S.cands.length?matchRoute(S.cands,q,ts):pickRoute([r],q,ts);if(res.r&&r&&rkey(res.r)===rkey(r))return;
+  S.route=res.r;S.routeMismatch=res.r?null:res.cand||r;S.mismatchWhy=res.why;S.eta=null;
   if(!S.route)S.guess=guessDest(p);else{needTz(S.route.o);needTz(S.route.d)}
   onFix(S.planes.get(p.hex)||p);setRouteLayers();renderFlight()}
+// Switch the selected plane to another route found by the matcher (also inside a focus session: the plane is on that leg).
+function setRoute(r,p){S.route=r;S.bad=0;S.eta=null;S.alts=[];S.routeMismatch=null;S.mismatchWhy=null;S.guess=null;needTz(r.o);needTz(r.d);
+  if(S.focus&&S.focus.hex===p.hex){S.focus.route=r;store.set('focus',S.focus)}
+  onFix(S.planes.get(p.hex)||p);setRouteLayers();if(S.view==='flight')renderFlight();loadWx(r)}
 function deselect(){if(S.focus)return;S.token++;if(S.sim){S.sim=null;S.planes.delete('sim')}S.sel=null;S.route=null;S.follow=false;S.trail=[];S.alts=[];setRouteLayers();setHash('');show('home');lastPlanes=0}
 function setHash(h){try{history.replaceState(null,'',h&&h!=='sim'?'#f='+h:location.pathname+location.search)}catch(e){}}
 function setRouteLayers(){
@@ -921,7 +1025,9 @@ function legsHTML(r,p,now){
   ${midHTML(r,now,tko&&eta?durS(eta-tko)+' ·':'')}
   <div class="leg"><div class="lh"><span class="ar">${ARR_DN}</span>${esc(r.d.code)}<span>· ${esc(r.d.name||r.d.city)}</span></div>
     <div class="lr"><div class="tbig num ${eta?'':'mute'}">${esc(A.t)}${zA?`<small> ${esc(zA)}</small>`:''}</div><span class="gate">${ARR_DN}${esc(r.d.code)}</span></div><div class="ls">${arrS}</div></div>
-  ${r.inferred==='reverse'?`<p class="note" style="margin:10px 0 0">Our route database lists this flight number the other way (${esc(r.d.code)} → ${esc(r.o.code)}). The plane is flying the return leg, so we flipped it.</p>`:''}
+  ${r.inferred==='reverse'?`<p class="note" style="margin:10px 0 0">Our route database lists this flight number the other way (${esc(r.d.code)} → ${esc(r.o.code)}). The plane is flying the return leg, so we flipped it.</p>`:
+    r.inferred==='stop'&&r.via?`<p class="note" style="margin:10px 0 0">Our route database lists this flight number as ${esc(r.via.o.code)} → ${esc(r.via.d.code)}. It stops on the way, and this plane is flying the ${esc(r.o.code)} → ${esc(r.d.code)} leg.</p>`:
+    r.inferred==='track'?`<p class="note" style="margin:10px 0 0">Worked out from where this plane took off and where it is heading. Our route database lists this flight number for another trip.</p>`:''}
   <div class="phases"><span class="bar" style="width:${i*20}%"></span>${PH.map((s,k)=>`<div class="${k<i?'done':k===i?'now':''}"><i></i>${s}</div>`).join('')}</div></div>`;
 }
 function cruiseGuess(D){return D<250?17000:D<500?27000:D<1200?35000:37000}
@@ -1517,7 +1623,7 @@ async function surprise(){
     pool.sort((a,b)=>(liveRoute(b)?1:0)-(liveRoute(a)?1:0));
     const found=[];let i=0;
     const worker=async()=>{while(i<pool.length&&i<50&&found.length<(target?8:1)&&S.token===tok){const p=pool[i++];const r=await routeFor(p.cs).catch(()=>null);
-      const rr=resolveRoute(r,p).r;if(!rr)continue;const left=gcd(pos(p,now),rr.d.ll),mins=etaMin(p,left);
+      const rr=matchRoute([r,...(lolCache.get(p.cs)?.rs||[])],p,null).r;if(!rr)continue;const left=gcd(pos(p,now),rr.d.ll),mins=etaMin(p,left);
       if(mins<12)continue;found.push({p,mins,score:target?Math.abs(Math.log(mins/target))-(target>=240&&mins>=210?9:0):Math.random()})}};
     await Promise.all([worker(),worker(),worker(),worker()]);
     if(S.token!==tok||S.focus)return;
@@ -1659,7 +1765,7 @@ $('hello').addEventListener('close',()=>store.set('hello',1));
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d)d.close()});
 
 // ---------- start ----------
-if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__ft={windEta,tailAt,loadWind,windUrl,windLine,planTick,planNorm,planAdd,cleanPlanned,pst,planPrune,logStats,rawEta,onFix,gsAvg,scorePreds,predLine,accHTML,logSession,renderFocus,saveFocus,map,S,legsHTML,apFind,etaMin,ticketHTML,phaseOf,pickRoute,depWhy,lolLegs,takeoffOf,lolCache,along,arc,curve,routeWhy,resolveRoute,guessDest,routeFor,KNOWN,ingest};// test hook, local only
+if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__ft={windEta,tailAt,loadWind,windUrl,windLine,planTick,planNorm,planAdd,cleanPlanned,pst,planPrune,logStats,rawEta,onFix,gsAvg,scorePreds,predLine,accHTML,logSession,renderFocus,saveFocus,map,S,legsHTML,apFind,etaMin,ticketHTML,phaseOf,pickRoute,depWhy,lolLegs,takeoffOf,lolCache,along,arc,curve,routeWhy,resolveRoute,guessDest,routeFor,KNOWN,ingest,select,TUNE,whyAll,matchRoute,routeCands,routeScore,lolFor,motion,trkOf,departAp,loadAirports,onFix,setRoute};// test hook, local only
 (async()=>{
   snap('half');filtersChanged();
   fetch('/api/config').then(r=>r.ok?r.json():{}).then(c=>{spA.cfg=c.spotifyClientId||'';}).catch(()=>{});
