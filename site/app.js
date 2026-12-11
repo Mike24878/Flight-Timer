@@ -16,7 +16,9 @@ const isN=v=>typeof v==='number'&&isFinite(v),str=(v,n)=>typeof v==='string'&&v.
 const isLL=v=>Array.isArray(v)&&v.length===2&&isN(v[0])&&isN(v[1])&&Math.abs(v[0])<=180&&Math.abs(v[1])<=90;
 function cleanLog(x){if(!x||!isN(x.id)||!isN(x.start)||!isN(x.end)||!isN(x.minutes)||x.minutes<0)return null;
   const e={id:x.id,from:str(x.from,8),fromCity:str(x.fromCity,80),to:str(x.to,8),toCity:str(x.toCity,80),flight:str(x.flight,24),airline:str(x.airline,80),
-    start:x.start,end:x.end,minutes:Math.round(x.minutes),distanceNm:isN(x.distanceNm)&&x.distanceNm>=0?Math.round(x.distanceNm):0,status:x.status==='Diverted'?'Diverted':'Landed'};
+    start:x.start,end:x.end,minutes:Math.round(x.minutes),distanceNm:isN(x.distanceNm)&&x.distanceNm>=0?Math.round(x.distanceNm):0,status:x.status==='Diverted'?'Diverted':x.status==='Ended early'?'Ended early':'Landed'};
+  if(e.status==='Diverted'){const dv=str(x.divCity,80);if(dv)e.divCity=dv}
+  if(e.status==='Landed'&&x.pred&&typeof x.pred==='object'){const q={};for(const k of ['m60','m30','m10'])if(isN(x.pred[k])&&Math.abs(x.pred[k])<=600)q[k]=Math.round(x.pred[k]*10)/10;if(Object.keys(q).length)e.pred=q}
   if(isLL(x.fromLL))e.fromLL=x.fromLL;if(isLL(x.toLL))e.toLL=x.toLL;const t=str(x.task,60);if(t)e.task=t;if(isN(x.cards)&&x.cards>0)e.cards=Math.min(1e5,Math.round(x.cards));return e}
 const cleanAp=a=>a&&typeof a==='object'&&str(a.code,8)&&isLL(a.ll)?{code:a.code,city:str(a.city,80)||a.code,ll:a.ll}:null;
 function cleanSaved(x){if(!x||!/^[0-9a-f]{6}$/i.test(x.hex||''))return null;const r=x.route,o=r&&cleanAp(r.o),d=r&&cleanAp(r.d);
@@ -435,7 +437,13 @@ function liveRoute(p){const x=p.cs&&rinfo.get(p.cs);if(!x||x.pending)return null
 // Minutes to touchdown. A plane still climbing or slowed by ATC will speed up to cruise, so far from the destination
 // we assume a typical cruise ground speed rather than today's speed; close in, the real speed (min 160 kt) is better.
 function cruiseKt(p){return famOf(p.type)==='prop'?270:famOf(p.type)==='crj'||famOf(p.type)==='emb'?410:450}
-function etaMin(p,left){const far=Math.max(p.gs||0,cruiseKt(p)*Math.min(1,.75+left/2000)),near=Math.max(p.gs||0,160),w=Math.min(1,Math.max(0,(left-150)/100)),v=near+(far-near)*w;return left/v*60+Math.min(10,left/20)}
+// Observed ground speed of the selected plane over the last 10-15 min of its trail (entries are [lon,lat,trk,t]; older saved ones have no t), or 0.
+function gsAvg(p){if(p.hex!==S.sel||p.stub)return 0;const T=S.trail,n=T.length,l=T[n-1];if(n<2||!l||!isN(l[3]))return 0;let j=n-1,d=0;
+  while(j>0&&isN(T[j-1][3])&&l[3]-T[j-1][3]<=15*MIN){j--;d+=gcd([T[j][0],T[j][1]],[T[j+1][0],T[j+1][1]])}
+  const dt=l[3]-T[j][3];return dt>=6*MIN?d/dt*HR:0}
+// In established cruise the plane's real ground speed (headwind included) is the best guide, so use it all the way; typical cruise is assumed only for climbing or low planes.
+function etaMin(p,left){const cr=p.alt>=25000&&Math.abs(p.rate||0)<300,g=cr?gsAvg(p)||p.gs||0:0,gg=cr&&g>=100?g:p.gs||0,
+  far=cr&&g>=100?g:Math.max(p.gs||0,cruiseKt(p)*Math.min(1,.75+left/2000)),near=Math.max(gg,160),w=Math.min(1,Math.max(0,(left-150)/100)),v=near+(far-near)*w;return left/v*60+Math.min(10,left/20)}
 function minsLeft(p,r,now){return etaMin(p,gcd(pos(p,now),r.d.ll))}
 function bigNum(ms){const m=Math.max(0,Math.round(ms/MIN));return m<60?[m,'MIN']:m<600?[`${Math.floor(m/60)}:${pad(m%60)}`,'HRS']:[Math.round(m/60),'HRS']}
 const planeBadge='<span class="pl"><svg viewBox="-15 -15 30 30"><use href="#pl"/></svg></span>';
@@ -729,14 +737,17 @@ async function loadWx(r){if(!r)return;const k=r.d.code,c=wxCache.get(k);if(c&&Da
     const w=j.current;if(!w)return;wxCache.set(k,{t:Date.now(),w});if(S.route&&S.route.d.code===k){S.wx=w;if(S.view==='flight')renderFlight()}}catch(e){}}
 
 // ---------- arrival estimate ----------
+// has the selected plane flown this session (so a ground report far from the destination is a diversion, not the gate before departure)?
+function airborneSeen(){const T=S.trail;return S.maxAlt>10000||(T.length>1&&gcd([T[0][0],T[0][1]],[T[T.length-1][0],T[T.length-1][1]])>50)}
+function nearestAp(q){knownAps();let b=null,bd=25;for(const a of KNOWN.values()){const d=gcd(q,a.ll);if(d<bd){bd=d;b=a}}return b}
 function rawEta(p,r,now){
   const q=selPos(now),left=gcd(q,r.d.ll);
   if(p.alt!==-1&&p.gs!=null&&p.gs<60&&left<8)return {landed:true,eta:p.t};
-  if(p.alt===-1)return left<8?{landed:true,eta:p.t}:{eta:now+20*MIN+gcd(r.o.ll,r.d.ll)/440*HR,ground:true};
+  if(p.alt===-1){if(left<8)return {landed:true,eta:p.t};if(p.hex!=='sim'&&airborneSeen())return {landed:true,eta:p.t,diverted:true};return {eta:now+20*MIN+gcd(r.o.ll,r.d.ll)/440*HR,ground:true}}
   return {eta:now+etaMin(p,left)*MIN};
 }
 function onFix(p){
-  if(!p.stub){const T=S.trail,l=T[T.length-1];if(!l||gcd([l[0],l[1]],[p.lon,p.lat])>.05){T.push([p.lon,p.lat,p.trk]);if(T.length>2000)T.shift()}}
+  if(!p.stub){const T=S.trail,l=T[T.length-1];if(!l||gcd([l[0],l[1]],[p.lon,p.lat])>.05){T.push([p.lon,p.lat,p.trk,p.t]);if(T.length>2000)T.shift()}}
   topOfDescent(p);
   if(!S.route&&!p.stub&&p.hex!=='sim'){S.guess=guessDest(p);return}
   const r=S.route;if(!r||p.stub)return;const now=Date.now();
@@ -745,15 +756,18 @@ function onFix(p){
     if(S.bad>=3){if(!S.focus){S.routeMismatch=r;S.mismatchWhy=why;S.route=null;S.eta=null;S.guess=guessDest(p);setRouteLayers();renderFlight();return}
       if(!S.warned){S.warned=1;toast('This plane no longer matches its listed route, so the landing time may be off.')}}}
   // flying again: it had not landed after all (go-around or a coverage gap)
-  if(S.landedAt&&Date.now()-(S.landSeen||S.landedAt)<10*MIN&&p.alt>2500&&p.hex!=='sim'&&gcd([p.lon,p.lat],r.d.ll)>3){S.landedAt=null;S.landSeen=0;const f=S.focus;
-    if(f){f.landedAt=null;f.chimed=false;if(f.logged){f.logged=false;S.log=S.log.filter(x=>x.id!==f.start);store.set('log',S.log);S.lastLog=null;setLogLayer()}store.set('focus',f)}}// a go-around, not the next leg
+  if(S.landedAt&&Date.now()-(S.landSeen||S.landedAt)<10*MIN&&p.alt>2500&&p.hex!=='sim'&&gcd([p.lon,p.lat],r.d.ll)>3){S.landedAt=null;S.landSeen=0;S.diverted=null;const f=S.focus;
+    if(f){f.landedAt=null;f.diverted=null;f.chimed=false;if(f.logged){f.logged=false;S.log=S.log.filter(x=>x.id!==f.start);store.set('log',S.log);S.lastLog=null;setLogLayer()}store.set('focus',f)}}// a go-around, not the next leg
   const e=rawEta(p,r,now);
   if(p.alt>0){S.alts.push([fracAt(r,[p.lon,p.lat]),p.alt]);if(S.alts.length>1500)S.alts.shift();S.maxAlt=Math.max(S.maxAlt,p.alt)}
-  if(e.landed){if(!S.landedAt)S.landedAt=S.focus&&S.focus.eta&&S.focus.eta<e.eta?Math.max(S.focus.start,S.focus.eta):e.eta;S.eta=S.landedAt}
+  if(p.alt!==-1&&p.alt!=null)S.airT=p.t;
+  // touchdown time: a ground report that follows live airborne fixes is genuine; one first seen after a gap (restored tab, coverage hole) is not, so fall back to the last estimate
+  if(e.landed){if(!S.landedAt)if(S.focus&&S.focus.eta&&S.focus.eta<e.eta&&!(S.airT&&e.eta-S.airT<4*MIN)){S.landedAt=Math.max(S.focus.start,S.focus.eta);S.focus.landGuess=true}else S.landedAt=e.eta;S.eta=S.landedAt;
+    if(e.diverted&&!S.diverted){const a=nearestAp([p.lon,p.lat]);S.diverted={code:a?a.code:'',city:a?a.city:''}}}
   else S.eta=S.eta&&!e.ground?S.eta+.35*(e.eta-S.eta):e.eta;
   saveFocus();
 }
-function saveFocus(){if(S.focus&&S.focus.hex===S.sel){S.focus.eta=S.eta;S.focus.landedAt=S.landedAt||null;S.focus.trail=S.trail.slice(-600);S.focus.alts=S.alts.slice(-400);store.set('focus',S.focus)}}
+function saveFocus(){if(S.focus&&S.focus.hex===S.sel){S.focus.eta=S.eta;S.focus.landedAt=S.landedAt||null;S.focus.diverted=S.diverted||null;S.focus.maxAlt=S.maxAlt;S.focus.seen=Date.now();S.focus.trail=S.trail.slice(-600);S.focus.alts=S.alts.slice(-400);store.set('focus',S.focus)}}
 function selPos(now){const p=S.planes.get(S.sel);if(!p)return [0,0];
   if(now-p.t<=60e3||!S.route||p.alt===-1)return pos(p,now);
   const q=pos(p,p.t+60e3),dd=gcd(q,S.route.d.ll),go=p.gs*Math.min(now-p.t-60e3,3*HR)/HR;return dd?interp(q,S.route.d.ll,Math.min(1,go/dd)):q}
@@ -785,7 +799,7 @@ async function select(hex,fly,opt={}){
   if(S.focus&&S.focus.hex!==hex){toast('End your focus session to pick another flight.');return}
   if(S.sim&&hex!=='sim'){S.sim=null;S.planes.delete('sim')}
   const p=S.planes.get(hex);if(!p)return;const same=S.sel===hex;S.sel=hex;lastPlanes=0;const tok=same?S.token:++S.token;
-  if(!same){S.route=null;S.ac=null;S.eta=null;S.landedAt=null;S.trail=[];S.alts=[];S.maxAlt=0;S.lastSelFix=0;S.routeMismatch=null;S.mismatchWhy=null;S.wx=null;S.bad=0;S.warned=0;S.guess=null;S.takeoff=null;S.landSeen=0}
+  if(!same){S.route=null;S.ac=null;S.eta=null;S.landedAt=null;S.trail=[];S.alts=[];S.maxAlt=0;S.airT=0;S.diverted=null;S.lastSelFix=0;S.routeMismatch=null;S.mismatchWhy=null;S.wx=null;S.bad=0;S.warned=0;S.guess=null;S.takeoff=null;S.landSeen=0}
   if(!S.focus)show('flight');
   if(fly)map.flyTo({center:pos(p,Date.now()),zoom:Math.max(map.getZoom(),5.5),padding:camPad(),duration:1200});
   renderFlight();setRouteLayers();setHash(hex);
@@ -973,11 +987,11 @@ async function shareFlight(){const p=S.planes.get(S.sel);if(!p)return;const r=S.
 function startFocus(){
   const p=S.planes.get(S.sel);if(!p||!S.route||!S.eta)return;
   const task=$('fTask').value.replace(/\s+/g,' ').trim().slice(0,60);
-  S.focus={hex:p.hex,cs:p.cs,fn:fnOf(S.route,p),route:S.route,start:Date.now(),task,eta:S.eta,landedAt:null,trail:S.trail.slice(-600),alts:S.alts.slice(-400),chimed:false,startFrac:progress(S.route,Date.now()).f,
+  S.focus={hex:p.hex,cs:p.cs,fn:fnOf(S.route,p),route:S.route,start:Date.now(),seen:Date.now(),maxAlt:S.maxAlt,preds:S.eta&&!S.sim?[[Date.now(),S.eta]]:[],task,eta:S.eta,landedAt:null,trail:S.trail.slice(-600),alts:S.alts.slice(-400),chimed:false,startFrac:progress(S.route,Date.now()).f,
     sim:S.sim?{m:S.sim.m,kind:S.sim.kind,desc:S.sim.desc}:null};store.set('focus',S.focus);
   if(S.lay)endLayover();S.follow=true;deckShown=-1;show('focus');if(mobile())snap('half');renderFocus();ensureAudio();chime([523,784]);
 }
-function endFocus(){S.badge=0;deckShown=-1;try{navigator.clearAppBadge?.()?.catch(()=>{})}catch(e){}const f=S.focus;if(f&&!f.logged)logSession(S.landedAt?'Landed':'Diverted');S.focus=null;S.lastLog=null;store.set('focus',null);releaseWake();closePip();noiseSet(false);S.follow=false;delete $('xDone').dataset.on;show('flight');renderFlight()}
+function endFocus(){S.badge=0;deckShown=-1;try{navigator.clearAppBadge?.()?.catch(()=>{})}catch(e){}const f=S.focus;if(f&&!f.logged)logSession(S.landedAt?S.diverted?'Diverted':'Landed':'Ended early');if(f&&S.shortNote)toast('Sessions under a minute aren’t logged.');S.focus=null;S.lastLog=null;store.set('focus',null);releaseWake();closePip();noiseSet(false);S.follow=false;delete $('xDone').dataset.on;show('flight');renderFlight()}
 function announce(p,r){
   if(S.landedAt){const l=localAt(r.d.code,Date.now());return `Welcome to ${r.d.city}.${l?` Local time is ${tsplit(l).t}.`:''}`}
   if(!p)return 'Reconnecting to the aircraft…';
@@ -1016,7 +1030,7 @@ const canPip=!!window.documentPictureInPicture||!matchMedia('(pointer:coarse)').
 function renderFocus(){
   const f=S.focus;if(!f)return;const now=Date.now(),p=S.planes.get(f.hex),r=f.route,fn=f.fn||fmtFn(r.iata)||f.cs;
   const left=S.landedAt?0:Math.max(0,(S.eta||f.eta)-now),[h,m,s]=hms(left),done=!!S.landedAt;
-  $('xKick').textContent=done?'Arrived':p?phaseOf(p):'In flight';$('xTitle').textContent=`${r.o.city} to ${r.d.city}`;
+  $('xKick').textContent=done?S.diverted?'Diverted':'Arrived':p?phaseOf(p):'In flight';$('xTitle').textContent=`${r.o.city} to ${r.d.city}`;
   const img=S.ac&&(S.ac.url_photo||S.ac.url_photo_thumbnail),showImg=img&&!badImg.has(img);$('xPhoto').hidden=!showImg;
   if(showImg&&$('xImg').dataset.src!==img){$('xImg').dataset.src=img;$('xImg').classList.remove('on');$('xImg').src=img;$('xAcName').textContent=acName(p||{});$('xAcSub').textContent=[S.ac.registration,S.ac.registered_owner&&title(S.ac.registered_owner)].filter(Boolean).join(' · ')}
   const tk=ticketHTML(f,r);if($('xTicket').dataset.v!==tk){$('xTicket').dataset.v=tk;$('xTicket').innerHTML=tk}
@@ -1030,11 +1044,11 @@ function renderFocus(){
   setLive($('xLive'),p?liveState(p,now):['warn','Reconnecting']);
   $('xDone').hidden=!done;$('xScratch').hidden=done;if(done&&!$('xDone').dataset.on)window.PLAN?.unmountScratch();$('xT').hidden=done;$('xSub').hidden=done;$('xAnn').hidden=done;$('xStats').hidden=done;$('xMid').hidden=done;$('xLive').hidden=done;$('xPip').hidden=done||!canPip;
   if(done){
-    if(!f.chimed){f.chimed=true;S.landSeen=Date.now();store.set('focus',f);logSession('Landed');notify(`${fn} has landed`,`${(d=>d[0].toUpperCase()+d.slice(1))(dur(S.landedAt-f.start))} of focus. Welcome to ${r.d.city}.`,[523,659,784])}
+    if(!f.chimed){f.chimed=true;S.landSeen=Date.now();store.set('focus',f);logSession(S.diverted?'Diverted':'Landed');notify(`${fn} has landed${S.diverted?' away from '+r.d.city:''}`,`${(d=>d[0].toUpperCase()+d.slice(1))(dur(S.landedAt-f.start))} of focus. Welcome to ${r.d.city}.`,[523,659,784])}
     if(!$('xDone').dataset.on){$('xDone').dataset.on='1';
-      $('xDone').innerHTML=`<div class="landed"><div class="k">Session complete</div><h2>Welcome to ${esc(r.d.city)}</h2><p>You focused for <b>${dur(S.landedAt-f.start)}</b>${f.task?` on ${esc(f.task)}`:''} while ${esc(fn)} flew ${esc(r.o.code)} → ${esc(r.d.code)}.${(c=>c?` You reviewed <b>${c} flashcard${c===1?'':'s'}</b>.`:'')(cardsSince(f.start,S.landedAt))}</p>
+      $('xDone').innerHTML=`<div class="landed${S.diverted?' div':''}"><div class="k">Session complete</div><h2>${S.diverted?esc(S.diverted.city?`Landed in ${S.diverted.city} instead of ${r.d.city}`:`Landed away from ${r.d.city}`):`Welcome to ${esc(r.d.city)}`}</h2><p>You focused for <b>${dur(S.landedAt-f.start)}</b>${f.task?` on ${esc(f.task)}`:''} while ${esc(fn)} flew ${esc(r.o.code)} → ${esc(r.d.code)}.${(c=>c?` You reviewed <b>${c} flashcard${c===1?'':'s'}</b>.`:'')(cardsSince(f.start,S.landedAt))}${(t=>t?` ${esc(t)}`:'')(predLine(S.lastLog&&S.lastLog.pred))}${S.shortNote?' Sessions under a minute aren’t logged.':''}</p>
       <div class="lgoal">${ringSVG(todayMins()/S.goal,36)}<span>${todayMins()>=S.goal?`Daily goal reached: ${durS(todayMins()*MIN)} today`:`${durS(todayMins()*MIN)} of your ${durS(S.goal*MIN)} goal today`}</span></div>
-      ${S.lastLog?'<button class="go" data-share="last">Share boarding pass</button>':''}${(m=>m?`<button class="go conn" data-act="planDone" data-id="${esc(m.id)}">Mark “${esc(f.task)}” done</button>`:'')(planMatch(f.task))}${(n=>n?`<button class="go conn" data-act="scratchPlan">Add ${n} scratch note${n===1?'':'s'} to your planner</button>`:'')(scratchOpen(f))}<button class="go conn" data-act="connect" data-ap="${esc(r.d.code)}" data-ll="${r.d.ll.join(',')}">Take a connecting flight from ${esc(r.d.code)}</button><div class="brk"><span>Layover:</span><button data-act="layover" data-m="5">5 min</button><button data-act="layover" data-m="10">10 min</button><button data-act="layover" data-m="15">15 min</button></div><div class="row2"><button data-act="again">Find another flight</button><button data-act="log">Logbook</button></div></div>`}
+      ${S.lastLog?'<button class="go" data-share="last">Share boarding pass</button>':''}${(m=>m?`<button class="go conn" data-act="planDone" data-id="${esc(m.id)}">Mark “${esc(f.task)}” done</button>`:'')(planMatch(f.task))}${(n=>n?`<button class="go conn" data-act="scratchPlan">Add ${n} scratch note${n===1?'':'s'} to your planner</button>`:'')(scratchOpen(f))}${(a=>!a?'':`<button class="go conn" data-act="connect" data-ap="${esc(a.code)}" data-ll="${a.ll.join(',')}">Take a connecting flight from ${esc(a.code)}</button>`)(S.diverted?S.diverted.code&&KNOWN.get(S.diverted.code):r.d)}<div class="brk"><span>Layover:</span><button data-act="layover" data-m="5">5 min</button><button data-act="layover" data-m="10">10 min</button><button data-act="layover" data-m="15">15 min</button></div><div class="row2"><button data-act="again">Find another flight</button><button data-act="log">Logbook</button></div></div>`}
   }else delete $('xDone').dataset.on;
   $('xEnd').textContent=done?'Close session':endArm&&now-endArm<3500?'Tap again to end':'End session early';
   $('xFollow').setAttribute('aria-pressed',String(S.follow));$('xChime').setAttribute('aria-pressed',String(S.chime));
@@ -1051,9 +1065,12 @@ setInterval(()=>{const now=Date.now();layTick(now);
   if(S.sel&&S.view==='flight')renderFlight();
   // landing fallback for when the feed never reports "on ground" (coverage gaps, ocean arrivals)
   if(S.sel&&S.route&&!S.landedAt&&S.sel!=='sim'){const p=S.planes.get(S.sel);
-    if(p&&!p.stub){const near=gcd([p.lon,p.lat],S.route.d.ll),silent=now-p.t;
-      if((silent>120e3&&p.alt!=null&&p.alt<4000&&near<25)||(S.eta&&now>S.eta+5*MIN&&(silent>120e3||p.alt!=null&&p.alt<300&&p.gs<60&&near<10))){S.landedAt=Math.max(S.focus?S.focus.start:0,near<25?Math.min(S.eta||Infinity,p.t+near/Math.max(p.gs||0,140)*HR):(S.eta||p.t));S.eta=S.landedAt;saveFocus()}}
-    else if(p&&p.stub&&S.eta&&now>S.eta+15*MIN){S.landedAt=S.eta;saveFocus()}}
+    // only when the plane is (or by extrapolation should be) near the destination, or the feed has been silent a long time; otherwise keep waiting
+    if(p&&!p.stub){const near=gcd([p.lon,p.lat],S.route.d.ll),silent=now-p.t,nearX=gcd(selPos(now),S.route.d.ll),close=nearX<60||silent>15*MIN;
+      if((silent>120e3&&p.alt!=null&&p.alt<4000&&near<25)||(S.eta&&now>S.eta+5*MIN&&close&&(silent>120e3||p.alt!=null&&p.alt<300&&p.gs<60&&near<10))){S.landedAt=Math.max(S.focus?S.focus.start:0,near<25?Math.min(S.eta||Infinity,p.t+near/Math.max(p.gs||0,140)*HR):(S.eta||p.t));S.eta=S.landedAt;if(S.focus)S.focus.landGuess=true;saveFocus()}
+      else if(S.eta&&now>S.eta+5*MIN&&silent>120e3&&!close){S.eta=Math.max(S.eta,now+etaMin(p,nearX)*MIN);saveFocus()}}// late and out of sight but still far away: push the estimate out
+    else if(p&&p.stub&&S.eta&&now>S.eta+15*MIN&&(gcd([p.lon,p.lat],S.route.d.ll)<60||now>S.eta+45*MIN)){S.landedAt=S.eta;if(S.focus)S.focus.landGuess=true;saveFocus()}}
+  if(S.focus&&S.sel===S.focus.hex&&!S.focus.logged&&!S.landedAt&&S.eta&&!S.focus.sim){const P=S.focus.preds||(S.focus.preds=[]);if(!P.length||now-P[P.length-1][0]>=5*MIN){P.push([now,S.eta]);if(P.length>60)P.shift();saveFocus()}}// prediction scorecard snapshots
   if(S.focus)renderFocus();
   // follow camera: an ease keeps the map repainting every frame, so skip it while the plane is within 2 px of the view centre (zoomed out that is minutes of flight)
   if(S.follow&&S.sel&&!map.isMoving()){const c=selPos(now),pd=camPad(),mp=map.getPadding(),a=map.project(c),b=map.project(map.getCenter());
@@ -1061,14 +1078,24 @@ setInterval(()=>{const now=Date.now();layTick(now);
   if(!S.focus&&!S.lay)document.title='Flight Timer';
 },1000);
 
+// presence heartbeat: lets a later restore tell how long the page was really open
+setInterval(()=>{if(S.focus&&!S.focus.logged)saveFocus()},30e3);addEventListener('pagehide',()=>{if(S.focus&&!S.focus.logged)saveFocus()});
 // ---------- logbook ----------
-function logSession(status){
-  const f=S.focus;if(!f||f.logged)return;const r=f.route,end=status==='Landed'&&S.landedAt?S.landedAt:Date.now(),minutes=Math.round((end-f.start)/MIN);
-  f.logged=true;store.set('focus',f);S.lastLog=null;if(minutes<1)return;
-  const D=gcd(r.o.ll,r.d.ll),endFrac=status==='Landed'?1:(S.planes.get(f.hex)?progress(r,Date.now()).f:f.startFrac||0);
+function scorePreds(f,at){const P=f.preds||[],q={};for(const [k,m] of [['m60',60],['m30',30],['m10',10]]){const tg=at-m*MIN;let b=null,bd=1e18;for(const x of P){const d=Math.abs(x[0]-tg);if(d<bd){bd=d;b=x}}if(b&&bd<=3*MIN&&b[0]<at&&isN(b[1]))q[k]=Math.round((b[1]-at)/MIN*10)/10}return Object.keys(q).length?q:null}
+function logSession(status,endAt){
+  const f=S.focus;if(!f||f.logged)return;const r=f.route,landed=status==='Landed'||status==='Diverted',end=endAt||(landed&&S.landedAt?S.landedAt:Date.now()),minutes=Math.round((end-f.start)/MIN);
+  f.logged=true;store.set('focus',f);S.lastLog=null;S.shortNote=minutes<1;if(minutes<1)return;
+  const D=gcd(r.o.ll,r.d.ll),tl=(f.trail||[]).at(-1),endFrac=status==='Landed'?1:(landed||endAt)&&tl?fracAt(r,[tl[0],tl[1]]):S.planes.get(f.hex)?progress(r,Date.now()).f:f.startFrac||0;
   const e={id:f.start,from:r.o.code,fromCity:r.o.city,fromLL:r.o.ll,to:r.d.code,toCity:r.d.city,toLL:r.d.ll,flight:f.fn||fmtFn(r.iata)||f.cs,airline:r.airline||'',start:f.start,end,minutes,distanceNm:Math.round(Math.max(0,D*(endFrac-(f.startFrac||0)))),status};if(f.task)e.task=f.task;const cards=cardsSince(f.start,end);if(cards)e.cards=cards;
+  if(status==='Diverted'&&S.diverted&&S.diverted.city)e.divCity=S.diverted.city;if(status==='Landed'&&!f.sim&&!f.landGuess){const q=scorePreds(f,end);if(q)e.pred=q}
   S.log.unshift(e);S.log=S.log.slice(0,500);S.lastLog=e;if(!store.set('log',S.log))toast('Storage is full, so this flight may not be saved.');setLogLayer();
 }
+// "Our landing estimate 30 min out was 4 min early"
+function predLine(q){if(!q)return '';const k=q.m30!=null?30:q.m10!=null?10:q.m60!=null?60:0;if(!k)return '';const v=q['m'+k],a=Math.abs(v);return `Our landing estimate ${k} min out was ${a<1.5?'spot on':`${Math.round(a)} min ${v<0?'early':'late'}`}.`}
+function accHTML(){const L=S.log.filter(x=>x.status==='Landed'&&x.pred).slice(0,30);if(!L.length)return '';
+  const med=a=>{a.sort((x,y)=>x-y);const n=a.length,h=n>>1;return n%2?a[h]:(a[h-1]+a[h])/2};
+  const c=[['m60','1 hr out'],['m30','30 min out'],['m10','10 min out']].map(([k,l])=>{const v=L.map(x=>x.pred[k]).filter(isN).map(Math.abs);return v.length?`<div><b class="num">${med(v)<.5?'<1':Math.round(med(v))} <span>min</span></b><small>${l}</small></div>`:''}).join('');
+  return `<div class="card"><div class="hd"><h3>Prediction accuracy</h3><span>${L.length} flight${L.length===1?'':'s'}</span></div><div class="acc">${c}</div><p class="note" style="margin:8px 0 0">Median error of our landing estimate before touchdown.</p></div>`}
 function logStats(){
   const L=S.log,mins=L.reduce((a,x)=>a+x.minutes,0),dist=L.reduce((a,x)=>a+x.distanceNm,0),aps=new Set(L.flatMap(x=>[x.from,x.to])),als=new Set(L.map(x=>x.airline).filter(Boolean));
   const days=new Set(L.map(x=>new Date(x.start).toDateString()));let streak=0;const d=new Date();if(!days.has(d.toDateString()))d.setDate(d.getDate()-1);
@@ -1111,10 +1138,10 @@ function renderLog(){
   ${goalHTML()}
   <div class="card"><div class="hd"><h3>This week</h3><span class="num">${durS(st.week.reduce((a,w)=>a+w.m,0)*MIN)}</span></div>
     <div class="week">${st.week.map((w,i)=>`<div class="${i===6?'td':''}"><span class="v">${w.m?durS(w.m*MIN):''}</span><i class="${w.m?'':'z'}" style="height:${w.m?Math.max(4,Math.round(w.m/mx*78))+'%':'2px'}"></i>${w.d.toLocaleDateString([],{weekday:'narrow'})}</div>`).join('')}</div></div>
-  ${heatHTML()}${tasksHTML()}
+  ${heatHTML()}${tasksHTML()}${accHTML()}
   <div class="group"><label class="sw">Show my routes on the map<input type="checkbox" class="tog" id="showLog" ${S.showLog?'checked':''}></label></div>
   <div class="ghead"><h3>${S.logTask?`Flights · ${esc(S.logTask)}`:'Flights'}</h3>${S.logTask?'<button class="btn link" data-act="logAll">Show all</button>':'<span>Tap to share</span>'}</div>
-  <div class="group">${L.map((x,i)=>[x,i]).filter(([x])=>!S.logTask||(x.task||'').toLowerCase()===S.logTask.toLowerCase()).slice(0,100).map(([x,i])=>{const [v,u]=bigNum(x.minutes*MIN);return `<button class="fl" data-share="${i}"><span class="big"><b class="num">${v}</b><small>${u}</small></span><span class="m"><small>${esc(x.flight)} · ${new Date(x.start).toLocaleDateString([],{month:'short',day:'numeric'})}</small><b>${esc(x.fromCity)} to ${esc(x.toCity)}</b>${x.task||x.cards?`<span class="lgtask">${[x.task&&esc(x.task),x.cards&&`${x.cards} card${x.cards===1?'':'s'}`].filter(Boolean).join(' · ')}</span>`:''}</span><span class="rt"><span class="tag ${x.status==='Landed'?'ok':'warn'}">${esc(x.status)}</span></span></button>`}).join('')}</div>
+  <div class="group">${L.map((x,i)=>[x,i]).filter(([x])=>!S.logTask||(x.task||'').toLowerCase()===S.logTask.toLowerCase()).slice(0,100).map(([x,i])=>{const [v,u]=bigNum(x.minutes*MIN);return `<button class="fl" data-share="${i}"><span class="big"><b class="num">${v}</b><small>${u}</small></span><span class="m"><small>${esc(x.flight)} · ${new Date(x.start).toLocaleDateString([],{month:'short',day:'numeric'})}</small><b>${esc(x.fromCity)} to ${esc(x.toCity)}</b>${x.task||x.cards?`<span class="lgtask">${[x.task&&esc(x.task),x.cards&&`${x.cards} card${x.cards===1?'':'s'}`].filter(Boolean).join(' · ')}</span>`:''}</span><span class="rt"><span class="tag ${x.status==='Landed'?'ok':x.status==='Ended early'?'neu':'warn'}">${esc(x.status)}</span></span></button>`}).join('')}</div>
   <div class="lgtools"><button class="btn plain" data-act="backup">Back up</button><label class="btn plain" for="restore" tabindex="0">Restore</label></div><div class="lgclear"><button class="btn plain danger" id="lClear">Clear logbook</button></div>`);
 }
 function setLogLayer(){if(!map.getSource('logr'))return;map.getSource('logr').setData(S.showLog?{type:'FeatureCollection',features:S.log.filter(x=>x.fromLL&&x.toLL).map(x=>({type:'Feature',geometry:{type:'LineString',coordinates:arc(x.fromLL,x.toLL,48)},properties:{}}))}:EMPTY)}
@@ -1472,7 +1499,7 @@ $('hello').addEventListener('close',()=>store.set('hello',1));
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d)d.close()});
 
 // ---------- start ----------
-if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__ft={map,S,legsHTML,apFind,etaMin,ticketHTML,phaseOf,pickRoute,depWhy,lolLegs,takeoffOf,lolCache,along,arc,curve,routeWhy,resolveRoute,guessDest,routeFor,KNOWN,ingest};// test hook, local only
+if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__ft={rawEta,onFix,gsAvg,scorePreds,predLine,accHTML,logSession,renderFocus,saveFocus,map,S,legsHTML,apFind,etaMin,ticketHTML,phaseOf,pickRoute,depWhy,lolLegs,takeoffOf,lolCache,along,arc,curve,routeWhy,resolveRoute,guessDest,routeFor,KNOWN,ingest};// test hook, local only
 (async()=>{
   snap('half');filtersChanged();
   fetch('/api/config').then(r=>r.ok?r.json():{}).then(c=>{spA.cfg=c.spotifyClientId||'';}).catch(()=>{});
@@ -1483,16 +1510,36 @@ if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__ft={map,S,legsH
   loadSched();
   const sp0=store.get('sp',SP[0][1]);for(const b of $('sp').children)b.setAttribute('aria-pressed',String(b.dataset.p===sp0));
   if(spA.tok)spRender();else spEmbed(sp0);
-  const f=S.focus;
-  if(f&&f.eta&&Date.now()<(f.landedAt||f.eta)+3*HR){
-    S.sel=f.hex;S.route=f.route;S.eta=f.eta;S.landedAt=f.landedAt;S.trail=f.trail||[];S.alts=f.alts||[];S.follow=true;
-    if(f.sim){S.sim={...f.sim,route:f.route};S.landedAt=null;simTick(Date.now())}
-    else try{const j=await api('hex='+f.hex);ingest(j.ac,j.now)}catch(e){}
-    if(!S.planes.has(f.hex)&&S.trail.length){const t=S.trail.at(-1);S.planes.set(f.hex,{hex:f.hex,cs:f.cs,lat:t[1],lon:t[0],alt:null,gs:0,trk:t[2]||0,rate:0,type:'',t:Date.now()-5*MIN,stub:1})}
-    S.lastSelFix=S.planes.get(f.hex)?.t||0;if(!f.sim)aircraftFor(f.hex).then(a=>{if(S.focus&&S.focus.hex===f.hex){S.ac=a;renderFocus()}});
-    show('focus');setRouteLayers();renderFocus();
-  }else{
-    if(f){if(!f.logged){S.landedAt=f.landedAt||f.eta;logSession('Landed');S.landedAt=null}S.focus=null;store.set('focus',null)}
+  const f=S.focus;let restored=false;
+  try{
+    if(!f){const raw=localStorage.getItem('ft2.focus');if(raw&&raw!=='null'){localStorage.removeItem('ft2.focus');toast('Couldn’t restore your last session, so it was cleared.')}}
+    const bad=f&&(typeof f!=='object'||!isN(f.start)||!f.route||!f.route.o||!f.route.d||!isLL(f.route.o.ll)||!isLL(f.route.d.ll)||typeof f.hex!=='string');
+    if(bad)throw new Error('bad saved session');
+    const now0=Date.now();
+    if(f&&!f.logged&&isN(f.seen)&&now0-f.seen>10*MIN){
+      // the tab was closed for a while: credit only the time we know the page was open (plus a minute's grace)
+      const end=Math.min(f.seen+MIN,f.landedAt||Infinity,now0);S.landedAt=null;S.diverted=null;logSession('Ended early',end);
+      S.focus=null;store.set('focus',null);
+      toast(S.shortNote?`You were away for ${dur(now0-f.seen)}, and the session was under a minute, so it wasn’t logged.`:`You were away for ${dur(now0-f.seen)}, so we counted ${dur(end-f.start)} of focus (until you left) and logged it as ended early.`);
+    }else if(f&&f.eta&&now0<(f.landedAt||f.eta)+3*HR){
+      S.sel=f.hex;S.route=f.route;S.eta=f.eta;S.landedAt=f.landedAt;S.diverted=f.diverted||null;S.trail=Array.isArray(f.trail)?f.trail.filter(t=>Array.isArray(t)&&isN(t[0])&&isN(t[1])):[];S.alts=Array.isArray(f.alts)?f.alts:[];S.maxAlt=isN(f.maxAlt)?f.maxAlt:S.alts.reduce((a,x)=>Math.max(a,x&&x[1]||0),0);S.follow=true;
+      if(f.sim){S.sim={...f.sim,route:f.route};S.landedAt=null;simTick(Date.now())}
+      else try{const j=await api('hex='+f.hex);ingest(j.ac,j.now)}catch(e){}
+      let pl=S.planes.get(f.hex);const tl=S.trail.at(-1);
+      if(!pl&&tl)S.planes.set(f.hex,pl={hex:f.hex,cs:f.cs,lat:tl[1],lon:tl[0],alt:null,gs:0,trk:tl[2]||0,rate:0,type:'',t:Date.now()-5*MIN,stub:1});
+      else if(!pl&&!f.sim){// nothing known about where it is: place it along the route by the clock so the late-landing fallback can still run
+        const q=interp(f.route.o.ll,f.route.d.ll,Math.min(1,Math.max(0,(now0-f.start)/Math.max(MIN,f.eta-f.start))));S.planes.set(f.hex,pl={hex:f.hex,cs:f.cs,lat:q[1],lon:q[0],alt:null,gs:0,trk:bearing(f.route.o.ll,f.route.d.ll),rate:0,type:'',t:now0-5*MIN,stub:1})}
+      if(pl&&!pl.stub&&!f.sim){S.lastSelFix=pl.t;onFix(pl)}else S.lastSelFix=pl?pl.t:0;// the first fresh fix counts
+      if(!f.sim)aircraftFor(f.hex).then(a=>{if(S.focus&&S.focus.hex===f.hex){S.ac=a;renderFocus()}});
+      show('focus');setRouteLayers();renderFocus();restored=true;
+    }else{
+      if(f){if(!f.logged){S.landedAt=f.landedAt||f.eta;logSession(S.diverted||f.diverted?'Diverted':'Landed');S.landedAt=null}S.focus=null;store.set('focus',null)}
+    }
+  }catch(err){
+    S.focus=null;store.set('focus',null);S.sel=null;S.route=null;S.landedAt=null;S.eta=null;S.diverted=null;S.trail=[];S.alts=[];S.follow=false;
+    toast('Couldn’t restore your last session, so it was cleared.');
+  }
+  if(!restored){
     show('home');
     if(hash){try{const j=await api('hex='+hash[1].toLowerCase());ingest(j.ac,j.now);if(j.ac.length)select(hash[1].toLowerCase(),true);else toast('That flight isn’t broadcasting right now.')}catch(e){}}
   }

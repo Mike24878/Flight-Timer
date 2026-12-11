@@ -12,7 +12,7 @@
     bg: '#0B0B0F', yellow: '#0A84FF', blueDeep: '#0B3BB0', ink: '#1C1C1E', paper: '#FFFFFF',
     label: '#8E8E93', rule: '#E5E5EA', muted: '#8E8E93', white: '#F2F2F7',
     // stamp inks: deepened versions of the palette green/amber so they read on paper
-    green: '#1E9E5E', amber: '#D98A00'
+    green: '#1E9E5E', amber: '#D98A00', slate: '#636366'
   };
   var COND = '-apple-system, "SF Pro Display", BlinkMacSystemFont, Inter, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
   var SANS = '-apple-system, "SF Pro Text", BlinkMacSystemFont, Inter, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
@@ -153,6 +153,7 @@
       minutes: minutes,
       distanceNm: d.distanceNm || 0,
       diverted: /divert/i.test(String(d.status || '')),
+      early: /ended early/i.test(String(d.status || '')),
       name: d.name ? String(d.name) : ''
     };
   }
@@ -269,7 +270,7 @@
     var colW = (R - L) / 4;            // 198
     var fields = [
       ['FLIGHT', d.flight], ['DATE', fmtDateShort(d.start)],
-      ['BOARDED', fmtTime(d.start)], ['ARRIVED', fmtTime(d.end)],
+      ['BOARDED', fmtTime(d.start)], [d.early ? 'ENDED' : 'ARRIVED', fmtTime(d.end)],
       ['FOCUS', fmtFocus(d.minutes)], ['DISTANCE', fmtMiles(d.distanceNm)],
       ['CLASS', 'Deep Work'], ['SEAT', '1A']
     ];
@@ -356,8 +357,8 @@
   }
 
   function stamp(ctx, cx, cy, d) {
-    var col = d.diverted ? C.amber : C.green;
-    var word = d.diverted ? 'DIVERTED' : 'LANDED';
+    var col = d.early ? C.slate : d.diverted ? C.amber : C.green;
+    var word = d.early ? 'ENDED EARLY' : d.diverted ? 'DIVERTED' : 'LANDED';
     ctx.save();
     ctx.translate(cx, cy);
     ctx.rotate(-0.17);
