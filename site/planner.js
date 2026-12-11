@@ -10,6 +10,7 @@
  *   unmountScratch()
  *   scratch(sid)             open scratch items as strings
  *   scratchToTasks(sid)      open scratch items -> undated Planner tasks; removes them; returns count
+ *   importAll({plan,scratch})   sanitize + merge a backup into storage -> {tasks, courses, scratch}
  *   _sanitize(raw), _sanitizeScratch(raw), _dueText(due, now), _bucket(due, now)   pure helpers for tests
  * }
  * Storage: 'ft2.plan'    = {v:1, tasks:[{id,title,course,due,note,kind,done,at}], courses:[{id,name,color}]}
@@ -98,7 +99,7 @@
   function sanitizeScratch(raw) {
     var out = {};
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
-    var keys = Object.keys(raw).filter(function (k) { return k && k.length <= 100 && Array.isArray(raw[k]); });
+    var keys = Object.keys(raw).filter(function (k) { return k && k !== '__proto__' && k.length <= 100 && Array.isArray(raw[k]); });
     keys.slice(-MAX_SESS).forEach(function (k) {
       var list = [];
       raw[k].forEach(function (x) {
@@ -1122,10 +1123,42 @@
     });
   } catch (e) {}
 
+  // Backup restore: sanitize + merge incoming plan / scratch into storage. Returns counts, never throws.
+  function importAll(o) {
+    var r = { tasks: 0, courses: 0, scratch: 0 };
+    try {
+      if (!o || typeof o !== 'object') return r;
+      if (o.plan && typeof o.plan === 'object' && !Array.isArray(o.plan)) {
+        var raw = { courses: Array.isArray(o.plan.courses) ? o.plan.courses.slice(0, 500) : [], tasks: Array.isArray(o.plan.tasks) ? o.plan.tasks.slice(0, 20000) : [] };
+        var inc = sanitize(raw), cur = load(), cid = Object.create(null), tid = Object.create(null);
+        cur.courses.forEach(function (c) { cid[c.id] = c; });
+        cur.tasks.forEach(function (t, i) { tid[t.id] = i; });
+        inc.courses.forEach(function (c) { if (!cid[c.id] && cur.courses.length < MAX_COURSES) { cid[c.id] = c; cur.courses.push(c); r.courses++; } });
+        inc.tasks.forEach(function (t) {
+          if (t.course && !cid[t.course]) t.course = null;
+          if (t.id in tid) { var c = cur.tasks[tid[t.id]]; if (t.at > c.at) { cur.tasks[tid[t.id]] = t; r.tasks++; } }
+          else if (cur.tasks.length < MAX_TASKS) { tid[t.id] = cur.tasks.length; cur.tasks.push(t); r.tasks++; }
+        });
+        if (r.tasks || r.courses) { localStorage.setItem(KEY, JSON.stringify(cur)); st = null; if (root && !editId && !cEdit) { data(); render(); } }
+      }
+      if (o.scratch && typeof o.scratch === 'object' && !Array.isArray(o.scratch)) {
+        var si = sanitizeScratch(o.scratch), sc = loadScratch(), nk = Object.keys(si).filter(function (k) { return !Object.prototype.hasOwnProperty.call(sc, k); });
+        if (nk.length) {
+          nk.forEach(function (k) { sc[k] = si[k]; });
+          var ks = Object.keys(sc); if (ks.length > MAX_SESS) ks.slice(0, ks.length - MAX_SESS).forEach(function (k) { delete sc[k]; });
+          localStorage.setItem(SKEY, JSON.stringify(sc));
+          r.scratch = nk.filter(function (k) { return k in sc; }).length;
+          if (sroot) renderScratch();
+        }
+      }
+    } catch (e) {}
+    return r;
+  }
+
   window.PLAN = {
     mount: mount, unmount: unmount, handleKey: handleKey,
     upcoming: upcoming, complete: complete,
     mountScratch: mountScratch, unmountScratch: unmountScratch, scratch: scratch, scratchToTasks: scratchToTasks,
-    _sanitize: sanitize, _sanitizeScratch: sanitizeScratch, _dueText: dueText, _bucket: bucket
+    importAll: importAll, _sanitize: sanitize, _sanitizeScratch: sanitizeScratch, _dueText: dueText, _bucket: bucket
   };
 })();

@@ -11,6 +11,7 @@
  *   _parseFile(name, text) pure CSV/TSV/Anki txt parser -> {cards:[{t,d}], name}
  *   _toCsv(deck) / _toTsv(deck, headers)  export text
  *   _sanitize(raw)     pure storage validator -> decks[]
+ *   importAll({decks,studylog,study})  sanitize + merge a backup into storage -> {decks, reviews}
  *   _sched(srs, grade, now) pure SM-2 step -> new srs;  _check(typed, answer) forgiving Write check
  * }
  * Storage: 'ft2.decks' = [{id,name,cards:[{id,t,d,s?}],at,stats:{reps:[],wr:[],match,test},
@@ -449,8 +450,8 @@
   var tick = 0, badTimer = 0, statusTimer = 0;
   var canSpeak = typeof window !== 'undefined' && 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function';
 
-  function serial() {
-    return JSON.stringify(decks, function (k, v) {
+  function serial(d) {
+    return JSON.stringify(d || decks, function (k, v) {
       return k === 'srs' && Array.isArray(v) ? v.map(function (s) { return s.reps ? s : 0; }) : v;   // new cards stored as 0
     });
   }
@@ -1711,6 +1712,45 @@
   }
 
   // ---------- public ----------
+  // Backup restore: sanitize + merge incoming decks / study log / ui state into storage. Returns counts, never throws.
+  function importAll(o) {
+    var r = { decks: 0, reviews: 0 };
+    try {
+      if (!o || typeof o !== 'object') return r;
+      if (Array.isArray(o.decks)) {
+        var cur = load(), inc = sanitize(o.decks.slice(0, 200)), pos = Object.create(null), revs = function (d) {
+          return d.srs.reduce(function (n, s) { return n + (s && s.reps ? s.reps : 0); }, 0);
+        };
+        cur.forEach(function (d, i) { pos[d.id] = i; });
+        inc.forEach(function (d) {
+          if (d.id in pos) {
+            var c = cur[pos[d.id]], a = revs(d), b = revs(c);
+            if (a > b || (a === b && d.at > c.at)) { cur[pos[d.id]] = d; r.decks++; }   // whole-deck replacement keeps cards/srs/stats aligned
+          } else if (cur.length < MAX_DECKS) { pos[d.id] = cur.length; cur.push(d); r.decks++; }
+        });
+        if (r.decks) localStorage.setItem(KEY, serial(cur));
+      }
+      if (Array.isArray(o.studylog)) {
+        var L = loadLog(), seen = Object.create(null), add = 0;
+        L.forEach(function (e) { seen[e[0] + '|' + e[1]] = 1; });
+        o.studylog.slice(-20000).forEach(function (e) {
+          if (Array.isArray(e) && typeof e[0] === 'number' && isFinite(e[0]) && typeof e[1] === 'string' && (e[2] === 0 || e[2] === 1 || e[2] === null)) {
+            var k = e[0] + '|' + e[1].slice(0, 64);
+            if (!seen[k]) { seen[k] = 1; L.push([e[0], e[1].slice(0, 64), e[2]]); add++; }
+          }
+        });
+        if (add) { L.sort(function (a, b) { return a[0] - b[0]; }); saveLog(L); r.reviews = add; }
+      }
+      if (o.study && typeof o.study === 'object' && !Array.isArray(o.study) && localStorage.getItem(UIKEY) == null) {
+        var u = {};
+        if (typeof o.study.cur === 'string' && o.study.cur.length < 64) u.cur = o.study.cur;
+        if (MODES.some(function (m) { return m[0] === o.study.mode; })) u.mode = o.study.mode;
+        if (Object.keys(u).length) localStorage.setItem(UIKEY, JSON.stringify(u));
+      }
+    } catch (e) {}
+    return r;
+  }
+
   function mount(el, o) {
     if (!el) return;
     if (root) unmount();
@@ -1738,7 +1778,7 @@
   window.STUDY = {
     mount: mount, unmount: unmount, handleKey: handleKey,
     dueCount: dueCount, stats: stats, streak: streak,
-    _parseItems: parseItems, _parseText: parseText, _parseFile: parseFile, _sanitize: sanitize,
+    _parseItems: parseItems, _parseText: parseText, _parseFile: parseFile, _sanitize: sanitize, importAll: importAll,
     _toCsv: toCsv, _toTsv: toTsv, _sched: sched, _check: check
   };
 })();

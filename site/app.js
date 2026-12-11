@@ -9,7 +9,7 @@ const pad=n=>String(n).padStart(2,'0');
 const store={get(k,d){try{const v=localStorage.getItem('ft2.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ft2.'+k,JSON.stringify(v));return true}catch(e){return false}}};
 // ---------- backup / move between addresses ----------
 // Keys worth carrying to a new address or device. Tokens and caches stay behind.
-const KEEP=['log','saved','goal','theme','units','chime','deck','noiseVol','showLog','fFam','sp','spCid','csv','hello'];
+const KEEP=['log','saved','goal','theme','units','chime','deck','noiseVol','showLog','fFam','sp','spCid','csv','hello','decks','studylog','study','plan','scratch'];
 function backupData(){const d={};for(const k of KEEP){const v=localStorage.getItem('ft2.'+k);if(v!=null)try{d[k]=JSON.parse(v)}catch(e){}}return {app:'flight-timer',v:1,at:Date.now(),data:d}}
 // Imported data comes from a file or a link anyone can craft: keep only well-formed values.
 const isN=v=>typeof v==='number'&&isFinite(v),str=(v,n)=>typeof v==='string'&&v.length<=n?v:'';
@@ -38,12 +38,20 @@ function mergeBackup(b){
     for(const x of d.saved.slice(0,100)){const e=cleanSaved(x);if(e&&!hx.has(e.hex)){hx.add(e.hex);cur.push(e)}}store.set('saved',cur.slice(0,30))}
   for(const k of KEEP)if(SETTING_OK[k]&&k in d&&localStorage.getItem('ft2.'+k)==null&&SETTING_OK[k](d[k]))store.set(k,d[k]);
   return added}
+// Flashcards and planner live in lazy-loaded modules that sanitize + merge their own data.
+async function mergeExtras(d){const r={decks:0,tasks:0,courses:0,scratch:0,reviews:0};if(!d||typeof d!=='object')return r;
+  if(['decks','studylog','study'].some(k=>k in d))try{await loadStudy();if(window.STUDY?.importAll)Object.assign(r,STUDY.importAll({decks:d.decks,studylog:d.studylog,study:d.study}))}catch(e){}
+  if(['plan','scratch'].some(k=>k in d))try{await loadPlan();if(window.PLAN?.importAll)Object.assign(r,PLAN.importAll({plan:d.plan,scratch:d.scratch}))}catch(e){}
+  return r}
+const plu=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+function extrasText(x){const p=[];if(x.decks)p.push(plu(x.decks,'deck'));if(x.tasks)p.push(plu(x.tasks,'task'));if(x.courses)p.push(plu(x.courses,'course'));if(x.scratch)p.push(plu(x.scratch,'scratch list'));return p}
+function afterRestore(){try{if(S.view==='study')mountStudyTab();dueTick();fillTasks()}catch(e){}}
 const txt64={enc:s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),
   dec:s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))))};
 // Arriving from the old address with data in the URL (#import=...): merge it before anything reads storage.
-let importNote='';
+let importNote='',importExtra=null;
 if(location.hash.startsWith('#import=')){
-  try{const n=mergeBackup(JSON.parse(txt64.dec(location.hash.slice(8))));importNote=n?`Welcome back. ${n} logbook flight${n===1?'':'s'} moved over.`:'Welcome back. Your settings moved over.'}
+  try{const bk=JSON.parse(txt64.dec(location.hash.slice(8))),n=mergeBackup(bk);importExtra=bk.data;importNote=n?`Welcome back. ${n} logbook flight${n===1?'':'s'} moved over.`:'Welcome back. Your settings moved over.'}
   catch(e){importNote='Could not bring your data over. Use Logbook → Restore from a backup file.'}
   history.replaceState(null,'',location.pathname+location.search);
 }
@@ -1445,9 +1453,9 @@ document.querySelector('label[for=csv]').addEventListener('keydown',e=>{if(e.key
 function downloadBackup(){const blob=new Blob([JSON.stringify(backupData())],{type:'application/json'}),a=document.createElement('a');
   a.href=URL.createObjectURL(blob);a.download=`flight-timer-backup-${new Date().toISOString().slice(0,10)}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5e3);toast('Backup saved to your downloads')}
 $('restore').addEventListener('change',e=>{const file=e.target.files[0];e.target.value='';if(!file)return;const rd=new FileReader();
-  rd.onload=()=>{try{const n=mergeBackup(JSON.parse(rd.result));S.log=store.get('log',[]);S.saved=store.get('saved',[]);
+  rd.onload=async()=>{try{const bk=JSON.parse(rd.result),n=mergeBackup(bk),x=await mergeExtras(bk.data);S.log=store.get('log',[]);S.saved=store.get('saved',[]);
     const th=S.theme;S.goal=store.get('goal',60);S.units=store.get('units',0);S.theme=store.get('theme',null);S.chime=store.get('chime',false);S.deck=store.get('deck',true);S.noiseVol=store.get('noiseVol',40);S.showLog=store.get('showLog',false);S.f.fam=new Set(store.get('fFam',[]));
-    unitsLab();if(S.theme!==th)setTheme();setLogLayer();renderLog();toast(n?`Restored ${n} flight${n===1?'':'s'}`:'Nothing new in that backup')}catch(err){toast(err instanceof SyntaxError?'This file is not a Flight Timer backup.':err.message)}};rd.readAsText(file)});
+    unitsLab();if(S.theme!==th)setTheme();setLogLayer();renderLog();afterRestore();const p=extrasText(x);if(n)p.unshift(plu(n,'flight'));toast(p.length?'Restored '+p.join(', '):'Nothing new in that backup')}catch(err){toast(err instanceof SyntaxError?'This file is not a Flight Timer backup.':err.message)}};rd.readAsText(file)});
 document.addEventListener('keydown',e=>{const l=e.target.closest&&e.target.closest('label[for=restore]');if(l&&(e.key==='Enter'||e.key===' ')){e.preventDefault();$('restore').click()}});
 $('csvReset').addEventListener('click',()=>{S.custom=null;store.set('csv',null);loadSched();renderList()});
 const unitsLab=()=>{$('units').textContent=U().lab;$('units').setAttribute('aria-label',`${U().lab}: change units`)};unitsLab();$('units').addEventListener('click',()=>{S.units=(S.units+1)%UNITS.length;store.set('units',S.units);unitsLab();toast(`Units: ${U().dl}, ${U().sl}, ${U().al}`);
@@ -1544,7 +1552,7 @@ if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__ft={rawEta,onFi
     if(hash){try{const j=await api('hex='+hash[1].toLowerCase());ingest(j.ac,j.now);if(j.ac.length)select(hash[1].toLowerCase(),true);else toast('That flight isn’t broadcasting right now.')}catch(e){}}
   }
   gridPump();
-  if(importNote){toast(importNote);if(S.log.length&&!S.focus)show('logbook')}
+  if(importNote){toast(importNote);if(S.log.length&&!S.focus)show('logbook');if(importExtra)mergeExtras(importExtra).then(x=>{const p=extrasText(x);if(p.length)toast(importNote+' Also '+p.join(', ')+'.');afterRestore()})}
   else if(!store.get('hello',0)&&!S.focus&&!hash){flaps($('helloF'),'1:24:07');$('hello').showModal()}
   if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js').catch(()=>{});
 })();
