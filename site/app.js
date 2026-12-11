@@ -458,7 +458,7 @@ function gsAvg(p){if(p.hex!==S.sel||p.stub)return 0;const T=S.trail,n=T.length,l
   while(j>0&&isN(T[j-1][3])&&l[3]-T[j-1][3]<=15*MIN){j--;d+=gcd([T[j][0],T[j][1]],[T[j+1][0],T[j+1][1]])}
   const dt=l[3]-T[j][3];return dt>=6*MIN?d/dt*HR:0}
 // In established cruise the plane's real ground speed (headwind included) is the best guide, so use it all the way; typical cruise is assumed only for climbing or low planes.
-function etaMin(p,left){const cr=p.alt>=25000&&Math.abs(p.rate||0)<300,g=cr?gsAvg(p)||p.gs||0:0,gg=cr&&g>=100?g:p.gs||0,
+function etaMin(p,left){if(p.hex===S.sel)S.wmode=null;const we=windEta(p,left);if(we!=null)return we;const cr=p.alt>=25000&&Math.abs(p.rate||0)<300,g=cr?gsAvg(p)||p.gs||0:0,gg=cr&&g>=100?g:p.gs||0,
   far=cr&&g>=100?g:Math.max(p.gs||0,cruiseKt(p)*Math.min(1,.75+left/2000)),near=Math.max(gg,160),w=Math.min(1,Math.max(0,(left-150)/100)),v=near+(far-near)*w;return left/v*60+Math.min(10,left/20)}
 function minsLeft(p,r,now){return etaMin(p,gcd(pos(p,now),r.d.ll))}
 function bigNum(ms){const m=Math.max(0,Math.round(ms/MIN));return m<60?[m,'MIN']:m<600?[`${Math.floor(m/60)}:${pad(m%60)}`,'HRS']:[Math.round(m/60),'HRS']}
@@ -753,6 +753,32 @@ async function loadWx(r){if(!r)return;const k=r.d.code,c=wxCache.get(k);if(c&&Da
   try{const j=await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${r.d.ll[1].toFixed(3)}&longitude=${r.d.ll[0].toFixed(3)}&current=temperature_2m,weather_code,wind_speed_10m&wind_speed_unit=kn`)).json();
     const w=j.current;if(!w)return;wxCache.set(k,{t:Date.now(),w});if(S.route&&S.route.d.code===k){S.wx=w;if(S.view==='flight')renderFlight()}}catch(e){}}
 
+// ---------- winds aloft (selected plane, established cruise only) ----------
+// Open-Meteo pressure-level winds at 6 points along the remaining great circle; 300/250/200 hPa ~ FL300/FL340/FL386, interpolated by altitude. One request, cached per route, refetched at most every 20 min, 10 min back-off on failure.
+const WLV=[[300,30000],[250,34000],[200,38600]];let windBusy=0,windNext={k:'',t:0};
+const windKey=r=>r.o.code+'>'+r.d.code;
+function windUrl(pts,hrs){return `https://api.open-meteo.com/v1/forecast?latitude=${pts.map(q=>q.ll[1].toFixed(2)).join(',')}&longitude=${pts.map(q=>q.ll[0].toFixed(2)).join(',')}&hourly=${WLV.map(l=>`wind_speed_${l[0]}hPa,wind_direction_${l[0]}hPa`).join(',')}&wind_speed_unit=kn&timeformat=unixtime&forecast_hours=${hrs}`}
+// tailwind (kt, + = tailwind) at distance d nm from the destination at time tms, altitude alt ft
+function tailAt(W,d,tms,alt){const P=W.pts,A=Math.min(WLV[2][1],Math.max(WLV[0][1],alt||36000));
+  const one=q=>{const T=q.t,i=Math.max(0,Math.min(T.length-1,Math.round((tms/1e3-T[0])/3600)));let k=A<=WLV[1][1]?0:1;const f=(A-WLV[k][1])/(WLV[k+1][1]-WLV[k][1]),c=j=>-q.lv[j][0][i]*Math.cos((q.lv[j][1][i]-q.b)*Math.PI/180);return c(k)+(c(k+1)-c(k))*f};
+  if(d>=P[0].d)return one(P[0]);const n=P.length-1;if(d<=P[n].d)return one(P[n]);let j=0;while(j<n-1&&P[j+1].d>=d)j++;const a=P[j],b=P[j+1],f=(a.d-d)/(a.d-b.d||1);return one(a)+(one(b)-one(a))*f}
+// cruise part by segments with wind-adjusted speed down to 150 nm out, then the usual near/terminal logic; null = no wind mode
+function windEta(p,left){const W=S.wind,r=S.route,now=Date.now();if(!W||!r||p.hex!==S.sel||p.stub||W.k!==windKey(r)||now-W.t>90*MIN||famOf(p.type)==='prop'||left<=170||!(p.alt>=25000&&Math.abs(p.rate||0)<300))return null;
+  const g=gsAvg(p)||p.gs||0;if(g<250)return null;const tas0=g-tailAt(W,left,now,p.alt);if(!(tas0>=280&&tas0<=540))return null;const tas=Math.min(520,Math.max(300,tas0));
+  const N=Math.min(40,Math.max(4,Math.ceil((left-150)/60))),dl=(left-150)/N;let m=0,tw=0;
+  for(let i=0;i<N;i++){const t=tailAt(W,left-(i+.5)*dl,now+m*MIN,p.alt);tw+=t;m+=dl/Math.max(150,tas+t)*60}
+  S.wmode={tail:tw/N,t:now};return m+150/Math.max(g,160)*60+Math.min(10,left/20)}
+async function loadWind(p){const r=S.route,now=Date.now();if(!r||!p||p.hex!==S.sel||p.stub||windBusy||!(p.alt>=25000&&Math.abs(p.rate||0)<300)||famOf(p.type)==='prop')return;
+  const k=windKey(r),W=S.wind;if(windNext.k===k&&now<windNext.t||W&&W.k===k&&now-W.t<20*MIN)return;
+  const q=selPos(now),left=gcd(q,r.d.ll);if(left<300)return;
+  const pts=[0,1,2,3,4,5].map(i=>{const ll=interp(q,r.d.ll,i*.18);return {ll,d:left*(1-i*.18),b:bearing(ll,r.d.ll)}}),hrs=Math.min(24,Math.max(3,Math.ceil(left/Math.max(250,p.gs||400))+2));
+  windBusy=1;windNext={k,t:now+10*MIN};
+  try{const res=await fetch(windUrl(pts,hrs));if(!res.ok)throw 0;const j=await res.json();if(!Array.isArray(j)||j.length!==pts.length)throw 0;
+    const P=j.map((o,i)=>{const h=o&&o.hourly;if(!h||!Array.isArray(h.time)||!h.time.length)throw 0;const lv=WLV.map(l=>{const a=h['wind_speed_'+l[0]+'hPa'],b=h['wind_direction_'+l[0]+'hPa'];if(!Array.isArray(a)||!Array.isArray(b)||a.length<h.time.length||b.length<h.time.length||a.some(v=>!isN(v))||b.some(v=>!isN(v)))throw 0;return [a,b]});return {d:pts[i].d,b:pts[i].b,t:h.time,lv}});
+    if(S.route&&windKey(S.route)===k){S.wind={k,t:Date.now(),pts:P};windNext={k,t:Date.now()+20*MIN};if(S.view==='flight')renderFlight()}}catch(e){}
+  windBusy=0}
+function windLine(){const w=S.wmode;if(!w||!S.route||Date.now()-w.t>3*MIN)return '';const a=Math.abs(w.tail);return `<div class="wnd" style="grid-column:1/-1"><span>${a<5?'Light winds ahead':(w.tail<0?'Headwind ':'Tailwind ')+fS(a)+' ahead'}</span></div>`}
+
 // ---------- arrival estimate ----------
 // has the selected plane flown this session (so a ground report far from the destination is a diversion, not the gate before departure)?
 function airborneSeen(){const T=S.trail;return S.maxAlt>10000||(T.length>1&&gcd([T[0][0],T[0][1]],[T[T.length-1][0],T[T.length-1][1]])>50)}
@@ -782,7 +808,7 @@ function onFix(p){
   if(e.landed){if(!S.landedAt)if(S.focus&&S.focus.eta&&S.focus.eta<e.eta&&!(S.airT&&e.eta-S.airT<4*MIN)){S.landedAt=Math.max(S.focus.start,S.focus.eta);S.focus.landGuess=true}else S.landedAt=e.eta;S.eta=S.landedAt;
     if(e.diverted&&!S.diverted){const a=nearestAp([p.lon,p.lat]);S.diverted={code:a?a.code:'',city:a?a.city:''}}}
   else S.eta=S.eta&&!e.ground?S.eta+.35*(e.eta-S.eta):e.eta;
-  saveFocus();
+  loadWind(p);saveFocus();
 }
 function saveFocus(){if(S.focus&&S.focus.hex===S.sel){S.focus.eta=S.eta;S.focus.landedAt=S.landedAt||null;S.focus.diverted=S.diverted||null;S.focus.maxAlt=S.maxAlt;S.focus.seen=Date.now();S.focus.trail=S.trail.slice(-600);S.focus.alts=S.alts.slice(-400);store.set('focus',S.focus)}}
 function selPos(now){const p=S.planes.get(S.sel);if(!p)return [0,0];
@@ -816,7 +842,7 @@ async function select(hex,fly,opt={}){
   if(S.focus&&S.focus.hex!==hex){toast('End your focus session to pick another flight.');return}
   if(S.sim&&hex!=='sim'){S.sim=null;S.planes.delete('sim')}
   const p=S.planes.get(hex);if(!p)return;const same=S.sel===hex;S.sel=hex;lastPlanes=0;const tok=same?S.token:++S.token;
-  if(!same){S.route=null;S.ac=null;S.eta=null;S.landedAt=null;S.trail=[];S.alts=[];S.maxAlt=0;S.airT=0;S.diverted=null;S.lastSelFix=0;S.routeMismatch=null;S.mismatchWhy=null;S.wx=null;S.bad=0;S.warned=0;S.guess=null;S.takeoff=null;S.landSeen=0}
+  if(!same){S.route=null;S.ac=null;S.eta=null;S.landedAt=null;S.trail=[];S.alts=[];S.maxAlt=0;S.airT=0;S.diverted=null;S.lastSelFix=0;S.routeMismatch=null;S.mismatchWhy=null;S.wx=null;S.wind=null;S.wmode=null;S.bad=0;S.warned=0;S.guess=null;S.takeoff=null;S.landSeen=0}
   if(!S.focus)show('flight');
   if(fly)map.flyTo({center:pos(p,Date.now()),zoom:Math.max(map.getZoom(),5.5),padding:camPad(),duration:1200});
   renderFlight();setRouteLayers();setHash(hex);
@@ -918,10 +944,11 @@ function wxHTML(r){const w=S.wx;if(!r||!w)return '';const F=useF(),t=F?w.tempera
   return `<div class="card"><div class="hd"><h3>Weather in ${esc(r.d.city)}</h3><span>Now</span></div><div class="wx" style="margin-top:8px"><div class="t num">${Math.round(t)}°${F?'F':'C'}</div><div><b>${WX[w.weather_code]||'—'}</b><span>Wind ${wind}</span></div></div></div>`}
 function statsHTML(p,r,now,compact){
   const vs=p.alt===-1?'—':(p.rate>0?'+':'')+n0(p.rate*U().a)+' '+U().al+'/min';
-  if(compact)return [['Altitude',p.alt===-1?'Ground':fA(p.alt||0)],['Speed',p.gs?fS(p.gs):'—'],['To go',r?fD(progress(r,now).left):'—']].map(([k,v])=>`<div><span>${k}</span><b class="num">${esc(v)}</b></div>`).join('');
+  const wl=windLine();
+  if(compact)return [['Altitude',p.alt===-1?'Ground':fA(p.alt||0)],['Speed',p.gs?fS(p.gs):'—'],['To go',r?fD(progress(r,now).left):'—']].map(([k,v])=>`<div><span>${k}</span><b class="num">${esc(v)}</b></div>`).join('')+wl;
   const a=S.ac,cells=[['Altitude',p.alt===-1?'On ground':p.alt!=null?fA(p.alt):'—'],['Ground speed',p.gs?fS(p.gs):'—'],['Vertical speed',vs],['Heading',p.trk!=null?Math.round(p.trk)+'°':'—'],
     ['Registration',p.reg||(a&&a.registration)||'—'],['Type code',p.type||(a&&a.icao_type)||'—'],['Airline',(r&&r.airline)||alName(p)||'—'],['Squawk',p.sq||'—']];
-  return cells.map(([k,v])=>`<div><span>${k}</span><b class="num" title="${esc(v)}">${esc(v)}</b></div>`).join('');
+  return cells.map(([k,v])=>`<div><span>${k}</span><b class="num" title="${esc(v)}">${esc(v)}</b></div>`).join('')+wl;
 }
 function bannerOf(p,r,now){
   if(S.landedAt)return ['ok',`Landed${r?' in '+esc(r.d.city):''}`,r?`Touched down ${lt(r.d.code,S.landedAt)}`:''];
@@ -1632,7 +1659,7 @@ $('hello').addEventListener('close',()=>store.set('hello',1));
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d)d.close()});
 
 // ---------- start ----------
-if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__ft={planTick,planNorm,planAdd,cleanPlanned,pst,planPrune,logStats,rawEta,onFix,gsAvg,scorePreds,predLine,accHTML,logSession,renderFocus,saveFocus,map,S,legsHTML,apFind,etaMin,ticketHTML,phaseOf,pickRoute,depWhy,lolLegs,takeoffOf,lolCache,along,arc,curve,routeWhy,resolveRoute,guessDest,routeFor,KNOWN,ingest};// test hook, local only
+if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__ft={windEta,tailAt,loadWind,windUrl,windLine,planTick,planNorm,planAdd,cleanPlanned,pst,planPrune,logStats,rawEta,onFix,gsAvg,scorePreds,predLine,accHTML,logSession,renderFocus,saveFocus,map,S,legsHTML,apFind,etaMin,ticketHTML,phaseOf,pickRoute,depWhy,lolLegs,takeoffOf,lolCache,along,arc,curve,routeWhy,resolveRoute,guessDest,routeFor,KNOWN,ingest};// test hook, local only
 (async()=>{
   snap('half');filtersChanged();
   fetch('/api/config').then(r=>r.ok?r.json():{}).then(c=>{spA.cfg=c.spotifyClientId||'';}).catch(()=>{});
