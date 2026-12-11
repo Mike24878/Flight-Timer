@@ -374,12 +374,19 @@ let lastList=0,glow=0,listHover=false;
 function selTrk(now){const p=S.planes.get(S.sel);if(!p)return 0;
   // without a signal the plane is carried toward the destination, so point it that way
   if(S.route&&p.hex!=='sim'&&p.alt!==-1&&now-p.t>60e3&&!S.landedAt)return bearing(selPos(now),S.route.d.ll);return p.trk||0}
-let lastQuiet=false,lastPlanes=0;
+let lastQuiet=false,lastPlanes=0,lowPow=false;
+{const rm=matchMedia('(prefers-reduced-motion: reduce)'),set=b=>{lowPow=rm.matches||!!(b&&!b.charging)};let bat=null;set();
+  rm.addEventListener&&rm.addEventListener('change',()=>set(bat));
+  if(navigator.getBattery)navigator.getBattery().then(b=>{bat=b;set(b);b.addEventListener('chargingchange',()=>set(b))}).catch(()=>{})}
 // the boarded/selected plane, its glow and the flown line: every second, in every mode
+// nothing selected: the empty layers were set once, so the per-second pass only refreshes the pill
+let selIdle=false,glowN=0;
 function updateSel(now){
   const sp=S.sel&&S.planes.get(S.sel);
+  if(!S.sel&&selIdle){feedPill();return}selIdle=!S.sel;
   map.getSource('sel').setData(sp?{type:'FeatureCollection',features:[{type:'Feature',geometry:{type:'Point',coordinates:selPos(now)},properties:{trk:selTrk(now)}}]}:EMPTY);
-  glow=1-glow;if(map.getLayer('sel-glow'))map.setPaintProperty('sel-glow','circle-radius',glow?26:16);
+  // the pulse is a 900 ms transition, so it keeps the map repainting: only while a plane is selected, every 4th second in a session or on low power
+  if(sp&&(!(lowPow||S.focus)||++glowN%4===0)&&map.getLayer('sel-glow')){glow=1-glow;map.setPaintProperty('sel-glow','circle-radius',glow?26:16)}
   setFlown(now);feedPill()}
 function render(force){
   simTick(Date.now());
@@ -388,7 +395,8 @@ function render(force){
   const now=Date.now(),q=quiet();
   if(q!==lastQuiet){if(!q)quietEnd=now;lastQuiet=q;lastPlanes=0}
   // A plane at 450 kt moves under a pixel per second below zoom 7: redraw the crowd only as often as it visibly moves.
-  const z=map.getZoom(),every=q?15e3:z<5?10e3:z<7?3e3:1e3;
+  // Study and Logbook cover the map, so the crowd redraws as slowly as in a session; on low power (battery or reduced motion) never faster than 10 s zoomed out, 5 s zoomed in
+  const z=map.getZoom();let every=q?15e3:S.view==='study'||S.view==='logbook'?10e3:z<5?10e3:z<7?3e3:1e3;if(lowPow)every=Math.max(every,z<7?10e3:5e3);
   if(!force&&now-lastPlanes<every-50){updateSel(now);feedTick(now);return}
   lastPlanes=now;const feats=[];let n=0;
   // zoomed in, only planes near the view go to the map (the rest still count as live)
@@ -758,7 +766,7 @@ function show(which){
   if(prev==='focus'&&which!=='focus')window.PLAN?.unmountScratch();
   for(const id of ['home','saved','logbook','study','flight','focus']){const el=$(id);el.hidden=id!==which;el.classList.remove('in','back')}
   const el=$(which);if(prev!==which){void el.offsetWidth;el.classList.add(ORDER[which]>=ORDER[prev]?'in':'back')}
-  S.view=which;document.body.classList.toggle('v-focus',which==='focus');
+  S.view=which;document.body.classList.toggle('v-focus',which==='focus');if(prev!==which&&(prev==='study'||prev==='logbook'))lastPlanes=0;// leaving a slow-redraw view: bring the crowd up to date
   // during a session Study is reached from the session screen and leads back to it, not to the other sections
   $('studyBack').hidden=!(which==='study'&&S.focus);
   if(['home','saved','logbook'].includes(which)||which==='study'&&!S.focus){const nav=$('nav');el.prepend(nav);for(const b of nav.children)b.setAttribute('aria-pressed',String(b.dataset.v===which))}
@@ -1040,7 +1048,9 @@ setInterval(()=>{const now=Date.now();layTick(now);
       if((silent>120e3&&p.alt!=null&&p.alt<4000&&near<25)||(S.eta&&now>S.eta+5*MIN&&(silent>120e3||p.alt!=null&&p.alt<300&&p.gs<60&&near<10))){S.landedAt=Math.max(S.focus?S.focus.start:0,near<25?Math.min(S.eta||Infinity,p.t+near/Math.max(p.gs||0,140)*HR):(S.eta||p.t));S.eta=S.landedAt;saveFocus()}}
     else if(p&&p.stub&&S.eta&&now>S.eta+15*MIN){S.landedAt=S.eta;saveFocus()}}
   if(S.focus)renderFocus();
-  if(S.follow&&S.sel&&!map.isMoving())map.easeTo({center:selPos(now),padding:camPad(),duration:900,easing:t=>t});
+  // follow camera: an ease keeps the map repainting every frame, so skip it while the plane is within 2 px of the view centre (zoomed out that is minutes of flight)
+  if(S.follow&&S.sel&&!map.isMoving()){const c=selPos(now),pd=camPad(),mp=map.getPadding(),a=map.project(c),b=map.project(map.getCenter());
+    if(Math.hypot(a.x-b.x,a.y-b.y)>=2||['left','right','top','bottom'].some(k=>(pd[k]||0)!==(mp[k]||0)))map.easeTo({center:c,padding:pd,duration:900,easing:t=>t})}
   if(!S.focus&&!S.lay)document.title='Flight Timer';
 },1000);
 
