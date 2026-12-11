@@ -1035,8 +1035,49 @@ function layTick(now){const l=S.lay,el=$('lay');if(!l){if(!el.hidden)el.hidden=t
   el.hidden=false}
 // a pop-out needs Document Picture-in-Picture, or a desktop browser that can open a small window (phones open a full tab instead)
 const canPip=!!window.documentPictureInPicture||!matchMedia('(pointer:coarse)').matches;
+// ---------- destination photo (Wikipedia) for the landed card ----------
+const CITY_TTL=30*864e5,CITY_NONE=864e5,CITY_MAX=60,cityMem={},cityBusy={},cityWait={};
+const ICAO_CC={K:'United States',PA:'United States',PH:'United States',C:'Canada',EG:'United Kingdom',LF:'France',ED:'Germany',ET:'Germany',LE:'Spain',LI:'Italy',EH:'Netherlands',EB:'Belgium',LS:'Switzerland',LO:'Austria',EI:'Ireland',EK:'Denmark',EN:'Norway',ES:'Sweden',EF:'Finland',LP:'Portugal',LG:'Greece',LT:'Turkey',UU:'Russia',UL:'Russia',RJ:'Japan',RO:'Japan',RK:'South Korea',ZB:'China',ZS:'China',ZG:'China',ZU:'China',ZH:'China',ZL:'China',ZY:'China',ZP:'China',ZW:'China',VH:'Hong Kong',RC:'Taiwan',VT:'Thailand',WS:'Singapore',WM:'Malaysia',WI:'Indonesia',WA:'Indonesia',RP:'Philippines',VV:'Vietnam',VI:'India',VA:'India',VO:'India',VE:'India',OM:'United Arab Emirates',OT:'Qatar',OE:'Saudi Arabia',LL:'Israel',HE:'Egypt',FA:'South Africa',HK:'Kenya',SB:'Brazil',SA:'Argentina',SC:'Chile',SK:'Colombia',SP:'Peru',MM:'Mexico',NZ:'New Zealand',Y:'Australia',EP:'Poland',LK:'Czech Republic',LH:'Hungary',LR:'Romania',LB:'Bulgaria',LD:'Croatia',BI:'Iceland',OI:'Iran',OP:'Pakistan',VG:'Bangladesh'};
+function icaoCountry(ic){ic=String(ic||'').toUpperCase();for(const n of [2,1]){const c=ICAO_CC[ic.slice(0,n)];if(c)return c}return ''}
+const PLACE_RE=/\b(city|town|capital|municipal|municipality|county|borough|village|metropolis|metropolitan|commune|prefecture|province|state|district|island|region|urban|locality|settlement|suburb|seat|resort|port|megacity|territory|canton|department|arrondissement|governorate|emirate)\b/i,BAD_IMG=/(^|[^a-z])(flag|seal|coat_of_arms|logo|map|locator)/i;
+function cityPick(j){ // -> {u,w,h,page,ok:'land'|'port'} or null
+  const o=j&&j.originalimage,t=j&&j.thumbnail,src=(o&&o.source)||(t&&t.source);if(!src)return null;
+  let fn='';try{fn=decodeURIComponent(src.split('/').pop())}catch(e){fn=src}
+  if(/\.svg(\.png)?$/i.test(src)||/\.svg(\.png)?$/i.test(fn)||BAD_IMG.test(fn))return null;
+  const ow=o&&o.width||0,oh=o&&o.height||0,w0=ow||t.width||0,h0=oh||t.height||0;let u=src;
+  if(t&&t.source&&/\/thumb\/.*\/\d+px-[^/]+$/.test(t.source)&&(!ow||ow>1000))u=t.source.replace(/\/\d+px-([^/]+)$/,'/1000px-$1');
+  else if(o&&o.source)u=o.source;
+  return /^https:\/\//.test(u)?{u,w:w0,h:h0,page:j.content_urls&&j.content_urls.desktop&&j.content_urls.desktop.page||'',land:!w0||!h0||w0>=h0*1.1}:null}
+async function cityLookup(d){
+  const cc=icaoCountry(d.icao),tries=[...new Set([d.city,cc&&cc!==d.city?`${d.city}, ${cc}`:'',d.name].filter(Boolean))].slice(0,3);let fb=null,net=false;
+  for(const q of tries){
+    try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),7000);
+      const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(q.replace(/ /g,'_')),{signal:ac.signal,headers:{Accept:'application/json'}});clearTimeout(tm);
+      if(r.status===404)continue;if(!r.ok){net=true;continue}
+      const j=await r.json();if(!j||j.type==='disambiguation')continue;
+      if(q!==d.name&&!(j.coordinates||PLACE_RE.test(j.description||'')))continue;
+      const p=cityPick(j);if(!p)continue;if(p.land)return p;fb=fb||p}
+    catch(e){net=true}}
+  return fb||(net?undefined:null)}
+function cityCache(){const c=store.get('cityimg',{});return c&&typeof c==='object'?c:{}}
+function cityFetch(d){ // prefetch + cache; resolves to {u,page} | null
+  const k=d.code;if(!k)return Promise.resolve(null);
+  if(k in cityMem)return Promise.resolve(cityMem[k]);
+  const c=cityCache()[k];if(c&&Date.now()-c.t<(c.v?CITY_TTL:CITY_NONE)){cityMem[k]=c.v||null;if(c.v)cityPreload(c.v.u);return Promise.resolve(cityMem[k])}
+  if(cityBusy[k])return cityBusy[k];if(cityWait[k]>Date.now())return Promise.resolve(null);
+  return cityBusy[k]=cityLookup(d).then(v=>{delete cityBusy[k];
+    if(v===undefined){cityWait[k]=Date.now()+120e3;return null} // network trouble: retry in 2 min
+    cityMem[k]=v;const c=cityCache();c[k]={t:Date.now(),v:v?{u:v.u,page:v.page}:null};
+    const ks=Object.keys(c);if(ks.length>CITY_MAX)ks.sort((a,b)=>c[a].t-c[b].t).slice(0,ks.length-CITY_MAX).forEach(x=>delete c[x]);
+    store.set('cityimg',c);if(v){cityPreload(v.u);cityHeroFill(k)}return v}).catch(()=>{delete cityBusy[k];return null})}
+function cityPreload(u){try{const i=new Image();i.referrerPolicy='no-referrer';i.decoding='async';i.src=u}catch(e){}}
+function cityHeroFill(code){ // insert into the already-rendered landed card without rebuilding it
+  const el=document.querySelector('#xDone .lhero'),v=cityMem[code];if(!el||el.dataset.code!==code||!v||el.dataset.done)return;
+  el.dataset.done='1';const im=new Image();im.alt=el.dataset.city||'';im.referrerPolicy='no-referrer';im.decoding='async';
+  im.onload=()=>{el.hidden=false;requestAnimationFrame(()=>im.classList.add('on'))};im.onerror=()=>{el.remove()};
+  el.prepend(im);if(v.page){const a=document.createElement('a');a.className='cr';a.href=v.page;a.target='_blank';a.rel='noopener';a.textContent='Wikipedia';el.append(a)}im.src=v.u}
 function renderFocus(){
-  const f=S.focus;if(!f)return;const now=Date.now(),p=S.planes.get(f.hex),r=f.route,fn=f.fn||fmtFn(r.iata)||f.cs;
+  const f=S.focus;if(!f)return;if(f.route&&f.route.d)cityFetch(f.route.d);const now=Date.now(),p=S.planes.get(f.hex),r=f.route,fn=f.fn||fmtFn(r.iata)||f.cs;
   const left=S.landedAt?0:Math.max(0,(S.eta||f.eta)-now),[h,m,s]=hms(left),done=!!S.landedAt;
   $('xKick').textContent=done?S.diverted?'Diverted':'Arrived':p?phaseOf(p):'In flight';$('xTitle').textContent=`${r.o.city} to ${r.d.city}`;
   const img=S.ac&&(S.ac.url_photo||S.ac.url_photo_thumbnail),showImg=img&&!badImg.has(img);$('xPhoto').hidden=!showImg;
@@ -1054,9 +1095,9 @@ function renderFocus(){
   if(done){
     if(!f.chimed){f.chimed=true;S.landSeen=Date.now();store.set('focus',f);logSession(S.diverted?'Diverted':'Landed');notify(`${fn} has landed${S.diverted?' away from '+r.d.city:''}`,`${(d=>d[0].toUpperCase()+d.slice(1))(dur(S.landedAt-f.start))} of focus. Welcome to ${r.d.city}.`,[523,659,784])}
     if(!$('xDone').dataset.on){$('xDone').dataset.on='1';
-      $('xDone').innerHTML=`<div class="landed${S.diverted?' div':''}"><div class="k">Session complete</div><h2>${S.diverted?esc(S.diverted.city?`Landed in ${S.diverted.city} instead of ${r.d.city}`:`Landed away from ${r.d.city}`):`Welcome to ${esc(r.d.city)}`}</h2><p>You focused for <b>${dur(S.landedAt-f.start)}</b>${f.task?` on ${esc(f.task)}`:''} while ${esc(fn)} flew ${esc(r.o.code)} → ${esc(r.d.code)}.${(c=>c?` You reviewed <b>${c} flashcard${c===1?'':'s'}</b>.`:'')(cardsSince(f.start,S.landedAt))}${(t=>t?` ${esc(t)}`:'')(predLine(S.lastLog&&S.lastLog.pred))}${S.shortNote?' Sessions under a minute aren’t logged.':''}</p>
+      $('xDone').innerHTML=`<div class="landed${S.diverted?' div':''}">${S.diverted?'':`<div class="lhero" hidden data-code="${esc(r.d.code)}" data-city="${esc(r.d.city)}"></div>`}<div class="k">Session complete</div><h2>${S.diverted?esc(S.diverted.city?`Landed in ${S.diverted.city} instead of ${r.d.city}`:`Landed away from ${r.d.city}`):`Welcome to ${esc(r.d.city)}`}</h2><p>You focused for <b>${dur(S.landedAt-f.start)}</b>${f.task?` on ${esc(f.task)}`:''} while ${esc(fn)} flew ${esc(r.o.code)} → ${esc(r.d.code)}.${(c=>c?` You reviewed <b>${c} flashcard${c===1?'':'s'}</b>.`:'')(cardsSince(f.start,S.landedAt))}${(t=>t?` ${esc(t)}`:'')(predLine(S.lastLog&&S.lastLog.pred))}${S.shortNote?' Sessions under a minute aren’t logged.':''}</p>
       <div class="lgoal">${ringSVG(todayMins()/S.goal,36)}<span>${todayMins()>=S.goal?`Daily goal reached: ${durS(todayMins()*MIN)} today`:`${durS(todayMins()*MIN)} of your ${durS(S.goal*MIN)} goal today`}</span></div>
-      ${S.lastLog?'<button class="go" data-share="last">Share boarding pass</button>':''}${(m=>m?`<button class="go conn" data-act="planDone" data-id="${esc(m.id)}">Mark “${esc(f.task)}” done</button>`:'')(planMatch(f.task))}${(n=>n?`<button class="go conn" data-act="scratchPlan">Add ${n} scratch note${n===1?'':'s'} to your planner</button>`:'')(scratchOpen(f))}${(a=>!a?'':`<button class="go conn" data-act="connect" data-ap="${esc(a.code)}" data-ll="${a.ll.join(',')}">Take a connecting flight from ${esc(a.code)}</button>`)(S.diverted?S.diverted.code&&KNOWN.get(S.diverted.code):r.d)}<div class="brk"><span>Layover:</span><button data-act="layover" data-m="5">5 min</button><button data-act="layover" data-m="10">10 min</button><button data-act="layover" data-m="15">15 min</button></div><div class="row2"><button data-act="again">Find another flight</button><button data-act="log">Logbook</button></div></div>`}
+      ${S.lastLog?'<button class="go" data-share="last">Share boarding pass</button>':''}${(m=>m?`<button class="go conn" data-act="planDone" data-id="${esc(m.id)}">Mark “${esc(f.task)}” done</button>`:'')(planMatch(f.task))}${(n=>n?`<button class="go conn" data-act="scratchPlan">Add ${n} scratch note${n===1?'':'s'} to your planner</button>`:'')(scratchOpen(f))}${(a=>!a?'':`<button class="go conn" data-act="connect" data-ap="${esc(a.code)}" data-ll="${a.ll.join(',')}">Take a connecting flight from ${esc(a.code)}</button>`)(S.diverted?S.diverted.code&&KNOWN.get(S.diverted.code):r.d)}<div class="brk"><span>Layover:</span><button data-act="layover" data-m="5">5 min</button><button data-act="layover" data-m="10">10 min</button><button data-act="layover" data-m="15">15 min</button></div><div class="row2"><button data-act="again">Find another flight</button><button data-act="log">Logbook</button></div></div>`;cityHeroFill(r.d.code)}
   }else delete $('xDone').dataset.on;
   $('xEnd').textContent=done?'Close session':endArm&&now-endArm<3500?'Tap again to end':'End session early';
   $('xFollow').setAttribute('aria-pressed',String(S.follow));$('xChime').setAttribute('aria-pressed',String(S.chime));
