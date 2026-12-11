@@ -23,6 +23,7 @@ function cleanLog(x){if(!x||!isN(x.id)||!isN(x.start)||!isN(x.end)||!isN(x.minut
     start:x.start,end:x.end,minutes:Math.round(x.minutes),distanceNm:isN(x.distanceNm)&&x.distanceNm>=0?Math.round(x.distanceNm):0,status:x.status==='Diverted'?'Diverted':x.status==='Ended early'?'Ended early':'Landed'};
   if(e.status==='Diverted'){const dv=str(x.divCity,80);if(dv)e.divCity=dv}
   if(e.status==='Landed'&&x.pred&&typeof x.pred==='object'){const q={};for(const k of ['m60','m30','m10'])if(isN(x.pred[k])&&Math.abs(x.pred[k])<=600)q[k]=Math.round(x.pred[k]*10)/10;if(Object.keys(q).length)e.pred=q}
+  if(e.pred&&x.predB&&typeof x.predB==='object'){const q={};for(const k of ['m60','m30','m10'])if(isN(x.predB[k])&&Math.abs(x.predB[k])<=600)q[k]=Math.round(x.predB[k]*10)/10;if(Object.keys(q).length)e.predB=q}
   if(isLL(x.fromLL))e.fromLL=x.fromLL;if(isLL(x.toLL))e.toLL=x.toLL;const t=str(x.task,60);if(t)e.task=t;if(isN(x.cards)&&x.cards>0)e.cards=Math.min(1e5,Math.round(x.cards));if(x.sim)e.sim=1;return e}
 const cleanAp=a=>a&&typeof a==='object'&&str(a.code,8)&&isLL(a.ll)?{code:a.code,city:str(a.city,80)||a.code,ll:a.ll}:null;
 function cleanSaved(x){if(!x||!/^[0-9a-f]{6}$/i.test(x.hex||''))return null;const r=x.route,o=r&&cleanAp(r.o),d=r&&cleanAp(r.d);
@@ -550,7 +551,8 @@ function gsAvg(p){if(p.hex!==S.sel||p.stub)return 0;const T=S.trail,n=T.length,l
   while(j>0&&isN(T[j-1][3])&&l[3]-T[j-1][3]<=15*MIN){j--;d+=gcd([T[j][0],T[j][1]],[T[j+1][0],T[j+1][1]])}
   const dt=l[3]-T[j][3];return dt>=6*MIN?d/dt*HR:0}
 // In established cruise the plane's real ground speed (headwind included) is the best guide, so use it all the way; typical cruise is assumed only for climbing or low planes.
-function etaMin(p,left){if(p.hex===S.sel)S.wmode=null;const we=windEta(p,left);if(we!=null)return we;const cr=p.alt>=25000&&Math.abs(p.rate||0)<300,g=cr?gsAvg(p)||p.gs||0:0,gg=cr&&g>=100?g:p.gs||0,
+function etaMin(p,left){if(p.hex===S.sel)S.wmode=null;const we=windEta(p,left);if(we!=null)return we;return etaBase(p,left)}
+function etaBase(p,left){const cr=p.alt>=25000&&Math.abs(p.rate||0)<300,g=cr?gsAvg(p)||p.gs||0:0,gg=cr&&g>=100?g:p.gs||0,
   far=cr&&g>=100?g:Math.max(p.gs||0,cruiseKt(p)*Math.min(1,.75+left/2000)),near=Math.max(gg,160),w=Math.min(1,Math.max(0,(left-150)/100)),v=near+(far-near)*w;return left/v*60+Math.min(10,left/20)}
 function minsLeft(p,r,now){return etaMin(p,gcd(pos(p,now),r.d.ll))}
 function bigNum(ms){const m=Math.max(0,Math.round(ms/MIN));return m<60?[m,'MIN']:m<600?[`${Math.floor(m/60)}:${pad(m%60)}`,'HRS']:[Math.round(m/60),'HRS']}
@@ -908,6 +910,7 @@ function onFix(p){
   if(e.landed){if(!S.landedAt)if(S.focus&&S.focus.eta&&S.focus.eta<e.eta&&!(S.airT&&e.eta-S.airT<4*MIN)){S.landedAt=Math.max(S.focus.start,S.focus.eta);S.focus.landGuess=true}else S.landedAt=e.eta;S.eta=S.landedAt;
     if(e.diverted&&!S.diverted){const a=nearestAp([p.lon,p.lat]);S.diverted={code:a?a.code:'',city:a?a.city:''}}}
   else S.eta=S.eta&&!e.ground?S.eta+.35*(e.eta-S.eta):e.eta;
+  if(!e.landed&&!e.ground){const b=now+etaBase(p,gcd(selPos(now),r.d.ll))*MIN;if(isN(b))S.etaB=S.etaB?S.etaB+.35*(b-S.etaB):b}else S.etaB=null;// same smoothing for the no-wind estimate, so the scorecard compares like with like
   loadWind(p);saveFocus();
 }
 function saveFocus(){if(S.focus&&S.focus.hex===S.sel){S.focus.eta=S.eta;S.focus.landedAt=S.landedAt||null;S.focus.diverted=S.diverted||null;S.focus.maxAlt=S.maxAlt;S.focus.seen=Date.now();S.focus.trail=S.trail.slice(-600);S.focus.alts=S.alts.slice(-400);store.set('focus',S.focus)}}
@@ -942,7 +945,7 @@ async function select(hex,fly,opt={}){
   if(S.focus&&S.focus.hex!==hex){toast('End your focus session to pick another flight.');return}
   if(S.sim&&hex!=='sim'){S.sim=null;S.planes.delete('sim')}
   const p=S.planes.get(hex);if(!p)return;const same=S.sel===hex;S.sel=hex;lastPlanes=0;const tok=same?S.token:++S.token;
-  if(!same){S.cands=null;S.rematchT=0;S.swT=0;S.altN=0;S.altK='';S.route=null;S.ac=null;S.eta=null;S.landedAt=null;S.trail=[];S.alts=[];S.maxAlt=0;S.airT=0;S.diverted=null;S.lastSelFix=0;S.routeMismatch=null;S.mismatchWhy=null;S.wx=null;S.wind=null;S.wmode=null;S.bad=0;S.warned=0;S.guess=null;S.takeoff=null;S.landSeen=0}
+  if(!same){S.cands=null;S.rematchT=0;S.swT=0;S.altN=0;S.altK='';S.route=null;S.ac=null;S.eta=null;S.etaB=null;S.landedAt=null;S.trail=[];S.alts=[];S.maxAlt=0;S.airT=0;S.diverted=null;S.lastSelFix=0;S.routeMismatch=null;S.mismatchWhy=null;S.wx=null;S.wind=null;S.wmode=null;S.bad=0;S.warned=0;S.guess=null;S.takeoff=null;S.landSeen=0}
   if(!S.focus)show('flight');
   if(fly)map.flyTo({center:pos(p,Date.now()),zoom:Math.max(map.getZoom(),5.5),padding:camPad(),duration:1200});
   renderFlight();setRouteLayers();setHash(hex);
@@ -1346,7 +1349,7 @@ setInterval(()=>{const now=Date.now();layTick(now);
       if((silent>120e3&&p.alt!=null&&p.alt<4000&&near<25)||(S.eta&&now>S.eta+5*MIN&&close&&(silent>120e3||p.alt!=null&&p.alt<300&&p.gs<60&&near<10))){S.landedAt=Math.max(S.focus?S.focus.start:0,near<25?Math.min(S.eta||Infinity,p.t+near/Math.max(p.gs||0,140)*HR):(S.eta||p.t));S.eta=S.landedAt;if(S.focus)S.focus.landGuess=true;saveFocus()}
       else if(S.eta&&now>S.eta+5*MIN&&silent>120e3&&!close){S.eta=Math.max(S.eta,now+etaMin(p,nearX)*MIN);saveFocus()}}// late and out of sight but still far away: push the estimate out
     else if(p&&p.stub&&S.eta&&now>S.eta+15*MIN&&(gcd([p.lon,p.lat],S.route.d.ll)<60||now>S.eta+45*MIN)){S.landedAt=S.eta;if(S.focus)S.focus.landGuess=true;saveFocus()}}
-  if(S.focus&&S.sel===S.focus.hex&&!S.focus.logged&&!S.landedAt&&S.eta&&!S.focus.sim){const P=S.focus.preds||(S.focus.preds=[]);if(!P.length||now-P[P.length-1][0]>=5*MIN){P.push([now,S.eta]);if(P.length>60)P.shift();saveFocus()}}// prediction scorecard snapshots
+  if(S.focus&&S.sel===S.focus.hex&&!S.focus.logged&&!S.landedAt&&S.eta&&!S.focus.sim){const P=S.focus.preds||(S.focus.preds=[]);if(!P.length||now-P[P.length-1][0]>=5*MIN){P.push(predSnap(now));if(P.length>60)P.shift();saveFocus()}}// prediction scorecard snapshots
   if(S.focus)renderFocus();
   // follow camera: an ease keeps the map repainting every frame, so skip it while the plane is within 2 px of the view centre (zoomed out that is minutes of flight)
   if(S.follow&&S.sel&&!map.isMoving()){const c=selPos(now),pd=camPad(),mp=map.getPadding(),a=map.project(c),b=map.project(map.getCenter());
@@ -1357,13 +1360,14 @@ setInterval(()=>{const now=Date.now();layTick(now);
 // presence heartbeat: lets a later restore tell how long the page was really open
 setInterval(()=>{if(S.focus&&!S.focus.logged)saveFocus()},30e3);addEventListener('pagehide',()=>{if(S.focus&&!S.focus.logged)saveFocus()});
 // ---------- logbook ----------
-function scorePreds(f,at){const P=f.preds||[],q={};for(const [k,m] of [['m60',60],['m30',30],['m10',10]]){const tg=at-m*MIN;let b=null,bd=1e18;for(const x of P){const d=Math.abs(x[0]-tg);if(d<bd){bd=d;b=x}}if(b&&bd<=3*MIN&&b[0]<at&&isN(b[1]))q[k]=Math.round((b[1]-at)/MIN*10)/10}return Object.keys(q).length?q:null}
+function predSnap(now){const x=[now,S.eta],w=S.wmode,p=S.planes.get(S.sel),r=S.route;if(w&&now-w.t<3*MIN&&p&&r){const b=S.etaB||now+etaBase(p,gcd(selPos(now),r.d.ll))*MIN;if(isN(b)){x.push(1,Math.round(b))}}return x}// [t,eta] or [t,eta,1,baseEta] when the wind model produced eta
+function scorePreds(f,at){const P=f.preds||[],q={},qb={};let wd=0;for(const [k,m] of [['m60',60],['m30',30],['m10',10]]){const tg=at-m*MIN;let b=null,bd=1e18;for(const x of P){const d=Math.abs(x[0]-tg);if(d<bd){bd=d;b=x}}if(b&&bd<=3*MIN&&b[0]<at&&isN(b[1])){q[k]=Math.round((b[1]-at)/MIN*10)/10;const u=b[2]===1&&isN(b[3])?b[3]:b[1];if(b[2]===1&&isN(b[3]))wd=1;qb[k]=Math.round((u-at)/MIN*10)/10}}if(!Object.keys(q).length)return null;if(wd)q.B=qb;return q}// q.B = base-method errors, only when wind was used
 function logSession(status,endAt){
   const f=S.focus;if(!f||f.logged)return;const r=f.route,landed=status==='Landed'||status==='Diverted',end=endAt||(landed&&S.landedAt?S.landedAt:Date.now()),minutes=Math.round((end-f.start)/MIN);
   f.logged=true;store.set('focus',f);S.lastLog=null;S.shortNote=minutes<1;if(minutes<1)return;
   const D=gcd(r.o.ll,r.d.ll),tl=(f.trail||[]).at(-1),endFrac=status==='Landed'?1:(landed||endAt)&&tl?fracAt(r,[tl[0],tl[1]]):S.planes.get(f.hex)?progress(r,Date.now()).f:f.startFrac||0;
   const e={id:f.start,from:r.o.code,fromCity:r.o.city,fromLL:r.o.ll,to:r.d.code,toCity:r.d.city,toLL:r.d.ll,flight:f.fn||fmtFn(r.iata)||f.cs,airline:r.airline||'',start:f.start,end,minutes,distanceNm:Math.round(Math.max(0,D*(endFrac-(f.startFrac||0)))),status};if(f.task)e.task=f.task;if(f.sim)e.sim=1;const cards=cardsSince(f.start,end);if(cards)e.cards=cards;
-  if(status==='Diverted'&&S.diverted&&S.diverted.city)e.divCity=S.diverted.city;if(status==='Landed'&&!f.sim&&!f.landGuess){const q=scorePreds(f,end);if(q)e.pred=q}
+  if(status==='Diverted'&&S.diverted&&S.diverted.city)e.divCity=S.diverted.city;if(status==='Landed'&&!f.sim&&!f.landGuess){const q=scorePreds(f,end);if(q){if(q.B){e.predB=q.B;delete q.B}e.pred=q}}
   S.log.unshift(e);S.log=S.log.slice(0,500);S.lastLog=e;if(!store.set('log',S.log))toast('Storage is full, so this flight may not be saved.');setLogLayer();
 }
 // "Our landing estimate 30 min out was 4 min early"
@@ -1371,7 +1375,10 @@ function predLine(q){if(!q)return '';const k=q.m30!=null?30:q.m10!=null?10:q.m60
 function accHTML(){const L=S.log.filter(x=>x.status==='Landed'&&x.pred).slice(0,30);if(!L.length)return '';
   const med=a=>{a.sort((x,y)=>x-y);const n=a.length,h=n>>1;return n%2?a[h]:(a[h-1]+a[h])/2};
   const c=[['m60','1 hr out'],['m30','30 min out'],['m10','10 min out']].map(([k,l])=>{const v=L.map(x=>x.pred[k]).filter(isN).map(Math.abs);return v.length?`<div><b class="num">${med(v)<.5?'<1':Math.round(med(v))} <span>min</span></b><small>${l}</small></div>`:''}).join('');
-  return `<div class="card"><div class="hd"><h3>Prediction accuracy</h3><span>${L.length} flight${L.length===1?'':'s'}</span></div><div class="acc">${c}</div><p class="note" style="margin:8px 0 0">Median error of our landing estimate before touchdown.</p></div>`}
+  return `<div class="card"><div class="hd"><h3>Prediction accuracy</h3><span>${L.length} flight${L.length===1?'':'s'}</span></div><div class="acc">${c}</div><p class="note" style="margin:8px 0 0">Median error of our landing estimate before touchdown.</p>${windAcc(L)}</div>`}
+// wind-aware vs base estimate error, from flights that carry predB: "off by 4 min on average 60 min out (without winds: 7 min) · 3 flights"
+function windAccStat(L){for(const [k,m] of [['m60',60],['m30',30],['m10',10]]){const v=L.filter(x=>x.predB&&isN(x.pred[k])&&isN(x.predB[k]));if(v.length){const av=f=>v.reduce((a,x)=>a+Math.abs(f(x)),0)/v.length;return {m,n:v.length,w:av(x=>x.pred[k]),b:av(x=>x.predB[k])}}}return null}
+function windAcc(L){const s=windAccStat(L);if(!s)return '';const r=v=>v<.5?'<1':Math.round(v);return `<p class="note" style="margin:4px 0 0">Wind-aware estimates: off by ${r(s.w)} min on average ${s.m} min out (without winds: ${r(s.b)} min) · ${s.n} flight${s.n===1?'':'s'}</p>`}
 // a session's minutes per local day: one that crosses midnight counts on both days
 function splitDays(x){const out=[],end=x.end||x.start+x.minutes*MIN,span=Math.max(1,end-x.start);let t=x.start;
   while(t<end){const d=new Date(t);d.setHours(24,0,0,0);const e=Math.min(end,+d);out.push([new Date(t).toDateString(),x.minutes*(e-t)/span,t]);t=e}
@@ -1788,7 +1795,7 @@ $('hello').addEventListener('close',()=>store.set('hello',1));
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d)d.close()});
 
 // ---------- start ----------
-if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__ft={fqNorm,fqOpen,fqSave,fqCard,fqBar,fqRender,windEta,tailAt,loadWind,windUrl,windLine,planTick,planNorm,planAdd,cleanPlanned,pst,planPrune,logStats,rawEta,onFix,gsAvg,scorePreds,predLine,accHTML,logSession,renderFocus,saveFocus,map,S,legsHTML,apFind,etaMin,ticketHTML,phaseOf,pickRoute,depWhy,lolLegs,takeoffOf,lolCache,along,arc,curve,routeWhy,resolveRoute,guessDest,routeFor,KNOWN,ingest,select,TUNE,whyAll,matchRoute,routeCands,routeScore,lolFor,motion,trkOf,departAp,loadAirports,onFix,setRoute};// test hook, local only
+if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__ft={fqNorm,fqOpen,fqSave,fqCard,fqBar,fqRender,windEta,tailAt,loadWind,windUrl,windLine,planTick,planNorm,planAdd,cleanPlanned,pst,planPrune,logStats,rawEta,onFix,gsAvg,scorePreds,predSnap,etaBase,windAccStat,windAcc,predLine,accHTML,logSession,renderFocus,saveFocus,map,S,legsHTML,apFind,etaMin,ticketHTML,phaseOf,pickRoute,depWhy,lolLegs,takeoffOf,lolCache,along,arc,curve,routeWhy,resolveRoute,guessDest,routeFor,KNOWN,ingest,select,TUNE,whyAll,matchRoute,routeCands,routeScore,lolFor,motion,trkOf,departAp,loadAirports,onFix,setRoute};// test hook, local only
 (async()=>{
   snap('half');filtersChanged();
   fetch('/api/config').then(r=>r.ok?r.json():{}).then(c=>{spA.cfg=c.spotifyClientId||'';}).catch(()=>{});
