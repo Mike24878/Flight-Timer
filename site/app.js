@@ -9,7 +9,7 @@ const pad=n=>String(n).padStart(2,'0');
 const store={get(k,d){try{const v=localStorage.getItem('ft2.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ft2.'+k,JSON.stringify(v));return true}catch(e){return false}}};
 // ---------- backup / move between addresses ----------
 // Keys worth carrying to a new address or device. Tokens and caches stay behind.
-const KEEP=['log','saved','goal','theme','units','chime','deck','noiseVol','showLog','fFam','sp','spCid','csv','hello','decks','studylog','study','plan','scratch'];
+const KEEP=['log','saved','goal','theme','units','chime','deck','noiseVol','showLog','fFam','sp','spCid','csv','hello','decks','studylog','study','plan','scratch','planned'];
 function backupData(){const d={};for(const k of KEEP){const v=localStorage.getItem('ft2.'+k);if(v!=null)try{d[k]=JSON.parse(v)}catch(e){}}return {app:'flight-timer',v:1,at:Date.now(),data:d}}
 // Imported data comes from a file or a link anyone can craft: keep only well-formed values.
 const isN=v=>typeof v==='number'&&isFinite(v),str=(v,n)=>typeof v==='string'&&v.length<=n?v:'';
@@ -23,6 +23,12 @@ function cleanLog(x){if(!x||!isN(x.id)||!isN(x.start)||!isN(x.end)||!isN(x.minut
 const cleanAp=a=>a&&typeof a==='object'&&str(a.code,8)&&isLL(a.ll)?{code:a.code,city:str(a.city,80)||a.code,ll:a.ll}:null;
 function cleanSaved(x){if(!x||!/^[0-9a-f]{6}$/i.test(x.hex||''))return null;const r=x.route,o=r&&cleanAp(r.o),d=r&&cleanAp(r.d);
   return {hex:x.hex.toLowerCase(),cs:str(x.cs,12),fn:str(x.fn,24),route:o&&d?{o,d,airline:str(r.airline,80),iata:str(r.iata,12)}:null,ts:isN(x.ts)?x.ts:Date.now()}}
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const okYmd=v=>typeof v==='string'&&/^\d{4}-\d\d-\d\d$/.test(v)&&ymd(new Date(+v.slice(0,4),+v.slice(5,7)-1,+v.slice(8)))===v;
+const planKey=x=>x.fn+'|'+x.date+'|'+x.label.toLowerCase();
+function cleanPlanned(x){if(!x||typeof x!=='object')return null;const fn=str(x.fn,12).toUpperCase();if(!/^[A-Z0-9]{2,3}\d{1,4}[A-Z]?$/.test(fn)||!okYmd(x.date))return null;
+  const e={id:/^[a-z0-9]{4,24}$/i.test(x.id||'')?x.id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),fn,cs:/^[A-Z0-9]{3,10}$/.test(x.cs||'')?x.cs:'',date:x.date,label:str(x.label,40).replace(/\s+/g,' ').trim(),at:isN(x.at)?x.at:Date.now()};
+  if(x.up)e.up=1;if(x.ld)e.ld=1;return e}
 const SETTING_OK={goal:v=>isN(v)&&v>=15&&v<=600,theme:v=>v===null||v==='light'||v==='dark',units:v=>v===0||v===1||v===2,
   chime:v=>typeof v==='boolean',deck:v=>typeof v==='boolean',showLog:v=>typeof v==='boolean',noiseVol:v=>isN(v)&&v>=0&&v<=100,
   fFam:v=>Array.isArray(v)&&v.length<=40&&v.every(x=>typeof x==='string'&&x.length<=24),sp:v=>typeof v==='string'&&/^(playlist|album|artist|show|episode|track)\/[A-Za-z0-9]{10,40}$/.test(v),
@@ -36,6 +42,8 @@ function mergeBackup(b){
     const all=cur.concat(add).sort((a,b)=>b.start-a.start).slice(0,500),kept=new Set(all.map(x=>x.id));added=add.filter(x=>kept.has(x.id)).length;store.set('log',all)}
   if(Array.isArray(d.saved)){const cur=store.get('saved',[]),hx=new Set(cur.map(x=>x.hex));
     for(const x of d.saved.slice(0,100)){const e=cleanSaved(x);if(e&&!hx.has(e.hex)){hx.add(e.hex);cur.push(e)}}store.set('saved',cur.slice(0,30))}
+  if(Array.isArray(d.planned)){const cur=store.get('planned',[]).map(cleanPlanned).filter(Boolean),ks=new Set(cur.map(x=>x.id)),kk=new Set(cur.map(planKey));
+    for(const x of d.planned.slice(0,100)){const e=cleanPlanned(x);if(e&&!ks.has(e.id)&&!kk.has(planKey(e))){ks.add(e.id);kk.add(planKey(e));cur.push(e)}}store.set('planned',cur.slice(0,50))}
   for(const k of KEEP)if(SETTING_OK[k]&&k in d&&localStorage.getItem('ft2.'+k)==null&&SETTING_OK[k](d[k]))store.set(k,d[k]);
   return added}
 // Flashcards and planner live in lazy-loaded modules that sanitize + merge their own data.
@@ -120,7 +128,7 @@ const alName=p=>AIRLINES[alOf(p)]||'';
 const S={planes:new Map(),sel:null,route:null,ac:null,trail:[],alts:[],maxAlt:0,follow:false,focus:store.get('focus',null),dur:0,
   feed:{n:0},theme:store.get('theme',null),chime:store.get('chime',false),pip:null,wake:null,lastSelFix:0,
   units:store.get('units',0),tab:store.get('tab','near'),sim:null,custom:store.get('csv',null),sched:[],view:'home',sheet:'half',
-  log:store.get('log',[]),showLog:store.get('showLog',false),noise:false,noiseVol:store.get('noiseVol',40),saved:store.get('saved',[]),goal:store.get('goal',60),
+  log:store.get('log',[]),showLog:store.get('showLog',false),noise:false,noiseVol:store.get('noiseVol',40),saved:store.get('saved',[]),planned:(v=>Array.isArray(v)?v.map(cleanPlanned).filter(Boolean).slice(0,50):[])(store.get('planned',[])),goal:store.get('goal',60),
   f:{fam:new Set((v=>Array.isArray(v)?v:[])(store.get('fFam',[]))),ph:new Set(),al:new Set(),haul:'all',airliners:store.get('airliners2',false)},token:0,bad:0,warned:0};
 const SC=window.SCHED;
 const UNITS=[{lab:'NM',d:1,dl:'nm',s:1,sl:'kt',a:1,al:'ft'},{lab:'MI',d:1.15078,dl:'mi',s:1.15078,sl:'mph',a:1,al:'ft'},{lab:'KM',d:1.852,dl:'km',s:1.852,sl:'km/h',a:.3048,al:'m'}];
@@ -657,6 +665,7 @@ function search(){
   hits.sort((a,b)=>a[0]-b[0]);S.hits=hits.slice(0,8).map(x=>x[1].hex);
   let h=hits.slice(0,8).map(x=>rowHTML(x[1],Date.now())).join('');
   if(/^[A-Z0-9]{2,3}\d{1,4}[A-Z]?$/.test(q)&&!hits.some(x=>x[0]===0))h+=`<button class="fl" data-find="${esc(q)}"><span class="big"><span class="pl" style="background:var(--blue)"><svg viewBox="0 0 24 24" style="fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span></span><span class="m"><small>Search every plane in the air</small><b>Find ${esc(fmtFn(q))} anywhere</b></span><span class="rt"></span></button>`;
+  if(/^[A-Z0-9]{2,3}\d{1,4}[A-Z]?$/.test(q)&&planNorm(q))h+=`<button class="fl" data-plan="${esc(q)}"><span class="big"><span class="pl"><svg viewBox="0 0 24 24" style="fill:none;stroke:var(--blue);stroke-width:2.4;stroke-linecap:round"><path d="M12 5v14M5 12h14"/></svg></span></span><span class="m"><small>Follow it on a date</small><b>Save ${esc(fmtFn(q))} for later</b></span><span class="rt"></span></button>`;
   $('res').innerHTML=apChips+(h||(apChips?'':`<div class="empty">No match on the loaded map. Try a flight number like UA 916, a registration, an airline, or a route like “to JFK”, “from Chicago” or “ORD to LAX”.</div>`));
 }
 async function findAnywhere(q){
@@ -977,10 +986,78 @@ function toggleSave(){const p=S.planes.get(S.sel);if(!p||p.hex==='sim')return;co
 let savedPoll=0;
 function renderSaved(){
   const el=$('saved'),nav=$('nav');el.innerHTML='';el.append(nav);
+  el.insertAdjacentHTML('beforeend',`<div class="ghead"><h3>Planned flights</h3><span>${S.planned.length||''}</span></div><div class="group"><div id="plannedL"></div><div id="plannedF"></div></div><p class="note">Add a flight number and date, your own or a friend’s. We watch for it while this tab is open and tell you when it takes off.</p>`);
+  renderPlanned(true);
   if(!S.saved.length){el.insertAdjacentHTML('beforeend',`<div class="lgempty"><div class="ico" style="background:linear-gradient(160deg,#FFD60A,#FF9F0A)"><svg viewBox="0 0 24 24" style="transform:none"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></div><b>No saved flights</b>Select the star on any flight to keep an eye on it here.<div style="margin-top:18px"><button class="btn pri" data-act="explore">Explore flights</button></div></div>`);return}
   el.insertAdjacentHTML('beforeend',`<div class="ghead"><h3>Saved flights</h3><span>${S.saved.length}</span></div><div class="group"><div id="savedL"></div></div><p class="note">Live status updates every 30 seconds while this tab is open.</p>`);
   renderSavedList();
 }
+// ---------- planned flights: a flight number + date, followed until it lands ----------
+const pst=new Map();let planLast=0,planBusy=false,planFormOpen=false,planHTML='';
+const planStore=()=>store.set('planned',S.planned);
+function planNorm(raw){const q=String(raw||'').toUpperCase().replace(/[\s-]+/g,'');if(!/^[A-Z0-9]{2,3}\d{1,4}[A-Z]?$/.test(q))return null;
+  if(/^[A-Z]{3}\d/.test(q)){const ia=ICAO2IATA[q.slice(0,3)];return {fn:ia?ia+q.slice(3):q,cs:q}}
+  const cs=toCallsign(q);return {fn:q,cs:cs!==q?cs:''}}
+function planAdd(rawFn,date,label){const n=planNorm(rawFn);if(!n)return 'Enter a flight number like UA 916 or BA117.';
+  const t=new Date(),y=new Date(t.getFullYear(),t.getMonth(),t.getDate()-1);
+  if(!okYmd(date))return 'Pick a valid date.';if(date<ymd(y))return 'That date has already passed.';if(date>ymd(new Date(t.getFullYear()+1,t.getMonth(),t.getDate())))return 'That date is too far ahead.';
+  const e=cleanPlanned({fn:n.fn,cs:n.cs,date,label:String(label||'').replace(/\s+/g,' ').trim().slice(0,40),at:Date.now()});if(!e)return 'Enter a flight number like UA 916 or BA117.';
+  if(S.planned.some(x=>planKey(x)===planKey(e)))return 'You already saved that flight.';
+  if(S.planned.length>=50)return 'You can keep up to 50 planned flights. Remove one first.';
+  S.planned.unshift(e);planStore();toast(`Saved ${fmtFn(e.fn)}. We’ll watch for it.`);planTick(true);return ''}
+const planDay=d=>{const t=new Date(),a=new Date(t.getFullYear(),t.getMonth(),t.getDate()),b=new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8)),k=Math.round((b-a)/864e5);
+  return k===0?'Today':k===1?'Tomorrow':k===-1?'Yesterday':b.toLocaleDateString([],{month:'short',day:'numeric'})}
+function planPrune(){const t=new Date(),lim=ymd(new Date(t.getFullYear(),t.getMonth(),t.getDate()-2)),n=S.planned.length;S.planned=S.planned.filter(x=>x.date>=lim);if(S.planned.length!==n)planStore()}
+function planActive(x){const t=new Date(),td=ymd(t);return x.date===td||(x.date===ymd(new Date(t.getFullYear(),t.getMonth(),t.getDate()-1))&&t.getHours()<6)}
+async function planCheck(x){
+  const st=pst.get(x.id)||{};pst.set(x.id,st);
+  if(!x.cs){const c=st.cs;if(c)x.cs=c;else{try{const r=await routeFor(x.fn);if(r&&/^[A-Z0-9]{3,10}$/.test(r.icao||'')){x.cs=r.icao;planStore()}}catch(e){}}}
+  if(!x.cs){st.s=x.ld?'landed':'wait';return st}
+  let ac=[];try{const j=await api('cs='+encodeURIComponent(x.cs));ingest(j.ac,j.now);ac=j.ac||[]}catch(e){return st}
+  const cand=ac.map(a=>S.planes.get(a[0])).filter(p=>p&&p.hex!=='sim').sort((a,b)=>(a.alt===-1)-(b.alt===-1));
+  let p=cand[0];if(p&&p.alt===-1&&cand.length>1)p=cand[0];
+  if(!p||p.alt===-1){if(st.air||x.ld){st.s='landed';st.air=false;if(!x.ld){x.ld=1;planStore()}}else st.s='wait';st.hex=p&&p.hex||null;st.eta=null;return st}
+  let r=null;try{const q=await routeFor(p.cs);r=q?pickRoute([q],p,null).r:null}catch(e){}
+  st.s='air';st.hex=p.hex;st.route=r;st.eta=r?Date.now()+etaMin(p,gcd(pos(p,Date.now()),r.d.ll))*MIN:null;
+  if(!x.up){x.up=1;planStore();notify(`${fmtFn(x.fn)} ${st.wasWait?'just took off':'is in the air'}`,`${x.label?x.label+': study':'Study'} until it lands?`,[523,659]);if(S.view==='saved')renderPlanned()}
+  st.air=true;return st}
+async function planTick(force){if(planBusy||document.hidden)return;const now=Date.now();if(!force&&now-planLast<110e3)return;
+  planPrune();const act=S.planned.filter(planActive);if(!act.length){if(S.view==='saved')renderPlanned();return}
+  planBusy=true;planLast=now;
+  try{for(const x of act){const was=pst.get(x.id);if(was&&was.s==='wait')was.wasWait=true;await planCheck(x).catch(()=>{});if(was)was.wasWait=false}}finally{planBusy=false}
+  if(S.view==='saved')renderPlanned()}
+function planRow(x){const st=pst.get(x.id)||{},act=planActive(x),fn=fmtFn(x.fn);
+  let stat,cls='st-mute';
+  if(!act)stat=x.date<ymd(new Date())?'Past':`Scheduled`;
+  else if(st.s==='air'){cls='st-ok';stat=st.eta?`Airborne, lands ~${clock(st.eta)}`:'Airborne'}
+  else if(st.s==='landed')stat='Landed';else stat=st.s==='wait'?'Not in the air yet':'Checking…';
+  const route=st.route?` · ${esc(st.route.o.city)} to ${esc(st.route.d.city)}`:'';
+  return `<div class="fl pf"><span class="big"><span class="pl"><svg viewBox="0 0 24 24" style="transform:rotate(45deg)"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span></span><span class="m"><small>${esc(planDay(x.date))}${route}</small><b>${esc(x.label||fn)}${x.label?` <span class="st-mute" style="font-weight:500">· ${esc(fn)}</span>`:''}</b><span class="pst ${cls}">${esc(stat)}</span></span><span class="rt">${act?`<button class="btn pri pgo" data-pgo="${esc(x.id)}">Study until it lands</button>`:''}<button class="pdel" data-pdel="${esc(x.id)}" aria-label="Remove ${esc(fn)} on ${esc(planDay(x.date))}">&times;</button></span></div>`}
+function planFormHTML(v={}){const t=new Date(),y=ymd(new Date(t.getFullYear(),t.getMonth(),t.getDate()-1));
+  return planFormOpen?`<form class="pform" id="pForm" novalidate><label>Flight number<input id="pFn" type="text" maxlength="12" placeholder="UA 916" autocomplete="off" autocapitalize="characters" value="${esc(v.fn||'')}"></label><label>Date<input id="pDate" type="date" min="${y}" value="${esc(v.date||ymd(t))}"></label><label>Label (optional)<input id="pLb" type="text" maxlength="40" placeholder="Sam, or My flight to Denver" autocomplete="off"></label><div class="perr" id="pErr" role="alert"></div><div class="xrow"><button type="button" class="btn" data-pcancel>Cancel</button><button type="submit" class="btn pri">Save flight</button></div></form>`
+    :`<button class="fl padd" data-padd><span class="big"><span class="pl"><svg viewBox="0 0 24 24" style="fill:none;stroke:var(--blue);stroke-width:2.4;stroke-linecap:round"><path d="M12 5v14M5 12h14"/></svg></span></span><span class="m"><b style="color:var(--blue)">Add a flight</b><small>By flight number and date</small></span><span class="rt"></span></button>`}
+function renderPlanned(full){const L=$('plannedL');if(!L)return;
+  const h=S.planned.map(planRow).join('');if(h!==planHTML||full){planHTML=h;if(!kbIn('#plannedL')||full)L.innerHTML=h}
+  const F=$('plannedF');if(F&&(full||!F.firstChild))F.innerHTML=planFormHTML(F._v)}
+function planOpenForm(v){planFormOpen=true;const F=$('plannedF');if(!F)return;F._v=v;F.innerHTML=planFormHTML(v);(v&&v.fn?$('pLb'):$('pFn'))?.focus()}
+async function planStudy(id){const x=S.planned.find(q=>q.id===id);if(!x)return;
+  if(S.focus){toast('You’re already on a flight. End it first.');return}
+  const st=await planCheck(x).catch(()=>pst.get(id)||{});renderPlanned();
+  if(!st||st.s!=='air'||!st.hex||!S.planes.has(st.hex)){toast(st&&st.s==='landed'?`${fmtFn(x.fn)} has landed.`:`${fmtFn(x.fn)} isn’t in the air yet. We’ll tell you when it takes off.`);return}
+  await select(st.hex,true,st.route?{route:st.route}:{});
+  for(let i=0;i<40&&!(S.sel===st.hex&&S.route&&S.eta);i++)await new Promise(r=>setTimeout(r,200));
+  if(S.focus||S.sel!==st.hex)return;if(!S.route||!S.eta||S.landedAt){toast('Couldn’t work out when that flight lands yet. Try again in a moment.');return}
+  $('fTask').value=x.label?`Until ${x.label} lands`.slice(0,60):'';startFocus()}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
+  const a=t.closest('[data-padd]');if(a){planOpenForm();return}
+  if(t.closest('[data-pcancel]')){planFormOpen=false;renderPlanned(true);return}
+  const d=t.closest('[data-pdel]');if(d){S.planned=S.planned.filter(x=>x.id!==d.dataset.pdel);pst.delete(d.dataset.pdel);planStore();renderPlanned(true);const h=document.querySelector('#saved .ghead span');if(h)h.textContent=S.planned.length||'';toast('Removed');return}
+  const g=t.closest('[data-pgo]');if(g){planStudy(g.dataset.pgo);return}
+  const f=t.closest('[data-plan]');if(f){const q=f.dataset.plan,n=planNorm(q);$('q').value='';search();show('saved');planOpenForm({fn:n?fmtFn(n.fn):q,date:ymd(new Date())})}});
+document.addEventListener('submit',e=>{if(e.target.id!=='pForm')return;e.preventDefault();
+  const err=planAdd($('pFn').value,$('pDate').value,$('pLb').value);if(err){$('pErr').textContent=err;return}
+  planFormOpen=false;renderSaved()});
+setTimeout(()=>planTick(true),2500);setInterval(()=>planTick(),30e3);
 function renderSavedList(){const el=$('savedL');if(!el)return;const now=Date.now();
   if(now-savedPoll>30e3){savedPoll=now;S.saved.slice(0,10).forEach((x,i)=>setTimeout(()=>api('hex='+x.hex).then(j=>{ingest(j.ac,j.now)}).catch(()=>{}),i*400))}
   el.innerHTML=S.saved.map(x=>{const p=S.planes.get(x.hex),r=x.route;
@@ -1501,7 +1578,7 @@ document.querySelector('label[for=csv]').addEventListener('keydown',e=>{if(e.key
 function downloadBackup(){const blob=new Blob([JSON.stringify(backupData())],{type:'application/json'}),a=document.createElement('a');
   a.href=URL.createObjectURL(blob);a.download=`flight-timer-backup-${new Date().toISOString().slice(0,10)}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5e3);toast('Backup saved to your downloads')}
 $('restore').addEventListener('change',e=>{const file=e.target.files[0];e.target.value='';if(!file)return;const rd=new FileReader();
-  rd.onload=async()=>{try{const bk=JSON.parse(rd.result),n=mergeBackup(bk),x=await mergeExtras(bk.data);S.log=store.get('log',[]);S.saved=store.get('saved',[]);
+  rd.onload=async()=>{try{const bk=JSON.parse(rd.result),n=mergeBackup(bk),x=await mergeExtras(bk.data);S.log=store.get('log',[]);S.saved=store.get('saved',[]);S.planned=store.get('planned',[]).map(cleanPlanned).filter(Boolean);planTick(true);S.planned=store.get('planned',[]).map(cleanPlanned).filter(Boolean);planTick(true);
     const th=S.theme;S.goal=store.get('goal',60);S.units=store.get('units',0);S.theme=store.get('theme',null);S.chime=store.get('chime',false);S.deck=store.get('deck',true);S.noiseVol=store.get('noiseVol',40);S.showLog=store.get('showLog',false);S.f.fam=new Set(store.get('fFam',[]));
     unitsLab();if(S.theme!==th)setTheme();setLogLayer();renderLog();afterRestore();const p=extrasText(x);if(n)p.unshift(plu(n,'flight'));toast(p.length?'Restored '+p.join(', '):'Nothing new in that backup')}catch(err){toast(err instanceof SyntaxError?'This file is not a Flight Timer backup.':err.message)}};rd.readAsText(file)});
 document.addEventListener('keydown',e=>{const l=e.target.closest&&e.target.closest('label[for=restore]');if(l&&(e.key==='Enter'||e.key===' ')){e.preventDefault();$('restore').click()}});
@@ -1549,13 +1626,13 @@ document.addEventListener('keydown',e=>{
   else if(k==='t')$('thm').click();
   else if(e.key==='?')$('keys').showModal();
 });
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){render(true);gridPump();pollSel();spPoll();if($('xWake').getAttribute('aria-pressed')==='true'&&!S.wake)getWake()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){planTick(Date.now()-planLast>30e3);render(true);gridPump();pollSel();spPoll();if($('xWake').getAttribute('aria-pressed')==='true'&&!S.wake)getWake()}});
 $('helloGo').addEventListener('click',()=>{store.set('hello',1);$('hello').close()});
 $('hello').addEventListener('close',()=>store.set('hello',1));
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d)d.close()});
 
 // ---------- start ----------
-if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__ft={logStats,rawEta,onFix,gsAvg,scorePreds,predLine,accHTML,logSession,renderFocus,saveFocus,map,S,legsHTML,apFind,etaMin,ticketHTML,phaseOf,pickRoute,depWhy,lolLegs,takeoffOf,lolCache,along,arc,curve,routeWhy,resolveRoute,guessDest,routeFor,KNOWN,ingest};// test hook, local only
+if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__ft={planTick,planNorm,planAdd,cleanPlanned,pst,planPrune,logStats,rawEta,onFix,gsAvg,scorePreds,predLine,accHTML,logSession,renderFocus,saveFocus,map,S,legsHTML,apFind,etaMin,ticketHTML,phaseOf,pickRoute,depWhy,lolLegs,takeoffOf,lolCache,along,arc,curve,routeWhy,resolveRoute,guessDest,routeFor,KNOWN,ingest};// test hook, local only
 (async()=>{
   snap('half');filtersChanged();
   fetch('/api/config').then(r=>r.ok?r.json():{}).then(c=>{spA.cfg=c.spotifyClientId||'';}).catch(()=>{});

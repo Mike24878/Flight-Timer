@@ -108,6 +108,14 @@ h2[tabindex="-1"]:focus{outline:none}
 .chip.more b{background:var(--blue);color:#fff;border-radius:9px;min-width:18px;height:18px;font-size:11px;display:grid;place-items:center;padding:0 5px}
 .group{background:var(--s1);border-radius:14px;overflow:hidden;margin-top:12px}
 :root:not([data-theme=light]) .group,:root:not([data-theme=light]) .card,:root:not([data-theme=light]) .legs,:root:not([data-theme=light]) .grid{background:color-mix(in srgb,var(--s1) 70%,transparent)}
+.pf{grid-template-columns:44px minmax(0,1fr);align-items:start;padding-right:50px}.pf+.pf::before,.pf+.padd::before,.padd+.pf::before{left:70px}.pf .pst{display:block;font-size:13px;font-weight:600;white-space:normal}
+.pf .rt{grid-column:2;text-align:left;margin-top:8px}.pf .big{align-self:start;padding-top:2px}.pgo{min-height:36px;padding:0 14px;font-size:13.5px;border-radius:10px}
+.pf .rt:not(:has(.pgo)){margin:0}
+.pdel{position:absolute;right:8px;top:8px;width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--ink2);font-size:22px;line-height:1;display:grid;place-items:center}.pdel:hover{background:var(--fill)}
+.padd+.pf::before,#plannedL:not(:empty)+#plannedF .padd::before{content:"";position:absolute;left:70px;right:0;top:0;height:.5px;background:var(--sep)}
+.pform{padding:14px;display:grid;gap:10px}.pform label{display:block;font-size:13px;font-weight:600;color:var(--ink2)}
+.pform input{display:block;width:100%;height:44px;margin-top:5px;border-radius:12px;border:0;background:var(--fill);padding:0 14px;font-size:16px;color:var(--ink);outline:none;font-weight:400;color-scheme:light dark}
+.pform input:focus-visible{box-shadow:0 0 0 2.5px var(--blue)}.perr{color:var(--red);font-size:13px;font-weight:600;min-height:0}.perr:empty{display:none}.pform .xrow{margin-top:2px}
 .ghead{display:flex;justify-content:space-between;align-items:baseline;margin:22px 4px 0}
 .ghead h3{font-size:20px;font-weight:700;margin:0;letter-spacing:-.02em}
 .ghead span{font-size:13px;color:var(--ink2)}
