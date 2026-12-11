@@ -19,7 +19,7 @@ function cleanLog(x){if(!x||!isN(x.id)||!isN(x.start)||!isN(x.end)||!isN(x.minut
     start:x.start,end:x.end,minutes:Math.round(x.minutes),distanceNm:isN(x.distanceNm)&&x.distanceNm>=0?Math.round(x.distanceNm):0,status:x.status==='Diverted'?'Diverted':x.status==='Ended early'?'Ended early':'Landed'};
   if(e.status==='Diverted'){const dv=str(x.divCity,80);if(dv)e.divCity=dv}
   if(e.status==='Landed'&&x.pred&&typeof x.pred==='object'){const q={};for(const k of ['m60','m30','m10'])if(isN(x.pred[k])&&Math.abs(x.pred[k])<=600)q[k]=Math.round(x.pred[k]*10)/10;if(Object.keys(q).length)e.pred=q}
-  if(isLL(x.fromLL))e.fromLL=x.fromLL;if(isLL(x.toLL))e.toLL=x.toLL;const t=str(x.task,60);if(t)e.task=t;if(isN(x.cards)&&x.cards>0)e.cards=Math.min(1e5,Math.round(x.cards));return e}
+  if(isLL(x.fromLL))e.fromLL=x.fromLL;if(isLL(x.toLL))e.toLL=x.toLL;const t=str(x.task,60);if(t)e.task=t;if(isN(x.cards)&&x.cards>0)e.cards=Math.min(1e5,Math.round(x.cards));if(x.sim)e.sim=1;return e}
 const cleanAp=a=>a&&typeof a==='object'&&str(a.code,8)&&isLL(a.ll)?{code:a.code,city:str(a.city,80)||a.code,ll:a.ll}:null;
 function cleanSaved(x){if(!x||!/^[0-9a-f]{6}$/i.test(x.hex||''))return null;const r=x.route,o=r&&cleanAp(r.o),d=r&&cleanAp(r.d);
   return {hex:x.hex.toLowerCase(),cs:str(x.cs,12),fn:str(x.fn,24),route:o&&d?{o,d,airline:str(r.airline,80),iata:str(r.iata,12)}:null,ts:isN(x.ts)?x.ts:Date.now()}}
@@ -997,7 +997,9 @@ function startFocus(){
   const task=$('fTask').value.replace(/\s+/g,' ').trim().slice(0,60);
   S.focus={hex:p.hex,cs:p.cs,fn:fnOf(S.route,p),route:S.route,start:Date.now(),seen:Date.now(),maxAlt:S.maxAlt,preds:S.eta&&!S.sim?[[Date.now(),S.eta]]:[],task,eta:S.eta,landedAt:null,trail:S.trail.slice(-600),alts:S.alts.slice(-400),chimed:false,startFrac:progress(S.route,Date.now()).f,
     sim:S.sim?{m:S.sim.m,kind:S.sim.kind,desc:S.sim.desc}:null};store.set('focus',S.focus);
-  if(S.lay)endLayover();S.follow=true;deckShown=-1;show('focus');if(mobile())snap('half');renderFocus();ensureAudio();chime([523,784]);
+  if(S.lay)endLayover();S.follow=true;deckShown=-1;show('focus');
+  // first flight: turn landing alerts on (the Board tap allows the notification prompt); Alerts turns them off
+  if(store.get('chime',null)===null){S.chime=true;store.set('chime',true);if('Notification' in window&&Notification.permission==='default')Notification.requestPermission().catch(()=>{});setTimeout(()=>toast('Landing alerts are on. Tap Alerts to turn them off.'),1200)}if(mobile())snap('half');renderFocus();ensureAudio();chime([523,784]);
 }
 function endFocus(){S.badge=0;deckShown=-1;try{navigator.clearAppBadge?.()?.catch(()=>{})}catch(e){}const f=S.focus;if(f&&!f.logged)logSession(S.landedAt?S.diverted?'Diverted':'Landed':'Ended early');if(f&&S.shortNote)toast('Sessions under a minute aren’t logged.');S.focus=null;S.lastLog=null;store.set('focus',null);releaseWake();closePip();noiseSet(false);S.follow=false;delete $('xDone').dataset.on;show('flight');renderFlight()}
 function announce(p,r){
@@ -1135,7 +1137,7 @@ function logSession(status,endAt){
   const f=S.focus;if(!f||f.logged)return;const r=f.route,landed=status==='Landed'||status==='Diverted',end=endAt||(landed&&S.landedAt?S.landedAt:Date.now()),minutes=Math.round((end-f.start)/MIN);
   f.logged=true;store.set('focus',f);S.lastLog=null;S.shortNote=minutes<1;if(minutes<1)return;
   const D=gcd(r.o.ll,r.d.ll),tl=(f.trail||[]).at(-1),endFrac=status==='Landed'?1:(landed||endAt)&&tl?fracAt(r,[tl[0],tl[1]]):S.planes.get(f.hex)?progress(r,Date.now()).f:f.startFrac||0;
-  const e={id:f.start,from:r.o.code,fromCity:r.o.city,fromLL:r.o.ll,to:r.d.code,toCity:r.d.city,toLL:r.d.ll,flight:f.fn||fmtFn(r.iata)||f.cs,airline:r.airline||'',start:f.start,end,minutes,distanceNm:Math.round(Math.max(0,D*(endFrac-(f.startFrac||0)))),status};if(f.task)e.task=f.task;const cards=cardsSince(f.start,end);if(cards)e.cards=cards;
+  const e={id:f.start,from:r.o.code,fromCity:r.o.city,fromLL:r.o.ll,to:r.d.code,toCity:r.d.city,toLL:r.d.ll,flight:f.fn||fmtFn(r.iata)||f.cs,airline:r.airline||'',start:f.start,end,minutes,distanceNm:Math.round(Math.max(0,D*(endFrac-(f.startFrac||0)))),status};if(f.task)e.task=f.task;if(f.sim)e.sim=1;const cards=cardsSince(f.start,end);if(cards)e.cards=cards;
   if(status==='Diverted'&&S.diverted&&S.diverted.city)e.divCity=S.diverted.city;if(status==='Landed'&&!f.sim&&!f.landGuess){const q=scorePreds(f,end);if(q)e.pred=q}
   S.log.unshift(e);S.log=S.log.slice(0,500);S.lastLog=e;if(!store.set('log',S.log))toast('Storage is full, so this flight may not be saved.');setLogLayer();
 }
@@ -1145,11 +1147,16 @@ function accHTML(){const L=S.log.filter(x=>x.status==='Landed'&&x.pred).slice(0,
   const med=a=>{a.sort((x,y)=>x-y);const n=a.length,h=n>>1;return n%2?a[h]:(a[h-1]+a[h])/2};
   const c=[['m60','1 hr out'],['m30','30 min out'],['m10','10 min out']].map(([k,l])=>{const v=L.map(x=>x.pred[k]).filter(isN).map(Math.abs);return v.length?`<div><b class="num">${med(v)<.5?'<1':Math.round(med(v))} <span>min</span></b><small>${l}</small></div>`:''}).join('');
   return `<div class="card"><div class="hd"><h3>Prediction accuracy</h3><span>${L.length} flight${L.length===1?'':'s'}</span></div><div class="acc">${c}</div><p class="note" style="margin:8px 0 0">Median error of our landing estimate before touchdown.</p></div>`}
+// a session's minutes per local day: one that crosses midnight counts on both days
+function splitDays(x){const out=[],end=x.end||x.start+x.minutes*MIN,span=Math.max(1,end-x.start);let t=x.start;
+  while(t<end){const d=new Date(t);d.setHours(24,0,0,0);const e=Math.min(end,+d);out.push([new Date(t).toDateString(),x.minutes*(e-t)/span,t]);t=e}
+  if(!out.length)out.push([new Date(x.start).toDateString(),x.minutes,x.start]);return out}
 function logStats(){
-  const L=S.log,mins=L.reduce((a,x)=>a+x.minutes,0),dist=L.reduce((a,x)=>a+x.distanceNm,0),aps=new Set(L.flatMap(x=>[x.from,x.to])),als=new Set(L.map(x=>x.airline).filter(Boolean));
-  const days=new Set(L.map(x=>new Date(x.start).toDateString()));let streak=0;const d=new Date();if(!days.has(d.toDateString()))d.setDate(d.getDate()-1);
+  // simulated ("from gate") flights count as study time, not as distance or airports
+  const L=S.log,R=L.filter(x=>!x.sim),mins=L.reduce((a,x)=>a+x.minutes,0),dist=R.reduce((a,x)=>a+x.distanceNm,0),aps=new Set(R.flatMap(x=>[x.from,x.to])),als=new Set(R.map(x=>x.airline).filter(Boolean));
+  const days=new Set(L.flatMap(x=>splitDays(x).map(p=>p[0])));let streak=0;const d=new Date();if(!days.has(d.toDateString()))d.setDate(d.getDate()-1);
   while(days.has(d.toDateString())){streak++;d.setDate(d.getDate()-1)}
-  const week=[];for(let i=6;i>=0;i--){const x=new Date();x.setHours(0,0,0,0);x.setDate(x.getDate()-i);const e=new Date(x);e.setDate(e.getDate()+1);week.push({d:x,m:L.filter(s=>s.start>=+x&&s.start<+e).reduce((a,s)=>a+s.minutes,0)})}
+  const week=[];for(let i=6;i>=0;i--){const x=new Date();x.setHours(0,0,0,0);x.setDate(x.getDate()-i);const e=new Date(x);e.setDate(e.getDate()+1);const k=x.toDateString();week.push({d:x,m:Math.round(L.reduce((a,s)=>a+splitDays(s).reduce((b,p)=>b+(p[0]===k?p[1]:0),0),0))})}
   return {mins,dist,aps:aps.size,als:als.size,n:L.length,streak,week,longest:L.reduce((a,x)=>Math.max(a,x.minutes),0)};
 }
 // ---------- daily goal ----------
@@ -1162,7 +1169,7 @@ function goalHTML(){const g=S.goal,m=todayMins(),left=g-m;
   return `<div class="card goal" role="group" aria-label="Daily goal">${ringSVG(m/g)}<div class="gt"><h3>Today</h3><b class="num">${durS(m*MIN)} <span>of ${durS(g*MIN)}</span></b><small>${left>0?`${durS(left*MIN)} to reach your goal`:'Goal reached. Nice flying.'}</small></div>
     <div class="stp"><button class="ib" data-goal="-15" aria-label="Lower daily goal by 15 minutes" ${g<=15?'disabled':''}>−</button><button class="ib" data-goal="15" aria-label="Raise daily goal by 15 minutes" ${g>=600?'disabled':''}>+</button></div></div>`}
 // focus minutes per local day, for the heatmap
-function dayMins(){const m=new Map();for(const x of S.log){const k=new Date(x.start).toDateString();m.set(k,(m.get(k)||0)+x.minutes)}return m}
+function dayMins(){const m=new Map();for(const x of S.log)for(const [k,v] of splitDays(x))m.set(k,(m.get(k)||0)+v);for(const [k,v] of m)m.set(k,Math.round(v));return m}
 function heatHTML(){const m=dayMins(),W=12,today=new Date();today.setHours(12,0,0,0);
   const start=new Date(today);start.setDate(start.getDate()-today.getDay()-(W-1)*7);// Sunday, 12 weeks back
   let cells='',tot=0,days=0;for(let w=0;w<W;w++){cells+='<div class="hcol">';for(let d=0;d<7;d++){const t=new Date(start);t.setDate(start.getDate()+w*7+d);
@@ -1190,7 +1197,7 @@ function renderLog(){
   ${heatHTML()}${tasksHTML()}${accHTML()}
   <div class="group"><label class="sw">Show my routes on the map<input type="checkbox" class="tog" id="showLog" ${S.showLog?'checked':''}></label></div>
   <div class="ghead"><h3>${S.logTask?`Flights · ${esc(S.logTask)}`:'Flights'}</h3>${S.logTask?'<button class="btn link" data-act="logAll">Show all</button>':'<span>Tap to share</span>'}</div>
-  <div class="group">${L.map((x,i)=>[x,i]).filter(([x])=>!S.logTask||(x.task||'').toLowerCase()===S.logTask.toLowerCase()).slice(0,100).map(([x,i])=>{const [v,u]=bigNum(x.minutes*MIN);return `<button class="fl" data-share="${i}"><span class="big"><b class="num">${v}</b><small>${u}</small></span><span class="m"><small>${esc(x.flight)} · ${new Date(x.start).toLocaleDateString([],{month:'short',day:'numeric'})}</small><b>${esc(x.fromCity)} to ${esc(x.toCity)}</b>${x.task||x.cards?`<span class="lgtask">${[x.task&&esc(x.task),x.cards&&`${x.cards} card${x.cards===1?'':'s'}`].filter(Boolean).join(' · ')}</span>`:''}</span><span class="rt"><span class="tag ${x.status==='Landed'?'ok':x.status==='Ended early'?'neu':'warn'}">${esc(x.status)}</span></span></button>`}).join('')}</div>
+  <div class="group">${L.map((x,i)=>[x,i]).filter(([x])=>!S.logTask||(x.task||'').toLowerCase()===S.logTask.toLowerCase()).slice(0,100).map(([x,i])=>{const [v,u]=bigNum(x.minutes*MIN);return `<button class="fl" data-share="${i}"><span class="big"><b class="num">${v}</b><small>${u}</small></span><span class="m"><small>${esc(x.flight)} · ${new Date(x.start).toLocaleDateString([],{month:'short',day:'numeric'})}</small><b>${esc(x.fromCity)} to ${esc(x.toCity)}</b>${x.task||x.cards?`<span class="lgtask">${[x.task&&esc(x.task),x.cards&&`${x.cards} card${x.cards===1?'':'s'}`].filter(Boolean).join(' · ')}</span>`:''}</span><span class="rt">${x.sim?'<span class="tag neu">Simulated</span> ':''}<span class="tag ${x.status==='Landed'?'ok':x.status==='Ended early'?'neu':'warn'}">${esc(x.status)}</span></span></button>`}).join('')}</div>
   <div class="lgtools"><button class="btn plain" data-act="backup">Back up</button><label class="btn plain" for="restore" tabindex="0">Restore</label></div><div class="lgclear"><button class="btn plain danger" id="lClear">Clear logbook</button></div>`);
 }
 function setLogLayer(){if(!map.getSource('logr'))return;map.getSource('logr').setData(S.showLog?{type:'FeatureCollection',features:S.log.filter(x=>x.fromLL&&x.toLL).map(x=>({type:'Feature',geometry:{type:'LineString',coordinates:arc(x.fromLL,x.toLL,48)},properties:{}}))}:EMPTY)}
@@ -1548,7 +1555,7 @@ $('hello').addEventListener('close',()=>store.set('hello',1));
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d)d.close()});
 
 // ---------- start ----------
-if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__ft={rawEta,onFix,gsAvg,scorePreds,predLine,accHTML,logSession,renderFocus,saveFocus,map,S,legsHTML,apFind,etaMin,ticketHTML,phaseOf,pickRoute,depWhy,lolLegs,takeoffOf,lolCache,along,arc,curve,routeWhy,resolveRoute,guessDest,routeFor,KNOWN,ingest};// test hook, local only
+if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__ft={logStats,rawEta,onFix,gsAvg,scorePreds,predLine,accHTML,logSession,renderFocus,saveFocus,map,S,legsHTML,apFind,etaMin,ticketHTML,phaseOf,pickRoute,depWhy,lolLegs,takeoffOf,lolCache,along,arc,curve,routeWhy,resolveRoute,guessDest,routeFor,KNOWN,ingest};// test hook, local only
 (async()=>{
   snap('half');filtersChanged();
   fetch('/api/config').then(r=>r.ok?r.json():{}).then(c=>{spA.cfg=c.spotifyClientId||'';}).catch(()=>{});
