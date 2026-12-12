@@ -25,51 +25,51 @@ Every row is a snapshot of a plane in the air. The **label** is the airport wher
 | track_now | heading over the ground right now, degrees 0-360 (0 = north) | feature |
 | track_avg5 | average heading over the past 5 minutes (circular average), degrees | feature (empty at the first fix of a plane) |
 | turn_rate | how fast the heading is changing, degrees per minute, + = turning right, from the oldest fix in the past 5 min to now | feature (empty when under 1 min of history) |
-| origin | airport code where we SAW this plane take off, only if that already happened at the moment of the row | feature (empty for ~73% of rows) |
+| origin | airport code where we SAW this plane take off, only if that already happened at the moment of the row | feature (empty for ~72% of rows) |
 | **t_to_land_min** | minutes from this moment until the landing | **ANALYSIS ONLY - never feed to the model** (it uses the future) |
 | **label** | destination airport, IATA code (e.g. FRA); ICAO is in `airports_in_labels.csv` | **the answer to predict** |
 
 Angles are degrees; headings wrap around (359 is next to 0), so think about how to feed them (e.g. sin/cos). Features only use fixes from the row's moment and the 5 minutes before it, never later ones. Rows closer than 2 minutes to landing are dropped (they would make the answer too obvious). Fixes arrive every ~75 s, so one plane gives many similar rows.
 
 ## Size
-(Everything is kept; no subsampling was needed, every file is under 1 MB.)
+(Everything is kept; no subsampling. train.csv.gz is 2.7 MB, the others under 1 MB.)
 
 | split | rows | planes | distinct destinations |
 |---|---|---|---|
-| train | 40,684 | 2,221 | 364 |
-| val | 25,774 | 535 | 166 |
-| test | 30,657 | 534 | 174 |
-| all | 97,115 | 3,290 | 392 |
+| train | 121,656 | 3,449 | 416 |
+| val | 22,082 | 801 | 196 |
+| test | 44,050 | 802 | 189 |
+| all | 187,788 | 5,052 | 450 |
 
-(3,755 flights with an observed landing; some had no row left after dropping the last 2 minutes.) `t_to_land_min` has median 30, 90th percentile 70, max 114 minutes.
+(6,258 flights with an observed landing; some had no row left after dropping the last 2 minutes.) `t_to_land_min` has median 31, 90th percentile 71, max 114 minutes.
 
 ## Class balance
 Top 20 destinations (all splits, rows / planes):
 
 | # | code | rows | planes | |
 |---|---|---|---|---|
-| 1 | CDG | 3367 | 85 | Charles de Gaulle International Airport |
-| 2 | FRA | 3268 | 85 | Frankfurt Main Airport |
-| 3 | MEM | 2993 | 94 | Frederick W. Smith International Airport |
-| 4 | SDF | 2949 | 81 | Louisville Muhammad Ali International Airport |
-| 5 | AMS | 2934 | 74 | Amsterdam Airport Schiphol |
-| 6 | SFO | 2735 | 86 | San Francisco International Airport |
-| 7 | LAX | 2696 | 101 | Los Angeles International Airport |
-| 8 | LAS | 2685 | 82 | Harry Reid International Airport |
-| 9 | LHR | 2427 | 70 | London Heathrow Airport |
-| 10 | FCO | 2054 | 56 | Rome–Fiumicino Leonardo da Vinci International Airport |
-| 11 | MAD | 1657 | 46 | Adolfo Suárez Madrid–Barajas Airport |
-| 12 | PHX | 1625 | 64 | Phoenix Sky Harbor International Airport |
-| 13 | SEA | 1561 | 73 | Seattle–Tacoma International Airport |
-| 14 | MUC | 1499 | 49 | Munich Airport |
-| 15 | CVG | 1373 | 42 | Cincinnati Northern Kentucky International Airport |
-| 16 | ZRH | 1298 | 36 | Zürich Airport |
-| 17 | BCN | 1157 | 31 | Josep Tarradellas Barcelona-El Prat Airport |
-| 18 | ORD | 1126 | 59 | Chicago O'Hare International Airport |
-| 19 | OSL | 1015 | 36 | Oslo Airport |
-| 20 | ONT | 964 | 25 | Ontario International Airport |
+| 1 | CDG | 7810 | 168 | Charles de Gaulle International Airport |
+| 2 | AMS | 7375 | 149 | Amsterdam Airport Schiphol |
+| 3 | FRA | 7226 | 154 | Frankfurt Main Airport |
+| 4 | LHR | 5591 | 131 | London Heathrow Airport |
+| 5 | LAX | 4369 | 141 | Los Angeles International Airport |
+| 6 | LAS | 4276 | 119 | Harry Reid International Airport |
+| 7 | SFO | 4236 | 115 | San Francisco International Airport |
+| 8 | MAD | 4177 | 94 | Adolfo Suárez Madrid–Barajas Airport |
+| 9 | FCO | 4024 | 96 | Rome–Fiumicino Leonardo da Vinci International Airport |
+| 10 | BCN | 3606 | 77 | Josep Tarradellas Barcelona-El Prat Airport |
+| 11 | SDF | 3541 | 93 | Louisville Muhammad Ali International Airport |
+| 12 | MEM | 3424 | 108 | Frederick W. Smith International Airport |
+| 13 | MUC | 2750 | 75 | Munich Airport |
+| 14 | PHX | 2600 | 77 | Phoenix Sky Harbor International Airport |
+| 15 | SEA | 2554 | 96 | Seattle–Tacoma International Airport |
+| 16 | ZRH | 2401 | 65 | Zürich Airport |
+| 17 | VIE | 2306 | 57 | Vienna International Airport |
+| 18 | BRU | 2200 | 56 | Brussels Airport |
+| 19 | MXP | 2038 | 51 | Milan Malpensa International Airport |
+| 20 | CVG | 2020 | 47 | Cincinnati Northern Kentucky International Airport |
 
-The top 20 cover about 43% of rows, the top 50 about 64%. There is a long tail: 392 destinations, 97 of them have 20 rows or fewer (only ~1% of rows together), and the 292 beyond the top 100 are 19% of rows. A model will mostly learn the big ones; expect many tail airports to never be predicted. Many cargo hubs (MEM, SDF, CVG) are on top because of FedEx/UPS night flying.
+The top 20 cover about 42% of rows, the top 50 about 64%. There is a long tail: 450 destinations, 79 of them have 20 rows or fewer (under 1% of rows together), and the 350 beyond the top 100 are 19% of rows. A model will mostly learn the big ones; expect many tail airports to never be predicted. Many cargo hubs (MEM, SDF, CVG) are on top because of FedEx/UPS night flying.
 
 ## Why the split is by plane
 Each plane gives dozens of nearly identical rows (a minute apart). If rows were shuffled, the same flight would be in train AND test, and the model could just remember it - a great score that means nothing. So all rows of one plane (same `hex`) go into one split only. The split is also in **time blocks**: planes are sorted by landing time, the first 70% are train, the next 15% val, the last 15% test. (Rows of a test plane can start earlier than the end of train, but the plane itself is unseen.) Test is for the very end, once.
@@ -77,7 +77,7 @@ Each plane gives dozens of nearly identical rows (a minute apart). If rows were 
 ## Known noise and limits
 - **Nearby airports.** The landing detector picks the airport the plane heads to while low and descending. Close neighbours get mixed up (e.g. CVG vs LUK near Cincinnati, or the London / New York / LA airports). Some labels are simply wrong by a few miles; a perfect score is not possible.
 - **Only planes seen landing are included.** Flights that were still flying when recording stopped, or that left radio coverage (oceans), have no label and are excluded. That means rows far from landing are under-represented, and long flights over the sea are rare.
-- **US and Europe only (about half and half).** Little of Asia, Africa, South America. Recording is short: about 17 minutes on 2026-12-10 plus about 2 hours on 2026-12-11 (night in the US, morning in Europe). Time of day and day of week are not covered, and the test block is a different part of the same 2 hours, so it is a bit optimistic compared to real life.
+- **US and Europe only (about half and half).** Little of Asia, Africa, South America. Recording is short: about 17 minutes on 2026-12-10 plus two blocks of about 2 hours on 2026-12-11 and 2026-12-12 (both night in the US, morning in Europe). Most hours of the day are not covered. The test block is mostly the last part of the 2026-12-12 recording, so it is a bit optimistic compared to real life.
 - **Only airline-style callsigns** (3 letters + digit); private planes and military are left out.
 - Altitude of 0 / on-ground fixes are dropped. Small tracking gaps are normal.
 - `origin` is only known when we happened to see the takeoff.

@@ -1,378 +1,439 @@
 code,icao,name,lat,lon,count_rows,count_planes
-CDG,LFPG,Charles de Gaulle International Airport,49.009,2.554,3367,85
-FRA,EDDF,Frankfurt Main Airport,50.027,8.558,3268,85
-MEM,KMEM,Frederick W. Smith International Airport,35.044,-89.976,2993,94
-SDF,KSDF,Louisville Muhammad Ali International Airport,38.171,-85.735,2949,81
-AMS,EHAM,Amsterdam Airport Schiphol,52.309,4.764,2934,74
-SFO,KSFO,San Francisco International Airport,37.62,-122.375,2735,86
-LAX,KLAX,Los Angeles International Airport,33.943,-118.408,2696,101
-LAS,KLAS,Harry Reid International Airport,36.083,-115.152,2685,82
-LHR,EGLL,London Heathrow Airport,51.471,-0.46,2427,70
-FCO,LIRF,Rome–Fiumicino Leonardo da Vinci International Airport,41.805,12.252,2054,56
-MAD,LEMD,Adolfo Suárez Madrid–Barajas Airport,40.493,-3.572,1657,46
-PHX,KPHX,Phoenix Sky Harbor International Airport,33.435,-112.006,1625,64
-SEA,KSEA,Seattle–Tacoma International Airport,47.448,-122.31,1561,73
-MUC,EDDM,Munich Airport,48.354,11.786,1499,49
-CVG,KCVG,Cincinnati Northern Kentucky International Airport,39.049,-84.668,1373,42
-ZRH,LSZH,Zürich Airport,47.458,8.548,1298,36
-BCN,LEBL,Josep Tarradellas Barcelona-El Prat Airport,41.297,2.078,1157,31
-ORD,KORD,Chicago O'Hare International Airport,41.979,-87.905,1126,59
-OSL,ENGM,Oslo Airport,60.194,11.1,1015,36
-ONT,KONT,Ontario International Airport,34.056,-117.601,964,25
-PDX,KPDX,Portland International Airport,45.589,-122.598,900,28
-CPH,EKCH,Copenhagen Kastrup Airport,55.618,12.656,898,39
-MXP,LIMC,Milan Malpensa International Airport,45.631,8.728,891,26
-DFW,KDFW,Dallas Fort Worth International Airport,32.897,-97.038,879,53
-IND,KIND,Indianapolis International Airport,39.717,-86.294,878,34
-SAN,KSAN,San Diego International Airport,32.734,-117.19,863,39
-ARN,ESSA,Stockholm-Arlanda Airport,59.648,17.929,855,33
-YYZ,CYYZ,Toronto Pearson International Airport,43.676,-79.629,833,28
-BGY,LIME,Il Caravaggio International Airport,45.669,9.709,822,18
-ORY,LFPO,Paris-Orly Airport,48.729,2.359,808,23
-ATH,LGAV,Athens Eleftherios Venizelos International Airport,37.936,23.945,805,29
-IST,LTFM,İstanbul Airport,41.275,28.732,799,33
-YVR,CYVR,Vancouver International Airport,49.194,-123.184,739,34
-BRU,EBBR,Brussels Airport,50.901,4.484,736,23
-RFD,KRFD,Chicago Rockford International Airport,42.195,-89.097,734,16
-VIE,LOWW,Vienna International Airport,48.11,16.57,721,24
-SMF,KSMF,Sacramento International Airport,38.695,-121.591,718,21
-LGW,EGKK,London Gatwick Airport,51.149,-0.186,646,23
-BUD,LHBP,Budapest Liszt Ferenc International Airport,47.43,19.262,632,19
-OAK,KOAK,Oakland San Francisco Bay Airport,37.72,-122.221,606,22
-SNA,KSNA,John Wayne Orange County International Airport,33.675,-117.869,600,22
-IAH,KIAH,George Bush Intercontinental Airport,29.984,-95.341,580,40
-BOI,KBOI,Boise Air Terminal/Gowen Field,43.564,-116.223,571,20
-DUB,EIDW,Dublin Airport,53.429,-6.262,547,21
-BER,EDDB,Berlin Brandenburg Airport,52.362,13.502,530,14
-MIA,KMIA,Miami International Airport,25.796,-80.29,526,30
-MSP,KMSP,Minneapolis–Saint Paul International Airport / Wold–Chamberlain Field,44.88,-93.222,518,21
-TUS,KTUS,Tucson International Airport,32.115,-110.938,513,13
-LIS,LPPT,Lisbon Humberto Delgado Airport,38.781,-9.136,505,25
-SJC,KSJC,Mineta San Jose International Airport,37.362,-121.929,496,21
-SAW,LTFJ,Istanbul Sabiha Gökçen International Airport,40.899,29.309,492,37
-CRL,EBCI,Brussels South Charleroi Airport,50.462,4.46,485,8
-WAW,EPWA,Warsaw Chopin Airport,52.166,20.967,474,18
-AUS,KAUS,Austin Bergstrom International Airport,30.198,-97.662,462,25
-BNA,KBNA,Nashville International Airport,36.124,-86.678,461,21
-LTN,EGGW,London Luton Airport,51.875,-0.368,447,10
-YWG,CYWG,Winnipeg / James Armstrong Richardson International Airport,49.91,-97.24,446,15
+CDG,LFPG,Charles de Gaulle International Airport,49.009,2.554,7810,190
+AMS,EHAM,Amsterdam Airport Schiphol,52.309,4.764,7375,182
+FRA,EDDF,Frankfurt Main Airport,50.027,8.558,7226,186
+LHR,EGLL,London Heathrow Airport,51.471,-0.46,5591,150
+LAX,KLAX,Los Angeles International Airport,33.943,-118.408,4369,163
+LAS,KLAS,Harry Reid International Airport,36.083,-115.152,4276,132
+SFO,KSFO,San Francisco International Airport,37.62,-122.375,4236,126
+MAD,LEMD,Adolfo Suárez Madrid–Barajas Airport,40.493,-3.572,4177,103
+FCO,LIRF,Rome–Fiumicino Leonardo da Vinci International Airport,41.805,12.252,4024,111
+BCN,LEBL,Josep Tarradellas Barcelona-El Prat Airport,41.297,2.078,3606,85
+SDF,KSDF,Louisville Muhammad Ali International Airport,38.171,-85.735,3541,105
+MEM,KMEM,Frederick W. Smith International Airport,35.044,-89.976,3424,121
+MUC,EDDM,Munich Airport,48.354,11.786,2750,84
+PHX,KPHX,Phoenix Sky Harbor International Airport,33.435,-112.006,2600,91
+SEA,KSEA,Seattle–Tacoma International Airport,47.448,-122.31,2554,104
+ZRH,LSZH,Zürich Airport,47.458,8.548,2401,70
+VIE,LOWW,Vienna International Airport,48.11,16.57,2306,66
+BRU,EBBR,Brussels Airport,50.901,4.484,2200,58
+MXP,LIMC,Milan Malpensa International Airport,45.631,8.728,2038,59
+CVG,KCVG,Cincinnati Northern Kentucky International Airport,39.049,-84.668,2020,58
+SAN,KSAN,San Diego International Airport,32.734,-117.19,2004,75
+IST,LTFM,İstanbul Airport,41.275,28.732,1988,68
+OSL,ENGM,Oslo Airport,60.194,11.1,1883,64
+LGW,EGKK,London Gatwick Airport,51.149,-0.186,1805,50
+PDX,KPDX,Portland International Airport,45.589,-122.598,1743,48
+CPH,EKCH,Copenhagen Kastrup Airport,55.618,12.656,1737,61
+ORY,LFPO,Paris-Orly Airport,48.729,2.359,1627,44
+STN,EGSS,London Stansted Airport,51.885,0.235,1564,36
+GVA,LSGG,Geneva International Airport,46.238,6.109,1547,54
+DUB,EIDW,Dublin Airport,53.429,-6.262,1537,49
+ORD,KORD,Chicago O'Hare International Airport,41.979,-87.905,1505,71
+ONT,KONT,Ontario International Airport,34.056,-117.601,1428,38
+BGY,LIME,Il Caravaggio International Airport,45.669,9.709,1423,35
+ATH,LGAV,Athens Eleftherios Venizelos International Airport,37.936,23.945,1422,57
+SMF,KSMF,Sacramento International Airport,38.695,-121.591,1413,42
+BER,EDDB,Berlin Brandenburg Airport,52.362,13.502,1367,36
+ARN,ESSA,Stockholm-Arlanda Airport,59.648,17.929,1335,46
+MAN,EGCC,Manchester Airport,53.349,-2.28,1223,37
+LIS,LPPT,Lisbon Humberto Delgado Airport,38.781,-9.136,1176,46
+BUD,LHBP,Budapest Liszt Ferenc International Airport,47.43,19.262,1165,32
+PRG,LKPR,Václav Havel Airport Prague,50.101,14.26,1139,28
+LTN,EGGW,London Luton Airport,51.875,-0.368,1134,23
+SJC,KSJC,Mineta San Jose International Airport,37.362,-121.929,1121,37
+WAW,EPWA,Warsaw Chopin Airport,52.166,20.967,1096,33
+CRL,EBCI,Brussels South Charleroi Airport,50.462,4.46,1066,20
+YYZ,CYYZ,Toronto Pearson International Airport,43.676,-79.629,1029,36
+AGP,LEMG,Málaga-Costa del Sol Airport,36.678,-4.5,1007,23
+SAW,LTFJ,Istanbul Sabiha Gökçen International Airport,40.899,29.309,1000,67
+OAK,KOAK,Oakland San Francisco Bay Airport,37.72,-122.221,982,35
+DFW,KDFW,Dallas Fort Worth International Airport,32.897,-97.038,981,57
+TIJ,MMTJ,General Abelardo L. Rodriguez International Airport,32.541,-116.97,958,26
+YVR,CYVR,Vancouver International Airport,49.194,-123.184,955,48
+IND,KIND,Indianapolis International Airport,39.717,-86.294,906,37
+LIN,LIML,Milano Linate Airport,45.445,9.277,874,24
+VLC,LEVC,Valencia Airport,39.489,-0.481,856,21
+BOI,KBOI,Boise Air Terminal/Gowen Field,43.564,-116.223,850,31
+MIA,KMIA,Miami International Airport,25.796,-80.29,844,42
+CTA,LICC,Catania-Fontanarossa Airport,37.467,15.066,840,17
+ALC,LEAL,Alicante-Elche Miguel Hernández Airport,38.282,-0.558,806,18
+TRN,LIMF,Turin Airport,45.201,7.65,804,19
+YWG,CYWG,Winnipeg / James Armstrong Richardson International Airport,49.91,-97.24,786,23
+RFD,KRFD,Chicago Rockford International Airport,42.195,-89.097,778,17
+GEG,KGEG,Spokane International Airport,47.62,-117.534,754,18
+DTM,EDLW,Dortmund Airport,51.518,7.612,747,14
+NAP,LIRN,Naples International Airport,40.886,14.291,745,26
+OPO,LPPR,Francisco de Sá Carneiro Airport,41.248,-8.681,735,19
+NCE,LFMN,Nice-Côte d'Azur Airport,43.658,7.216,734,21
+HAM,EDDH,Hamburg Helmut Schmidt Airport,53.63,9.988,722,19
+TUS,KTUS,Tucson International Airport,32.115,-110.938,720,19
+IAH,KIAH,George Bush Intercontinental Airport,29.984,-95.341,708,45
+VCE,LIPZ,Venice Marco Polo Airport,45.505,12.352,694,18
+MSP,KMSP,Minneapolis–Saint Paul International Airport / Wold–Chamberlain Field,44.88,-93.222,680,27
+KRK,EPKK,Kraków John Paul II International Airport,50.078,19.785,675,14
+DUS,EDDL,Düsseldorf Airport,51.29,6.767,667,19
+MCI,KMCI,Kansas City International Airport,39.302,-94.714,641,23
+AUS,KAUS,Austin Bergstrom International Airport,30.198,-97.662,630,33
+HEL,EFHK,Helsinki Vantaa Airport,60.318,24.963,626,23
+JFK,KJFK,John F. Kennedy International Airport,40.639,-73.779,617,27
+MLA,LMML,Malta International Airport,35.846,14.492,611,10
+BNA,KBNA,Nashville International Airport,36.124,-86.678,606,24
+SNA,KSNA,John Wayne Orange County International Airport,33.675,-117.869,603,25
+BHX,EGBB,Birmingham Airport,52.454,-1.748,597,16
+SOF,LBSF,Sofia Airport,42.696,23.418,593,13
+OTP,LROP,Bucharest Henri Coandă International Airport,44.572,26.103,576,17
+LYS,LFLL,Lyon Saint-Exupéry Airport,45.726,5.09,575,21
+TLS,LFBO,Toulouse-Blagnac Airport,43.629,1.364,574,22
+LUX,ELLX,Luxembourg-Findel International Airport,49.627,6.212,541,17
+BSL,LFSB,EuroAirport Basel–Mulhouse–Freiburg,47.601,7.521,534,15
+EDI,EGPH,Edinburgh Airport,55.95,-3.372,522,18
+STR,EDDS,Stuttgart Airport,48.69,9.222,519,17
+FAT,KFAT,Fresno Yosemite International Airport,36.776,-119.718,510,15
+TIA,LATI,Tirana International Airport Mother Teresa,41.415,19.721,508,15
+OMA,KOMA,Eppley Airfield,41.303,-95.894,504,15
+BRI,LIBD,Bari Karol Wojtyła International Airport,41.139,16.761,485,15
+ATL,KATL,Hartsfield Jackson Atlanta International Airport,33.637,-84.428,473,33
+FMM,EDJA,Memmingen Allgau Airport,47.988,10.238,462,11
+BUR,KBUR,Hollywood Burbank/Bob Hope Airport,34.203,-118.358,460,20
+STL,KSTL,St. Louis Lambert International Airport,38.749,-90.37,457,21
+BOD,LFBD,Bordeaux–Mérignac Airport,44.829,-0.715,452,16
+MCO,KMCO,Orlando International Airport,28.429,-81.309,451,29
 SLC,KSLC,Salt Lake City International Airport,40.789,-111.98,439,29
-GVA,LSGG,Geneva International Airport,46.238,6.109,420,25
-OTP,LROP,Bucharest Henri Coandă International Airport,44.572,26.103,413,13
-LIN,LIML,Milano Linate Airport,45.445,9.277,404,10
+MRS,LFML,Marseille Provence Airport,43.438,5.213,438,16
+BFS,EGAA,Belfast International Airport,54.658,-6.216,423,15
+FLL,KFLL,Fort Lauderdale Hollywood International Airport,26.073,-80.153,412,25
+DAL,KDAL,Dallas Love Field,32.845,-96.848,407,21
 FTW,KFTW,Fort Worth Meacham International Airport,32.82,-97.361,403,14
-MAN,EGCC,Manchester Airport,53.349,-2.28,392,14
-GEG,KGEG,Spokane International Airport,47.62,-117.534,380,10
-JFK,KJFK,John F. Kennedy International Airport,40.639,-73.779,371,21
-MCO,KMCO,Orlando International Airport,28.429,-81.309,366,26
-VLC,LEVC,Valencia Airport,39.489,-0.481,341,10
-NAP,LIRN,Naples International Airport,40.886,14.291,334,13
-FLL,KFLL,Fort Lauderdale Hollywood International Airport,26.073,-80.153,330,22
-TLS,LFBO,Toulouse-Blagnac Airport,43.629,1.364,328,15
-MCI,KMCI,Kansas City International Airport,39.302,-94.714,325,15
-ALC,LEAL,Alicante-Elche Miguel Hernández Airport,38.282,-0.558,324,8
-HEL,EFHK,Helsinki Vantaa Airport,60.318,24.963,319,13
+IAD,KIAD,Washington Dulles International Airport,38.944,-77.456,386,32
+EUG,KEUG,Eugene Airport,44.125,-123.212,385,12
+MSY,KMSY,Louis Armstrong New Orleans International Airport,29.993,-90.265,376,21
+BHM,KBHM,Birmingham-Shuttlesworth International Airport,33.563,-86.751,369,13
+PMO,LICJ,Falcone–Borsellino Airport,38.176,13.091,368,10
+NTE,LFRS,Nantes Atlantique Airport,47.153,-1.611,367,12
+EWR,KEWR,Newark Liberty International Airport,40.689,-74.171,363,28
+BIO,LEBB,Bilbao Airport,43.301,-2.911,357,12
+SAT,KSAT,San Antonio International Airport,29.534,-98.47,337,19
+TEB,KTEB,Teterboro Airport,40.85,-74.061,334,17
+CAG,LIEE,Cagliari Elmas Airport,39.251,9.054,327,10
+LCY,EGLC,London City Airport,51.505,0.055,320,13
 CLE,KCLE,Cleveland Hopkins International Airport,41.412,-81.85,317,11
-VCE,LIPZ,Venice Marco Polo Airport,45.505,12.352,316,8
-ATL,KATL,Hartsfield Jackson Atlanta International Airport,33.637,-84.428,309,27
-EWR,KEWR,Newark Liberty International Airport,40.689,-74.171,309,26
-OMA,KOMA,Eppley Airfield,41.303,-95.894,308,10
-TIJ,MMTJ,General Abelardo L. Rodriguez International Airport,32.541,-116.97,299,10
-DTM,EDLW,Dortmund Airport,51.518,7.612,296,5
-STL,KSTL,St. Louis Lambert International Airport,38.749,-90.37,294,15
-CTA,LICC,Catania-Fontanarossa Airport,37.467,15.066,288,6
-BSL,LFSB,EuroAirport Basel–Mulhouse–Freiburg,47.601,7.521,274,7
-BFS,EGAA,Belfast International Airport,54.658,-6.216,270,9
-SAT,KSAT,San Antonio International Airport,29.534,-98.47,269,15
-BHX,EGBB,Birmingham Airport,52.454,-1.748,268,7
-HAM,EDDH,Hamburg Helmut Schmidt Airport,53.63,9.988,266,8
-BUR,KBUR,Hollywood Burbank/Bob Hope Airport,34.203,-118.358,261,14
-SUF,LICA,Lamezia Terme Sant'Eufemia International Airport,38.906,16.246,259,6
-FAT,KFAT,Fresno Yosemite International Airport,36.776,-119.718,258,9
-BRI,LIBD,Bari Karol Wojtyła International Airport,41.139,16.761,258,9
-KRK,EPKK,Kraków John Paul II International Airport,50.078,19.785,255,8
+OGD,KOGD,Ogden Hinckley Airport,41.196,-112.012,311,15
+GLA,EGPF,Glasgow Airport,55.872,-4.433,306,10
+GOT,ESGG,Göteborg Landvetter Airport,57.663,12.28,306,11
+LRD,KLRD,Laredo International Airport,27.544,-99.462,302,10
+ZAG,LDZA,Zagreb Franjo Tuđman International Airport,45.743,16.069,300,8
+CIA,LIRA,Ciampino–G. B. Pastine International Airport,41.799,12.595,297,10
+LGG,EBLG,Liège Airport,50.639,5.444,294,10
+STS,KSTS,Charles M. Schulz Sonoma County Airport,38.509,-122.813,291,8
+BDS,LIBR,Brindisi Airport,40.658,17.947,287,8
+SUF,LICA,Lamezia Terme Sant'Eufemia International Airport,38.906,16.246,287,9
+TSF,LIPH,Treviso Airport,45.648,12.194,284,6
+PIT,KPIT,Pittsburgh International Airport,40.492,-80.233,269,11
+TLL,EETN,Lennart Meri Tallinn Airport,59.413,24.833,266,9
+BDL,KBDL,Bradley International Airport,41.939,-72.688,259,10
+BLL,EKBI,Billund Airport,55.74,9.157,259,7
+SZG,LOWS,Salzburg Airport,47.793,13.004,259,6
+LBA,EGNM,Leeds Bradford Airport,53.866,-1.661,255,8
 BOS,KBOS,Boston Logan International Airport,42.362,-71.008,254,20
-BHM,KBHM,Birmingham-Shuttlesworth International Airport,33.563,-86.751,253,9
-IAD,KIAD,Washington Dulles International Airport,38.944,-77.456,246,29
-STN,EGSS,London Stansted Airport,51.885,0.235,243,13
-SOF,LBSF,Sofia Airport,42.696,23.418,242,4
-LGG,EBLG,Liège Airport,50.639,5.444,239,7
-MSY,KMSY,Louis Armstrong New Orleans International Airport,29.993,-90.265,236,18
+MDW,KMDW,Chicago Midway International Airport,41.786,-87.752,253,10
+SEN,EGMC,London Southend Airport,51.571,0.694,253,4
+SBA,KSBA,Santa Barbara Municipal Airport,34.426,-119.84,251,12
+GNB,LFLS,Grenoble Alpes Isère Airport,45.363,5.329,250,5
+PSA,LIRP,Pisa International Airport,43.684,10.393,249,6
+HOU,KHOU,William P. Hobby Airport,29.645,-95.277,243,13
+CGN,EDDK,Cologne Bonn Airport,50.866,7.143,243,8
+TUL,KTUL,Tulsa International Airport,36.197,-95.886,240,12
+RDU,KRDU,Raleigh-Durham International Airport,35.879,-78.787,238,14
+TOL,KTOL,Eugene F. Kranz Toledo Express Airport,41.587,-83.808,233,4
 MTY,MMMY,Monterrey International Airport,25.779,-100.107,232,19
-DAL,KDAL,Dallas Love Field,32.845,-96.848,231,15
 YXE,CYXE,Saskatoon John G. Diefenbaker International Airport,52.171,-106.701,228,6
-NTE,LFRS,Nantes Atlantique Airport,47.153,-1.611,227,8
+BLQ,LIPE,Bologna Guglielmo Marconi Airport,44.535,11.289,224,8
+KTW,EPKT,Katowice Wojciech Korfanty International Airport,50.476,19.081,222,6
 PHL,KPHL,Philadelphia International Airport,39.872,-75.241,220,17
-EUG,KEUG,Eugene Airport,44.125,-123.212,218,6
-BDL,KBDL,Bradley International Airport,41.939,-72.688,214,9
+OKC,KOKC,OKC Will Rogers World Airport,35.393,-97.598,219,10
+DSM,KDSM,Des Moines International Airport,41.534,-93.657,218,9
+YYC,CYYC,Calgary International Airport,51.119,-114.01,216,11
+SNN,EINN,Shannon Airport,52.702,-8.925,213,12
 JAX,KJAX,Jacksonville International Airport,30.492,-81.688,212,8
-CAG,LIEE,Cagliari Elmas Airport,39.251,9.054,211,6
-MRS,LFML,Marseille Provence Airport,43.438,5.213,209,10
-TPA,KTPA,Tampa International Airport,27.976,-82.533,205,20
-SBA,KSBA,Santa Barbara Municipal Airport,34.426,-119.84,205,8
-FMM,EDJA,Memmingen Allgau Airport,47.988,10.238,199,5
-LRD,KLRD,Laredo International Airport,27.544,-99.462,197,6
+CMH,KCMH,John Glenn Columbus International Airport,39.998,-82.892,210,11
+BWI,KBWI,Baltimore/Washington International Thurgood Marshall Airport,39.175,-76.668,208,9
+RIX,EVRA,Riga International Airport,56.921,23.971,207,5
+TPA,KTPA,Tampa International Airport,27.976,-82.533,205,21
+BVA,LFOB,Beauvais-Tillé airport,49.454,2.113,200,4
+FLR,LIRQ,"Florence Airport, Peretola",43.809,11.203,199,5
+LJU,LJLJ,Ljubljana Jože Pučnik Airport,46.224,14.458,198,7
+VRN,LIPX,Verona Villafranca Valerio Catullo Airport,45.395,10.887,198,6
+YXX,CYXX,Abbotsford International Airport,49.025,-122.361,197,5
+TRF,ENTO,"Sandefjord Airport, Torp",59.187,10.259,197,4
 XNA,KXNA,Northwest Arkansas National Airport,36.282,-94.307,195,7
-BDS,LIBR,Brindisi Airport,40.658,17.947,194,5
-STS,KSTS,Charles M. Schulz Sonoma County Airport,38.509,-122.813,192,5
-TSF,LIPH,Treviso Airport,45.648,12.194,191,4
-PRG,LKPR,Václav Havel Airport Prague,50.101,14.26,190,10
-VRN,LIPX,Verona Villafranca Valerio Catullo Airport,45.395,10.887,190,4
-BLL,EKBI,Billund Airport,55.74,9.157,188,5
-MDW,KMDW,Chicago Midway International Airport,41.786,-87.752,184,8
-EDI,EGPH,Edinburgh Airport,55.95,-3.372,179,7
-PIT,KPIT,Pittsburgh International Airport,40.492,-80.233,177,9
-BIO,LEBB,Bilbao Airport,43.301,-2.911,177,5
-LUX,ELLX,Luxembourg-Findel International Airport,49.627,6.212,176,8
-OPO,LPPR,Francisco de Sá Carneiro Airport,41.248,-8.681,173,6
-TRN,LIMF,Turin Airport,45.201,7.65,170,4
-GSO,KGSO,Piedmont Triad International Airport,36.099,-79.937,168,6
-LCY,EGLC,London City Airport,51.505,0.055,165,9
-BOD,LFBD,Bordeaux–Mérignac Airport,44.829,-0.715,164,9
-TEB,KTEB,Teterboro Airport,40.85,-74.061,161,11
-CLT,KCLT,Charlotte Douglas International Airport,35.214,-80.943,160,16
-DEB,LHDC,Debrecen International Airport,47.489,21.616,160,3
-DSM,KDSM,Des Moines International Airport,41.534,-93.657,153,7
+BBU,LRBS,Bucharest Băneasa Aurel Vlaicu International Airport,44.503,26.103,195,3
+EIN,EHEH,Eindhoven Airport,51.45,5.375,194,5
+BRS,EGGD,Bristol Airport,51.382,-2.716,192,5
+GSO,KGSO,Piedmont Triad International Airport,36.099,-79.937,188,7
+SKG,LGTS,Thessaloniki Macedonia International Airport,40.519,22.97,183,10
+MKE,KMKE,General Mitchell International Airport,42.947,-87.897,181,9
+TRS,LIPQ,Trieste Airport,45.828,13.467,180,5
+CLJ,LRCL,Avram Iancu Cluj International Airport,46.786,23.686,179,6
+LPL,EGGP,Liverpool John Lennon Airport,53.335,-2.85,179,6
+DEB,LHDC,Debrecen International Airport,47.489,21.616,175,4
+CLT,KCLT,Charlotte Douglas International Airport,35.214,-80.943,174,18
+LCG,LECO,A Coruña Airport,43.302,-8.377,169,4
+RIC,KRIC,Richmond International Airport,37.505,-77.32,165,9
+LGB,KLGB,Long Beach International Airport,33.817,-118.15,164,10
+PSP,KPSP,Palm Springs International Airport,33.83,-116.507,164,9
+IBZ,LEIB,Ibiza Airport,38.873,1.373,163,9
+BTS,LZIB,M. R. Štefánik Airport,48.17,17.213,162,6
+WRO,EPWR,Copernicus Wrocław Airport,51.104,16.882,160,8
+MHT,KMHT,Manchester-Boston Regional Airport,42.933,-71.436,160,6
+VNO,EYVI,Vilnius International Airport,54.634,25.286,157,5
+OPF,KOPF,Miami-Opa Locka Executive Airport,25.907,-80.278,154,6
+LIT,KLIT,Bill & Hillary Clinton National Airport/Adams Field,34.729,-92.224,153,6
+YQT,CYQT,Thunder Bay International Airport,48.372,-89.324,153,9
+SXB,LFST,Strasbourg Airport,48.538,7.628,151,4
 ORN,DAOO,Oran Es-Sénia (Ahmed Ben Bella) International Airport,35.621,-0.622,150,4
-OKC,KOKC,OKC Will Rogers World Airport,35.393,-97.598,148,7
-SNN,EINN,Shannon Airport,52.702,-8.925,147,9
-RDU,KRDU,Raleigh-Durham International Airport,35.879,-78.787,144,11
-YQT,CYQT,Thunder Bay International Airport,48.372,-89.324,143,8
-PSP,KPSP,Palm Springs International Airport,33.83,-116.507,142,8
-TUL,KTUL,Tulsa International Airport,36.197,-95.886,140,8
-TRS,LIPQ,Trieste Airport,45.828,13.467,134,4
-YXX,CYXX,Abbotsford International Airport,49.025,-122.361,132,3
-LCG,LECO,A Coruña Airport,43.302,-8.377,132,3
+FKB,EDSB,Karlsruhe Baden-Baden Airport,48.779,8.081,148,6
+PMI,LEPA,Palma de Mallorca Airport,39.552,2.739,137,11
+YUL,CYUL,Montreal / Pierre Elliott Trudeau International Airport,45.468,-73.742,137,19
+LAL,KLAL,Lakeland Linder International Airport,27.989,-82.021,130,3
+HAJ,EDDV,Hannover Airport,52.461,9.685,130,3
+INN,LOWI,Innsbruck Airport,47.26,11.344,129,4
+GDN,EPGD,Gdańsk Lech Wałęsa Airport,54.378,18.466,128,4
 LUK,KLUK,Cincinnati Municipal Airport Lunken Field,39.102,-84.419,127,4
+LNK,KLNK,Lincoln Airport,40.845,-96.762,127,4
 MSN,KMSN,Dane County Regional Truax Field,43.14,-89.338,126,6
-BWI,KBWI,Baltimore/Washington International Thurgood Marshall Airport,39.175,-76.668,125,6
-TLL,EETN,Lennart Meri Tallinn Airport,59.413,24.833,125,4
-CIA,LIRA,Ciampino–G. B. Pastine International Airport,41.799,12.595,124,6
-RIC,KRIC,Richmond International Airport,37.505,-77.32,123,7
-GOT,ESGG,Göteborg Landvetter Airport,57.663,12.28,123,6
-MLA,LMML,Malta International Airport,35.846,14.492,121,3
-HOU,KHOU,William P. Hobby Airport,29.645,-95.277,120,8
+PSC,KPSC,Tri Cities Airport,46.265,-119.119,126,5
+YOW,CYOW,Ottawa Macdonald-Cartier International Airport,45.322,-75.669,125,6
+BED,KBED,Laurence G Hanscom Field,42.47,-71.289,123,5
+LEJ,EDDP,Leipzig/Halle Airport,51.421,12.233,122,2
+VAR,LBWN,Varna Airport,43.232,27.825,122,4
 DCA,KDCA,Ronald Reagan Washington National Airport,38.852,-77.038,120,9
-CMH,KCMH,John Glenn Columbus International Airport,39.998,-82.892,119,9
+ESB,LTAC,Esenboğa International Airport,40.128,32.995,120,6
+JER,EGJJ,Jersey Airport,49.208,-2.196,119,4
+PAE,KPAE,Seattle Paine Field International Airport,47.906,-122.282,118,6
 EVV,KEVV,Evansville Regional Airport,38.037,-87.532,118,3
 CAE,KCAE,Columbia Metropolitan Airport,33.938,-81.123,117,3
+MMX,ESMS,Malmö Sturup Airport,55.536,13.376,114,2
 RSW,KRSW,Southwest Florida International Airport,26.535,-81.753,113,7
-LGB,KLGB,Long Beach International Airport,33.817,-118.15,111,8
-YOW,CYOW,Ottawa Macdonald-Cartier International Airport,45.322,-75.669,109,4
-YYC,CYYC,Calgary International Airport,51.119,-114.01,108,5
+OVD,LEAS,Asturias Airport,43.564,-6.035,110,3
+YQB,CYQB,Quebec Jean Lesage International Airport,46.791,-71.393,109,5
+SCQ,LEST,Santiago-Rosalía de Castro Airport,42.896,-8.415,109,4
 BGO,ENBR,"Bergen Airport, Flesland",60.293,5.218,108,6
-TIA,LATI,Tirana International Airport Mother Teresa,41.415,19.721,108,2
-PAE,KPAE,Seattle Paine Field International Airport,47.906,-122.282,106,5
-VAR,LBWN,Varna Airport,43.232,27.825,106,3
-LNK,KLNK,Lincoln Airport,40.845,-96.762,104,3
-YUL,CYUL,Montreal / Pierre Elliott Trudeau International Airport,45.468,-73.742,102,15
-MKE,KMKE,General Mitchell International Airport,42.947,-87.897,99,7
-SEN,EGMC,London Southend Airport,51.571,0.694,98,2
-SKG,LGTS,Thessaloniki Macedonia International Airport,40.519,22.97,97,4
-DUS,EDDL,Düsseldorf Airport,51.29,6.767,96,7
-OPF,KOPF,Miami-Opa Locka Executive Airport,25.907,-80.278,95,4
+AHO,LIEA,Alghero-Fertilia Airport,40.632,8.291,99,4
+LGA,KLGA,LaGuardia Airport,40.777,-73.873,98,13
 CLD,KCRQ,McClellan-Palomar Airport,33.128,-117.28,95,3
-SXB,LFST,Strasbourg Airport,48.538,7.628,95,3
-BED,KBED,Laurence G Hanscom Field,42.47,-71.289,94,4
-BTS,LZIB,M. R. Štefánik Airport,48.17,17.213,94,4
-WRO,EPWR,Copernicus Wrocław Airport,51.104,16.882,91,5
-FKB,EDSB,Karlsruhe Baden-Baden Airport,48.779,8.081,90,4
+FWA,KFWA,Fort Wayne International Airport,40.979,-85.194,94,3
+POZ,EPPO,Poznań-Ławica Airport,52.422,16.823,91,2
+YLW,CYLW,Kelowna International Airport,49.956,-119.378,90,5
+WMI,EPMO,Warsaw Modlin Airport,52.451,20.652,90,5
 MRY,KMRY,Monterey Regional Airport,36.587,-121.844,86,3
-LIT,KLIT,Bill & Hillary Clinton National Airport/Adams Field,34.729,-92.224,86,4
-YQB,CYQB,Quebec Jean Lesage International Airport,46.791,-71.393,85,3
+SOU,EGHI,Southampton Airport,50.95,-1.357,86,3
+YHM,CYHM,John C. Munro Hamilton International Airport,43.171,-79.929,85,3
+OST,EBOS,Ostend-Bruges International Airport,51.2,2.875,85,1
 SVG,ENZV,"Stavanger Airport, Sola",58.877,5.638,84,3
 VBS,LIPO,Brescia Gabriele d'Annunzio Airport,45.429,10.331,84,2
+BRE,EDDW,Bremen Airport,53.047,8.789,84,2
+ABE,KABE,Lehigh Valley International Airport,40.652,-75.443,83,3
 BZG,EPBY,Ignacy Jan Paderewski Bydgoszcz Airport,53.097,17.978,83,1
-TOL,KTOL,Eugene F. Kranz Toledo Express Airport,41.587,-83.808,82,2
-BVA,LFOB,Beauvais-Tillé airport,49.454,2.113,80,1
-SZG,LOWS,Salzburg Airport,47.793,13.004,80,2
-MHT,KMHT,Manchester-Boston Regional Airport,42.933,-71.436,78,3
+MPL,LFMT,Montpellier-Méditerranée Airport,43.576,3.963,82,1
+SDR,LEXJ,Seve Ballesteros-Santander Airport,43.427,-3.82,81,2
+PGD,KPGD,Punta Gorda Airport,26.92,-81.991,79,2
+FNI,LFTW,Nîmes-Arles-Camargue Airport,43.757,4.416,79,1
+CID,KCID,The Eastern Iowa Airport,41.885,-91.711,78,5
 CFE,LFLC,Clermont-Ferrand Auvergne airport,45.787,3.169,78,1
-CID,KCID,The Eastern Iowa Airport,41.885,-91.711,77,4
-YHM,CYHM,John C. Munro Hamilton International Airport,43.171,-79.929,77,2
+GHV,LRBV,Brașov-Ghimbav International Airport,45.706,25.523,78,2
+FRL,LIPK,Forlì-Luigi Ridolfi International Airport,44.195,12.07,77,2
 KUN,EYKA,Kaunas International Airport,54.964,24.086,76,3
-ZAG,LDZA,Zagreb Franjo Tuđman International Airport,45.743,16.069,76,3
+AAL,EKYT,Aalborg Airport,57.095,9.85,75,5
+YYJ,CYYJ,Victoria International Airport,48.647,-123.428,75,5
+CWL,EGFF,Cardiff International Airport,51.397,-3.343,75,3
+YQM,CYQM,Greater Moncton Roméo LeBlanc International Airport,46.113,-64.677,75,1
 DTW,KDTW,Detroit Metropolitan Wayne County Airport,42.214,-83.354,74,13
-LYS,LFLL,Lyon Saint-Exupéry Airport,45.726,5.09,74,8
-BBU,LRBS,Bucharest Băneasa Aurel Vlaicu International Airport,44.503,26.103,74,1
-PSA,LIRP,Pisa International Airport,43.684,10.393,73,2
 ORF,KORF,Norfolk International Airport,36.895,-76.201,72,5
-LJU,LJLJ,Ljubljana Jože Pučnik Airport,46.224,14.458,72,4
 FAR,KFAR,Hector International Airport,46.921,-96.816,72,3
-MMX,ESMS,Malmö Sturup Airport,55.536,13.376,72,1
-YYJ,CYYJ,Victoria International Airport,48.647,-123.428,71,4
+FAO,LPFR,Faro - Gago Coutinho International Airport,37.016,-7.971,72,2
 PNS,KPNS,Pensacola International Airport,30.473,-87.187,70,2
-NCE,LFMN,Nice-Côte d'Azur Airport,43.658,7.216,69,6
-AHO,LIEA,Alghero-Fertilia Airport,40.632,8.291,68,3
+HHN,EDFH,Frankfurt-Hahn Airport,49.946,7.262,68,2
+AJA,LFKJ,Ajaccio Napoléon Bonaparte airport,41.924,8.803,67,3
 YHU,CYHU,Montréal / Saint-Hubert Metropolitan Airport,45.518,-73.417,67,4
-BLQ,LIPE,Bologna Guglielmo Marconi Airport,44.535,11.289,67,3
-VNO,EYVI,Vilnius International Airport,54.634,25.286,67,3
-LEJ,EDDP,Leipzig/Halle Airport,51.421,12.233,65,1
-AGP,LEMG,Málaga-Costa del Sol Airport,36.678,-4.5,64,5
-STR,EDDS,Stuttgart Airport,48.69,9.222,64,7
+CIY,LICB,Comiso Airport,36.996,14.609,67,1
+GYY,KGYY,Gary/Chicago International Airport,41.617,-87.413,66,2
+BEG,LYBE,Belgrade Nikola Tesla Airport,44.818,20.309,64,2
 BTR,KBTR,Baton Rouge Metropolitan Airport,30.533,-91.15,63,4
-LGA,KLGA,LaGuardia Airport,40.777,-73.873,59,11
-GLA,EGPF,Glasgow Airport,55.872,-4.433,59,3
+ZAZ,LEZG,Zaragoza Airport,41.666,-1.042,63,2
+VAA,EFVA,Vaasa Airport,63.05,21.763,62,2
+VGO,LEVX,Vigo Airport,42.232,-8.627,61,1
+BOH,EGHH,Bournemouth Airport,50.78,-1.84,60,1
+SQL,KSQL,San Carlos Airport,37.513,-122.251,59,3
 VPS,KVPS,Destin-Fort Walton Beach Airport,30.481,-86.516,59,2
-ABE,KABE,Lehigh Valley International Airport,40.652,-75.443,58,2
+YHZ,CYHZ,Halifax / Stanfield International Airport,44.881,-63.509,59,2
 GPT,KGPT,Gulfport Biloxi International Airport,30.406,-89.07,57,2
-GDN,EPGD,Gdańsk Lech Wałęsa Airport,54.378,18.466,57,2
-MHG,EDFM,Mannheim-City Airport,49.473,8.514,55,2
+CFU,LGKR,Corfu Ioannis Kapodistrias International Airport,39.601,19.912,57,3
+SYR,KSYR,Syracuse Hancock International Airport,43.111,-76.106,57,1
+PDK,KPDK,DeKalb Peachtree Airport,33.876,-84.302,56,3
+HVN,KHVN,Tweed New Haven Airport,41.263,-72.888,56,3
+BLI,KBLI,Bellingham International Airport,48.793,-122.538,56,4
+BFI,KBFI,King County International Airport - Boeing Field,47.527,-122.3,56,5
 MLB,KMLB,Melbourne Orlando International Airport,28.102,-80.641,55,2
-RIX,EVRA,Riga International Airport,56.921,23.971,55,1
+MHG,EDFM,Mannheim-City Airport,49.473,8.514,55,2
+TKU,EFTU,Turku Airport,60.514,22.263,54,1
 PEG,LIRZ,Perugia San Francesco d'Assisi – Umbria International Airport,43.096,12.513,53,2
 RTM,EHRD,Rotterdam The Hague Airport,51.957,4.437,53,3
-BEG,LYBE,Belgrade Nikola Tesla Airport,44.818,20.309,52,1
 RMI,LIPR,Federico Fellini International Airport,44.02,12.612,52,1
 ALB,KALB,Albany International Airport,42.748,-73.802,51,4
 FSD,KFSD,Sioux Falls Regional Airport,43.585,-96.741,51,3
 CHS,KCHS,Charleston International Airport,32.896,-80.038,50,4
+RZE,EPRZ,Rzeszów-Jasionka Airport,50.11,22.024,50,1
 MDT,KMDT,Harrisburg International Airport,40.193,-76.762,49,3
-BFI,KBFI,King County International Airport - Boeing Field,47.527,-122.3,49,4
-PSC,KPSC,Tri Cities Airport,46.265,-119.119,49,2
-BUF,KBUF,Buffalo Niagara International Airport,42.94,-78.732,47,3
+CMF,LFLB,Chambéry Aix les Bains airport,45.638,5.88,49,1
+EAU,KEAU,Chippewa Valley Regional Airport,44.866,-91.484,48,3
+NOC,EIKN,Ireland West Airport Knock,53.91,-8.817,48,1
+BUF,KBUF,Buffalo Niagara International Airport,42.94,-78.732,47,4
 ORB,ESOE,Örebro Airport,59.224,15.038,47,1
+FAY,KFAY,Fayetteville Regional Airport - Grannis Field,34.991,-78.88,45,2
+TSR,LRTR,Timișoara Traian Vuia International Airport,45.81,21.338,45,3
 NYO,ESKN,Stockholm Skavsta Airport,58.79,16.911,45,1
+BHD,EGAC,George Best Belfast City Airport,54.618,-5.872,45,3
+NCY,LFLP,Annecy Meythet airport,45.929,6.099,45,1
+BIQ,LFBZ,Biarritz Pays Basque airport,43.468,-1.523,45,1
 ROC,KROC,Frederick Douglass Greater Rochester International Airport,43.119,-77.672,44,4
-YLW,CYLW,Kelowna International Airport,49.956,-119.378,44,3
-CLJ,LRCL,Avram Iancu Cluj International Airport,46.786,23.686,44,2
-HAJ,EDDV,Hannover Airport,52.461,9.685,42,1
-FRL,LIPK,Forlì-Luigi Ridolfi International Airport,44.195,12.07,41,1
+IOM,EGNS,Isle of Man Airport,54.083,-4.624,44,4
+ABZ,EGPD,Aberdeen International Airport,57.202,-2.198,44,2
+PGF,LFMP,Perpignan-Rivesaltes (Llabanère) Airport,42.74,2.871,44,1
+NUE,EDDN,Nuremberg Airport,49.499,11.078,43,3
+ISP,KISP,Long Island MacArthur Airport,40.796,-73.102,42,2
+SBD,KSBD,San Bernardino International Airport,34.097,-117.237,41,2
 BJV,LTFE,Milas Bodrum International Airport,37.249,27.664,41,2
-AAL,EKYT,Aalborg Airport,57.095,9.85,40,3
+SGD,EKSB,Sønderborg Airport,54.964,9.792,41,1
 SBP,KSBP,San Luis County Regional Airport,35.237,-120.642,40,3
-SBD,KSBD,San Bernardino International Airport,34.097,-117.237,39,1
-LPL,EGGP,Liverpool John Lennon Airport,53.335,-2.85,39,2
-FLR,LIRQ,"Florence Airport, Peretola",43.809,11.203,39,1
+EMA,EGNX,East Midlands Airport,52.831,-1.328,39,3
 CHA,KCHA,Chattanooga Metropolitan Airport (Lovell Field),35.035,-85.204,38,2
 SRQ,KSRQ,Sarasota Bradenton International Airport,27.395,-82.554,37,7
 PAD,EDLP,Paderborn Lippstadt Airport,51.613,8.617,37,1
+LED,ULLI,Pulkovo Airport,59.8,30.263,37,2
+PMF,LIMP,Parma Airport,44.826,10.297,37,1
+JST,KJST,John Murtha Johnstown Cambria County Airport,40.316,-78.834,37,1
 ECP,KECP,Northwest Florida Beaches International Airport,30.357,-85.795,36,2
 GRR,KGRR,Gerald R. Ford International Airport,42.881,-85.523,36,2
+BFL,KBFL,Meadows Field,35.434,-119.057,36,2
 SFB,KSFB,Orlando Sanford International Airport,28.774,-81.235,35,9
+NCL,EGNT,Newcastle International Airport,55.038,-1.69,35,3
 ICT,KICT,Wichita Dwight D. Eisenhower National Airport,37.65,-97.429,35,2
 LSE,KLSE,La Crosse Regional Airport,43.879,-91.257,35,1
 RNS,LFRN,Rennes-Saint-Jacques Airport,48.069,-1.735,34,2
 MLI,KMLI,Quad City International Airport,41.449,-90.507,34,3
-BLI,KBLI,Bellingham International Airport,48.793,-122.538,32,2
+LFT,KLFT,Lafayette Regional Airport,30.205,-91.988,34,1
+RKE,EKRK,Copenhagen Roskilde Airport,55.586,12.131,34,1
+AES,ENAL,Ålesund Airport,62.56,6.111,33,1
 MGW,KMGW,Morgantown Municipal Airport Walter L. (Bill) Hart Field,39.643,-79.918,32,1
 AGS,KAGS,Augusta Regional At Bush Field,33.37,-81.965,32,1
-VAA,EFVA,Vaasa Airport,63.05,21.763,32,1
+SZZ,EPSC,Solidarity Szczecin–Goleniów Airport,53.585,14.902,32,1
 APF,KAPF,Naples Municipal Airport,26.153,-81.775,31,4
 MFE,KMFE,McAllen Miller International Airport,26.176,-98.238,31,2
-GSP,KGSP,Greenville-Spartanburg International Airport,34.896,-82.219,31,1
 ATW,KATW,Appleton International Airport,44.259,-88.519,31,4
+GSP,KGSP,Greenville-Spartanburg International Airport,34.896,-82.219,31,1
+LEI,LEAM,Almería Airport,36.844,-2.37,31,1
 DJT,KDJT,President Donald J. Trump International Airport,26.683,-80.096,30,9
+ORK,EICK,Cork International Airport,51.841,-8.491,30,2
+CRP,KCRP,Corpus Christi International Airport,27.77,-97.501,30,2
 BMI,KBMI,Central Illinois Regional Airport at Bloomington-Normal,40.477,-88.916,30,3
 MST,EHBK,Maastricht Aachen Airport,50.911,5.769,30,1
+EAS,LESO,San Sebastián Airport,43.356,-1.791,30,1
+LSI,EGPB,Sumburgh Airport,59.879,-1.296,30,1
 BMA,ESSB,Stockholm-Bromma Airport,59.354,17.942,29,3
-TSR,LRTR,Timișoara Traian Vuia International Airport,45.81,21.338,28,2
+SMI,LGSM,Samos Airport,37.69,26.912,28,1
 OLB,LIEO,Olbia Costa Smeralda Airport,40.899,9.518,28,1
 CWA,KCWA,Central Wisconsin Airport,44.777,-89.67,28,1
-SMI,LGSM,Samos Airport,37.69,26.912,28,1
 IEG,EPZG,Zielona Góra-Babimost Airport,52.139,15.799,28,1
 LBC,EDHL,Lübeck Blankensee Airport,53.805,10.719,28,1
 MGM,KMGM,Montgomery Regional (Dannelly Field) Airport,32.301,-86.394,27,1
 MHK,KMHK,Manhattan Regional Airport,39.141,-96.671,27,2
 ORH,KORH,Worcester Regional Airport,42.267,-71.876,27,1
 FSM,KFSM,Fort Smith Regional Airport,35.337,-94.367,27,1
+ANR,EBAW,Antwerp International Airport (Deurne),51.191,4.463,27,2
 AZO,KAZO,Kalamazoo/Battle Creek International Airport,42.232,-85.55,26,2
 MWA,KMWA,Veterans Airport of Southern Illinois,37.751,-89.017,26,1
 AOI,LIPY,Marche Airport,43.616,13.362,26,1
+GRZ,LOWG,Graz Airport,46.991,15.44,25,1
+DRS,EDDC,Dresden Airport,51.134,13.768,25,1
 SGF,KSGF,Springfield Branson National Airport,37.245,-93.389,24,2
-CRP,KCRP,Corpus Christi International Airport,27.77,-97.501,24,1
 PIA,KPIA,General Wayne A. Downing Peoria International Airport,40.664,-89.693,24,2
 ALO,KALO,Waterloo Regional Airport,42.557,-92.4,24,1
 RHO,LGRP,"Rhodes International Airport ""Diagoras""",36.405,28.086,24,1
-BHD,EGAC,George Best Belfast City Airport,54.618,-5.872,24,2
-CGN,EDDK,Cologne Bonn Airport,50.866,7.143,23,4
 ROA,KROA,Roanoke–Blacksburg Regional Airport,37.325,-79.975,23,1
-PMI,LEPA,Palma de Mallorca Airport,39.552,2.739,22,5
-POZ,EPPO,Poznań-Ławica Airport,52.422,16.823,22,1
+CDT,LECH,Castellón-Costa Azahar Airport,40.214,0.073,23,1
+MAH,LEMH,Menorca Airport,39.863,4.219,22,3
 BNX,LQBK,Banja Luka International Airport,44.941,17.298,22,1
+FDH,EDNY,Bodensee Airport Friedrichshafen,47.671,9.511,22,1
 MOB,KMOB,Mobile Regional Airport,30.691,-88.243,21,3
 AZA,KIWA,Mesa Gateway Airport,33.308,-111.655,21,3
-EAU,KEAU,Chippewa Valley Regional Airport,44.866,-91.484,21,2
 RDD,KRDD,Redding Municipal Airport,40.509,-122.293,21,1
+CCR,KCCR,Buchanan Field,37.99,-122.057,21,2
+PNA,LEPP,Pamplona Airport,42.77,-1.646,21,1
 TKF,KTRK,Truckee Tahoe Airport,39.319,-120.141,20,3
 HPN,KHPN,Westchester County Airport,41.067,-73.708,20,4
 PGV,KPGV,Pitt-Greenville Airport,35.636,-77.384,20,2
 OSR,LKMT,Leoš Janáček Airport Ostrava,49.696,18.111,20,2
 GRB,KGRB,Austin Straubel International Airport,44.483,-88.131,20,2
 SPI,KSPI,Abraham Lincoln Capital Airport,39.844,-89.678,20,1
+YKM,KYKM,Yakima Air Terminal McAllister Field,46.568,-120.544,20,1
 SWO,KSWO,Stillwater Regional Airport,36.162,-97.086,19,2
 YCM,CYSN,Niagara District Airport,43.192,-79.172,19,2
-KTW,EPKT,Katowice Wojciech Korfanty International Airport,50.476,19.081,19,3
-LED,ULLI,Pulkovo Airport,59.8,30.263,19,1
 MME,EGNV,Teesside International Airport,54.509,-1.429,19,1
 PBG,KPBG,Plattsburgh International Airport,44.651,-73.468,18,2
 CLL,KCLL,Easterwood Field,30.589,-96.364,18,1
-YHZ,CYHZ,Halifax / Stanfield International Airport,44.881,-63.509,18,1
 MLN,GEML,Melilla Airport,35.28,-2.956,18,1
 TYS,KTYS,McGhee Tyson Airport,35.811,-83.994,17,3
 HSV,KHSV,Huntsville International Airport,34.636,-86.774,17,2
 MBS,KMBS,MBS International Airport,43.533,-84.083,16,1
 URE,EEKE,Kuressaare Airport,58.23,22.51,16,1
-IBZ,LEIB,Ibiza Airport,38.873,1.373,16,2
-PDK,KPDK,DeKalb Peachtree Airport,33.876,-84.302,15,2
 SPS,KSPS,Wichita Falls Municipal Airport / Sheppard Air Force Base,33.989,-98.492,15,1
-HVN,KHVN,Tweed New Haven Airport,41.263,-72.888,14,2
-LBA,EGNM,Leeds Bradford Airport,53.866,-1.661,14,2
+SPU,LDSP,Split Saint Jerome Airport,43.539,16.298,15,1
+NDR,GMMW,Nador Al Aaroui International Airport,34.989,-3.028,15,1
 TEQ,LTBU,Tekirdağ Çorlu Airport,41.138,27.919,14,1
-ANR,EBAW,Antwerp International Airport (Deurne),51.191,4.463,14,1
+JMK,LGMK,Mykonos Island National Airport,37.435,25.348,14,1
+RMU,LEMI,Region of Murcia International Airport,37.803,-1.125,14,1
 MYR,KMYR,Myrtle Beach International Airport,33.68,-78.928,13,2
-FWA,KFWA,Fort Wayne International Airport,40.979,-85.194,13,2
-IOM,EGNS,Isle of Man Airport,54.083,-4.624,13,2
-NCL,EGNT,Newcastle International Airport,55.038,-1.69,13,2
 RNN,EKRN,Bornholm Airport,55.063,14.76,13,1
 PAH,KPAH,Barkley Regional Airport,37.061,-88.774,12,1
 ILG,KILG,Wilmington Airport,39.679,-75.606,12,1
 ITH,KITH,Ithaca Tompkins Regional Airport,42.491,-76.458,12,1
 YMX,CYMX,Montreal Mirabel International Airport,45.68,-74.039,12,1
 CCF,LFMK,Carcassonne Salvaza Airport,43.216,2.306,12,1
-FAY,KFAY,Fayetteville Regional Airport - Grannis Field,34.991,-78.88,12,1
+AAR,EKAH,Aarhus Airport,56.303,10.618,12,1
 DAB,KDAB,Daytona Beach International Airport,29.183,-81.059,11,1
 DEN,KDEN,Denver International Airport,39.86,-104.674,11,1
-MAH,LEMH,Menorca Airport,39.863,4.219,11,1
-AJA,LFKJ,Ajaccio Napoléon Bonaparte airport,41.924,8.803,11,2
 YQG,CYQG,Windsor International Airport,42.276,-82.956,11,1
 NPT,KUUU,Newport State Airport,41.532,-71.281,11,1
-BRS,EGGD,Bristol Airport,51.382,-2.716,11,1
-GYY,KGYY,Gary/Chicago International Airport,41.617,-87.413,11,1
-SQL,KSQL,San Carlos Airport,37.513,-122.251,10,2
 TTN,KTTN,Trenton Mercer Airport,40.277,-74.813,10,1
-SCQ,LEST,Santiago-Rosalía de Castro Airport,42.896,-8.415,10,2
-ORK,EICK,Cork International Airport,51.841,-8.491,10,1
-EMA,EGNX,East Midlands Airport,52.831,-1.328,10,2
-CFU,LGKR,Corfu Ioannis Kapodistrias International Airport,39.601,19.912,10,1
 ELP,KELP,El Paso International Airport,31.81,-106.376,9,1
 CSG,KCSG,Columbus Airport,32.516,-84.94,9,1
 PWM,KPWM,Portland International Jetport,43.646,-70.309,9,2
 SRP,ENSO,"Stord Airport, Sørstokken",59.792,5.341,9,1
+TUF,LFOT,Tours Val de Loire Airport,47.432,0.728,9,1
 HMO,MMHO,General Ignacio L. Pesqueira International Airport,29.093,-111.053,9,1
 SVQ,LEZL,Seville Airport,37.418,-5.893,8,1
 KRP,EKKA,Midtjyllands Airport / Air Base Karup,56.297,9.104,8,1
 MXL,MMML,General Rodolfo Sánchez Taboada International Airport,32.631,-115.243,7,1
-ISP,KISP,Long Island MacArthur Airport,40.796,-73.102,7,1
 MSS,KMSS,Massena International Airport Richards Field,44.936,-74.844,7,1
-INN,LOWI,Innsbruck Airport,47.26,11.344,7,1
 PIK,EGPK,Glasgow Prestwick Airport,55.501,-4.577,7,1
 JLN,KJLN,Joplin Regional Airport,37.152,-94.498,7,1
 YUM,KNYL,Yuma International Airport / Marine Corps Air Station Yuma,32.651,-114.609,6,1
 LEX,KLEX,Blue Grass Airport,38.035,-84.607,6,2
 LYH,KLYH,Lynchburg Regional Airport - Preston Glenn Field,37.327,-79.2,6,1
-EIN,EHEH,Eindhoven Airport,51.45,5.375,6,1
 FMO,EDDG,Münster Osnabrück Airport,52.134,7.688,6,1
+KGS,LGKO,"Kos International Airport ""Ippokratis""",36.795,27.091,6,1
 BGR,KBGR,Bangor International Airport,44.806,-68.827,5,1
-LAL,KLAL,Lakeland Linder International Airport,27.989,-82.021,5,1
 LNZ,LOWL,Linz-Hörsching Airport,48.235,14.188,5,1
+CJS,MMCS,Abraham González International Airport,31.637,-106.429,5,1
+KUO,EFKU,Kuopio Airport,63.007,27.798,5,1
+VSE,LPVZ,Aerodromo Goncalves Lobato (Viseu Airport),40.725,-7.889,5,1
 JTR,LGSR,Santorini International Airport,36.4,25.479,4,1
 SMX,KSMX,Santa Maria Public Airport Captain G Allan Hancock Field,34.899,-120.457,3,2
 FOD,KFOD,Fort Dodge Regional Airport,42.553,-94.191,3,1
 CAT,LPCS,Cascais Airport,38.725,-9.355,3,1
 FNT,KFNT,Bishop International Airport,42.969,-83.743,3,1
 BES,LFRB,Brest Bretagne airport,48.448,-4.419,3,1
-WMI,EPMO,Warsaw Modlin Airport,52.451,20.652,3,2
 SWF,KSWF,New York Stewart International Airport,41.504,-74.109,3,1
 SAV,KSAV,Savannah Hilton Head International Airport,32.127,-81.2,2,2
 LAF,KLAF,Purdue University Airport,40.413,-86.939,2,1
@@ -382,12 +443,9 @@ EXT,EGTE,Exeter International Airport,50.734,-3.414,2,1
 TLH,KTLH,Tallahassee International Airport,30.401,-84.354,2,1
 ACT,KACT,Waco Regional Airport,31.611,-97.23,2,1
 TYR,KTYR,Tyler Pounds Regional Airport,32.354,-95.402,2,1
-NUE,EDDN,Nuremberg Airport,49.499,11.078,2,1
-PGD,KPGD,Punta Gorda Airport,26.92,-81.991,1,1
+YKF,CYKF,Region of Waterloo International Airport,43.461,-80.379,2,1
 SHV,KSHV,Shreveport Regional Airport,32.445,-93.827,1,1
 WST,KWST,Westerly State Airport,41.35,-71.803,1,1
 ACK,KACK,Nantucket Memorial Airport,41.253,-70.06,1,1
 OGS,KOGS,Ogdensburg International Airport,44.682,-75.466,1,1
 TVF,KTVF,Thief River Falls Regional Airport,48.066,-96.185,1,1
-TRF,ENTO,"Sandefjord Airport, Torp",59.187,10.259,1,1
-CWL,EGFF,Cardiff International Airport,51.397,-3.343,1,1

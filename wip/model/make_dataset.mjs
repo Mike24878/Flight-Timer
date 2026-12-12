@@ -30,7 +30,7 @@ function origAt(f) { if (!(f.rate > 500 && f.alt > 0 && f.alt < 10000 && f.trk !
 // ---- read sweeps into tracks (as conv.mjs: key hex+callsign, airline-style callsigns only, fixes >=20 s apart) ----
 const AL = /^[A-Z]{3}\d/
 const tr = new Map()
-for (const f of ['sweeps.jsonl.gz', 'sweeps2.jsonl.gz']) {
+for (const f of ['sweeps.jsonl.gz', 'sweeps2.jsonl.gz', 'sweeps3.jsonl.gz']) {
   for await (const l of readline.createInterface({ input: fs.createReadStream(D + f).pipe(zlib.createGunzip()) })) {
     if (!l) continue
     for (const a of JSON.parse(l).ac) {
