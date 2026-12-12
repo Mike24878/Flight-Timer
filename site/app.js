@@ -324,6 +324,12 @@ function matchRoute(list,p,ts,opt={}){list=(list||[]).filter(Boolean);if(!list.l
   if(best){let s2=-1e9;for(const [sc,r] of all)if(r!==best&&r.d.code!==best.d.code&&sc>s2)s2=sc;return {r:best,why:null,score:bs,margin:bs-s2,n:all.length,cur}}
   const l=list[0];return {r:null,why:routeWhy(l,p)||depWhy(l,ts)||'the plane doesn’t match it',cand:l}}
 const fnOf=(r,p)=>r&&r.iata?fmtFn(r.iata):(p&&(p.cs||p.reg||p.hex.toUpperCase()))||'';
+// One short plain-words line on why a route is less than certain; '' when it is a listed route (a tiny note when both databases agree).
+function routeNote(r,p,g){if(!r){if(!g)return '';const m=S.routeMismatch;return `Probably ${g.city||g.code}: descending toward ${g.code}${m&&S.mismatchWhy?`; the listed ${fnOf(m,p)} route doesn’t fit, as ${S.mismatchWhy}`:''}`}
+  const k=r.inferred;if(k==='reverse')return `Return of the listed ${fnOf(r,p)?fnOf(r,p)+' ':''}route`;
+  if(k==='stop'&&r.via){const c=[r.via.o,r.o,r.d,r.via.d].map(x=>x.code).filter((x,i,l)=>x!==l[i-1]);return `One leg of ${c.join('–')}`}
+  if(k==='track'){const t=takeoffAp()||(p&&departAp(p));return t&&t.code===r.o.code?`Inferred from takeoff at ${t.code}`:`Inferred from its heading and descent toward ${r.d.code}`}
+  return (r.srcs||[]).length>1?'Confirmed by 2 sources':''}
 
 // ---------- map ----------
 const prefersDark=matchMedia('(prefers-color-scheme: dark)');
@@ -1032,9 +1038,7 @@ function legsHTML(r,p,now){
   ${midHTML(r,now,tko&&eta?durS(eta-tko)+' ·':'')}
   <div class="leg"><div class="lh"><span class="ar">${ARR_DN}</span>${esc(r.d.code)}<span>· ${esc(r.d.name||r.d.city)}</span></div>
     <div class="lr"><div class="tbig num ${eta?'':'mute'}">${esc(A.t)}${zA?`<small> ${esc(zA)}</small>`:''}</div><span class="gate">${ARR_DN}${esc(r.d.code)}</span></div><div class="ls">${arrS}</div></div>
-  ${r.inferred==='reverse'?`<p class="note" style="margin:10px 0 0">Our route database lists this flight number the other way (${esc(r.d.code)} → ${esc(r.o.code)}). The plane is flying the return leg, so we flipped it.</p>`:
-    r.inferred==='stop'&&r.via?`<p class="note" style="margin:10px 0 0">Our route database lists this flight number as ${esc(r.via.o.code)} → ${esc(r.via.d.code)}. It stops on the way, and this plane is flying the ${esc(r.o.code)} → ${esc(r.d.code)} leg.</p>`:
-    r.inferred==='track'?`<p class="note" style="margin:10px 0 0">Worked out from where this plane took off and where it is heading. Our route database lists this flight number for another trip.</p>`:''}
+  ${(n=>n?`<p class="note rn">${esc(n)}</p>`:'')(routeNote(r,p))}
   <div class="phases"><span class="bar" style="width:${i*20}%"></span>${PH.map((s,k)=>`<div class="${k<i?'done':k===i?'now':''}"><i></i>${s}</div>`).join('')}</div></div>`;
 }
 function cruiseGuess(D){return D<250?17000:D<500?27000:D<1200?35000:37000}
@@ -1316,7 +1320,7 @@ function renderFocus(){
   const clk=`${+h?h+':':''}${pad(m)}:${pad(s)}`;flaps($('xT'),clk);$('studyT').textContent=done?'Landed':clk;{const c=cardsSince(f.start),t=c?`Flashcards · ${c}`:'Flashcards';if($('xStudyL').textContent!==t)$('xStudyL').textContent=t}$('xT').classList.toggle('mmss',!+h);
   $('xT').setAttribute('aria-label',done?'Landed':[[+h,'hour'],[+m,'minute'],[+s,'second']].filter(x=>x[0]).map(([v,u])=>`${v} ${u}${v===1?'':'s'}`).join(' ')+' until landing');
   $('xSub').innerHTML=left>0?`until touchdown in <b>${esc(r.d.city)}</b> · <span style="white-space:nowrap">${esc(landLocal(r,S.eta||f.eta))}</span>`:`Any moment now · waiting for touchdown in <b>${esc(r.d.city)}</b>`;
-  $('xAnn').lastChild.textContent=announce(p,r);fqRender(f,done);
+  $('xAnn').lastChild.textContent=announce(p,r);fqRender(f,done);{const n=routeNote(r,p),e=$('xWhy');if(e.textContent!==n)e.textContent=n;e.hidden=!n}
   $('xMid').innerHTML=p?midHTML(r,now):'';
   renderDeck(f,now,done);
   $('xStats').innerHTML=p?statsHTML(p,r,now,true):'';
@@ -1795,7 +1799,7 @@ $('hello').addEventListener('close',()=>store.set('hello',1));
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d)d.close()});
 
 // ---------- start ----------
-if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__ft={fqNorm,fqOpen,fqSave,fqCard,fqBar,fqRender,windEta,tailAt,loadWind,windUrl,windLine,planTick,planNorm,planAdd,cleanPlanned,pst,planPrune,logStats,rawEta,onFix,gsAvg,scorePreds,predSnap,etaBase,windAccStat,windAcc,predLine,accHTML,logSession,renderFocus,saveFocus,map,S,legsHTML,apFind,etaMin,ticketHTML,phaseOf,pickRoute,depWhy,lolLegs,takeoffOf,lolCache,along,arc,curve,routeWhy,resolveRoute,guessDest,routeFor,KNOWN,ingest,select,TUNE,whyAll,matchRoute,routeCands,routeScore,lolFor,motion,trkOf,departAp,loadAirports,onFix,setRoute};// test hook, local only
+if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__ft={routeNote,fqNorm,fqOpen,fqSave,fqCard,fqBar,fqRender,windEta,tailAt,loadWind,windUrl,windLine,planTick,planNorm,planAdd,cleanPlanned,pst,planPrune,logStats,rawEta,onFix,gsAvg,scorePreds,predSnap,etaBase,windAccStat,windAcc,predLine,accHTML,logSession,renderFocus,saveFocus,map,S,legsHTML,apFind,etaMin,ticketHTML,phaseOf,pickRoute,depWhy,lolLegs,takeoffOf,lolCache,along,arc,curve,routeWhy,resolveRoute,guessDest,routeFor,KNOWN,ingest,select,TUNE,whyAll,matchRoute,routeCands,routeScore,lolFor,motion,trkOf,departAp,loadAirports,onFix,setRoute};// test hook, local only
 (async()=>{
   snap('half');filtersChanged();
   fetch('/api/config').then(r=>r.ok?r.json():{}).then(c=>{spA.cfg=c.spotifyClientId||'';}).catch(()=>{});
