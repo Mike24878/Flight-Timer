@@ -557,10 +557,10 @@ function gsAvg(p){if(p.hex!==S.sel||p.stub)return 0;const T=S.trail,n=T.length,l
   while(j>0&&isN(T[j-1][3])&&l[3]-T[j-1][3]<=15*MIN){j--;d+=gcd([T[j][0],T[j][1]],[T[j+1][0],T[j+1][1]])}
   const dt=l[3]-T[j][3];return dt>=6*MIN?d/dt*HR:0}
 // In established cruise the plane's real ground speed (headwind included) is the best guide, so use it all the way; typical cruise is assumed only for climbing or low planes.
-function etaMin(p,left){if(p.hex===S.sel)S.wmode=null;const we=windEta(p,left);if(we!=null)return we;return etaBase(p,left)}
+function etaMin(p,left,sr){if(!sr)return etaBase(p,left);S.wmode=null;const we=windEta(p,left);if(we!=null)return we;return etaBase(p,left)}// sr: left is the selected plane's distance to S.route, so wind mode may apply
 function etaBase(p,left){const cr=p.alt>=25000&&Math.abs(p.rate||0)<300,g=cr?gsAvg(p)||p.gs||0:0,gg=cr&&g>=100?g:p.gs||0,
   far=cr&&g>=100?g:Math.max(p.gs||0,cruiseKt(p)*Math.min(1,.75+left/2000)),near=Math.max(gg,160),w=Math.min(1,Math.max(0,(left-150)/100)),v=near+(far-near)*w;return left/v*60+Math.min(10,left/20)}
-function minsLeft(p,r,now){return etaMin(p,gcd(pos(p,now),r.d.ll))}
+function minsLeft(p,r,now){return etaMin(p,gcd(pos(p,now),r.d.ll),p.hex===S.sel&&r===S.route)}
 function bigNum(ms){const m=Math.max(0,Math.round(ms/MIN));return m<60?[m,'MIN']:m<600?[`${Math.floor(m/60)}:${pad(m%60)}`,'HRS']:[Math.round(m/60),'HRS']}
 const planeBadge='<span class="pl"><svg viewBox="-15 -15 30 30"><use href="#pl"/></svg></span>';
 const lt=(code,ms)=>esc(tsplit(localAt(code,ms)||clock(ms)).t);
@@ -872,11 +872,10 @@ async function loadWind(p){const r=S.route,now=Date.now();if(!r||!p||p.hex!==S.s
   const k=windKey(r),W=S.wind;if(windNext.k===k&&now<windNext.t||W&&W.k===k&&now-W.t<20*MIN)return;
   const q=selPos(now),left=gcd(q,r.d.ll);if(left<300)return;
   const pts=[0,1,2,3,4,5].map(i=>{const ll=interp(q,r.d.ll,i*.18);return {ll,d:left*(1-i*.18),b:bearing(ll,r.d.ll)}}),hrs=Math.min(24,Math.max(3,Math.ceil(left/Math.max(250,p.gs||400))+2));
-  windBusy=1;windNext={k,t:now+10*MIN};
-  try{const res=await fetch(windUrl(pts,hrs));if(!res.ok)throw 0;const j=await res.json();if(!Array.isArray(j)||j.length!==pts.length)throw 0;
+  windBusy=1;windNext={k,t:now+10*MIN};const sel0=S.sel;
+  try{const res=await fetch(windUrl(pts,hrs),{signal:AbortSignal.timeout(10000)});if(!res.ok)throw 0;const j=await res.json();if(!Array.isArray(j)||j.length!==pts.length)throw 0;
     const P=j.map((o,i)=>{const h=o&&o.hourly;if(!h||!Array.isArray(h.time)||!h.time.length)throw 0;const lv=WLV.map(l=>{const a=h['wind_speed_'+l[0]+'hPa'],b=h['wind_direction_'+l[0]+'hPa'];if(!Array.isArray(a)||!Array.isArray(b)||a.length<h.time.length||b.length<h.time.length||a.some(v=>!isN(v))||b.some(v=>!isN(v)))throw 0;return [a,b]});return {d:pts[i].d,b:pts[i].b,t:h.time,lv}});
-    if(S.route&&windKey(S.route)===k){S.wind={k,t:Date.now(),pts:P};windNext={k,t:Date.now()+20*MIN};if(S.view==='flight')renderFlight()}}catch(e){}
-  windBusy=0}
+    if(S.sel===sel0&&S.route&&windKey(S.route)===k){S.wind={k,t:Date.now(),pts:P};windNext={k,t:Date.now()+20*MIN};if(S.view==='flight')renderFlight()}}catch(e){}finally{windBusy=0}}
 function windLine(){const w=S.wmode;if(!w||!S.route||Date.now()-w.t>3*MIN)return '';const a=Math.abs(w.tail);return `<div class="wnd" style="grid-column:1/-1"><span>${a<5?'Light winds ahead':(w.tail<0?'Headwind ':'Tailwind ')+fS(a)+' ahead'}</span></div>`}
 
 // ---------- arrival estimate ----------
@@ -887,7 +886,7 @@ function rawEta(p,r,now){
   const q=selPos(now),left=gcd(q,r.d.ll);
   if(p.alt!==-1&&p.gs!=null&&p.gs<60&&left<8)return {landed:true,eta:p.t};
   if(p.alt===-1){if(left<8)return {landed:true,eta:p.t};if(p.hex!=='sim'&&airborneSeen())return {landed:true,eta:p.t,diverted:true};return {eta:now+20*MIN+gcd(r.o.ll,r.d.ll)/440*HR,ground:true}}
-  return {eta:now+etaMin(p,left)*MIN};
+  return {eta:now+etaMin(p,left,1)*MIN};
 }
 function onFix(p){
   if(!p.stub){const T=S.trail,l=T[T.length-1];if(!l||gcd([l[0],l[1]],[p.lon,p.lat])>.05){T.push([p.lon,p.lat,p.trk,p.t]);if(T.length>2000)T.shift()}}
@@ -904,7 +903,7 @@ function onFix(p){
     if(S.cands&&S.cands.length&&(S.bad>=3||now-(S.rematchT||0)>20e3&&now-(S.swT||0)>3*MIN)){S.rematchT=now;const m=matchRoute(S.cands,p,S.takeoff,{cur:r});
       if(m.r&&rkey(m.r)!==rkey(r)&&(S.bad>=3||m.score-m.cur>=1.5)){const k=rkey(m.r);S.altN=S.altK===k?(S.altN||0)+1:1;S.altK=k;
         if(S.altN>=3||S.bad>=3){S.altN=0;S.altK='';S.swT=now;setRoute(m.r,p);toast(`Updated route: ${m.r.o.code} → ${m.r.d.code}`);return}}else{S.altN=0;S.altK=''}}
-    if(S.bad>=3){if(!S.focus){S.routeMismatch=r;S.mismatchWhy=why;S.route=null;S.eta=null;S.guess=guessDest(p);setRouteLayers();renderFlight();return}
+    if(S.bad>=3){if(!S.focus){S.routeMismatch=r;S.mismatchWhy=why;S.route=null;S.eta=null;S.etaB=null;S.guess=guessDest(p);setRouteLayers();renderFlight();return}
       if(!S.warned){S.warned=1;toast('This plane no longer matches its listed route, so the landing time may be off.')}}}
   // flying again: it had not landed after all (go-around or a coverage gap)
   if(S.landedAt&&Date.now()-(S.landSeen||S.landedAt)<10*MIN&&p.alt>2500&&p.hex!=='sim'&&gcd([p.lon,p.lat],r.d.ll)>3){S.landedAt=null;S.landSeen=0;S.diverted=null;const f=S.focus;
@@ -974,12 +973,12 @@ async function select(hex,fly,opt={}){
 // OpenSky answered after the route was shown: drop or flip a route whose origin clashes with the takeoff point.
 function recheckTakeoff(ts,p){S.takeoff=ts;const r=S.route,q=S.planes.get(p.hex)||p;if(!S.cands||!S.cands.length){if(!r||!depWhy(r,ts))return}
   const res=S.cands&&S.cands.length?matchRoute(S.cands,q,ts):pickRoute([r],q,ts);if(res.r&&r&&rkey(res.r)===rkey(r))return;
-  S.route=res.r;S.routeMismatch=res.r?null:res.cand||r;S.mismatchWhy=res.why;S.eta=null;
+  S.route=res.r;S.routeMismatch=res.r?null:res.cand||r;S.mismatchWhy=res.why;S.eta=null;S.etaB=null;
   if(!S.route)S.guess=guessDest(p);else{needTz(S.route.o);needTz(S.route.d)}
   onFix(S.planes.get(p.hex)||p);setRouteLayers();renderFlight()}
 // Switch the selected plane to another route found by the matcher (also inside a focus session: the plane is on that leg).
-function setRoute(r,p){S.route=r;S.bad=0;S.eta=null;S.alts=[];S.routeMismatch=null;S.mismatchWhy=null;S.guess=null;needTz(r.o);needTz(r.d);
-  if(S.focus&&S.focus.hex===p.hex){S.focus.route=r;store.set('focus',S.focus)}
+function setRoute(r,p){S.route=r;S.bad=0;S.eta=null;S.etaB=null;S.alts=[];S.routeMismatch=null;S.mismatchWhy=null;S.guess=null;needTz(r.o);needTz(r.d);
+  if(S.focus&&S.focus.hex===p.hex){const F=S.focus;F.route=r;F.preds=[];F.fn=fnOf(r,p);const b=S.trail.find(t=>isN(t[3])&&t[3]>=F.start),q=b?[b[0],b[1]]:selPos(Date.now()),a=gcd(r.o.ll,q),c=gcd(q,r.d.ll);F.startFrac=Math.min(1,Math.max(0,a/(a+c||1)));store.set('focus',F)}
   onFix(S.planes.get(p.hex)||p);setRouteLayers();if(S.view==='flight')renderFlight();loadWx(r)}
 function deselect(){if(S.focus)return;S.token++;if(S.sim){S.sim=null;S.planes.delete('sim')}S.sel=null;S.route=null;S.follow=false;S.trail=[];S.alts=[];setRouteLayers();setHash('');show('home');lastPlanes=0}
 function setHash(h){try{history.replaceState(null,'',h&&h!=='sim'?'#f='+h:location.pathname+location.search)}catch(e){}}
@@ -1155,18 +1154,22 @@ function planPrune(){const t=new Date(),lim=ymd(new Date(t.getFullYear(),t.getMo
 function planActive(x){const t=new Date(),td=ymd(t);return x.date===td||(x.date===ymd(new Date(t.getFullYear(),t.getMonth(),t.getDate()-1))&&t.getHours()<6)}
 async function planCheck(x){
   const st=pst.get(x.id)||{};pst.set(x.id,st);
-  if(!x.cs){const c=st.cs;if(c)x.cs=c;else{try{const r=await routeFor(x.fn);if(r&&/^[A-Z0-9]{3,10}$/.test(r.icao||'')){x.cs=r.icao;planStore()}}catch(e){}}}
+  if(!x.cs){const c=st.cs;if(c)x.cs=c;else{try{const r=await routeFor(x.fn);if(r&&/^[A-Z]{3}\d[A-Z0-9]{0,6}$/.test(r.icao||'')&&r.icao!==x.fn){x.cs=r.icao;planStore()}}catch(e){}}}
   if(!x.cs){st.s=x.ld?'landed':'wait';return st}
   let ac=[];try{const j=await api('cs='+encodeURIComponent(x.cs));ingest(j.ac,j.now);ac=j.ac||[]}catch(e){return st}
   const cand=ac.map(a=>S.planes.get(a[0])).filter(p=>p&&p.hex!=='sim').sort((a,b)=>(a.alt===-1)-(b.alt===-1));
   let p=cand[0];if(p&&p.alt===-1&&cand.length>1)p=cand[0];
-  if(!p||p.alt===-1){if(st.air||x.ld){st.s='landed';st.air=false;if(!x.ld){x.ld=1;planStore()}}else st.s='wait';st.hex=p&&p.hex||null;st.eta=null;return st}
+  const now=Date.now(),land=()=>{st.s='landed';st.air=false;st.hex=p&&p.hex||null;st.eta=null;if(!x.ld){x.ld=1;planStore()}return st};
+  // one empty answer is a coverage gap, not a landing: only a ground report, or a long silence near the end of the trip, counts
+  if(!p){if(st.air&&st.seenAt&&now-st.seenAt>20*MIN&&st.eta&&now>st.eta-20*MIN)return land();if(!st.air)st.s=x.ld?'landed':'wait';return st}
+  if(p.alt===-1){if(st.air||x.up||x.ld)return land();st.s='wait';st.hex=p.hex;st.eta=null;return st}
+  if(x.ld){x.ld=0;planStore()}st.seenAt=now;
   let r=null;try{const q=await routeFor(p.cs);r=q?pickRoute([q],p,null).r:null}catch(e){}
   st.s='air';st.hex=p.hex;st.route=r;st.eta=r?Date.now()+etaMin(p,gcd(pos(p,Date.now()),r.d.ll))*MIN:null;
   if(!x.up){x.up=1;planStore();notify(`${fmtFn(x.fn)} ${st.wasWait?'just took off':'is in the air'}`,`${x.label?x.label+': study':'Study'} until it lands?`,[523,659]);if(S.view==='saved')renderPlanned()}
   st.air=true;return st}
 async function planTick(force){if(planBusy||document.hidden)return;const now=Date.now();if(!force&&now-planLast<110e3)return;
-  planPrune();const act=S.planned.filter(planActive);if(!act.length){if(S.view==='saved')renderPlanned();return}
+  planPrune();const act=S.planned.filter(x=>planActive(x)&&!x.ld);if(!act.length){if(S.view==='saved')renderPlanned();return}
   planBusy=true;planLast=now;
   try{for(const x of act){const was=pst.get(x.id);if(was&&was.s==='wait')was.wasWait=true;await planCheck(x).catch(()=>{});if(was)was.wasWait=false}}finally{planBusy=false}
   if(S.view==='saved')renderPlanned()}
@@ -1174,7 +1177,7 @@ function planRow(x){const st=pst.get(x.id)||{},act=planActive(x),fn=fmtFn(x.fn);
   let stat,cls='st-mute';
   if(!act)stat=x.date<ymd(new Date())?'Past':`Scheduled`;
   else if(st.s==='air'){cls='st-ok';stat=st.eta?`Airborne, lands ~${clock(st.eta)}`:'Airborne'}
-  else if(st.s==='landed')stat='Landed';else stat=st.s==='wait'?'Not in the air yet':'Checking…';
+  else if(st.s==='landed'||x.ld)stat='Landed';else stat=st.s==='wait'?'Not in the air yet':'Checking…';
   const route=st.route?` · ${esc(st.route.o.city)} to ${esc(st.route.d.city)}`:'';
   return `<div class="fl pf"><span class="big"><span class="pl"><svg viewBox="0 0 24 24" style="transform:rotate(45deg)"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span></span><span class="m"><small>${esc(planDay(x.date))}${route}</small><b>${esc(x.label||fn)}${x.label?` <span class="st-mute" style="font-weight:500">· ${esc(fn)}</span>`:''}</b><span class="pst ${cls}">${esc(stat)}</span></span><span class="rt">${act?`<button class="btn pri pgo" data-pgo="${esc(x.id)}">Study until it lands</button>`:''}<button class="pdel" data-pdel="${esc(x.id)}" aria-label="Remove ${esc(fn)} on ${esc(planDay(x.date))}">&times;</button></span></div>`}
 function planFormHTML(v={}){const t=new Date(),y=ymd(new Date(t.getFullYear(),t.getMonth(),t.getDate()-1));
@@ -1217,12 +1220,12 @@ function startFocus(noFq){
   const p=S.planes.get(S.sel);if(!p||!S.route||!S.eta)return;
   const task=$('fTask').value.replace(/\s+/g,' ').trim().slice(0,60);
   S.focus={hex:p.hex,cs:p.cs,fn:fnOf(S.route,p),route:S.route,start:Date.now(),seen:Date.now(),maxAlt:S.maxAlt,preds:S.eta&&!S.sim?[[Date.now(),S.eta]]:[],task,eta:S.eta,landedAt:null,trail:S.trail.slice(-600),alts:S.alts.slice(-400),chimed:false,startFrac:progress(S.route,Date.now()).f,
-    sim:S.sim?{m:S.sim.m,kind:S.sim.kind,desc:S.sim.desc}:null};const fqPend=fqNorm(store.get('fqPend',''));if(!noFq&&S.fq&&S.fqOn){S.focus.foqos=1;S.focus.fql=S.fq;if(fqPend)fqDone();else fqOpen(S.fq)}else if(fqPend)fqDone();store.set('focus',S.focus);fqBar();
+    sim:S.sim?{m:S.sim.m,kind:S.sim.kind,desc:S.sim.desc}:null};const fqPend=fqNorm(store.get('fqPend',''));if(!noFq&&S.fq&&S.fqOn){S.focus.foqos=1;S.focus.fql=S.fq;if(fqPend)fqDone();else fqOpen(S.fq)}store.set('focus',S.focus);fqBar();
   if(S.lay)endLayover();S.follow=true;deckShown=-1;show('focus');
   // first flight: turn landing alerts on (the Board tap allows the notification prompt); Alerts turns them off
   if(store.get('chime',null)===null){S.chime=true;store.set('chime',true);if('Notification' in window&&Notification.permission==='default')Notification.requestPermission().catch(()=>{});setTimeout(()=>toast('Landing alerts are on. Tap Alerts to turn them off.'),1200)}if(mobile())snap('half');renderFocus();ensureAudio();chime([523,784]);
 }
-function endFocus(){S.badge=0;deckShown=-1;try{navigator.clearAppBadge?.()?.catch(()=>{})}catch(e){}const f=S.focus;if(f&&!f.logged)logSession(S.landedAt?S.diverted?'Diverted':'Landed':'Ended early');if(f&&S.shortNote)toast('Sessions under a minute aren’t logged.');if(f&&f.foqos&&fqNorm(f.fql||S.fq)){store.set('fqPend',fqNorm(f.fql||S.fq))}S.focus=null;S.lastLog=null;store.set('focus',null);fqBar();releaseWake();closePip();noiseSet(false);S.follow=false;delete $('xDone').dataset.on;show('flight');renderFlight()}
+function endFocus(){S.badge=0;deckShown=-1;try{navigator.clearAppBadge?.()?.catch(()=>{})}catch(e){}const f=S.focus;if(f&&!f.logged)logSession(S.landedAt?S.diverted?'Diverted':'Landed':'Ended early');if(f&&S.shortNote)toast('Sessions under a minute aren’t logged.');fqEnded(f);S.focus=null;S.lastLog=null;store.set('focus',null);fqBar();releaseWake();closePip();noiseSet(false);S.follow=false;delete $('xDone').dataset.on;show('flight');renderFlight()}
 function announce(p,r){
   if(S.landedAt){const l=localAt(r.d.code,Date.now());return `Welcome to ${r.d.city}.${l?` Local time is ${tsplit(l).t}.`:''}`}
   if(!p)return 'Reconnecting to the aircraft…';
@@ -1245,6 +1248,7 @@ function fqRender(f,done){const el=$('xFq');if(!el)return;const u=fqNorm(f.fql||
 function fqBar(){const el=$('fqBar');if(!el)return;const u=fqNorm(store.get('fqPend',''));
   el.hidden=!u||!!S.focus;el.innerHTML=u?`<span>Your apps may still be blocked.</span><a class="go fqun" data-fq="unblock" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Unblock apps</a><button class="lnk" data-fq="dismiss" aria-label="Dismiss">Done</button>`:''}
 function fqDone(){store.set('fqPend','');fqBar()}
+function fqEnded(f){const u=f&&f.foqos&&fqNorm(f.fql||S.fq);if(u)store.set('fqPend',u)}
 function fqSave(v){v=String(v||'').trim();if(!v){S.fq='';store.set('foqos','');return ''}const u=fqNorm(v);if(!u)return null;S.fq=u;store.set('foqos',u);if(store.get('foqosOn',null)===null){S.fqOn=true;store.set('foqosOn',true)}return u}
 function fqCard(){return `<div class="card fqc"><div class="hd"><h3>Block distracting apps with Foqos</h3></div><form id="fqForm"><input id="fqIn" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://foqos.app/profile/…" aria-label="Foqos profile link" value="${esc(S.fq)}"><button class="btn">Save</button></form><div class="fqerr" id="fqErr" role="alert"></div>
   <label class="sw">Start blocking when I board<input type="checkbox" class="tog" id="fqOn" ${S.fqOn?'checked':''}></label>
@@ -1351,7 +1355,7 @@ setInterval(()=>{const now=Date.now();layTick(now);
     // only when the plane is (or by extrapolation should be) near the destination, or the feed has been silent a long time; otherwise keep waiting
     if(p&&!p.stub){const near=gcd([p.lon,p.lat],S.route.d.ll),silent=now-p.t,nearX=gcd(selPos(now),S.route.d.ll),close=nearX<60||silent>15*MIN;
       if((silent>120e3&&p.alt!=null&&p.alt<4000&&near<25)||(S.eta&&now>S.eta+5*MIN&&close&&(silent>120e3||p.alt!=null&&p.alt<300&&p.gs<60&&near<10))){S.landedAt=Math.max(S.focus?S.focus.start:0,near<25?Math.min(S.eta||Infinity,p.t+near/Math.max(p.gs||0,140)*HR):(S.eta||p.t));S.eta=S.landedAt;if(S.focus)S.focus.landGuess=true;saveFocus()}
-      else if(S.eta&&now>S.eta+5*MIN&&silent>120e3&&!close){S.eta=Math.max(S.eta,now+etaMin(p,nearX)*MIN);saveFocus()}}// late and out of sight but still far away: push the estimate out
+      else if(S.eta&&now>S.eta+5*MIN&&silent>120e3&&!close){S.eta=Math.max(S.eta,now+etaMin(p,nearX,1)*MIN);saveFocus()}}// late and out of sight but still far away: push the estimate out
     else if(p&&p.stub&&S.eta&&now>S.eta+15*MIN&&(gcd([p.lon,p.lat],S.route.d.ll)<60||now>S.eta+45*MIN)){S.landedAt=S.eta;if(S.focus)S.focus.landGuess=true;saveFocus()}}
   if(S.focus&&S.sel===S.focus.hex&&!S.focus.logged&&!S.landedAt&&S.eta&&!S.focus.sim){const P=S.focus.preds||(S.focus.preds=[]);if(!P.length||now-P[P.length-1][0]>=5*MIN){P.push(predSnap(now));if(P.length>60)P.shift();saveFocus()}}// prediction scorecard snapshots
   if(S.focus)renderFocus();
@@ -1737,7 +1741,7 @@ document.querySelector('label[for=csv]').addEventListener('keydown',e=>{if(e.key
 function downloadBackup(){const blob=new Blob([JSON.stringify(backupData())],{type:'application/json'}),a=document.createElement('a');
   a.href=URL.createObjectURL(blob);a.download=`flight-timer-backup-${new Date().toISOString().slice(0,10)}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5e3);toast('Backup saved to your downloads')}
 $('restore').addEventListener('change',e=>{const file=e.target.files[0];e.target.value='';if(!file)return;const rd=new FileReader();
-  rd.onload=async()=>{try{const bk=JSON.parse(rd.result),n=mergeBackup(bk),x=await mergeExtras(bk.data);S.log=store.get('log',[]);S.saved=store.get('saved',[]);S.planned=store.get('planned',[]).map(cleanPlanned).filter(Boolean);planTick(true);S.planned=store.get('planned',[]).map(cleanPlanned).filter(Boolean);planTick(true);
+  rd.onload=async()=>{try{const bk=JSON.parse(rd.result),n=mergeBackup(bk),x=await mergeExtras(bk.data);S.log=store.get('log',[]);S.saved=store.get('saved',[]);S.planned=store.get('planned',[]).map(cleanPlanned).filter(Boolean);planTick(true);S.fq=fqNorm(store.get('foqos',''));S.fqOn=store.get('foqosOn',true)!==false;
     const th=S.theme;S.goal=store.get('goal',60);S.units=store.get('units',0);S.theme=store.get('theme',null);S.chime=store.get('chime',false);S.deck=store.get('deck',true);S.noiseVol=store.get('noiseVol',40);S.showLog=store.get('showLog',false);S.f.fam=new Set(store.get('fFam',[]));
     unitsLab();if(S.theme!==th)setTheme();setLogLayer();renderLog();afterRestore();const p=extrasText(x);if(n)p.unshift(plu(n,'flight'));toast(p.length?'Restored '+p.join(', '):'Nothing new in that backup')}catch(err){toast(err instanceof SyntaxError?'This file is not a Flight Timer backup.':err.message)}};rd.readAsText(file)});
 document.addEventListener('keydown',e=>{const l=e.target.closest&&e.target.closest('label[for=restore]');if(l&&(e.key==='Enter'||e.key===' ')){e.preventDefault();$('restore').click()}});
@@ -1819,7 +1823,7 @@ if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__ft={routeNote,f
     if(f&&!f.logged&&isN(f.seen)&&now0-f.seen>10*MIN){
       // the tab was closed for a while: credit only the time we know the page was open (plus a minute's grace)
       const end=Math.min(f.seen+MIN,f.landedAt||Infinity,now0);S.landedAt=null;S.diverted=null;logSession('Ended early',end);
-      S.focus=null;store.set('focus',null);
+      fqEnded(f);S.focus=null;store.set('focus',null);
       toast(S.shortNote?`You were away for ${dur(now0-f.seen)}, and the session was under a minute, so it wasn’t logged.`:`You were away for ${dur(now0-f.seen)}, so we counted ${dur(end-f.start)} of focus (until you left) and logged it as ended early.`);
     }else if(f&&f.eta&&now0<(f.landedAt||f.eta)+3*HR){
       S.sel=f.hex;S.route=f.route;S.eta=f.eta;S.landedAt=f.landedAt;S.diverted=f.diverted||null;S.trail=Array.isArray(f.trail)?f.trail.filter(t=>Array.isArray(t)&&isN(t[0])&&isN(t[1])):[];S.alts=Array.isArray(f.alts)?f.alts:[];S.maxAlt=isN(f.maxAlt)?f.maxAlt:S.alts.reduce((a,x)=>Math.max(a,x&&x[1]||0),0);S.follow=true;
@@ -1833,12 +1837,13 @@ if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__ft={routeNote,f
       if(!f.sim)aircraftFor(f.hex).then(a=>{if(S.focus&&S.focus.hex===f.hex){S.ac=a;renderFocus()}});
       show('focus');setRouteLayers();renderFocus();restored=true;
     }else{
-      if(f){if(!f.logged){S.landedAt=f.landedAt||f.eta;logSession(S.diverted||f.diverted?'Diverted':'Landed');S.landedAt=null}S.focus=null;store.set('focus',null)}
+      if(f){if(!f.logged){S.landedAt=f.landedAt||f.eta;logSession(S.diverted||f.diverted?'Diverted':'Landed');S.landedAt=null}fqEnded(f);S.focus=null;store.set('focus',null)}
     }
   }catch(err){
-    S.focus=null;store.set('focus',null);S.sel=null;S.route=null;S.landedAt=null;S.eta=null;S.diverted=null;S.trail=[];S.alts=[];S.follow=false;
+    fqEnded(f);S.focus=null;store.set('focus',null);S.sel=null;S.route=null;S.landedAt=null;S.eta=null;S.etaB=null;S.diverted=null;S.trail=[];S.alts=[];S.follow=false;
     toast('Couldn’t restore your last session, so it was cleared.');
   }
+  fqBar();
   if(!restored){
     show('home');
     if(hash){try{const j=await api('hex='+hash[1].toLowerCase());ingest(j.ac,j.now);if(j.ac.length)select(hash[1].toLowerCase(),true);else toast('That flight isn’t broadcasting right now.')}catch(e){}}
