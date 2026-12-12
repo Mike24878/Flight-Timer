@@ -126,6 +126,9 @@ const IATA2ICAO={'UA':'UAL','AA':'AAL','DL':'DAL','WN':'SWA','B6':'JBU','AS':'AS
 const ICAO2IATA=Object.fromEntries(Object.entries(IATA2ICAO).map(([a,b])=>[b,a]));
 // 'UA916', 'UA 916' or 'UAL916' all become the radio callsign UAL916
 const toCallsign=q=>{const m=/^([A-Z0-9]{2})(\d{1,4}[A-Z]?)$/.exec(q);if(m&&!/^[A-Z]{3}/.test(q)&&IATA2ICAO[m[1]])return IATA2ICAO[m[1]]+String(+m[2].replace(/[A-Z]$/,''))+(m[2].match(/[A-Z]$/)||[''])[0];return q};
+// Regional partners sell under a mainline code but broadcast their own ICAO callsign (UA 5432 flies as SKW5432); US only (regional numbers are 2000+, so lower ones never try them), same number required
+const REGIONAL={UA:['SKW','RPA','ASH','GJS'],DL:['SKW','EDV','RPA'],AA:['ENY','PDT','JIA','SKW','RPA'],AS:['QXE','SKW']};
+const regCs=q=>{const m=/^([A-Z0-9]{2})(\d{1,4}[A-Z]?)$/.exec(q);return m&&REGIONAL[m[1]]&&parseInt(m[2])>=2000?REGIONAL[m[1]].map(p=>p+String(+m[2].replace(/[A-Z]$/,''))+(m[2].match(/[A-Z]$/)||[''])[0]):[]};
 const alOf=p=>AIRLINE_CS.test(p.cs||'')?p.cs.slice(0,3):'';
 const alName=p=>AIRLINES[alOf(p)]||'';
 
@@ -755,11 +758,11 @@ function search(){
     const sub=[rq.o&&rq.d?`${codes(rq.o)} → ${codes(rq.d)}`:codes(rq.d||rq.o),hits.length?n0(hits.length)+' in the air':'',pending?'checking nearby planes…':''].filter(Boolean).join(' · ');
     const head=`<div class="rqh"><div><b>${title}</b><span class="num">${sub}</span></div>${hits.length?'<button class="lnk" data-act="fitHits">Show on map</button>':''}</div>`;
     setHTML($('res'),head+(hits.slice(0,20).map(p=>rowHTML(p,Date.now())).join('')||(pending?SKEL:`<div class="empty">No flights ${what} in the air right now that we can see.</div>`)));return}
-  const hits=[];for(const p of S.planes.values()){if(p.hex==='sim')continue;const r=liveRoute(p),pc=p.cs||'';
+  const hits=[],rcs=regCs(q);for(const p of S.planes.values()){if(p.hex==='sim')continue;const r=liveRoute(p),pc=p.cs||'';
     // flight number in either form: callsign UAL916 or marketing UA916
     const iata=r&&r.iata||(ICAO2IATA[pc.slice(0,3)]&&/^[A-Z]{3}\d/.test(pc)?ICAO2IATA[pc.slice(0,3)]+pc.slice(3):'');
     const keys=[pc,iata,p.reg,p.hex.toUpperCase()].filter(Boolean);
-    let rank=keys.some(k=>k===q||k===cs)?0:keys.some(k=>k.startsWith(q)||k.startsWith(cs))?1:-1;
+    let rank=keys.some(k=>k===q||k===cs)?0:rcs.includes(pc)?.5:keys.some(k=>k.startsWith(q)||k.startsWith(cs))?1:-1;
     if(rank<0&&q.length>=3){const hay=[p.type,alName(p),r&&r.airline,r&&r.o.code,r&&r.d.code,r&&r.o.city,r&&r.d.city].filter(Boolean).join('|').toUpperCase();if(hay.includes(qw)||hay.replace(/\s/g,'').includes(q))rank=2}
     if(rank>=0)hits.push([rank,p]);if(hits.length>600)break}
   hits.sort((a,b)=>a[0]-b[0]);S.hits=hits.slice(0,8).map(x=>x[1].hex);
@@ -772,7 +775,9 @@ async function findAnywhere(q){
   toast(`Looking for ${fmtFn(q)}…`);let cs=toCallsign(q);
   // unknown airline code: ask the route database for its callsign
   if(cs===q&&/^[A-Z0-9]{2}\d/.test(q)&&!/^[A-Z]{3}\d/.test(q)){try{const r=await routeFor(q);if(r&&r.icao)cs=r.icao}catch(e){}}
-  try{const j=await api('cs='+encodeURIComponent(cs));ingest(j.ac,j.now);const a=j.ac[0];
+  try{let j=await api('cs='+encodeURIComponent(cs));ingest(j.ac,j.now);
+    if(!j.ac[0])for(const c of regCs(q)){j=await api('cs='+encodeURIComponent(c));ingest(j.ac,j.now);if(j.ac[0])break}
+    const a=j.ac[0];
     if(!a){toast(`${fmtFn(q)} isn't in the air or broadcasting right now.`);return}
     $('q').value='';search();$('q').blur();select(a[0],true)}catch(e){toast('Search failed. Try again.')}
 }
@@ -1156,7 +1161,7 @@ async function planCheck(x){
   const st=pst.get(x.id)||{};pst.set(x.id,st);
   if(!x.cs){const c=st.cs;if(c)x.cs=c;else{try{const r=await routeFor(x.fn);if(r&&/^[A-Z]{3}\d[A-Z0-9]{0,6}$/.test(r.icao||'')&&r.icao!==x.fn){x.cs=r.icao;planStore()}}catch(e){}}}
   if(!x.cs){st.s=x.ld?'landed':'wait';return st}
-  let ac=[];try{const j=await api('cs='+encodeURIComponent(x.cs));ingest(j.ac,j.now);ac=j.ac||[]}catch(e){return st}
+  let ac=[];try{for(const c of [x.cs,...regCs(x.fn)].filter((c,i,l)=>l.indexOf(c)===i)){const j=await api('cs='+encodeURIComponent(c));ingest(j.ac,j.now);ac=j.ac||[];if(ac.length){if(c!==x.cs&&/^[A-Z]{3}\d/.test(c)&&c!==x.fn){x.cs=c;planStore()}break}}}catch(e){return st}
   const cand=ac.map(a=>S.planes.get(a[0])).filter(p=>p&&p.hex!=='sim').sort((a,b)=>(a.alt===-1)-(b.alt===-1));
   let p=cand[0];if(p&&p.alt===-1&&cand.length>1)p=cand[0];
   const now=Date.now(),land=()=>{st.s='landed';st.air=false;st.hex=p&&p.hex||null;st.eta=null;if(!x.ld){x.ld=1;planStore()}return st};
