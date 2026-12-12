@@ -82,6 +82,39 @@ Each plane gives dozens of nearly identical rows (a minute apart). If rows were 
 - Altitude of 0 / on-ground fixes are dropped. Small tracking gaps are normal.
 - `origin` is only known when we happened to see the takeoff.
 
+## Extra lookup tables
+Rebuild with `node make_features.mjs` (it downloads the sources from GitHub; needs the proxy settings written at the top of the script). Three small tables in `data/`. Empty cell = unknown; we never fill a guess.
+
+**Idea:** these columns describe the *candidate destinations* (and the plane). They fit a model that scores each candidate airport for a row, for example "remaining range vs distance to this candidate" or "longest runway vs aircraft type".
+
+### `aircraft.csv` - one row per aircraft type
+Join: `aircraft_type` (dataset) -> `icao_type`. Source: OpenAP (TU Delft), LGPL-3.0, plus its WRAP files.
+- `name`, `engines`, `engine_type` (turbofan/turboprop).
+- `mtow_kg` max takeoff weight, `mlw_kg` max landing weight, `oew_kg` empty weight, all kg.
+- `max_fuel_l` fuel tank size. OpenAP calls it `mfc` without a unit; the values match tank volumes in **litres**, so it is not kg.
+- `pax_max` max seats; `pax_typical_low` / `pax_typical_high` OpenAP's usual seat range.
+- `range_km` OpenAP "cruise range" (km): a typical trip length, often well below the published maximum (B738: 3,700 here vs about 5,400 km max). Treat it as "this type usually flies up to about this far", not as a hard limit.
+- `cruise_mach`, `cruise_alt_ft` (OpenAP metres converted to feet), `ceiling_ft`, `wingspan_m`.
+- `wrap_takeoff_dist_m`, `wrap_landing_brake_dist_m` (braking after touchdown, not the whole landing run), `wrap_touchdown_speed_mps`: typical values from WRAP, only for 17 big types (alias rows copy them), empty otherwise.
+- `based_on`: empty for real OpenAP types. If filled, OpenAP has no file for this type and we copied the numbers of a close variant of the same family (B77L from B772, A339 from A333, B78X from B789, A35K from A359, B762/B764 from B763, CRJ7/CRJX from CRJ9). Weights can be off by up to about 15%.
+
+Coverage: 45 types (37 from OpenAP, 8 aliases). **85.0% of all rows** have their type in the table (80.8% without aliases); 1.9% of rows have no type at all. Missing big types: BCS3/BCS1 (A220), AT76/AT75/AT72, A306, E295, PC12, MD11, small jets.
+
+### `airports.csv` - one row per candidate destination
+Join: candidate code -> `code` (IATA). 3245 airports: the 450 from `airports_in_labels.csv` plus every airport in `site/airports.json` (`in_labels`, `in_app_list` show which). Source: OurAirports (public domain) for everything except the city columns.
+- `code`, `icao`, `type` (large_airport / medium_airport / small_airport), `scheduled_service` (1 = has airline service).
+- `elevation_ft`, `municipality`, `iso_country`, `iso_region`, `lat`, `lon`.
+- `n_runways` runways not marked closed; `longest_runway_ft`; `longest_hard_runway_ft` (asphalt/concrete only). Runway data for 3226 airports.
+- `city_name`, `city_pop_max`, `city_dist_km`, `city_match`: the nearest Natural Earth populated place within 50 km (public domain); `pop_max` is the largest population figure Natural Earth gives (people). If a place within 50 km has the same name as the municipality, that one is chosen (`city_match = name`), otherwise the nearest (`nearest`). Match rate: 83.6% of all airports, **97.3% of the 450 label airports**; the rest have no town within 50 km. A large `city_dist_km` or `nearest` means the population is a weaker guide.
+- `oa_match` is 1 when OurAirports had the airport.
+
+### `airlines.csv` - one row per airline (first 3 letters of `callsign`, 457 airlines)
+Join: `airline` (dataset) -> `icao`. Names from OpenFlights `airlines.dat` (data under ODbL 1.0): `name`, `iata`, `radio_callsign`, `country`, `active`. 342 of 457 have a name (88.8% of rows).
+- `hub1..hub3` and `hub1_share..hub3_share`: the 3 airports in most of the airline's distinct routes, and the share of its routes that touch this airport (a route counts for both its ends, so shares can add to more than 1). `n_routes` is how many routes this is based on; be careful when it is small.
+- Source of the routes (`hubs_source`): `recorded_route_dbs` = the route lookups we saved (`adsbdb.jsonl.gz`, `routeset.jsonl.gz`, and the `db` field in `flights.json.gz`); if an airline has fewer than 5 routes there, OpenFlights `routes.dat` is used instead (`openflights_2014`; very old, from 2014, so some routes are gone). Rows whose airline has at least 1 hub: **95.5%** (92.4% from recorded lookups).
+- `fleet_seen`: number of different planes (`hex`) of this airline seen in the **train split only**. This is "planes seen in our recordings", a lower bound, not the real fleet size. `fleet_seen_types`: their 3 most common aircraft types, joined with `|`.
+- **Leakage note:** hubs never use our observed landings or the labels, only published route lookups, but the lookups cover the same flights, so for an airline with very few routes a hub can simply be one flight's destination; use `n_routes`, and compute `fleet_seen` from train only.
+
 ## Suggested first steps
 1. **Look first.** Plot lat/lon of the rows coloured by label for 5 big airports; plot `t_to_land_min` vs `alt_ft`. Check which columns are empty.
 2. **Dumbest baseline.** Always predict the most common destination. Then: "the biggest airport roughly ahead" - take the airports from `airports_in_labels.csv`, keep those within about 20 degrees of `track_avg5` from the plane, pick the nearest big one. Score it by top-1 and top-5 accuracy on val. Any neural network has to beat these.

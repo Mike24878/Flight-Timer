@@ -1,0 +1,458 @@
+icao,name,iata,radio_callsign,country,active,n_routes,hubs_source,hub1,hub1_share,hub2,hub2_share,hub3,hub3_share,fleet_seen,fleet_seen_types
+AAL,American Airlines,AA,AMERICAN,United States,Y,370,recorded_route_dbs,DFW,0.241,CLT,0.173,PHX,0.127,215,B738|A321|A319
+AAY,Allegiant Air,G4,ALLEGIANT,United States,Y,106,recorded_route_dbs,AZA,0.142,PIE,0.132,LAS,0.123,25,A319|A320|B38M
+ABD,Air Atlanta Icelandic,CC,ATLANTA,Iceland,Y,7,openflights_2014,TGU,0.571,GUA,0.429,RTB,0.429,1,B744
+ABP,Aba Air,,BAIR,Czech Republic,N,,,,,,,,,1,C56X
+ABR,Air Contractors,AG,CONTRACT,Ireland,N,1,recorded_route_dbs,BCN,1,LEJ,1,,,4,AT76|B738
+ABV,Antrak Air,04,ANTRAK,Ghana,N,,,,,,,,,2,AT75|B738
+ABX,Airborne Express,GB,ABEX,United States,N,9,recorded_route_dbs,CVG,0.444,SEA,0.222,DEN,0.111,19,B763|B762
+ABY,Air Arabia,G9,ARABIA,United Arab Emirates,Y,65,openflights_2014,SHJ,1,AHB,0.015,ALA,0.015,0,
+ACA,Air Canada,AC,AIR CANADA,Canada,Y,66,recorded_route_dbs,YYZ,0.515,YUL,0.242,YVR,0.227,42,BCS3|A320|A333
+ACW,Royal Air Force,,AIR CADET,United Kingdom,N,,,,,,,,,1,E55P
+ADZ,,,,,,,,,,,,,,0,
+AEA,Air Europa,UX,EUROPA,Spain,Y,24,recorded_route_dbs,MAD,1,AGP,0.042,AMS,0.042,14,B738|A320|B789
+AEE,Aegean Airlines,A3,AEGEAN,Greece,Y,19,recorded_route_dbs,ATH,0.842,SKG,0.211,BRU,0.105,8,A21N|AT76
+AEG,Aerofumigaciones Sam,,FUMIGACIONES SAM,Chile,N,,,,,,,,,1,AT75
+AEH,Aviaexpress,RX,Avex,Hungary,N,1,recorded_route_dbs,DZA,1,RUN,1,,,1,AT72
+AEZ,Aerial Transit Company,,AERIAL TRANZ,United States,N,5,recorded_route_dbs,LIN,0.6,CAG,0.4,FCO,0.4,5,B738|B737
+AFR,Air France,AF,AIRFRANS,France,Y,40,recorded_route_dbs,CDG,0.975,NCE,0.05,ARN,0.025,48,BCS3|A320|A359
+AGH,Altagna,,ALTAGNA,France,N,,,,,,,,,1,BE20
+AHY,Azerbaijan Airlines,J2,AZAL,Azerbaijan,Y,27,openflights_2014,GYD,0.963,KVD,0.074,LED,0.074,1,A320
+AIB,Airbus Industrie,AP,AIRBUS INDUSTRIE,France,N,,,,,,,,,3,A21N|A332
+AIC,Air India Limited,AI,AIRINDIA,India,Y,14,recorded_route_dbs,DEL,0.571,BOM,0.214,LHR,0.214,1,A359
+AIP,Alpine Air Express,5A,ALPINE AIR,United States,N,2,recorded_route_dbs,BIL,0.5,BZN,0.5,FCA,0.5,1,B190
+AIZ,Arkia Israel Airlines,IZ,ARKIA,Israel,Y,10,openflights_2014,TLV,0.7,ETH,0.3,HFA,0.2,1,E190
+AJO,Aeroejecutivo,,AEROEXO,Mexico,N,,,,,,,,,1,C25A
+AJT,Amerijet International,M6,AMERIJET,United States,N,9,openflights_2014,STM,0.444,BEL,0.333,MEU,0.333,2,B763
+AKK,Aklak Air,,AKLAK,Canada,N,,,,,,,,,1,BE20
+AKT,Karat,V2,AVIAKARAT,Russia,N,,,,,,,,,1,B734
+ALK,SriLankan Airlines,UL,SRILANKAN,Sri Lanka,Y,49,openflights_2014,CMB,0.755,HRI,0.122,BKK,0.061,1,A333
+AMF,Ameriflight,,AMFLIGHT,United States,N,5,recorded_route_dbs,PDX,0.8,ACK,0.2,LMT,0.2,2,BE99|SW4
+AMX,AeroMéxico,AM,AEROMEXICO,Mexico,Y,22,recorded_route_dbs,MEX,0.864,GDL,0.091,SFO,0.091,8,B39M|B38M|B738
+ANA,All Nippon Airways,NH,ALL NIPPON,Japan,Y,5,recorded_route_dbs,NRT,0.8,HND,0.2,IAD,0.2,1,B77W
+ANE,Air Nostrum,YW,AIR NOSTRUM,Spain,Y,16,recorded_route_dbs,MAD,0.75,MAH,0.125,MLN,0.125,17,CRJX|AT76
+APF,Amapola Flyg AB,,AMAPOLA,Sweden,N,2,recorded_route_dbs,LYC,1,ARN,0.5,HMV,0.5,2,F50
+APO,Aeropro,,AEROPRO,Canada,N,1,recorded_route_dbs,ABV,1,LGW,1,,,1,B773
+ARG,Aerolineas Argentinas,AR,ARGENTINA,Argentina,Y,80,openflights_2014,AEP,0.537,EZE,0.3,COR,0.075,1,A332
+ASA,Alaska Airlines,AS, Inc.,ALASKA,Y,134,recorded_route_dbs,SEA,0.403,PDX,0.201,SFO,0.119,97,B39M|B739|B738
+ASH,Mesa Airlines,YV,AIR SHUTTLE,United States,Y,37,recorded_route_dbs,IAH,0.676,IAD,0.324,CLT,0.054,6,E75L
+ASI,Aerosun International,, Inc.,AEROSUN,N,,,,,,,,,7,P28A|C172|DA42
+ASJ,Air Satellite,,SATELLITE,Canada,N,,,,,,,,,1,C510
+ASL,Air Serbia,JU,AIR SERBIA,Serbia,Y,42,openflights_2014,BEG,0.786,BBO,0.095,JIB,0.095,1,
+ASP,Airsprint,,AIRSPRINT,Canada,N,2,recorded_route_dbs,TEB,0.5,YOW,0.5,YUL,0.5,3,C25B|E545
+ATN,Air Transport International,8C,AIR TRANSPORT,United States,N,7,recorded_route_dbs,ILN,0.571,ATL,0.286,CVG,0.286,13,B763|B762
+ATV,Avanti Air,,AVANTI AIR,Germany,N,,,,,,,,,0,
+AUA,Austrian Airlines,OS,AUSTRIAN,Austria,Y,23,recorded_route_dbs,VIE,1,AMM,0.043,AMS,0.043,14,A320|E195|A20N
+AUL,Aeroflot-Nord,5N,DVINA,Russia,Y,11,openflights_2014,ARH,0.545,MMK,0.364,LED,0.273,1,B738
+AUR,Aurigny Air Services,GR,AYLINE,United Kingdom,Y,10,openflights_2014,GCI,0.8,ACI,0.2,JER,0.2,0,
+AVA,Avianca - Aerovias Nacionales de Colombia,AV, S.A.,AVIANCA,Y,6,recorded_route_dbs,BOG,1,BOS,0.167,IAD,0.167,2,A320|B788
+AWH,,,,,,,,,,,,,,1,C425
+AWI,Air Wisconsin,ZW,AIR WISCONSIN,United States,Y,1,recorded_route_dbs,ATW,1,GRK,1,,,0,
+AXY,Axis Airways,6V,AXIS,France,N,,,,,,,,,0,
+AYN,Atlantic Airlines,, S.A.,ATLANTIC NICARAGUA,N,,,,,,,,,0,
+AZW,Air Zimbabwe,UM,AIR ZIMBABWE,Zimbabwe,Y,6,openflights_2014,BUQ,0.5,HRE,0.5,JNB,0.5,0,
+BAG,dba,DI,SPEEDWAY,Germany,Y,,,,,,,,,1,PC12
+BAW,British Airways,BA,SPEEDBIRD,United Kingdom,Y,64,recorded_route_dbs,LHR,0.969,LGW,0.031,AGP,0.016,38,A20N|A320|B772
+BBC,Biman Bangladesh Airlines,BG,BANGLADESH,Bangladesh,Y,29,openflights_2014,DAC,0.621,CGP,0.207,ZYL,0.138,1,B789
+BCS,European Air Transport,QY,EUROTRANS,Belgium,N,3,recorded_route_dbs,AMS,0.333,ATH,0.333,LCA,0.333,38,A306|B752|B734
+BEL,,,,,,16,recorded_route_dbs,BRU,1,AGP,0.063,BCN,0.063,16,A319|A320|A333
+BFF,Air Baffin,,AIR BAFFIN,Canada,N,,,,,,,,,1,FA20
+BFX,,,,,,,,,,,,,,0,
+BHS,Bahamasair,UP,BAHAMAS,Bahamas,Y,30,openflights_2014,NAS,0.667,FPO,0.233,AXP,0.067,1,B737
+BID,Binair,,BINAIR,Germany,N,,,,,,,,,1,SW4
+BOH,,,,,,,,,,,,,,1,C56X
+BOX,Tiphook PLC,,BOX,United Kingdom,N,8,recorded_route_dbs,BKK,0.375,CVG,0.375,LAX,0.25,2,B77L
+BPS,Budapest Aircraft Services/Manx2,,BASE,Hungary,Y,,,,,,,,,1,E120
+BPX,British Petroleum Exploration,,,Colombia,N,,,,,,,,,1,C172
+BTI,Air Baltic,BT,AIRBALTIC,Latvia,Y,17,recorded_route_dbs,RIX,0.765,TLL,0.176,CDG,0.118,3,BCS3
+BTQ,Boutique Air (Priv),4B,,United States,Y,1,recorded_route_dbs,BOS,1,MSS,1,,,1,PC12
+BVN,Baron Aviation Services,,SHOW-ME,United States,N,,,,,,,,,3,C208
+BYA,Berry Aviation,,BERRY,United States,N,1,recorded_route_dbs,HWD,1,TUS,1,,,1,E120
+CAL,China Airlines,CI,DYNASTY,Taiwan,Y,5,recorded_route_dbs,TPE,0.6,DEL,0.4,NGO,0.4,1,A359
+CAO,Air China Cargo,,AIRCHINA FREIGHT,China,N,6,recorded_route_dbs,ANC,0.333,ARN,0.333,CTU,0.333,2,A332|B744
+CAP,CanXplorer,C2,,Canada,Y,,,,,,,,,1,C182
+CAT,Civil Air Transport,CT,Mandarin,Taiwan,N,,,,,,,,,0,
+CAV,Calm Air,MO,CALM AIR,Canada,N,,,,,,,,,1,AT75
+CBC,Caribair,,CARIBAIR,Dominican Republic,N,,,,,,,,,0,
+CCA,Air China,CA,AIR CHINA,China,Y,10,recorded_route_dbs,PEK,0.5,MAD,0.3,CPH,0.2,12,A359|B77W|A332
+CCM,Corse-Mediterranee,XK,CORSICA,France,Y,5,recorded_route_dbs,NCE,0.4,NTE,0.4,SNR,0.4,5,A20N|A320|AT76
+CEF,Czech Air Force,,CZECH AIR FORCE,Czech Republic,N,,,,,,,,,1,L410
+CES,China Eastern Airlines,MU,CHINA EASTERN,China,Y,6,recorded_route_dbs,PVG,1,AMS,0.167,CDG,0.167,5,A359|B789
+CFE,BA CityFlyer,CJ,FLYER,United Kingdom,Y,8,recorded_route_dbs,LCY,1,AMS,0.125,BER,0.125,3,E190
+CFG,Condor Flugdienst,DE,CONDOR,Germany,Y,24,recorded_route_dbs,FRA,0.708,DUS,0.167,BER,0.083,8,A339|A20N|A320
+CFS,Empire Airlines,EM,EMPIRE AIR,United States,N,12,recorded_route_dbs,SEA,0.333,PDX,0.25,SMF,0.167,2,AT73|C208
+CGF,,,,,,,,,,,,,,2,B738
+CHH,Hainan Airlines,HU,HAINAN,China,Y,278,openflights_2014,PEK,0.212,XIY,0.094,CAN,0.086,1,A333
+CHP,Consorcio Aviaxsa,6A,AVIACSA,Mexico,Y,,,,,,,,,1,C208
+CHX,,,,,,,,,,,,,,1,EC45
+CHZ,Cherline,,CHERL,Russia,N,,,,,,,,,1,B763
+CJT,Cargojet Airways,W8,CARGOJET,Canada,N,9,recorded_route_dbs,YHM,0.333,KIN,0.222,MIA,0.222,19,B763|B752|B762
+CKK,China Cargo Airlines,CK,CARGO KING,China,N,6,recorded_route_dbs,PVG,0.5,CKG,0.333,ORD,0.333,1,B77L
+CKS,Kalitta Air,K4,CONNIE,United States,N,17,recorded_route_dbs,ANC,0.529,ICN,0.176,NRT,0.176,4,B744|B77W
+CLX,Cargolux,CV,CARGOLUX,Luxembourg,N,10,recorded_route_dbs,LUX,0.5,MIA,0.3,AMS,0.2,3,B744|B748
+CMB,,,,,,,,,,,,,,1,B763
+CMP,Copa Airlines,CM,COPA,Panama,Y,7,recorded_route_dbs,PTY,1,BOS,0.143,IAD,0.143,6,B39M|B738|B38M
+CNK,Sunwest Home Aviation,,CHINOOK,Canada,N,,,,,,,,,0,
+CPA,Cathay Pacific,CX,CATHAY,Hong Kong SAR of China,Y,8,recorded_route_dbs,HKG,1,JFK,0.125,LAX,0.125,5,B77W|A359|A35K
+CRE,Cree Airways,,CREE AIR,Canada,N,,,,,,,,,1,C25C
+CRL,Corsairfly,SS,CORSAIR,France,Y,17,openflights_2014,ORY,0.647,PTP,0.235,FDF,0.176,3,A339
+CRN,Empresa Aerocaribbean,,AEROCARIBBEAN,Cuba,N,,,,,,,,,1,B350
+CSB,,,,,,3,recorded_route_dbs,CVG,0.667,DEN,0.667,MIA,0.333,7,B752|B763|B762
+CSC,Sichuan Airlines,3U,SI CHUAN,China,Y,196,openflights_2014,CTU,0.276,CKG,0.189,KMG,0.087,2,A332
+CSG,,,,,,1,recorded_route_dbs,CAN,1,STN,1,,,1,B77L
+CSH,Shanghai Airlines,FM,SHANGHAI AIR,China,Y,97,openflights_2014,SHA,0.412,PVG,0.381,CAN,0.062,2,B789
+CSN,China Southern Airlines,CZ,CHINA SOUTHERN,China,Y,6,recorded_route_dbs,CAN,0.5,AMS,0.333,CGO,0.333,0,
+CTA,Aero Charter and Transport,,CHAR-TRAN,United States,N,,,,,,,,,0,
+CTL,Central Airlines,,CENTRAL COMMUTER,United States,N,,,,,,,,,2,AC50
+CTN,Croatia Airlines,OU,CROATIA,Croatia,Y,5,recorded_route_dbs,ZAG,0.6,DBV,0.4,BCN,0.2,4,A319|AT76|BCS3
+CXK,,,,,,,,,,,,,,6,C172|PA44|P28A
+CYP,Cyprus Airways,CY,CYPRUS,Cyprus,Y,16,openflights_2014,LCA,0.938,FRA,0.125,MUC,0.125,0,
+CYZ,China Postal Airlines,8Y,CHINA POST,China,N,,,,,,,,,1,B77L
+DAH,Air Algerie,AH,AIR ALGERIE,Algeria,Y,15,recorded_route_dbs,ALG,0.6,MRS,0.267,CDG,0.133,4,B738|A320|B737
+DAL,Delta Air Lines,DL,DELTA,United States,Y,406,recorded_route_dbs,ATL,0.32,MSP,0.148,DTW,0.118,222,B739|A321|A21N
+DCM,FLTPLAN,,DOT COM,United States,N,,,,,,,,,1,
+DHK,DHL Air,,WORLD EXPRESS,United Kingdom,N,4,recorded_route_dbs,DEL,0.5,EMA,0.5,HKG,0.5,4,B77L|B752|B763
+DJT,Denver Jet,,DENVER JET,United States,N,1,recorded_route_dbs,EWR,1,ORY,1,,,1,A21N
+DKH,Juneyao Airlines,HO,JUNEYAO AIRLINES,China,Y,74,openflights_2014,PVG,0.473,SHA,0.338,CSX,0.068,1,B789
+DLA,Air Dolomiti,EN,DOLOMOTI,Italy,Y,12,recorded_route_dbs,FRA,0.583,MUC,0.417,LUX,0.167,11,E195|E190
+DLH,Lufthansa,LH,LUFTHANSA,Germany,Y,71,recorded_route_dbs,FRA,0.521,MUC,0.493,AMS,0.028,76,A320|A321|A319
+DRL,,,,,,,,,,,,,,0,
+DTA,TAAG Angola Airlines,DT,DTA,Angola,Y,37,openflights_2014,LAD,0.703,VPE,0.162,NOV,0.081,1,B77W
+DTR,DAT Danish Air Transport,DX,DANISH,Denmark,Y,5,recorded_route_dbs,AOI,0.2,CPH,0.2,FCO,0.2,3,AT45|AT76
+DWW,Jet Courier Service,,DON JUAN,United States,N,,,,,,,,,1,E55P
+EAA,Eastok Avia,,,Kyrgyzstan,Y,,,,,,,,,1,
+EAE,Aeroservicios Ecuatorianos,,AECA,Ecuador,N,,,,,,,,,0,
+EAG,European Aeronautical Group UK,,,United Kingdom,N,5,recorded_route_dbs,BHD,1,BHX,0.2,GLA,0.2,1,AT76
+EAI,Elite Air,,ELAIR,Togo,N,8,recorded_route_dbs,DUB,0.875,BRS,0.25,EDI,0.125,5,AT76
+EDV,,,,,,106,recorded_route_dbs,LGA,0.274,DTW,0.208,ATL,0.189,22,CRJ9|CRJ7
+EDW,Edelweiss Air,WK,EDELWEISS,Switzerland,Y,7,recorded_route_dbs,ZRH,0.857,ACE,0.286,FUE,0.286,2,A320
+EFD,EFD Eisele Flugdienst,,EVER FLIGHT,Germany,N,,,,,,,,,0,
+EFW,,,,,,10,recorded_route_dbs,LGW,1,ACE,0.1,AGP,0.1,4,A320|A321
+EIN,Aer Lingus,EI,SHAMROCK,Ireland,Y,15,recorded_route_dbs,DUB,0.867,LHR,0.2,AGP,0.067,5,A21N|A20N
+EJA,NetJets,1I,EXECJET,United States,Y,133,recorded_route_dbs,TEB,0.113,DAL,0.06,CMH,0.053,39,C68A|E55P|C56X
+EJM,Executive Jet Management,,JET SPEED,United States,N,3,recorded_route_dbs,BCT,0.333,BED,0.333,EGE,0.333,4,B350|C750|F900
+EJU,,,,,,58,recorded_route_dbs,MXP,0.172,LIS,0.138,BER,0.103,32,A320|A319|A20N
+ELI,,,,,,,,,,,,,,1,E55P
+ELY,El Al Israel Airlines,LY,ELAL,Israel,Y,10,recorded_route_dbs,TLV,1,BER,0.1,CDG,0.1,5,B738|B739|B789
+EMC,,,,,,,,,,,,,,1,DA62
+EMD,Eaglemed (Ballard Aviation),,EAGLEMED,United States,N,,,,,,,,,1,BE20
+ENT,DAT Enterprise Limited,,DATENT,United Kingdom,N,1,recorded_route_dbs,PRN,1,STR,1,,,1,B738
+ENY,Envoy Air,,Envoy,United States,Y,131,recorded_route_dbs,ORD,0.336,DFW,0.267,PHX,0.122,57,E75L|E170|E195
+EPI,,,,,,,,,,,,,,1,PA44
+ETD,Etihad Airways,EY,ETIHAD,United Arab Emirates,Y,10,recorded_route_dbs,AUH,1,BCN,0.1,CDG,0.1,15,B789|B78X|A21N
+ETH,Ethiopian Airlines,ET,ETHIOPIAN,Ethiopia,Y,7,recorded_route_dbs,ADD,0.571,BOG,0.286,NLU,0.286,8,B77L|B788|A359
+EVA,EVA Air,BR,EVA,Taiwan,Y,59,openflights_2014,TPE,0.729,KHH,0.153,BKK,0.068,1,B789
+EVE,Air Evex,,SUNBEAM,Germany,N,1,recorded_route_dbs,MAD,1,QRO,1,,,1,A359
+EWG,Eurowings,EW,EUROWINGS,Germany,Y,26,recorded_route_dbs,DUS,0.462,HAM,0.231,STR,0.231,15,A320|A319|A20N
+EXS,Jet2.com,LS,CHANNEX,United Kingdom,Y,14,recorded_route_dbs,ALC,0.214,ACE,0.143,BUD,0.143,5,A21N|B738
+EZS,,,,,,12,recorded_route_dbs,GVA,0.667,EAP,0.333,OPO,0.167,10,A320|A20N|A21N
+EZY,easyJet,U2,EASY,United Kingdom,Y,76,recorded_route_dbs,LGW,0.408,BRS,0.118,MAN,0.118,20,A320|A21N|A319
+FBL,Fly Brasil,F1,FBL,Brazil,Y,,,,,,,,,0,
+FBU,,,,,,,,,,,,,,1,A35K
+FDB,Fly Dubai,FZ,,United Arab Emirates,Y,75,openflights_2014,DXB,0.667,DWC,0.32,KRT,0.04,1,B738
+FDX,Federal Express,FX,FEDEX,United States,N,64,recorded_route_dbs,MEM,0.391,IND,0.188,OAK,0.172,127,B763|B77L|B752
+FDY,,,,,,4,recorded_route_dbs,DFW,0.5,BFD,0.25,BNA,0.25,1,C208
+FFT,Frontier Airlines,F9,FRONTIER FLIGHT,United States,Y,92,recorded_route_dbs,MCO,0.217,DFW,0.163,ATL,0.152,47,A20N|A21N|A321
+FIK,,,,,,,,,,,,,,1,H25B
+FIN,Finnair,AY,FINNAIR,Finland,Y,38,recorded_route_dbs,HEL,0.947,ARN,0.053,HKT,0.053,11,A321|AT75|E190
+FJO,,,,,,,,,,,,,,1,E550
+FLE,Flair Airlines,,FLAIR,Canada,N,9,recorded_route_dbs,YYZ,0.778,YVR,0.333,YYC,0.222,6,B38M|B738|GLEX
+FPO,Europe Airpost,,FRENCH POST,France,N,1,recorded_route_dbs,ALG,1,EAP,1,,,4,B738
+FRG,Freight Runners Express,,FREIGHT RUNNERS,United States,N,,,,,,,,,1,SB20
+FRO,,,,,,1,recorded_route_dbs,BMA,1,MMX,1,,,1,SB20
+FSF,,,,,,,,,,,,,,1,PC12
+FSR,Flightstar Corporation,,FLIGHTSTAR,United States,N,1,recorded_route_dbs,CMI,1,MDW,1,,,1,LJ45
+FTD,,,,,,,,,,,,,,1,LJ60
+FWI,Air Caraïbes,TX,FRENCH WEST,France,Y,17,openflights_2014,ORY,0.529,PTP,0.294,FDF,0.176,3,A35K|A359
+GAF,German Air Force,,GERMAN AIR FORCE,Germany,N,,,,,,,,,3,A319|GL5T|GLEX
+GDM,,,,,,,,,,,,,,0,
+GEC,Lufthansa Cargo,LH,LUFTHANSA CARGO,Germany,Y,5,recorded_route_dbs,FRA,0.8,GDL,0.4,NLU,0.4,2,B77L
+GES,Gestair,GP,GESTAIR,Spain,N,,,,,,,,,1,GLF6
+GFA,Gulf Air,,GULF AIR,Oman,Y,,,,,,,,,5,B789|A21N
+GIA,Garuda Indonesia,GA,INDONESIA,Indonesia,Y,124,openflights_2014,CGK,0.379,DPS,0.194,SIN,0.145,0,
+GJS,GoJet Airlines,G7,GATEWAY,United States,Y,33,recorded_route_dbs,EWR,0.364,ORD,0.303,IAH,0.212,5,CRJ7
+GLG,Aerolineas Galapagos (Aerogal),2K,AEROGAL,Ecuador,Y,6,openflights_2014,GYE,0.667,UIO,0.5,BOG,0.333,1,A20N
+GLT,Aero Charter,,GASLIGHT,United States,N,,,,,,,,,0,
+GMA,Gama Aviation,,GAMA,United Kingdom,N,,,,,,,,,1,BE20
+GTI,Atlas Air,5Y,GIANT,United States,Y,21,recorded_route_dbs,ANC,0.429,ORD,0.143,HHN,0.095,8,B744|B748
+GTR,Gestar,,STAR GESTAR,Chile,N,,,,,,,,,0,
+GTX,GTA Air,,BIG-DEE,United States,N,,,,,,,,,1,BE58
+GXA,Grixona,,GRIXONA,Moldova,N,5,recorded_route_dbs,MIA,0.4,MKE,0.4,BED,0.2,3,A321|A320
+HAF,Hellenic Air Force,,HELLENIC AIR FORCE,Greece,N,,,,,,,,,1,E135
+HLF,Hapagfly,HF,HAPAG LLOYD,Germany,Y,13,openflights_2014,ABJ,0.692,COO,0.231,LBV,0.231,0,
+HON,,,,,,,,,,,,,,1,HDJT
+HOP,,,,,,12,recorded_route_dbs,CDG,0.667,LYS,0.333,BHX,0.083,7,E190|E170
+HOT,,,,,,,,,,,,,,1,A320
+HRT,Chartright Air,,CHARTRIGHT,Canada,N,2,recorded_route_dbs,YYZ,1,HPN,0.5,TEB,0.5,0,
+HTL,Jet Link Aviation,,HEARTLAND,United States,N,,,,,,,,,1,
+HTT,Air Tchad,,HOTEL TANGO,Chad,N,,,,,,,,,0,
+HVN,Vietnam Airlines,VN,VIET NAM AIRLINES,Vietnam,Y,106,openflights_2014,SGN,0.415,HAN,0.368,DAD,0.151,3,A359|B789
+HYM,Himalayan Airlines,HC,Himalayan,Nepal,Y,,,,,,,,,0,
+HYS,,,,,,,,,,,,,,3,A320
+IAW,Iraqi Airways,IA,IRAQI,Iraq,Y,,,,,,,,,1,B738
+IBE,Iberia Airlines,IB,IBERIA,Spain,Y,427,openflights_2014,BCN,0.241,MAD,0.225,LHR,0.122,10,A20N|A21N|A320
+IBS,Iberia Express,I2,,Spain,Y,6,recorded_route_dbs,MAD,1,ACE,0.167,DUB,0.167,1,A21N
+ICL,CAL Cargo Air Lines,5C,CAL,Israel,Y,19,openflights_2014,SJO,0.684,LIR,0.158,XQP,0.158,0,
+ICV,,,,,,,,,,,,,,1,B744
+IFG,,,,,,,,,,,,,,1,C172
+IGT,,,,,,,,,,,,,,1,B763
+IJW,,,,,,,,,,,,,,1,B733
+IMX,Zimex Aviation,C4,ZIMEX,Switzerland,N,,,,,,,,,2,AT72|E145
+IRL,Irish Air Corps,,IRISH,Ireland,N,,,,,,,,,1,C295
+IRO,CSA Air,,IRON AIR,United States,N,2,recorded_route_dbs,MKE,0.5,MQT,0.5,PQI,0.5,1,C208
+ITY,,,,,,22,recorded_route_dbs,FCO,0.636,LIN,0.409,CDG,0.091,36,BCS3|A20N|A319
+IZG,Zagros Airlines,,ZAGROS,Iran,N,,,,,,,,,0,
+JAF,Jetairfly,JF,BEAUTY,Belgium,Y,5,recorded_route_dbs,BRU,0.4,FUE,0.4,HRG,0.4,0,
+JAL,Japan Airlines,JL,JAPANAIR,Japan,Y,199,openflights_2014,NRT,0.246,HND,0.226,KIX,0.121,1,A35K
+JBU,JetBlue Airways,B6,JETBLUE,United States,Y,119,recorded_route_dbs,JFK,0.303,FLL,0.261,BOS,0.227,39,A320|A321|A21N
+JCY,,,,,,,,,,,,,,1,GLF4
+JDI,Jet Service,,JEDI,Poland,N,,,,,,,,,0,
+JEI,Jet Executive International Charter,,JET EXECUTIVE,Germany,N,,,,,,,,,1,LJ35
+JFA,,,,,,,,,,,,,,1,PC12
+JFL,Jetfly Airlines,,LINEFLYER,Austria,N,,,,,,,,,0,
+JIA,PSA Airlines,,BLUE STREAK,United States,N,103,recorded_route_dbs,CLT,0.34,PHL,0.301,DCA,0.175,26,CRJ9|CRJ7
+JLG,,,,,,,,,,,,,,1,SF50
+JME,,,,,,,,,,,,,,1,C680
+JNJ,,,,,,,,,,,,,,0,
+JNY,Jenney Beechcraft,,JENAIR,United States,N,,,,,,,,,1,GLF4
+JON,Johnsons Air,,JOHNSONSAIR,Ghana,N,,,,,,,,,2,B190|BE20
+JRE,,,,,,5,recorded_route_dbs,TEB,0.4,ACB,0.2,ACK,0.2,1,C56X
+JSX,,,,,,20,recorded_route_dbs,LAS,0.25,SCF,0.25,DAL,0.2,5,E135|E145
+JSY,,,,,,,,,,,,,,0,
+JTD,,,,,,3,recorded_route_dbs,HRG,0.667,BLL,0.333,CPH,0.333,0,
+JTL,Jetall Holdings,,FIREFLY,Canada,N,5,recorded_route_dbs,APA,0.2,APF,0.2,FTW,0.2,1,C56X
+JUS,USA Jet Airlines,U7,JET USA,United States,N,1,recorded_route_dbs,BMI,1,YIP,1,,,2,MD88
+JVW,,,,,,,,,,,,,,1,
+JWZ,,,,,,,,,,,,,,1,LJ60
+JZA,Air Canada Jazz,QK,JAZZ,Canada,Y,24,recorded_route_dbs,YVR,0.333,YUL,0.292,YYZ,0.292,15,CRJ7|CRJ9|DH8D
+KAL,Korean Air,KE,KOREANAIR,Republic of Korea,Y,12,recorded_route_dbs,ICN,0.75,ANC,0.167,JFK,0.167,2,B748|B78X
+KAP,Cape Air,9K,CAIR,United States,Y,5,recorded_route_dbs,BOS,0.8,AUG,0.2,HPN,0.2,3,C402|P212
+KCR,,,,,,,,,,,,,,1,SW4
+KEW,,,,,,,,,,,,,,0,
+KFS,Kalitta Charters,,KALITTA,United States,N,2,recorded_route_dbs,YIP,1,MCI,0.5,PHL,0.5,2,FA20|LJ35
+KII,,,,,,,,,,,,,,7,B738|B733|B734
+KLC,KLM Cityhopper,WA,CITY,Netherlands,Y,23,recorded_route_dbs,AMS,1,AAL,0.043,AES,0.043,24,E75L|E190|E295
+KLM,KLM Royal Dutch Airlines,KL,KLM,Netherlands,Y,37,recorded_route_dbs,AMS,0.973,OTP,0.054,ABZ,0.027,43,B738|E295|E75L
+KMM,,,,,,6,recorded_route_dbs,MLA,1,BRU,0.167,CDG,0.167,2,A20N
+KNE,Nas Air,XY,NAS EXPRESS,Saudi Arabia,Y,55,openflights_2014,JED,0.473,RUH,0.327,MED,0.182,1,A20N
+KOC,,,,,,,,,,,,,,0,
+KOW,,,,,,1,recorded_route_dbs,OAK,1,SFO,1,,,1,
+KQA,Kenya Airways,KQ,KENYA,Kenya,Y,75,openflights_2014,NBO,0.693,ACC,0.053,LUN,0.053,1,B788
+LAE,,,,,,1,recorded_route_dbs,BOG,1,MIA,1,,,1,B763
+LAN,LAN Airlines,LA,LAN,Chile,Y,149,openflights_2014,SCL,0.242,LIM,0.221,BOG,0.161,0,
+LBQ,Quest Diagnostics,,LABQUEST,United States,N,3,recorded_route_dbs,GSO,0.667,LZU,0.667,AGC,0.333,7,PC12
+LBT,Nouvel Air Tunisie,BJ,NOUVELAIR,Tunisia,Y,20,openflights_2014,DJE,0.35,NBE,0.25,LYS,0.2,0,
+LCO,LAN Cargo,,LAN CARGO,Chile,N,,,,,,,,,1,B763
+LEJ,FSH Luftfahrtunternehmen,,LEIPZIG FAIR,Germany,N,,,,,,,,,0,
+LER,Linea Aerea de Servicio Ejecutivo Regional,8z,LASER,Venezuela,N,,,,,,,,,0,
+LGL,Luxair,LG,LUXAIR,Luxembourg,Y,8,recorded_route_dbs,LUX,1,CPH,0.125,CTA,0.125,5,DH8D|B738
+LHB,,,,,,,,,,,,,,1,E55P
+LHX,,,,,,9,recorded_route_dbs,FRA,0.556,MUC,0.444,HAM,0.222,9,A20N|A319
+LNE,Aerolane,XL,LAN ECUADOR,Ecuador,Y,7,openflights_2014,GYE,0.714,UIO,0.429,MIA,0.286,0,
+LOG,Logan Air,,LOGAN,United Kingdom,N,10,recorded_route_dbs,ABZ,0.3,SYY,0.3,GLA,0.2,0,
+LOT,LOT Polish Airlines,LO,POLLOT,Poland,Y,37,recorded_route_dbs,WAW,0.946,BRU,0.054,GDN,0.054,10,B38M|E75S|E190
+LRC,LACSA,LR,LACSA,Costa Rica,Y,5,recorded_route_dbs,GUA,0.6,SJO,0.4,CCS,0.2,1,A20N
+LSJ,,,,,,,,,,,,,,1,B190
+LXE,,,,,,,,,,,,,,1,A319
+LXJ,Bombardier Business Jet Solutions,,FLEXJET,United States,N,38,recorded_route_dbs,SFO,0.132,TEB,0.132,APC,0.079,17,E545|CL35|E55P
+LYM,Key Lime Air,,KEY LIME,United States,N,6,recorded_route_dbs,DEN,0.333,DFW,0.333,ATL,0.167,1,E145
+LZB,Bulgaria Air,FB,FLYING BULGARIA,Bulgaria,Y,28,openflights_2014,SOF,0.857,BOJ,0.143,SVO,0.107,1,BCS3
+MAC,Malta Air Charter,R5,MALTA CHARTER,Malta,Y,7,recorded_route_dbs,CMN,0.429,BRU,0.286,TNG,0.286,0,
+MAL,Morningstar Air Express,,MORNINGSTAR,Canada,Y,4,recorded_route_dbs,YVR,0.75,YCD,0.25,YXE,0.25,4,B752|AT72
+MAS,Malaysia Airlines,MH,MALAYSIAN,Malaysia,Y,173,openflights_2014,KUL,0.399,BKI,0.121,MYY,0.087,3,A359
+MAU,Air Mauritius,MK,AIRMAURITIUS,Mauritius,Y,23,openflights_2014,MRU,0.87,BLR,0.087,CDG,0.087,1,A359
+MEA,Middle East Airlines,ME,CEDAR JET,Lebanon,Y,33,openflights_2014,BEY,0.939,ABJ,0.061,ACC,0.061,0,
+MMD,Air Alsie,,MERMAID,Denmark,N,1,recorded_route_dbs,CPH,1,SGD,1,,,4,AT75|FA8X|J328
+MNB,MNG Airlines,MB,BLACK SEA,Turkey,Y,4,recorded_route_dbs,IST,1,AMS,0.25,CDG,0.25,3,A333|A306
+MNL,Miniliner,,MINILINER,Italy,N,,,,,,,,,2,PC12
+MNS,Ministic Air,,MINISTIC,Canada,N,2,recorded_route_dbs,IST,1,BEN,0.5,MJI,0.5,1,A320
+MPH,Martinair,MP,MARTINAIR,Netherlands,Y,3,recorded_route_dbs,BOG,0.667,MIA,0.667,AMS,0.333,1,B744
+MSR,Egyptair,MS,EGYPTAIR,Egypt,Y,21,recorded_route_dbs,CAI,1,ALG,0.048,AMS,0.048,0,
+MTN,Mountain Air Cargo,,MOUNTAIN,United States,N,1,recorded_route_dbs,BOS,1,EWR,1,,,3,AT73|C208|C408
+MUK,,,,,,,,,,,,,,2,B762
+MVP,,,,,,,,,,,,,,1,H25B
+MWS,Malta Wings,,MALTA WINGS,Malta,N,,,,,,,,,0,
+MXA,Mexicana de Aviaci,MX,MEXICANA,Mexico,Y,1,recorded_route_dbs,HMO,1,NLU,1,,,0,
+MXY,,,,,,62,recorded_route_dbs,RDU,0.21,TPA,0.161,MCO,0.129,10,BCS3
+MYY,,,,,,,,,,,,,,1,BCS3
+NAS,Nasair,UE,NASAIRWAYS,Eritrea,Y,10,openflights_2014,ASM,0.7,JUB,0.3,ADE,0.2,1,MD83
+NCA,Nippon Cargo Airlines,KZ,NIPPON CARGO,Japan,N,,,,,,,,,1,B748
+NCB,North Caribou Flying Service Ltd,,NORTH CARIBOU,Canada,N,,,,,,,,,1,DH8C
+NCR,National Air Cargo,N8,,United States,Y,,,,,,,,,1,B77L
+NDU,University of North Dakota,,SIOUX,United States,N,,,,,,,,,2,C172|PA44
+NGH,,,,,,,,,,,,,,1,C650
+NJE,,,,,,,,,,,,,,5,C68A|E55P|GL7T
+NJM,,,,,,2,recorded_route_dbs,APF,0.5,ATW,0.5,PWM,0.5,1,CL60
+NJU,,,,,,,,,,,,,,1,GLEX
+NOS,Neos,NO,MOONFLOWER,Italy,N,2,recorded_route_dbs,FCO,1,CUN,0.5,MXP,0.5,1,B789
+NOZ,,,,,,13,recorded_route_dbs,OSL,0.846,BGO,0.154,CPH,0.154,12,B38M|B738
+NPT,Atlantic Airlines,,NEPTUNE,United Kingdom,N,,,,,,,,,2,B738
+NSZ,,,,,,19,recorded_route_dbs,ARN,0.474,CPH,0.316,AGP,0.211,7,B38M|B738
+NTW,Nationwide Airlines,CE,NATIONWIDE,South Africa,Y,5,openflights_2014,AVN,0.4,BOD,0.4,LIG,0.4,1,E55P
+NWS,NordWind Airlines,,NORDLAND,Russia,N,,,,,,,,,0,
+NWX,,,,,,,,,,,,,,1,P28A
+NYX,,,,,,1,recorded_route_dbs,BMA,1,THN,1,,,4,AT45|SF34
+OAL,Olympic Airlines,OA,OLYMPIC,Greece,Y,55,openflights_2014,ATH,0.782,RHO,0.091,SKG,0.091,1,AT76
+OCN,O Air,,O-BIRD,France,N,9,recorded_route_dbs,FRA,0.667,MUC,0.333,KEF,0.222,3,A320|A333
+OFT,,,,,,,,,,,,,,1,C25B
+OKC,,,,,,,,,,,,,,1,E135
+OMA,Oman Air,WY,OMAN AIR,Oman,Y,5,recorded_route_dbs,MCT,1,AMS,0.2,FRA,0.2,1,B789
+OST,Airline Alania,,ALANIA,Russia,N,,,,,,,,,2,SR20
+OSU,,,,,,,,,,,,,,1,C172
+OYO,,,,,,,,,,,,,,1,C510
+PAG,Perimeter Aviation,,PERIMETER,Canada,N,,,,,,,,,1,SW4
+PAP,Langtry Flying Group,,PROFLIGHT,United Kingdom,N,,,,,,,,,1,A321
+PAT,Priority Air Transport,,PAT,United States,N,,,,,,,,,2,BE20|C560
+PAV,VIP Avia,,NICOL,Kazakhstan,N,,,,,,,,,3,C25A|C25M|PC12
+PCM,Westair Industries,,PAC VALLEY,United States,N,9,recorded_route_dbs,ONT,0.444,LAS,0.222,VIS,0.222,3,C208
+PDT,Piedmont Airlines (1948-1989),PI,PIEDMONT,United States,Y,40,recorded_route_dbs,PHL,0.525,CLT,0.4,AVL,0.05,10,E145
+PEV,Pegasus Aviation,,PEGAVIATION,Greece,N,1,recorded_route_dbs,ACH,1,VIE,1,,,1,E190
+PEX,Pelican Express,,PELICAN EXPRESS,United States,N,,,,,,,,,1,FA8X
+PGC,,,,,,,,,,,,,,1,PC12
+PGT,Pegasus Airlines,PC,SUNTURK,Turkey,Y,31,recorded_route_dbs,SAW,0.935,ECN,0.065,AMS,0.032,25,A21N|A20N|A320
+PHX,,,,,,,,,,,,,,2,SW4
+PJJ,,,,,,,,,,,,,,0,
+PJZ,,,,,,,,,,,,,,0,
+PKW,Pak West Airlines,,PLATINUM WEST,United States,N,,,,,,,,,0,
+POE,Porter Airlines,PD,PORTER AIR,Canada,Y,48,recorded_route_dbs,YYZ,0.417,YOW,0.229,YTZ,0.167,7,E295|DH8D
+PRD,Presidential Aviation,,PRESIDENTIAL,United States,N,1,recorded_route_dbs,ISP,1,TEB,1,,,1,GLF4
+PRY,Priority Air Charter,,PRIORITY AIR,United States,N,,,,,,,,,1,C208
+PUL,,,,,,,,,,,,,,3,PC12
+PWF,Private Wings Flugcharter,8W,PRIVATE WINGS,Germany,N,,,,,,,,,1,D328
+PXG,,,,,,,,,,,,,,3,C560|C680
+PYN,Haverfordwest Air Charter Services,,POYSTON,United Kingdom,N,,,,,,,,,0,
+QFA,Qantas,QF,QANTAS,Australia,Y,223,openflights_2014,SYD,0.206,BNE,0.179,DXB,0.148,2,B789
+QFX,,,,,,,,,,,,,,1,GLEX
+QQE,,,,,,,,,,,,,,1,GA7C
+QTR,Qatar Airways,QR,QATARI,Qatar,Y,25,recorded_route_dbs,DOH,0.96,MXP,0.08,ALG,0.04,22,B789|A359|B788
+QUE,Quebec Government Air Service,,QUEBEC,Canada,N,,,,,,,,,1,CL60
+QXE,Horizon Air,QX,HORIZON AIR,United States,Y,35,recorded_route_dbs,PDX,0.286,SEA,0.286,SAN,0.2,20,E75L
+RAM,Royal Air Maroc,AT,ROYALAIR MAROC,Morocco,Y,25,recorded_route_dbs,CMN,0.84,ORY,0.12,LGW,0.08,9,B738|B38M
+RAX,Royal Air Freight,,AIR ROYAL,United States,N,,,,,,,,,1,FA20
+REH,,,,,,,,,,,,,,0,
+REU,Air Austral,UU,REUNION,France,Y,12,openflights_2014,RUN,0.75,DZA,0.167,HAH,0.167,1,B77W
+REV,,,,,,,,,,,,,,1,BE20
+RGY,Regency Airlines,,REGENCY,United States,N,,,,,,,,,0,
+RJA,Royal Jordanian,RJ,JORDANIAN,Jordan,Y,9,recorded_route_dbs,AMM,1,ARN,0.111,BCN,0.111,1,E290
+RKJ,,,,,,,,,,,,,,0,
+RMB,,,,,,,,,,,,,,0,
+ROT,Tarom,RO,TAROM,Romania,Y,7,recorded_route_dbs,OTP,1,AMS,0.143,BAY,0.143,5,B738|AT76
+ROU,Transportes Aereos I.R. Crusoe,,ROBINSON CRUSOE,Chile,N,34,recorded_route_dbs,YYZ,0.618,YUL,0.235,YVR,0.118,19,A321|B38M|A319
+RPA,Republic Airlines,RW,BRICKYARD,United States,Y,124,recorded_route_dbs,EWR,0.234,LGA,0.226,DCA,0.161,24,E75L|E170
+RUF,,,,,,,,,,,,,,1,MU2
+RUK,,,,,,9,recorded_route_dbs,STN,0.444,BFS,0.333,EDI,0.333,4,B738
+RVJ,,,,,,1,recorded_route_dbs,OMA,1,SLC,1,,,1,GLF4
+RVP,Air VIP,,AEROVIP,Portugal,N,4,recorded_route_dbs,CAT,0.5,VRL,0.5,VSE,0.5,0,
+RWD,Rwandair Express,WB,RWANDAIR,Rwanda,Y,20,openflights_2014,KGL,0.75,BZV,0.1,DAR,0.1,0,
+RXI,,,,,,,,,,,,,,0,
+RYR,Ryanair,FR,RYANAIR,Ireland,Y,257,recorded_route_dbs,STN,0.121,DUB,0.117,BGY,0.074,156,B738|B38M|A320
+SAR,,,,,,,,,,,,,,2,AT72|AT75
+SAS,Scandinavian Airlines System,SK,SCANDINAVIAN,Sweden,Y,41,recorded_route_dbs,CPH,0.463,ARN,0.293,OSL,0.244,49,A20N|AT76|E195
+SCJ,Business Jet Sweden,,SCANJET,Sweden,N,,,,,,,,,3,BE20|C550
+SCM,American Jet International,,SCREAMER,United States,N,1,recorded_route_dbs,CAE,1,PBG,1,,,2,LJ60
+SCX,Sun Country Airlines,SY,SUN COUNTRY,United States,Y,15,recorded_route_dbs,MSP,0.667,GTF,0.133,AUS,0.067,12,B738
+SDE,,,,,,,,,,,,,,1,LJ75
+SEH,Sky Express,G3,AIR CRETE,Greece,Y,11,recorded_route_dbs,ATH,0.818,RHO,0.182,BER,0.091,10,A20N|A21N|AT76
+SGX,Saga Airlines,,,Turkey,N,,,,,,,,,2,CRJ2
+SHR,Shooter Air Courier,,SHOOTER,Canada,N,,,,,,,,,1,A310
+SHT,British Airways Shuttle,,SHUTTLE,United Kingdom,N,5,recorded_route_dbs,LHR,1,BHD,0.2,EDI,0.2,3,A20N|A320
+SIA,Singapore Airlines,SQ,SINGAPORE,Singapore,Y,7,recorded_route_dbs,SIN,0.429,AMS,0.286,BCN,0.286,10,A359|B77W|A388
+SIY,Aerosiyusa,,SIYUSA,Mexico,N,,,,,,,,,1,H25B
+SJI,,,,,,,,,,,,,,0,
+SJX,,,,,,,,,,,,,,1,
+SKQ,Labcorp,,SKYLAB,United States,N,,,,,,,,,9,PC12
+SKW,SkyWest,OO,SKYWEST,United States,Y,288,recorded_route_dbs,ORD,0.212,DEN,0.146,LAX,0.108,118,E75L|CRJ7|CRJ2
+SLG,Saskatchewan Government,,LIFEGUARD,Canada,N,,,,,,,,,1,BE20
+SLH,Silverhawk Aviation,,SILVERHAWK,United States,N,,,,,,,,,2,B06|C560
+SLI,Aerolitoral,5D,COSTERA,Mexico,Y,5,recorded_route_dbs,ATL,0.4,MEX,0.4,BJX,0.2,1,E190
+SMR,Somon Air,,SOMON AIR,Tajikistan,N,,,,,,,,,1,B38M
+SNC,Air Cargo Carriers,2Q,NIGHT CARGO,United States,Y,,,,,,,,,1,SH36
+SRN,Sprintair,,,Poland,Y,,,,,,,,,1,AT75
+SRR,Star Air,,WHITESTAR,Denmark,N,3,recorded_route_dbs,BHX,0.667,ESB,0.667,BLL,0.333,6,B763|B762|B77L
+SUI,Swiss Air Force,,SWISS AIR FORCE,Switzerland,N,,,,,,,,,1,F900
+SVA,Saudi Arabian Airlines,SV,SAUDIA,Saudi Arabia,Y,18,recorded_route_dbs,JED,0.833,RUH,0.167,AMS,0.111,2,B77W|B78X
+SWA,Southwest Airlines,WN,SOUTHWEST,United States,Y,531,recorded_route_dbs,BWI,0.109,MDW,0.105,LAS,0.098,179,B38M|B737|B738
+SWE,Swedeways,,SWEDELINE,Sweden,N,,,,,,,,,0,
+SWR,Swiss International Air Lines,LX,SWISS,Switzerland,Y,36,recorded_route_dbs,ZRH,0.917,GVA,0.111,ATH,0.056,19,BCS3|A333|B77W
+SWT,Swiftair,,SWIFT,Spain,N,3,recorded_route_dbs,AJA,0.333,IBZ,0.333,LIS,0.333,6,AT76|AT72|AT73
+SWU,Swiss European Air Lines,,EUROSWISS,Switzerland,Y,1,recorded_route_dbs,CRV,1,FCO,1,,,0,
+SXN,,,,,,,,,,,,,,1,C525
+SXS,SunExpress,XQ,SUNEXPRESS,Turkey,Y,8,recorded_route_dbs,AYT,0.625,BER,0.25,AMS,0.125,2,B38M|B738
+SYR,Syrian Arab Airlines,RB,SYRIANAIR,Syrian Arab Republic,Y,,,,,,,,,1,A320
+SZN,,,,,,,,,,,,,,1,B772
+TAI,,,,,,4,recorded_route_dbs,SAL,1,DFW,0.25,IAH,0.25,6,A20N
+TAM,TAM Brazilian Airlines,JJ,TAM,Brazil,Y,171,openflights_2014,GRU,0.292,BSB,0.175,GIG,0.146,1,B77W
+TAP,TAP Portugal,TP,AIR PORTUGAL,Portugal,Y,29,recorded_route_dbs,LIS,0.897,OPO,0.138,FNC,0.069,26,A20N|E190|A21N
+TAR,Tunisair,TU,TUNAIR,Tunisia,Y,7,recorded_route_dbs,TUN,0.857,BRU,0.143,DJE,0.143,1,A320
+TAY,TNT Airways,3V,QUALITY,Belgium,N,3,recorded_route_dbs,ALA,0.667,BRU,0.333,CDG,0.333,17,B738|B734
+TBN,Teebah Airlines,,TEEBAH,Sierra Leone,N,,,,,,,,,1,A310
+TCF,Shuttle America,S5,MERCURY,United States,Y,15,openflights_2014,MAB,0.333,OIA,0.2,BSB,0.133,1,P28A
+TCN,Trans Continental Airlines,,TRANSCON,United States,N,,,,,,,,,2,C750
+TDY,Air Today,,AIR TODAY,United States,N,1,recorded_route_dbs,BFI,1,PDX,1,,,1,PC12
+TFF,Talon Air,,TALON FLIGHT,United States,N,,,,,,,,,1,CL60
+TFL,Arkefly,OR,ARKEFLY,Netherlands,Y,18,openflights_2014,AMS,0.611,CUN,0.167,CUR,0.167,1,B788
+TGW,Tiger Airways,TR,GO CAT,Singapore,Y,59,openflights_2014,SIN,0.644,MEL,0.169,SYD,0.153,1,B788
+TGZ,Georgian Airways,A9,TAMAZI,Georgia,Y,10,openflights_2014,TBS,0.8,BUS,0.2,KUT,0.2,0,
+THA,Thai Airways International,TG,THAI,Thailand,Y,98,openflights_2014,BKK,0.796,ARN,0.061,HKT,0.051,9,B77W|A359|B788
+THT,Air Tahiti Nui,TN,TAHITI AIRLINES,France,Y,9,openflights_2014,AKL,0.444,PPT,0.333,LAX,0.222,0,
+THU,Thunder Airlines,,AIR THUNDER,Canada,N,,,,,,,,,1,MU2
+THY,Turkish Airlines,TK,TURKAIR,Turkey,Y,90,recorded_route_dbs,IST,0.944,BSZ,0.022,DLA,0.022,45,A21N|A321|B738
+TIV,,,,,,,,,,,,,,2,C25B|CL60
+TKJ,,,,,,18,recorded_route_dbs,SAW,1,AMS,0.056,ARN,0.056,12,B38M|B738|A21N
+TOM,Thomsonfly,BY,TOMSON,United Kingdom,Y,17,recorded_route_dbs,BHX,0.294,MAN,0.294,LGW,0.235,3,B788
+TOY,Toyota Canada,,TOYOTA,Canada,N,,,,,,,,,1,CL30
+TRA,Transavia Holland,HV,TRANSAVIA,Netherlands,Y,19,recorded_route_dbs,AMS,0.421,RTM,0.263,ALC,0.211,1,A21N
+TRF,Taxi Air Fret,,TAXI JET,France,N,,,,,,,,,1,PA44
+TSC,Air Transat,TS,TRANSAT,Canada,Y,6,recorded_route_dbs,YUL,0.5,YYZ,0.5,CDG,0.167,4,A21N|A321|A332
+TSU,Gulf & Caribbean Cargo / Contract Air Cargo,,TRANSAUTO,United States,N,2,recorded_route_dbs,NAS,0.5,OPF,0.5,PTK,0.5,2,CRJ2
+TSW,Transwings,,SWISSTRANS,Switzerland,N,,,,,,,,,0,
+TUI,Tuninter,UG,,Tunisia,Y,14,openflights_2014,TUN,0.571,GAE,0.214,GAF,0.214,1,B738
+TVF,Transavia France,TO,FRENCH SUN,France,Y,21,recorded_route_dbs,ORY,0.857,TLV,0.095,ARN,0.048,14,A20N|B738
+TVS,Travel Service,QS,SKYTRAVEL,Czech Republic,Y,5,recorded_route_dbs,PRG,1,AGP,0.2,BCN,0.2,0,
+TWY,,,,,,6,recorded_route_dbs,SFO,0.333,APA,0.167,AUS,0.167,2,CL35|GLF6
+UAE,Emirates,EK,EMIRATES,United Arab Emirates,Y,41,recorded_route_dbs,DXB,0.878,CPH,0.073,ATH,0.049,6,A388|B77L|B77W
+UAL,United Airlines,UA,UNITED,United States,Y,398,recorded_route_dbs,DEN,0.209,IAH,0.173,ORD,0.173,149,B39M|B38M|B738
+UCA,CommutAir,C5,COMMUTAIR,United States,Y,18,recorded_route_dbs,IAH,0.722,IAD,0.278,AMA,0.056,1,E45X
+UPS,United Parcel Service,5X,UPS,United States,N,62,recorded_route_dbs,SDF,0.419,DFW,0.161,RFD,0.161,100,B763|B752|A306
+USY,,,,,,,,,,,,,,0,
+UTN,Trans-Ulgii,,TRANS-ULGII,Mongolia,N,2,recorded_route_dbs,GDN,0.5,HRG,0.5,KTW,0.5,1,B738
+VAW,,,,,,,,,,,,,,1,A320
+VIR,Virgin Atlantic Airways,VS,VIRGIN,United Kingdom,Y,6,recorded_route_dbs,LHR,1,ATL,0.167,HKT,0.167,7,B789|A35K|A339
+VIV,Aeroenlaces Nacionales,,AEROENLACES,Mexico,N,19,recorded_route_dbs,MTY,0.526,TIJ,0.263,MEX,0.158,16,A320|A20N|A321
+VJA,ValueJet,J7,CRITTER,United States,N,,,,,,,,,6,CL30|CL35|GL5T
+VJH,,,,,,,,,,,,,,1,C56X
+VJT,Vistajet,,VISTA,Canada,N,1,recorded_route_dbs,GMP,1,SJC,1,,,6,CL35|CL60|CRJ2
+VLG,Vueling Airlines,VY,VUELING,Spain,Y,34,recorded_route_dbs,BCN,0.588,BIO,0.147,ORY,0.118,14,A320|A321
+VLJ,,,,,,,,,,,,,,1,C25A
+VLW,,,,,,,,,,,,,,0,
+VND,,,,,,,,,,,,,,0,
+VNT,Avient Air Zambia,,AVIENT,Zambia,N,,,,,,,,,1,CL60
+VOE,VOLOTEA Airways,V7,,Spain,Y,8,recorded_route_dbs,BCN,0.25,MAD,0.25,OVD,0.25,11,A320|A319
+VOI,Volaris,Y4,VOLARIS,Mexico,Y,36,recorded_route_dbs,GDL,0.389,TIJ,0.361,MDW,0.083,19,A20N|A21N|A320
+VOS,Rovos Air,,ROVOS,South Africa,N,,,,,,,,,3,A20N
+VRE,Volare Airlines,,UKRAINE VOLARE,Ukraine,N,,,,,,,,,1,A339
+VSB,Vickers Limited,,VICKERS,United Kingdom,N,1,recorded_route_dbs,BWF,1,FAB,1,,,1,PC24
+VTE,Corporate Flight Management,,VOLUNTEER,United States,N,14,recorded_route_dbs,CLT,0.214,ORD,0.214,DFW,0.143,1,E135
+VTM,Aeronaves TSM,,AERONAVES TSM,Mexico,N,4,recorded_route_dbs,LRD,0.5,SLW,0.5,TOL,0.5,4,CRJ2|MD82
+VVV,,,,,,,,,,,,,,1,C25B
+VXP,Mali Air Express,,AVION EXPRESS,Mali,N,10,recorded_route_dbs,HVN,0.4,ILG,0.3,ATL,0.1,2,B738
+VYM,,,,,,,,,,,,,,1,B734
+WCG,West Coast Airlines,,WHISKY INDIA,Ghana,N,,,,,,,,,1,A321
+WEN,WestJet Encore,WR,Encore,Canada,Y,10,recorded_route_dbs,YYC,0.4,YVR,0.3,YEG,0.2,2,DH8D
+WIF,Widerøe,WF,WIDEROE,Norway,Y,16,recorded_route_dbs,BGO,0.563,OSL,0.25,SOG,0.25,8,DH8A|DH8D|DH8B
+WIS,Paccair,,WISCAIR,United States,N,,,,,,,,,1,C310
+WJA,WestJet,WS,WESTJET,Canada,Y,62,recorded_route_dbs,YYC,0.371,YYZ,0.274,YVR,0.161,22,B38M|B738|B737
+WMA,,,,,,2,recorded_route_dbs,FXE,1,MHH,0.5,TZN,0.5,1,C208
+WMN,,,,,,,,,,,,,,1,GLF6
+WMT,,,,,,45,recorded_route_dbs,OTP,0.2,MXP,0.178,TIA,0.178,45,A21N|A321|A320
+WSG,Wasaya Airways,,WASAYA,Canada,N,1,recorded_route_dbs,YQT,1,YXL,1,,,3,B190|BE20|DH8C
+WUK,,,,,,10,recorded_route_dbs,LTN,0.9,TLV,0.2,AGP,0.1,0,
+WUP,,,,,,,,,,,,,,3,E55P|CL30
+WZZ,Wizz Air,W6,WIZZ AIR,Hungary,Y,50,recorded_route_dbs,BUD,0.24,WAW,0.2,BCN,0.12,46,A21N|A321|A20N
+XAA,Aeronautical Radio Inc,,,United States,N,,,,,,,,,1,
+XEN,,,,,,,,,,,,,,1,GLF4
+XGN,,,,,,,,,,,,,,1,HDJT
+XSN,Stephenville Aviation Services,,,Canada,N,,,,,,,,,1,PC12
+XSR,Executive AirShare,,,United States,Y,3,recorded_route_dbs,BUF,0.667,GCM,0.333,HPN,0.333,3,E55P|CL30
+YEL,Yellowtail,YE,,United States,Y,2,recorded_route_dbs,BED,0.5,MTN,0.5,PDK,0.5,3,E55P|P46T
+YZR,Yangtze River Express,Y8,YANGTZE RIVER,China,N,,,,,,,,,0,
