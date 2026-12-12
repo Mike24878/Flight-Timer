@@ -1017,7 +1017,7 @@ const ARR_UP='<svg viewBox="0 0 12 12"><path d="M3 9 9 3M4 3h5v5"/></svg>',ARR_D
 function midHTML(r,now,lead){const g=progress(r,now),pct=S.landedAt?100:+(g.f*100).toFixed(1);
   return `<div class="mid num">${lead?`<span>${lead}</span>`:''}<span>${fD(S.landedAt?g.total:g.flown)}</span><span class="ln" role="progressbar" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100" aria-label="Route progress"><i style="width:${pct}%"></i><svg viewBox="-15 -15 30 30" style="left:${Math.min(96,Math.max(4,pct))}%"><use href="#pl"/></svg></span><span>${S.landedAt?'0 '+U().dl:fD(g.left)}</span></div>`}
 // The airport this trip started at, from OpenSky's track (selected plane only), if one is within 12 nm of the first point.
-function takeoffAp(){const t=S.takeoff;if(!t)return null;let best=null,bd=12;for(const a of KNOWN.values()){const d=gcd(t.ll,a.ll);if(d<bd){bd=d;best=a}}return best}
+let toMemo=[null,0,null];function takeoffAp(){const t=S.takeoff;if(!t)return null;if(toMemo[0]===t&&toMemo[1]===KNOWN.size)return toMemo[2];let best=null,bd=12;for(const a of KNOWN.values()){const d=gcd(t.ll,a.ll);if(d<bd){bd=d;best=a}}toMemo=[t,KNOWN.size,best];return best}
 function legsHTML(r,p,now){
   if(!r&&S.guess&&p.alt>0){const g=S.guess,left=gcd(selPos(now),g.ll),eta=now+left/Math.max(p.gs,140)*HR+Math.min(6,left/20)*MIN,A=tsplit(localAt(g.code,eta)||clock(eta));
     return `<div class="legs"><div class="leg"><div class="lh"><span class="ar">${ARR_DN}</span>${esc(g.code)}<span>· ${esc(g.name||g.city)}</span></div>
