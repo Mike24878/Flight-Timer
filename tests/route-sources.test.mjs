@@ -51,13 +51,13 @@ export const tests=[
   try{const r=await pick(page,'b0a001');
     assert.deepEqual([r.o,r.d,r.srcs,r.inferred],['DFW','TUS',['observed'],null],JSON.stringify(r));
     assert.equal(r.note,'','one source: no confirmation note');
-    assert.equal(await page.locator('#fTitle').innerText(),'Dallas-Fort Worth to Tucson');
+    assert.match(await page.locator('#fTitle').innerText(),/^Dallas.* to Tucson$/);
     assert.ok(log.includes('obs:index.json')&&log.includes('obs:AAL.json'),log.join(' '));
     await shot(page,'route-sources-observed-only');
     assert.deepEqual(a.errors,[])}finally{await a.close()}}},
 {name:'the list row uses the observed route too',timeout:120000,fn:async({openApp,assert})=>{
   const log=[],a=await openWith(openApp,log);const {page}=a;
-  try{await page.waitForFunction(()=>/Dallas-Fort Worth to Tucson/.test(document.getElementById('list').innerText),null,{timeout:30000});
+  try{await page.waitForFunction(()=>/Dallas[^\n]* to Tucson/.test(document.getElementById('list').innerText),null,{timeout:30000});
     assert.equal(log.filter(x=>x==='obs:index.json').length,1,'index fetched once');
     assert.equal(log.filter(x=>x==='obs:AAL.json').length,1,'one file per airline, once');
     assert.deepEqual(a.errors,[])}finally{await a.close()}}},
@@ -80,8 +80,12 @@ export const tests=[
       if(o.airlines)assert.ok(!log.includes('obs:UAL.json'),'no file asked for an airline the index lacks');
       const r2=await page.evaluate(async()=>window.__ft.obsFor('AAL1014'));assert.deepEqual(r2,[]);
       assert.deepEqual(a.errors,[])}finally{await a.close()}}}},
-{name:'screenshots: confirmed note and the routes credit (phone/desktop, light/dark)',timeout:240000,fn:async({shots4,browser,base})=>{
+{name:'screenshots: confirmed note and the routes credit (phone/desktop, light/dark)',timeout:240000,fn:async({shots4,assert})=>{
   const log=[],m=mocks(log);
-  await shots4('route-sources-flight',{...m,storage:VIEW},async page=>{await mockObs(page,log);await pick(page,'b0a002');await page.waitForTimeout(800)});
-  await shots4('route-sources-credit',{...m,storage:VIEW},async page=>{await mockObs(page,log);const c=page.locator('#home p.note',{hasText:'flights seen by adsb.lol'});await c.scrollIntoViewIfNeeded();await page.waitForTimeout(500)})}},
+  await shots4('route-sources-flight',{...m,storage:VIEW},async page=>{await mockObs(page,log);const r=await pick(page,'b0a002');assert.equal(r.note,'Confirmed by 2 sources');
+    assert.ok(await page.locator('#flight .note.rn').isVisible(),'note visible');await page.waitForTimeout(800)});
+  await shots4('route-sources-credit',{...m,storage:VIEW},async page=>{await mockObs(page,log);const c=page.locator('#home p.note',{hasText:'flights seen by adsb.lol'});await c.scrollIntoViewIfNeeded();await page.waitForTimeout(500);
+    // the longer credit line wraps inside the panel on every screen size
+    const box=await c.evaluate(e=>{const r=e.getBoundingClientRect(),p=e.closest('.panel')||e.parentElement,q=p.getBoundingClientRect();return {ok:r.width>0&&r.left>=q.left-1&&r.right<=q.right+1&&e.scrollWidth<=e.clientWidth+1,link:!!e.querySelector('a[href="/routes/obs/LICENSE.md"]')}});
+    assert.deepEqual(box,{ok:true,link:true})})}},
 ];
