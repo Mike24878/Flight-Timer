@@ -53,8 +53,6 @@ h2[tabindex="-1"]:focus{outline:none}
 .mgrp .mb:focus-visible,.group button:focus-visible,.group a:focus-visible,.chips>button:focus-visible,.chips>a:focus-visible{outline-offset:-3px}
 #map{position:fixed;inset:0}
 .maplibregl-ctrl-attrib{font-size:10.5px}
-/* the map credits' (i) button stays on top of the open credits line, so its whole 24 px target can be pressed */
-.maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button{z-index:1}
 
 /* panel: a frosted sheet over the map */
 .panel{position:fixed;z-index:5;left:12px;top:12px;max-height:calc(100% - 24px);width:404px;display:flex;flex-direction:column;background:var(--mat);
@@ -391,7 +389,8 @@ input[type=range]{width:100%;accent-color:var(--blue);margin-top:12px}
 .lgempty b{display:block;color:var(--ink);font-size:20px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px}
 
 /* map overlays */
-.ctrls{position:fixed;z-index:4;right:12px;bottom:30px;display:flex;flex-direction:column;gap:10px}
+/* 38 px: clear of the map credits (i) button below (24 px + 10 px margin), so neither covers the other */
+.ctrls{position:fixed;z-index:4;right:12px;bottom:38px;display:flex;flex-direction:column;gap:10px}
 .mb{width:44px;height:44px;border:0;display:grid;place-items:center;background:none;color:var(--ink);font-size:13px;font-weight:700;transition:transform .18s var(--ease)}
 .mb:active{transform:scale(.92)}
 .mb svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
