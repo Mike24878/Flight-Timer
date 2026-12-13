@@ -447,6 +447,25 @@ dialog::backdrop{background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(4px);ba
 .landed .lhero .cr{position:absolute;right:10px;bottom:7px;z-index:1;font-size:10.5px;color:#fff;opacity:.8;text-shadow:0 1px 2px rgba(0,0,0,.7);text-decoration:none}
 .landed .lhero .cr:hover{text-decoration:underline}
 @media (prefers-reduced-motion:reduce){.landed .lhero img{transition:none}}
+/* live airport cameras (live.js): a chip near landing, and a panel that opens under it on a tap */
+.camrow{display:flex;justify-content:center;margin-top:10px}.camrow[hidden]{display:none}
+.chip.cam{position:relative;height:30px;padding:0 13px;background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue);font-size:13px}
+.chip.cam i{width:7px;height:7px;border-radius:50%;background:var(--red)}
+.chip.cam::after{content:"";position:absolute;inset:-8px -4px}
+.camBox:empty{display:none}
+.camp{text-align:left;color:var(--ink)}
+.landed .camp{margin-top:10px;margin-bottom:2px}.landed .camp a{color:var(--blue)}
+.camp .hd{align-items:center}.camp .hd .ib{width:30px;height:30px}
+.camst{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.camst i{width:7px;height:7px;border-radius:50%;background:var(--ink3)}.camst.ok i{background:var(--green)}.camst.warn i{background:var(--orange)}
+.camp .seg{margin-top:10px}.camp .seg button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
+.camv{position:relative;margin:10px -14px 0;aspect-ratio:16/9;min-height:200px;background:#000}
+.camv iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.camv .off{position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center;color:#fff;font-size:13.5px;background:#1C1C1E}
+.camt{margin-top:10px;font-size:14px;font-weight:600;line-height:1.3}.camt span{display:block;font-size:12.5px;font-weight:400;color:var(--ink2);margin-top:2px}
+.caml{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13.5px;font-weight:600}.caml a{text-decoration:none;display:inline-flex;align-items:center;gap:4px;min-height:32px}
+.caml a svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round}
+.camp .note{margin:8px 0 0;font-size:12px}.camp .lnk{border:0;background:none;padding:6px 0 0;color:var(--ink2);font:inherit;font-size:12.5px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -522,6 +541,7 @@ dialog::backdrop{background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(4px);ba
         <button class="ib" id="fClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </div>
       <div class="banner" id="fBanner"></div>
+      <div class="camrow" id="fCam" hidden></div><div class="camBox" id="fCamBox"></div>
       <div class="photo" id="fPhoto" hidden><img alt="" id="fImg" referrerpolicy="no-referrer"><span class="cr">airport-data.com</span><div class="cap2"><b id="fAcName"></b><span id="fAcSub"></span></div></div>
       <div class="acbar" id="fAcBar" hidden><svg viewBox="-15 -15 30 30"><use href="#pl"/></svg><div><b id="fAcName2"></b><span id="fAcSub2"></span></div></div>
       <div id="fLegs"></div>
@@ -548,6 +568,7 @@ dialog::backdrop{background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(4px);ba
       <div class="whyr" id="xWhy" hidden></div>
       <div class="fqrow" id="xFq" hidden></div>
       <div class="ann" id="xAnn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span></span></div>
+      <div class="camrow" id="xCam" hidden></div><div class="camBox" id="xCamBox"></div>
       <div class="tkt" id="xTicket"></div>
       <div id="xMid"></div>
       <div class="photo" id="xPhoto" hidden><img alt="" id="xImg" referrerpolicy="no-referrer"><span class="cr">airport-data.com</span><div class="cap2"><b id="xAcName"></b><span id="xAcSub"></span></div></div>
