@@ -2,6 +2,7 @@
 // 12 minutes of that circling as past track, then checks the faint arrival corridor (from site/arrivals.json, "from your recorded
 // flights"), the "Holding" label (never "Holding at <fix>": no fix in the data has sourced coordinates), the extra minutes in the
 // estimate, and that the setting turns both off. All network is mocked.
+import assert from 'node:assert/strict';
 const NM=3440.065,rad=x=>x*Math.PI/180,deg=x=>x*180/Math.PI;
 function along(p,brg,nm){const d=nm/NM,b=rad(brg),f1=rad(p[1]),l1=rad(p[0]);const f2=Math.asin(Math.sin(f1)*Math.cos(d)+Math.cos(f1)*Math.sin(d)*Math.cos(b));
   const l2=l1+Math.atan2(Math.sin(b)*Math.sin(d)*Math.cos(f1),Math.cos(d)-Math.sin(f1)*Math.sin(f2));return [deg(l2),deg(f2)]}
@@ -26,7 +27,13 @@ async function holding(page){
   await page.waitForFunction(()=>!!window.HOLD,null,{timeout:10000});
   await page.evaluate(()=>{const S=window.__ft.S;window.__ft.onFix(S.planes.get(S.sel));window.__ft.renderFlight()});
   await page.waitForFunction(()=>window.__ft.map.getSource('arr')&&window.__ft.map.getSource('arr').serialize().data.features.length>0,null,{timeout:10000});
-  await page.evaluate(()=>window.__ft.map.jumpTo({center:[4.95,52.3],zoom:6.2}));await page.waitForTimeout(800)}
+  await page.evaluate(()=>window.__ft.map.jumpTo({center:[4.95,52.3],zoom:6.2}));await page.waitForTimeout(800);
+  // what the screenshots should show, checked in every viewport and colour scheme: the wedges are drawn on screen, and the hold
+  // line and banner are visible and not clipped
+  const v=await page.evaluate(()=>{const m=window.__ft.map,box=el=>{const r=el&&el.getBoundingClientRect();return r&&{w:r.width,h:r.height,sw:el.scrollWidth,cw:el.clientWidth}};
+    return {wedges:m.queryRenderedFeatures({layers:['arr-f']}).length,hold:box(document.querySelector('#fStats .wnd.hold')),banner:box(document.getElementById('fBanner')),
+      color:getComputedStyle(document.querySelector('#fStats .wnd.hold')||document.body).color}});
+  assert.ok(v.wedges>0,'corridor not rendered');assert.ok(v.hold&&v.hold.h>0,'hold line not visible');assert.ok(v.hold.sw<=v.hold.cw+1,'hold line clipped');assert.ok(v.banner.sw<=v.banner.cw+1,'banner clipped')}
 export const tests=[
 {name:'circling near EHAM shows the corridor, "Holding" and a longer estimate',timeout:120000,fn:async({openApp,assert,shot})=>{
   const a=await openApp({...mocks(),storage:{view:{c:[4.9,52.3],z:7}}});const {page}=a;
