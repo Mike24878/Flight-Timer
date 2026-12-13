@@ -83,3 +83,6 @@ None.
 - Detection needs ~4 to 12 min of track near the destination: a plane selected mid-hold is called "Holding" only after it has
   circled for a while in view. The hold label lapses if no fix arrives for 3 min.
 - The setting sits in the Logbook view (next to "Show my routes on the map"), as there is no settings page.
+- Screenshots (`arrival-paths-{phone,desktop}-{light,dark}.png`) are produced in CI, but this sandbox's proxy refused the artifact
+  download host, so I could not look at them. Instead the screenshot setup asserts, in all four viewport/scheme combinations, that
+  the corridor wedges are rendered on screen and that the hold line and banner are visible and not clipped. Please glance at them.
