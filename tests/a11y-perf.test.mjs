@@ -24,6 +24,11 @@ const COUNT=()=>{const P=window.__perf={to:0,iv:0,raf:0,ann:[]};const w=window,s
   w.setTimeout=function(f,...a){if(typeof f==='function'){const g=f;f=function(){P.to++;return g.apply(this,arguments)}}return st.call(w,f,...a)};
   w.setInterval=function(f,...a){if(typeof f==='function'){const g=f;f=function(){P.iv++;return g.apply(this,arguments)}}return si.call(w,f,...a)};
   w.requestAnimationFrame=function(f){return ra.call(w,function(){P.raf++;return f.apply(this,arguments)})};
+  // The fake clock runs a whole step of frames inside one task, and WebGL 2 fences only signal between tasks, so MapLibre's
+  // globe error measurement (a fence it polls every frame) would wait forever and keep the map drawing nonstop. On a real
+  // device the fence signals within a frame or two: finish the GPU work and report it signalled, as it would be by then.
+  if(w.WebGL2RenderingContext){const G=w.WebGL2RenderingContext.prototype,cw=G.clientWaitSync;
+    G.clientWaitSync=function(sync,flags,timeout){const r=cw.call(this,sync,flags,timeout);if(r!==this.TIMEOUT_EXPIRED)return r;this.finish();return this.ALREADY_SIGNALED}}
   // test-only stand-in for a hidden tab: headless Chromium is always visible
   w.__hid=false;Object.defineProperty(document,'hidden',{configurable:true,get:()=>w.__hid});Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>w.__hid?'hidden':'visible'})};
 export async function measureFlight(openApp,{flightMin=120,hideFrom=flightMin/2,hideMin=flightMin/4,afterMin=5,step=5e3,logEvery=10,size={width:900,height:560},log=()=>{}}={}){
