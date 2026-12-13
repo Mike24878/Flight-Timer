@@ -53,6 +53,8 @@ h2[tabindex="-1"]:focus{outline:none}
 .mgrp .mb:focus-visible,.group button:focus-visible,.group a:focus-visible,.chips>button:focus-visible,.chips>a:focus-visible{outline-offset:-3px}
 #map{position:fixed;inset:0}
 .maplibregl-ctrl-attrib{font-size:10.5px}
+/* the map credits' (i) button stays on top of the open credits line, so its whole 24 px target can be pressed */
+.maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button{z-index:1}
 
 /* panel: a frosted sheet over the map */
 .panel{position:fixed;z-index:5;left:12px;top:12px;max-height:calc(100% - 24px);width:404px;display:flex;flex-direction:column;background:var(--mat);
