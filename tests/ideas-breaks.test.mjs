@@ -51,7 +51,7 @@ export const tests=[
     await until(page,()=>window.__ft.S.log.length>0,null,5000,'logged at landing');
     assert.deepEqual(await page.evaluate(()=>window.__ft.S.log[0].brk),[1,1]);
     await page.evaluate(()=>{window.__ft.endFocus();window.__ft.show('logbook')});
-    await until(page,()=>/1 break\b/.test(document.getElementById('logbook').textContent),null,3000,'logbook row');
+    await until(page,()=>/1 break(?!s)/.test(document.getElementById('logbook').textContent),null,3000,'logbook row');
     assert.deepEqual(a.errors,[]);
   }finally{await a.close()}}},
 

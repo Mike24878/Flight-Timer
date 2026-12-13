@@ -5,8 +5,10 @@ import {MIN,until,tap,text,freeze,boardSim,sleep,saveCanvas} from './ideas-commo
 const hide=page=>page.evaluate(()=>{const set=v=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>v});Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>v?'hidden':'visible'})};
   set(true);document.dispatchEvent(new Event('visibilitychange'));set(false);document.dispatchEvent(new Event('visibilitychange'))});
 const typeIn=(page,sel,v)=>page.evaluate(([s,v])=>{const e=document.querySelector(s);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))},[sel,v]);
-async function land(page){for(let i=0;i<40&&!(await page.evaluate(()=>!!window.__ft.S.landedAt));i++){await page.clock.fastForward(5*MIN);await sleep(20)}
-  await page.clock.fastForward(2000);await until(page,()=>window.__ft.S.log.length>0&&!!document.querySelector('#xDeb:not([hidden])'),null,8000,'landed card with debrief')}
+const debShown=page=>page.evaluate(()=>{const e=document.getElementById('xDeb');return !!e&&!e.hidden&&e.offsetParent!==null});
+async function land(page,deb=true){for(let i=0;i<40&&!(await page.evaluate(()=>!!window.__ft.S.landedAt));i++){await page.clock.fastForward(5*MIN);await sleep(20)}
+  await page.clock.fastForward(2000);const n=await page.evaluate(()=>window.__ft.S.focus.start);
+  await until(page,([n,deb])=>window.__ft.S.log.length>0&&window.__ft.S.log[0].id===n&&(!deb||!!document.querySelector('#xDeb:not([hidden])')),[n,deb],8000,'landed card'+(deb?' with debrief':''));await sleep(300)}
 
 export const tests=[
 {name:'boarding plan: picked at boarding, kept on the session, printed on the boarding pass',timeout:120000,fn:async({openApp,assert})=>{
@@ -89,11 +91,11 @@ export const tests=[
     await boardSim(page,75);await page.clock.fastForward(10*MIN);await sleep(30);
     await page.evaluate(()=>window.__ft.endFocus());
     assert.equal(await page.evaluate(()=>window.__ft.S.log[0].status),'Ended early');
-    assert.equal(await page.evaluate(()=>{const e=document.getElementById('xDeb');return !!e&&!e.hidden}),false);
+    assert.equal(await debShown(page),false);
     // debrief off: the landed card has no debrief
     await page.evaluate(()=>{localStorage.setItem('ft2.debrief','false');window.CABIN.reload()});
-    await boardSim(page,75);await land(page).catch(()=>{});
-    assert.equal(await page.evaluate(()=>{const e=document.getElementById('xDeb');return !!e&&!e.hidden}),false);
+    await boardSim(page,75);await land(page,false);
+    assert.equal(await page.evaluate(()=>!document.getElementById('xDone').hidden),true,'landed card shows');assert.equal(await debShown(page),false);
     assert.ok(await page.evaluate(()=>window.__ft.S.log.length>=3&&!!window.__ft.S.landedAt));
     assert.deepEqual(a.errors,[]);
   }finally{await a.close()}}},

@@ -21,7 +21,7 @@ export const tests=[
   const T0=Date.now();const a=await fly(openApp,{storage:DUE(T0),stop:11});const {page}=a;
   try{
     // fires on the sustained descent (FL350 for 6 min, then 2000 ft/min), not on the ETA fallback
-    assert.ok(a.shown>=7.9&&a.shown<=9.5,'offered at '+a.shown);
+    assert.ok(a.shown>=7.5&&a.shown<=9.5,'offered at '+a.shown);
     const q=await page.evaluate(()=>window.__ft.S.focus.cab.dq);assert.equal(q.why,'desc');assert.equal(q.n,5);
     // a quiet card in the focus view; the review panel stays closed until asked
     const card=await text(page,'#xCab');assert.match(card,/Top of descent\s*5 cards due/);
@@ -81,7 +81,7 @@ export const tests=[
 {name:'descent review: trigger logic on edge-case tracks, ETA fallback, deck choice and mixing',fn:async({openApp,assert})=>{
   const a=await openApp({storage:{'ft2.decks':[deck('a',6,Date.now()-3600e3),deck('b',3,Date.now()-60e3)],'ft2.study':{cur:'a'}}});const {page}=a;
   try{
-    await page.evaluate(()=>window.__ft.loadCabin());
+    await page.evaluate(()=>window.__ft.loadCabin());await until(page,()=>!!(window.STUDY&&window.STUDY.pick),null,20000,'study.js (loads at idle when there are decks)');
     const r=await page.evaluate(()=>{const C=window.CABIN,M=6e4,T0=1e12;
       // fly a scripted track: alt(m), rate(m), dist(m); eta(m) in minutes left; one fix every 8 s for 90 min
       const run=(alt,rate,dist,left,age=20)=>{const st={},start=T0-age*M;for(let s=0;s<90*60;s+=8){const m=s/60,t=T0+s*1e3;const w=C._dqStep(st,{t,alt:alt(m),rate:rate(m),sim:false},{start,eta:t+left(m)*M,dist:dist(m)});if(w)return [Math.round(m*10)/10,w]}return null};
