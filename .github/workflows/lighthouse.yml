@@ -13,6 +13,10 @@ on:
       flight_min:
         description: Simulated flight length in minutes (battery job)
         default: '120'
+# a newer push or manual run replaces one still running on the same branch
+concurrency:
+  group: lighthouse-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   lighthouse:
     runs-on: ubuntu-latest

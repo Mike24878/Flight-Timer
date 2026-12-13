@@ -19,8 +19,8 @@ const METRICS={'first-contentful-paint':'FCP ms','largest-contentful-paint':'LCP
 const targets={baseline:await serve(baseDir),branch:await serve(branchDir)};const R={};
 for(let i=0;i<RUNS;i++)for(const preset of ['mobile','desktop'])for(const name of ['baseline','branch']){// interleaved, so drift hits both alike
   const file=path.join(out,`${name}-${preset}-${i+1}`);
-  const args=[targets[name].url,'--quiet','--output=json','--output=html',`--output-path=${file}`,`--only-categories=${CATS.join(',')}`,`--chrome-flags=${FLAGS}`,'--max-wait-for-load=45000',...(preset==='desktop'?['--preset=desktop']:[])];
-  const t0=Date.now();try{execFileSync(LH,args,{stdio:['ignore','inherit','inherit'],timeout:240e3})}catch(e){console.log(`lighthouse failed: ${name} ${preset} ${i+1} after ${Math.round((Date.now()-t0)/1000)} s: ${e.message}`);continue}
+  const args=[targets[name].url,'--output=json','--output=html',`--output-path=${file}`,`--only-categories=${CATS.join(',')}`,`--chrome-flags=${FLAGS}`,'--max-wait-for-load=45000',...(preset==='desktop'?['--preset=desktop']:[])];
+  const t0=Date.now();try{execFileSync(LH,args,{stdio:['ignore','inherit','inherit'],timeout:+(process.env.LH_TIMEOUT||420)*1e3})}catch(e){console.log(`lighthouse failed: ${name} ${preset} ${i+1} after ${Math.round((Date.now()-t0)/1000)} s: ${e.message.split('\n')[0]}`);continue}
   console.log(`${name} ${preset} run ${i+1}: ${Math.round((Date.now()-t0)/1000)} s`);
   const j=JSON.parse(fs.readFileSync(file+'.report.json','utf8'));const row={};
   for(const c of CATS)row[c]=Math.round((j.categories[c]?.score??NaN)*100);
