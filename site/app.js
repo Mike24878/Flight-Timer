@@ -13,7 +13,7 @@ const store={get(k,d){try{const v=localStorage.getItem('ft2.'+k);return v==null?
 const FQ_RE=/^(?:https:\/\/foqos\.app\/profile\/)?([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\/?$/i;
 function fqNorm(s){const m=typeof s==='string'&&FQ_RE.exec(s.trim());return m?'https://foqos.app/profile/'+m[1].toLowerCase():''}
 function fqOpen(u){u=fqNorm(u);if(!u)return false;try{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener noreferrer';a.style.display='none';document.body.appendChild(a);a.click();a.remove();return true}catch(e){return false}}
-const KEEP=['log','saved','goal','theme','units','chime','deck','noiseVol','showLog','fFam','sp','spCid','csv','hello','decks','studylog','study','plan','scratch','planned','foqos','foqosOn'];
+const KEEP=['log','saved','goal','theme','units','chime','deck','noiseVol','showLog','fFam','sp','spCid','csv','hello','decks','studylog','study','plan','scratch','planned','foqos','foqosOn','push'];
 function backupData(){const d={};for(const k of KEEP){const v=localStorage.getItem('ft2.'+k);if(v!=null)try{d[k]=JSON.parse(v)}catch(e){}}return {app:'flight-timer',v:1,at:Date.now(),data:d}}
 // Imported data comes from a file or a link anyone can craft: keep only well-formed values.
 const isN=v=>typeof v==='number'&&isFinite(v),str=(v,n)=>typeof v==='string'&&v.length<=n?v:'';
@@ -37,7 +37,7 @@ function cleanPlanned(x){if(!x||typeof x!=='object')return null;const fn=str(x.f
 const SETTING_OK={goal:v=>isN(v)&&v>=15&&v<=600,theme:v=>v===null||v==='light'||v==='dark',units:v=>v===0||v===1||v===2,
   chime:v=>typeof v==='boolean',deck:v=>typeof v==='boolean',showLog:v=>typeof v==='boolean',noiseVol:v=>isN(v)&&v>=0&&v<=100,
   fFam:v=>Array.isArray(v)&&v.length<=40&&v.every(x=>typeof x==='string'&&x.length<=24),sp:v=>typeof v==='string'&&/^(playlist|album|artist|show|episode|track)\/[A-Za-z0-9]{10,40}$/.test(v),
-  spCid:v=>typeof v==='string'&&/^[0-9a-f]{32}$/i.test(v),csv:v=>v===null||typeof v==='string'&&v.length<1e6,hello:v=>v===1||v===true||v==='1',foqos:v=>v===''||typeof v==='string'&&fqNorm(v)===v,foqosOn:v=>typeof v==='boolean'};
+  spCid:v=>typeof v==='string'&&/^[0-9a-f]{32}$/i.test(v),csv:v=>v===null||typeof v==='string'&&v.length<1e6,hello:v=>v===1||v===true||v==='1',foqos:v=>v===''||typeof v==='string'&&fqNorm(v)===v,foqosOn:v=>typeof v==='boolean',push:v=>typeof v==='boolean'};
 // Merge a backup: logbook and saved flights are unioned, settings only fill gaps.
 function mergeBackup(b){
   if(!b||b.app!=='flight-timer'||!b.data||typeof b.data!=='object')throw new Error('This file is not a Flight Timer backup.');
@@ -1134,15 +1134,24 @@ function toggleSave(){const p=S.planes.get(S.sel);if(!p||p.hex==='sim')return;co
 let savedPoll=0;
 function renderSaved(){
   const el=$('saved'),nav=$('nav');el.innerHTML='';el.append(nav);
-  el.insertAdjacentHTML('beforeend',`<div class="ghead"><h3>Planned flights</h3><span>${S.planned.length||''}</span></div><div class="group"><div id="plannedL"></div><div id="plannedF"></div></div><p class="note">Add a flight number and date, your own or a friend’s. We watch for it while this tab is open and tell you when it takes off.</p>`);
-  renderPlanned(true);
+  el.insertAdjacentHTML('beforeend',`<div class="ghead"><h3>Planned flights</h3><span>${S.planned.length||''}</span></div><div class="group"><div id="plannedL"></div><div id="plannedF"></div></div><p class="note">Add a flight number and date, your own or a friend’s. We watch for it while this tab is open and tell you when it takes off.</p><div id="pushBox"></div>`);
+  renderPlanned(true);loadPush().then(()=>{const b=$('pushBox');if(b)PUSH.mount(b,{toast,flights:pushList})}).catch(()=>{});
   if(!S.saved.length){el.insertAdjacentHTML('beforeend',`<div class="lgempty"><div class="ico" style="background:linear-gradient(160deg,#FFD60A,#FF9F0A)"><svg viewBox="0 0 24 24" style="transform:none"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></div><b>No saved flights</b>Select the star on any flight to keep an eye on it here.<div style="margin-top:18px"><button class="btn pri" data-act="explore">Explore flights</button></div></div>`);return}
   el.insertAdjacentHTML('beforeend',`<div class="ghead"><h3>Saved flights</h3><span>${S.saved.length}</span></div><div class="group"><div id="savedL"></div></div><p class="note">Live status updates every 30 seconds while this tab is open.</p>`);
   renderSavedList();
 }
 // ---------- planned flights: a flight number + date, followed until it lands ----------
 const pst=new Map();let planLast=0,planBusy=false,planFormOpen=false,planHTML='';
-const planStore=()=>store.set('planned',S.planned);
+const planStore=()=>{store.set('planned',S.planned);if(store.get('push',false)===true)pushSoon()};
+// ---------- push alerts (push.js, loaded with the Saved view or while push alerts are on): the server watches planned flights with the app closed ----------
+let pushReq=null,pushT=0;function loadPush(){if(window.PUSH)return Promise.resolve();if(!pushReq)pushReq=new Promise((ok,no)=>{const s=document.createElement('script');s.src='push.js';s.onload=ok;s.onerror=()=>{pushReq=null;no()};document.head.appendChild(s)});return pushReq}
+// what the server needs per planned flight: its callsigns and the window planActive() uses (local midnight to 06:00 the next day)
+const pushList=()=>S.planned.map(x=>{const y=+x.date.slice(0,4),m=+x.date.slice(5,7)-1,d=+x.date.slice(8);return {id:x.id,fn:x.fn,cs:x.cs,alts:regCs(x.fn),label:x.label,a:new Date(y,m,d).getTime(),b:new Date(y,m,d+1,6).getTime(),up:x.up?1:0,ld:x.ld?1:0}});
+function pushSoon(){clearTimeout(pushT);pushT=setTimeout(()=>loadPush().then(()=>PUSH.sync(pushList())).catch(()=>{}),2500)}
+// takeoffs and landings a push already announced: mark them so the open app doesn't announce them again
+async function pushAbsorb(){try{await loadPush();const m=await PUSH.seen();let ch=0;
+  for(const x of S.planned){const s=m[x.id];if(!s)continue;if(s.up&&!x.up){x.up=1;ch=1}if(s.ld&&!x.ld){x.ld=1;ch=1;const q=pst.get(x.id);if(q){q.s='landed';q.air=false;q.eta=null}}}
+  if(ch)store.set('planned',S.planned);PUSH.sync(pushList())}catch(e){}}
 function planNorm(raw){const q=String(raw||'').toUpperCase().replace(/[\s-]+/g,'');if(!/^[A-Z0-9]{2,3}\d{1,4}[A-Z]?$/.test(q))return null;
   if(/^[A-Z]{3}\d/.test(q)){const ia=ICAO2IATA[q.slice(0,3)];return {fn:ia?ia+q.slice(3):q,cs:q}}
   const cs=toCallsign(q);return {fn:q,cs:cs!==q?cs:''}}
@@ -1174,6 +1183,7 @@ async function planCheck(x){
   if(!x.up){x.up=1;planStore();notify(`${fmtFn(x.fn)} ${st.wasWait?'just took off':'is in the air'}`,`${x.label?x.label+': study':'Study'} until it lands?`,[523,659]);if(S.view==='saved')renderPlanned()}
   st.air=true;return st}
 async function planTick(force){if(planBusy||document.hidden)return;const now=Date.now();if(!force&&now-planLast<110e3)return;
+  if(store.get('push',false)===true){planBusy=true;try{await pushAbsorb()}finally{planBusy=false}}
   planPrune();const act=S.planned.filter(x=>planActive(x)&&!x.ld);if(!act.length){if(S.view==='saved')renderPlanned();return}
   planBusy=true;planLast=now;
   try{for(const x of act){const was=pst.get(x.id);if(was&&was.s==='wait')was.wasWait=true;await planCheck(x).catch(()=>{});if(was)was.wasWait=false}}finally{planBusy=false}
