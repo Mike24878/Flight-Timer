@@ -13,7 +13,7 @@ const store={get(k,d){try{const v=localStorage.getItem('ft2.'+k);return v==null?
 const FQ_RE=/^(?:https:\/\/foqos\.app\/profile\/)?([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\/?$/i;
 function fqNorm(s){const m=typeof s==='string'&&FQ_RE.exec(s.trim());return m?'https://foqos.app/profile/'+m[1].toLowerCase():''}
 function fqOpen(u){u=fqNorm(u);if(!u)return false;try{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener noreferrer';a.style.display='none';document.body.appendChild(a);a.click();a.remove();return true}catch(e){return false}}
-const KEEP=['log','saved','goal','theme','units','chime','deck','noiseVol','showLog','fFam','sp','spCid','csv','hello','decks','studylog','study','plan','scratch','planned','foqos','foqosOn'];
+const KEEP=['log','saved','goal','theme','units','chime','deck','noiseVol','showLog','fFam','sp','spCid','csv','hello','decks','studylog','study','plan','scratch','planned','foqos','foqosOn','cond'];
 function backupData(){const d={};for(const k of KEEP){const v=localStorage.getItem('ft2.'+k);if(v!=null)try{d[k]=JSON.parse(v)}catch(e){}}return {app:'flight-timer',v:1,at:Date.now(),data:d}}
 // Imported data comes from a file or a link anyone can craft: keep only well-formed values.
 const isN=v=>typeof v==='number'&&isFinite(v),str=(v,n)=>typeof v==='string'&&v.length<=n?v:'';
@@ -35,7 +35,7 @@ function cleanPlanned(x){if(!x||typeof x!=='object')return null;const fn=str(x.f
   const e={id:/^[a-z0-9]{4,24}$/i.test(x.id||'')?x.id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),fn,cs:/^[A-Z0-9]{3,10}$/.test(x.cs||'')?x.cs:'',date:x.date,label:str(x.label,40).replace(/\s+/g,' ').trim(),at:isN(x.at)?x.at:Date.now()};
   if(x.up)e.up=1;if(x.ld)e.ld=1;return e}
 const SETTING_OK={goal:v=>isN(v)&&v>=15&&v<=600,theme:v=>v===null||v==='light'||v==='dark',units:v=>v===0||v===1||v===2,
-  chime:v=>typeof v==='boolean',deck:v=>typeof v==='boolean',showLog:v=>typeof v==='boolean',noiseVol:v=>isN(v)&&v>=0&&v<=100,
+  chime:v=>typeof v==='boolean',deck:v=>typeof v==='boolean',cond:v=>typeof v==='boolean',showLog:v=>typeof v==='boolean',noiseVol:v=>isN(v)&&v>=0&&v<=100,
   fFam:v=>Array.isArray(v)&&v.length<=40&&v.every(x=>typeof x==='string'&&x.length<=24),sp:v=>typeof v==='string'&&/^(playlist|album|artist|show|episode|track)\/[A-Za-z0-9]{10,40}$/.test(v),
   spCid:v=>typeof v==='string'&&/^[0-9a-f]{32}$/i.test(v),csv:v=>v===null||typeof v==='string'&&v.length<1e6,hello:v=>v===1||v===true||v==='1',foqos:v=>v===''||typeof v==='string'&&fqNorm(v)===v,foqosOn:v=>typeof v==='boolean'};
 // Merge a backup: logbook and saved flights are unioned, settings only fill gaps.
@@ -134,7 +134,7 @@ const alName=p=>AIRLINES[alOf(p)]||'';
 
 // ---------- state ----------
 const S={planes:new Map(),sel:null,route:null,ac:null,trail:[],alts:[],maxAlt:0,follow:false,focus:store.get('focus',null),fq:fqNorm(store.get('foqos','')),fqOn:store.get('foqosOn',true)!==false,dur:0,
-  feed:{n:0},theme:store.get('theme',null),chime:store.get('chime',false),pip:null,wake:null,lastSelFix:0,
+  feed:{n:0},theme:store.get('theme',null),chime:store.get('chime',false),cond:store.get('cond',true)!==false,pip:null,wake:null,lastSelFix:0,
   units:store.get('units',0),tab:store.get('tab','near'),sim:null,custom:store.get('csv',null),sched:[],view:'home',sheet:'half',
   log:store.get('log',[]),showLog:store.get('showLog',false),noise:false,noiseVol:store.get('noiseVol',40),saved:store.get('saved',[]),planned:(v=>Array.isArray(v)?v.map(cleanPlanned).filter(Boolean).slice(0,50):[])(store.get('planned',[])),goal:store.get('goal',60),
   f:{fam:new Set((v=>Array.isArray(v)?v:[])(store.get('fFam',[]))),ph:new Set(),al:new Set(),haul:'all',airliners:store.get('airliners2',false)},token:0,bad:0,warned:0};
@@ -1117,7 +1117,7 @@ function renderFlight(){
   $('fPhoto').hidden=!showImg;$('fAcName').textContent=name;$('fAcSub').textContent=sub;
   $('fAcBar').hidden=!!showImg||!name;$('fAcName2').textContent=name;$('fAcSub2').textContent=sub;
   $('fLegs').innerHTML=legsHTML(r,p,now);
-  $('fWx').innerHTML=wxHTML(r);
+  condSet($('fCond'),r,S.eta,'flight');$('fWx').innerHTML=wxHTML(r);
   $('fProf').innerHTML=profHTML(r,p,now);
   $('fStats').innerHTML=statsHTML(p,r,now);
   const can=!!(r&&S.eta&&!S.landedAt&&S.eta>now+60e3);$('fStart').disabled=!can;$('fStart').textContent=can?`Board · ${durS(S.eta-now)} of focus`:'Board this flight';
@@ -1330,7 +1330,7 @@ function renderFocus(){
   $('xT').setAttribute('aria-label',done?'Landed':[[+h,'hour'],[+m,'minute'],[+s,'second']].filter(x=>x[0]).map(([v,u])=>`${v} ${u}${v===1?'':'s'}`).join(' ')+' until landing');
   $('xSub').innerHTML=left>0?`until touchdown in <b>${esc(r.d.city)}</b> · <span style="white-space:nowrap">${esc(landLocal(r,S.eta||f.eta))}</span>`:`Any moment now · waiting for touchdown in <b>${esc(r.d.city)}</b>`;
   $('xAnn').lastChild.textContent=announce(p,r);fqRender(f,done);{const n=routeNote(r,p),e=$('xWhy');if(e.textContent!==n)e.textContent=n;e.hidden=!n}
-  $('xMid').innerHTML=p?midHTML(r,now):'';
+  condSet($('xCond'),r,S.eta||f.eta,'focus');$('xMid').innerHTML=p?midHTML(r,now):'';
   renderDeck(f,now,done);
   $('xStats').innerHTML=p?statsHTML(p,r,now,true):'';
   setLive($('xLive'),p?liveState(p,now):['warn','Reconnecting']);
@@ -1471,6 +1471,16 @@ function mountScratch(){const f=S.focus;if(!f)return;loadPlan().then(()=>{if(S.v
 function planMatch(t){try{t=String(t||'').toLowerCase();return t&&window.PLAN?PLAN.upcoming(50).find(x=>x.title.slice(0,60).toLowerCase()===t):null}catch(e){return null}}
 function scratchOpen(f){try{return window.PLAN&&f?PLAN.scratch(String(f.start)).length:0}catch(e){return 0}}
 $('xStudy').addEventListener('click',()=>show('study'));$('studyBack').addEventListener('click',()=>show('focus'));
+// ---------- destination conditions: FAA delays + METAR near the end of a flight; cond.js loads only then ----------
+// Near = within 30 min or 150 nm of the destination. Display only: the landing time does not use it.
+let condReq=null;function loadCond(){if(window.COND)return Promise.resolve();if(!condReq)condReq=new Promise((ok,no)=>{const s=document.createElement('script');s.src='cond.js';s.onload=ok;s.onerror=()=>{condReq=null;no()};document.head.appendChild(s)});return condReq}
+function condHTML(r,eta,where){if(!r||!r.d||!r.d.ll||S.landedAt||!eta)return '';const now=Date.now();if(eta-now>30*MIN&&progress(r,now).left>150)return '';
+  const a=r.d,icao=String(a.icao||(KNOWN.get(a.code)||{}).icao||'').toUpperCase();if(!/^[A-Z][A-Z0-9]{3}$/.test(icao))return '';
+  if(!S.cond)return where==='flight'?'<div class="condoff">Destination airport status is off.<button class="lnk" data-cond="on">Turn on</button></div>':'';
+  if(!window.COND){if(!document.hidden)loadCond().catch(()=>{});return ''}
+  try{return COND.html({icao,faa:/^[A-Z0-9]{3}$/.test(a.code||'')?a.code:'',code:a.code||icao,where,units:S.units,esc})}catch(e){return ''}}
+function condSet(el,r,eta,where){const h=condHTML(r,eta,where);if(el.dataset.v!==h){el.dataset.v=h;el.innerHTML=h}el.hidden=!h}
+for(const id of ['fCond','xCond'])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-cond]');if(!b)return;S.cond=b.dataset.cond==='on';store.set('cond',S.cond);if(S.view==='flight')renderFlight();if(S.focus)renderFocus()});
 let passReq=null;function loadPass(){if(window.PASS||passReq)return passReq;passReq=new Promise(ok=>{const s=document.createElement('script');s.src='pass.js';s.onload=ok;s.onerror=()=>{passReq=null;ok()};document.head.appendChild(s)});return passReq}
 (window.requestIdleCallback||(f=>setTimeout(f,3000)))(()=>{loadPass();loadPlan().then(fillTasks).catch(()=>{});try{if(localStorage.getItem('ft2.decks'))loadStudy().then(dueTick).catch(()=>{})}catch(e){}},{timeout:8000});
 async function sharePass(x){if(!x)return;if(!window.PASS){loadPass();toast('Sharing is still loading. Try again in a second.');return}
@@ -1808,7 +1818,7 @@ $('hello').addEventListener('close',()=>store.set('hello',1));
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d)d.close()});
 
 // ---------- start ----------
-if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__ft={routeNote,fqNorm,fqOpen,fqSave,fqCard,fqBar,fqRender,windEta,tailAt,loadWind,windUrl,windLine,planTick,planNorm,planAdd,cleanPlanned,pst,planPrune,logStats,rawEta,onFix,gsAvg,scorePreds,predSnap,etaBase,windAccStat,windAcc,predLine,accHTML,logSession,renderFocus,saveFocus,map,S,legsHTML,apFind,etaMin,ticketHTML,phaseOf,pickRoute,depWhy,lolLegs,takeoffOf,lolCache,along,arc,curve,routeWhy,resolveRoute,guessDest,routeFor,KNOWN,ingest,select,TUNE,whyAll,matchRoute,routeCands,routeScore,lolFor,motion,trkOf,departAp,loadAirports,onFix,setRoute};// test hook, local only
+if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__ft={routeNote,fqNorm,fqOpen,fqSave,fqCard,fqBar,fqRender,windEta,tailAt,loadWind,windUrl,windLine,planTick,planNorm,planAdd,cleanPlanned,pst,planPrune,logStats,rawEta,onFix,gsAvg,scorePreds,predSnap,etaBase,windAccStat,windAcc,predLine,accHTML,logSession,renderFocus,saveFocus,map,S,legsHTML,apFind,etaMin,ticketHTML,phaseOf,pickRoute,depWhy,lolLegs,takeoffOf,lolCache,along,arc,curve,routeWhy,resolveRoute,guessDest,routeFor,KNOWN,ingest,select,TUNE,whyAll,matchRoute,routeCands,routeScore,lolFor,motion,trkOf,departAp,loadAirports,onFix,setRoute,condHTML};// test hook, local only
 (async()=>{
   snap('half');filtersChanged();
   fetch('/api/config').then(r=>r.ok?r.json():{}).then(c=>{spA.cfg=c.spotifyClientId||'';}).catch(()=>{});
