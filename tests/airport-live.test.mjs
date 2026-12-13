@@ -90,7 +90,7 @@ export const tests=[
     await page.click('#xDone [data-cam]');await page.waitForSelector('#xDoneCam iframe');assert.equal(await page.$$eval('iframe[src*="youtube"]',x=>x.length),1);
     assert.deepEqual(a.errors,[])}finally{await a.close()}}},
 
-{name:'setting is kept in backups and shown in the logbook',fn:async({openApp,assert})=>{
+{name:'Logbook switch: on by default, turns the cameras off',fn:async({openApp,assert})=>{
   const LOG=[{id:1765000000000,from:'LAS',fromCity:'Las Vegas',to:'LAX',toCity:'Los Angeles',flight:'WN 1234',airline:'Southwest',start:1765000000000,end:1765003600000,minutes:60,distanceNm:205,status:'Landed'}];
   const state={row:row(.55),live:[],yt:[]},a=await openApp({api:mocks(state),ext:ext(state),storage:{'ft2.log':LOG}});
   try{const {page}=a;await page.click('#nav [data-v="logbook"]');await page.waitForSelector('#apLive',{state:'attached'});
