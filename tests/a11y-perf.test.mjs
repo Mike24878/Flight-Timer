@@ -108,10 +108,10 @@ export const tests=[
       assert.deepEqual(a.errors,[])}finally{await a.close()}}},
   {name:'service worker precaches what the app loads',fn:async({assert})=>swCheck(assert)},
   // The 2-hour flight runs in .github/workflows/lighthouse.yml for baseline and branch; every map repaint is drawn
-  // in software there, so this run, which must fit the shared test job, flies 40 minutes, 30 of them hidden.
+  // in software there, so this run, which must fit the shared test job, flies 40 minutes, 33 of them hidden, in a smaller window.
   {name:'simulated flight: battery counters and sparse countdown announcements',timeout:900e3,fn:async({openApp,assert})=>{
     // most of it hidden (a locked phone): a hidden tab draws nothing, so the run stays short; the countdown still speaks
-    const r=await measureFlight(openApp,{flightMin:40,hideFrom:3,hideMin:30,logEvery:1,log:console.log});const {a}=r;
+    const r=await measureFlight(openApp,{flightMin:40,hideFrom:2,hideMin:33,afterMin:2,size:{width:800,height:480},logEvery:1,log:console.log});const {a}=r;
     try{
       console.log(table([...r.phases,r.total],COLS));for(const p of [...r.phases,r.total])console.log(p.phase,'frames by reason:',JSON.stringify(p.why));console.log('requests:',JSON.stringify(r.byHost));console.log('announcements:',JSON.stringify(r.state.ann.map(x=>[Math.round((x[0]-r.t0)/MIN),x[1]])));
       if(a.unmocked.length)console.log('unmocked:',[...new Set(a.unmocked.map(u=>new URL(u).host))].join(', '));
