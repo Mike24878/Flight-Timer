@@ -58,6 +58,34 @@ export const tests=[
       return C.html({icao:'EGLL',faa:'LHR',code:'LHR',where:'flight',units:2,esc:s=>String(s)})});
     assert.match(html,/Arriving at LHR/);assert.doesNotMatch(html,/FAA/);assert.match(html,/Variable 3 kt/);assert.match(html,/10\+ km/);assert.match(html,/No low ceiling/);
     assert.deepEqual(a.errors,[])}finally{await a.close()}}},
+{name:'layout and contrast: fits phone and desktop, readable in light and dark',timeout:150000,fn:async({openApp,assert})=>{
+  // Measures what the screenshots show: nothing overflows, and text keeps WCAG AA contrast against what is under it.
+  const measure=()=>{
+    const parse=c=>{let m=/rgba?\(([^)]+)\)/.exec(c);if(m){const v=m[1].split(/[ ,\/]+/).filter(Boolean).map(Number);return [v[0],v[1],v[2],v[3]??1]}
+      m=/color\(srgb ([^)]+)\)/.exec(c);if(m){const v=m[1].split(/[ \/]+/).filter(Boolean).map(Number);return [v[0]*255,v[1]*255,v[2]*255,v[3]??1]}return null};
+    const bgOf=el=>{const stack=[];for(let e=el;e;e=e.parentElement){const c=parse(getComputedStyle(e).backgroundColor);if(c&&c[3]>0){stack.push(c);if(c[3]>=1)break}}
+      let out=[255,255,255];for(const c of stack.reverse())out=out.map((x,i)=>x*(1-c[3])+c[i]*c[3]);return out};
+    const lum=c=>{const f=x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4};return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2])};
+    const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+    const out=[];for(const sel of ['#xCond .ccat','#xCond .cc','#xCond b.bad','#xCond b.warn','#xCond .lnk','#xCond .condl>span:not(.ccat)','#fCond .ccat','#fCond h3','#fCond .cal.bad','#fCond .cal.warn','#fCond .cmet','#fCond .cft span','#fCond .cft .lnk']){
+      const el=document.querySelector(sel);if(!el||!el.offsetParent)continue;const fg=parse(getComputedStyle(el).color),bg=bgOf(el);out.push({sel,ratio:Math.round(ratio(fg.slice(0,3),bg)*100)/100})}
+    const box=[];for(const sel of ['#xCond','#fCond']){const el=document.querySelector(sel);if(!el||el.hidden)continue;const r=el.getBoundingClientRect(),over=[...el.querySelectorAll('*')].filter(e=>e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).overflowX!=='visible').length;
+      box.push({sel,w:Math.round(r.width),h:Math.round(r.height),left:Math.round(r.left),right:Math.round(r.right),vw:innerWidth,overflow:over,text:el.innerText.replace(/\s+/g,' ').slice(0,200)})}
+    return {out,box}};
+  for(const viewport of ['phone','desktop'])for(const scheme of ['light','dark']){
+    const log=[];const st={...session(15),...(scheme==='dark'?{'ft2.theme':'dark'}:{'ft2.theme':'light'})};
+    const a=await openApp({viewport,scheme,storage:st,api:{'/api/traffic':traffic(NEAR),'/api/conditions':condApi(log)}});
+    try{const {page}=a;await page.waitForSelector('#xCond:not([hidden]) .condl',{timeout:15000});
+      const m1=await page.evaluate(measure);
+      // the flight view card: same plane, after the session ends, is covered by the flight-view test; render the card markup here into fCond to measure it
+      await page.evaluate(()=>{const el=document.getElementById('fCond'),x=document.getElementById('xCond');const h=window.COND.html({icao:'KJFK',faa:'JFK',code:'JFK',where:'flight',units:0,esc:s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))});
+        el.innerHTML=h;el.hidden=false;x.parentElement.insertBefore(el,x.nextSibling)});
+      const m2=await page.evaluate(measure);
+      console.log(`  [${viewport}/${scheme}] `+JSON.stringify({box:[...m1.box,...m2.box.filter(b=>b.sel==='#fCond')],contrast:[...m1.out,...m2.out.filter(o=>o.sel.startsWith('#fCond'))]}));
+      for(const b of [...m1.box,...m2.box]){assert.ok(b.left>=0&&b.right<=b.vw+1,`${b.sel} inside the viewport (${viewport})`);assert.equal(b.overflow,0,`${b.sel} has no clipped text`)}
+      const xl=m1.box.find(b=>b.sel==='#xCond');assert.ok(xl.h<=110,`session line stays small (${xl.h}px)`);
+      for(const o of [...m1.out,...m2.out])assert.ok(o.ratio>=4.5,`${o.sel} contrast ${o.ratio} in ${scheme}`);
+      assert.deepEqual(a.errors,[])}finally{await a.close()}}}},
 {name:'screenshots: session line and flight card (phone/desktop, light/dark)',timeout:180000,fn:async({shots4,assert})=>{
   const log=[];
   await shots4('delays-session',{storage:session(15),api:{'/api/traffic':traffic(NEAR),'/api/conditions':condApi(log)}},async page=>{
