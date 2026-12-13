@@ -16,6 +16,13 @@ function mocks({cs={},near=[],db={}},log=[]){return {
       if(k&&db[k])return {json:fr(...db[k])};return {status:404,json:{response:'unknown callsign'}}}}]}}
 const searchFor=async(page,q)=>{await page.evaluate(q=>{const el=document.getElementById('q');el.value=q;el.dispatchEvent(new Event('input',{bubbles:true}))},q)};
 const rows=page=>page.evaluate(()=>[...document.querySelectorAll('#res .fl[data-hex]')].map(b=>({hex:b.dataset.hex,why:(b.querySelector('.why')||{}).textContent||''})));
+// The "why" line in each mode: visible, inside its row, one line, and readable against what is behind it (contrast >= 3)
+const whyOk=async(page,assert,sel)=>{const r=await page.evaluate(sel=>{const rgb=c=>(c.match(/[\d.]+/g)||[]).map(Number),lum=c=>{const v=rgb(c).slice(0,3).map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]};
+  return [...document.querySelectorAll(sel)].map(e=>{const b=e.getBoundingClientRect(),row=e.closest('.fl').getBoundingClientRect();let n=e,bg='';
+    while(n&&n.nodeType===1){const c=getComputedStyle(n).backgroundColor,a=rgb(c);if(a.length&&(a.length<4||a[3]>.9)&&c!=='transparent'){bg=c;break}n=n.parentElement}
+    const L1=lum(getComputedStyle(e).color),L2=lum(bg||'rgb(255,255,255)'),cr=(Math.max(L1,L2)+.05)/(Math.min(L1,L2)+.05);
+    return {w:b.width,h:b.height,inRow:b.left>=row.left-1&&b.right<=row.right+1&&b.top>=row.top-1&&b.bottom<=row.bottom+1,cr,vw:innerWidth,right:b.right}})},sel);
+  assert.ok(r.length,'why line shown');for(const x of r){assert.ok(x.w>20&&x.h>=12&&x.h<24,'one visible line '+JSON.stringify(x));assert.ok(x.inRow,'inside its row '+JSON.stringify(x));assert.ok(x.right<=x.vw,'on screen');assert.ok(x.cr>=3,'contrast '+x.cr.toFixed(2))}};
 const toastIs=(page,re)=>page.waitForFunction(s=>new RegExp(s).test(document.getElementById('toast').textContent),re.source,{timeout:10000});
 
 export const tests=[
@@ -103,8 +110,8 @@ export const tests=[
   {name:'screenshots: search reasons and planned-flight reasons',timeout:240000,fn:async({shots4,assert})=>{
     const d=today(),P=[{id:'p5432aaa',fn:'UA5432',cs:'UAL5432',date:d,label:'Sam',at:1},{id:'pba238aa',fn:'BA238',cs:'BAW238',date:d,label:'',at:3},{id:'pke6aaaa',fn:'KE6',cs:'KAL6',date:d,label:'',at:4}];
     const m=mocks({cs:{SKW5432:[row('ff0001','SKW5432')],BAW29G:[row('ff0003','BAW29G')],KAL006:[row('ff0005','KAL006')]},db:{BA238:['BAW29G','BA238']}});
-    await shots4('callsign-planned',{...m,storage:{'ft2.planned':P}},async page=>{await page.evaluate(()=>window.__ft.planTick(true));await page.click('#nav [data-v="saved"]');await page.waitForSelector('#plannedL .why');await page.waitForTimeout(400)});
+    await shots4('callsign-planned',{...m,storage:{'ft2.planned':P}},async page=>{await page.evaluate(()=>window.__ft.planTick(true));await page.click('#nav [data-v="saved"]');await page.waitForSelector('#plannedL .why');await page.evaluate(()=>document.querySelector('#plannedL .why').scrollIntoView({block:'center'}));await page.waitForTimeout(400);await whyOk(page,assert,'#plannedL .why')});
     await shots4('callsign-search',m,async page=>{await page.evaluate(r=>window.__ft.ingest(r,Date.now()),[row('aa0001','KAL006',36,128),row('aa0002','KAL6',36.5,128)]);
-      await page.evaluate(()=>{const el=document.getElementById('q');el.focus()});await searchFor(page,'KE 6');await page.waitForSelector('#res .why');await page.waitForTimeout(400)});
+      await page.evaluate(()=>{const el=document.getElementById('q');el.focus()});await searchFor(page,'KE 6');await page.waitForSelector('#res .why');await page.waitForTimeout(400);await whyOk(page,assert,'#res .why')});
     assert.ok(true)}},
 ];
