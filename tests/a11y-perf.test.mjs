@@ -26,7 +26,7 @@ const COUNT=()=>{const P=window.__perf={to:0,iv:0,raf:0,ann:[]};const w=window,s
   w.requestAnimationFrame=function(f){return ra.call(w,function(){P.raf++;return f.apply(this,arguments)})};
   // test-only stand-in for a hidden tab: headless Chromium is always visible
   w.__hid=false;Object.defineProperty(document,'hidden',{configurable:true,get:()=>w.__hid});Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>w.__hid?'hidden':'visible'})};
-export async function measureFlight(openApp,{flightMin=120,hideFrom=flightMin/2,hideMin=flightMin/4,afterMin=5,step=5e3,size={width:900,height:560},log=()=>{}}={}){
+export async function measureFlight(openApp,{flightMin=120,hideFrom=flightMin/2,hideMin=flightMin/4,afterMin=5,step=5e3,logEvery=10,size={width:900,height:560},log=()=>{}}={}){
   const t0=Math.floor(Date.now()/MIN)*MIN;let now=t0;const net=[];
   const traffic=()=>({ac:[packAc(planeAt(now,t0,flightMin))]});
   const focus={hex:HEX,cs:CS,fn:'TS 123',route:{o:O,d:D,airline:'Test Air',iata:'TS123'},start:t0,seen:t0,maxAlt:0,preds:[],task:'Chapter 4',eta:t0+flightMin*MIN,landedAt:null,trail:[],alts:[],chimed:false,startFrac:0,sim:null};
@@ -41,15 +41,21 @@ export async function measureFlight(openApp,{flightMin=120,hideFrom=flightMin/2,
   page.on('request',r=>{const u=new URL(r.url());net.push(u.host===new URL(page.url()).host?u.pathname:u.host+u.pathname.replace(/\/[^/]*\d[^/]*$/,'/…'))});
   await page.reload();await page.waitForFunction(()=>!!(window.__ft&&window.__ft.map),null,{timeout:20000});
   await page.waitForFunction(()=>window.__ft.map.isStyleLoaded()&&!!window.__ft.map.getSource('planes'),null,{timeout:20000}).catch(()=>{});
-  await page.evaluate(()=>{const P=window.__perf;P.ren=0;window.__ft.map.on('render',()=>P.ren++);
+  await page.evaluate(()=>{const P=window.__perf,map=window.__ft.map;P.ren=0;P.ease=0;P.setData=0;P.paint=0;P.why={};
+    // why each frame was drawn (diagnostics): camera moving, a paint transition, label fades, the globe's own animation, tiles
+    map.on('render',()=>{P.ren++;const st=map.style,f=(o,k,...a)=>{try{return !!(o&&o[k]&&o[k](...a))}catch(e){return false}};
+      const k=[map.isMoving()&&'move',f(st,'hasTransitions')&&'trans',st&&f(st.placement,'hasTransitions',performance.now())&&'fade',st&&f(st.projection,'isRenderingDirty')&&'proj',!f(map,'areTilesLoaded')&&'tiles'].filter(Boolean).join('+')||'other';P.why[k]=(P.why[k]||0)+1});
+    for(const m of ['easeTo','flyTo','jumpTo']){const o=map[m];map[m]=function(){P.ease++;return o.apply(this,arguments)}}
+    {const o=map.setPaintProperty;map.setPaintProperty=function(){P.paint++;return o.apply(this,arguments)}}
+    {const src=map.getSource('sel'),pr=src&&Object.getPrototypeOf(src),o=pr&&pr.setData;if(o)pr.setData=function(){P.setData++;return o.apply(this,arguments)}}
     // what the countdown's live region says, and when (to check it stays quiet)
     for(const id of ['xSr','toast']){const el=document.getElementById(id);if(el)new MutationObserver(()=>{const t=el.textContent.trim();if(t)P.ann.push([Date.now(),t,id])}).observe(el,{childList:true,characterData:true,subtree:true})}});
   const cdp=await ctx.newCDPSession(page);await cdp.send('Performance.enable');
-  const snap=async()=>{const m=Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(x=>[x.name,x.value]));const p=await page.evaluate(()=>({...window.__perf,ann:window.__perf.ann.length}));return {...p,m,net:net.length,real:Date.now()}};
-  const diff=(x,y,label,mins)=>({phase:label,minutes:mins,timeouts:y.to-x.to,intervals:y.iv-x.iv,timers:y.to-x.to+y.iv-x.iv,raf:y.raf-x.raf,renders:y.ren-x.ren,requests:y.net-x.net,
+  const snap=async()=>{const m=Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(x=>[x.name,x.value]));const p=await page.evaluate(()=>({...window.__perf,why:{...window.__perf.why},ann:window.__perf.ann.length}));return {...p,m,net:net.length,real:Date.now()}};
+  const diff=(x,y,label,mins)=>({phase:label,minutes:mins,timeouts:y.to-x.to,intervals:y.iv-x.iv,timers:y.to-x.to+y.iv-x.iv,raf:y.raf-x.raf,renders:y.ren-x.ren,eases:y.ease-x.ease,setData:y.setData-x.setData,paints:y.paint-x.paint,why:Object.fromEntries(Object.entries(y.why).map(([k,v])=>[k,v-(x.why[k]||0)]).filter(e=>e[1])),requests:y.net-x.net,
     scriptMs:Math.round((y.m.ScriptDuration-x.m.ScriptDuration)*1e3),taskMs:Math.round((y.m.TaskDuration-x.m.TaskDuration)*1e3),layouts:y.m.LayoutCount-x.m.LayoutCount,styles:y.m.RecalcStyleCount-x.m.RecalcStyleCount,realS:Math.round((y.real-x.real)/100)/10});
   const run=async mins=>{const end=now+mins*MIN;while(now<end){const d=Math.min(step,end-now);now+=d;await page.clock.runFor(d);await page.waitForTimeout(5);
-    if((now-t0)%(10*MIN)===0)log(`  ${(now-t0)/MIN} min: ${JSON.stringify(await page.evaluate(()=>{const P=window.__perf;return {timers:P.to+P.iv,raf:P.raf,renders:P.ren}}))} after ${Math.round((Date.now()-real0)/1000)} s`)}};const real0=Date.now();
+    if((now-t0)%(logEvery*MIN)===0)log(`  ${(now-t0)/MIN} min: ${JSON.stringify(await page.evaluate(()=>{const P=window.__perf;return {timers:P.to+P.iv,raf:P.raf,renders:P.ren,eases:P.ease,setData:P.setData,paints:P.paint,why:P.why,zoom:+window.__ft.map.getZoom().toFixed(2)}}))} after ${Math.round((Date.now()-real0)/1000)} s`)}};const real0=Date.now();
   const setHidden=h=>page.evaluate(h=>{window.__hid=h;document.dispatchEvent(new Event('visibilitychange'))},h);
   const phases=[];const s0=await snap();
   await run(hideFrom);const s1=await snap();phases.push(diff(s0,s1,'visible',hideFrom));
@@ -69,7 +75,7 @@ function swCheck(assert){const sw=fs.readFileSync(path.join(SITE,'sw.js'),'utf8'
   const all=(t,re)=>[...t.matchAll(re)].map(m=>m[1]);
   const used=new Set([...all(html,/<script src="([a-z]+\.js)"/g),...all(app,/s\.src='([a-z]+\.js)'/g),...all(app,/fetch\('\/([a-z]+\.json)'\)/g)]);
   assert.ok(used.size>=6,'found the files the app loads: '+[...used]);for(const f of used)assert.ok(pre.includes('/'+f),'precached: '+f)}
-const COLS=['phase','minutes','timers','raf','renders','requests','scriptMs','taskMs','layouts','styles','realS'];
+const COLS=['phase','minutes','timers','raf','renders','eases','setData','paints','requests','scriptMs','taskMs','layouts','styles','realS'];
 // mocks for a restored session with the plane in cruise (screenshots and the dialog checks)
 export function sessionOpts(minLeft=40){const t0=Date.now()-20*MIN,fl=20+minLeft,now=()=>Date.now();
   const focus={hex:HEX,cs:CS,fn:'TS 123',route:{o:O,d:D,airline:'Test Air',iata:'TS123'},start:t0,seen:Date.now(),maxAlt:35000,preds:[],task:'Chapter 4',eta:t0+fl*MIN,landedAt:null,trail:[],alts:[],chimed:false,startFrac:0,sim:null};
@@ -91,12 +97,13 @@ export const tests=[
       assert.equal(x.t,'off');assert.match(x.lab,/^(\d+ hours? )?(\d+ minutes? )?until landing$/);assert.equal(x.sr,'polite');assert.equal(x.feed,null);
       assert.deepEqual(a.errors,[])}finally{await a.close()}}},
   {name:'service worker precaches what the app loads',fn:async({assert})=>swCheck(assert)},
-  // The 2-hour flight (FT_FLIGHT_MIN=120) runs in .github/workflows/lighthouse.yml for baseline and branch; every map
-  // repaint is drawn in software there, so this run, which must fit the shared test job, flies 40 minutes.
+  // The 2-hour flight runs in .github/workflows/lighthouse.yml for baseline and branch; every map repaint is drawn
+  // in software there, so this run, which must fit the shared test job, flies 40 minutes, 30 of them hidden.
   {name:'simulated flight: battery counters and sparse countdown announcements',timeout:900e3,fn:async({openApp,assert})=>{
-    const r=await measureFlight(openApp,{flightMin:+(process.env.FT_FLIGHT_MIN||40),log:console.log});const {a}=r;
+    // most of it hidden (a locked phone): a hidden tab draws nothing, so the run stays short; the countdown still speaks
+    const r=await measureFlight(openApp,{flightMin:40,hideFrom:3,hideMin:30,logEvery:1,log:console.log});const {a}=r;
     try{
-      console.log(table([...r.phases,r.total],COLS));console.log('requests:',JSON.stringify(r.byHost));console.log('announcements:',JSON.stringify(r.state.ann.map(x=>[Math.round((x[0]-r.t0)/MIN),x[1]])));
+      console.log(table([...r.phases,r.total],COLS));for(const p of [...r.phases,r.total])console.log(p.phase,'frames by reason:',JSON.stringify(p.why));console.log('requests:',JSON.stringify(r.byHost));console.log('announcements:',JSON.stringify(r.state.ann.map(x=>[Math.round((x[0]-r.t0)/MIN),x[1]])));
       if(a.unmocked.length)console.log('unmocked:',[...new Set(a.unmocked.map(u=>new URL(u).host))].join(', '));
       fs.mkdirSync(path.join(HERE,'out'),{recursive:true});fs.writeFileSync(path.join(HERE,'out','battery-branch.json'),JSON.stringify({phases:r.phases,total:r.total,byHost:r.byHost,ann:r.state.ann},null,1));
       assert.ok(r.state.landed,'the session should have landed');
