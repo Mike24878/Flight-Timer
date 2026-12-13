@@ -32,7 +32,7 @@ for(let i=0;i<RUNS;i++)for(const preset of ['mobile','desktop'])for(const name o
   row.bpFailing=j.categories['best-practices'].auditRefs.map(a=>j.audits[a.id]).filter(x=>x&&x.score!==null&&x.score<1).map(x=>x.id);
   // what fails, item by item (first run of each copy and preset only), so the log says where to look
   if(i===0)for(const x of Object.values(j.audits))if(x.score!==null&&x.score<1&&(row.failing.some(f=>f[0]===x.id)||row.bpFailing.includes(x.id)))
-    for(const it of (x.details?.items||[]).slice(0,6))console.log(`  ${name} ${preset} ${x.id}: `+String((it.node?.selector?it.node.selector+' '+(it.node.explanation||'').replace(/\s+/g,' '):'')||it.node?.snippet||it.description||it.url||it.source?.url||JSON.stringify(it)).slice(0,400));
+    for(const it of (x.details?.items||[]).slice(0,6))console.log(`  ${name} ${preset} ${x.id}: `+String((it.node?.selector?it.node.selector+' '+(it.node.explanation||'').replace(/\s+/g,' ').slice(0,200)+(it.subItems?.items||[]).slice(0,3).map(x=>' [near '+(x.relatedNode?.selector||x.relatedNode?.snippet||'?')+']').join(''):'')||it.node?.snippet||it.description||it.url||it.source?.url||JSON.stringify(it)).slice(0,600));
   (R[name+'|'+preset]=R[name+'|'+preset]||[]).push(row);console.log(name,preset,i+1,JSON.stringify(row))}
 for(const t of Object.values(targets))t.server.close();
 const med=a=>{const v=a.filter(x=>Number.isFinite(x)).sort((x,y)=>x-y);return v.length?v[(v.length-1)>>1]:NaN};// lower median for even counts
