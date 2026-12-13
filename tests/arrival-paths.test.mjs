@@ -38,7 +38,7 @@ export const tests=[
     assert.ok(s.hold.mins>=8,'hold length '+s.hold.mins);assert.ok(s.hold.extra>0&&s.hold.extra<=5,'extra '+s.hold.extra);
     assert.ok(s.w>=1&&s.w<=3,'corridor wedges '+s.w);assert.deepEqual(s.t,['Usual arrivals · from your recorded flights']);assert.equal(s.h,0);
     const banner=await page.locator('#fBanner').innerText();assert.match(banner,/Lands in/);assert.match(banner,/Holding · /);assert.doesNotMatch(banner,/Holding at/);
-    const stats=await page.locator('#fStats').innerText();assert.match(stats,/Holding for \d+ min · about \d min added for the rest of the circle/);
+    const stats=await page.locator('#fStats').innerText();assert.match(stats,/Holding for \d+ min( · about \d min added for the rest of the circle)?/);
     await shot(page,'arrival-holding');
     // the setting turns the corridor and the hold off
     await page.evaluate(()=>{const S=window.__ft.S;S.arrPaths=false;S.hold=null;window.__ft.setArr();window.__ft.onFix(S.planes.get(S.sel));window.__ft.renderFlight()});

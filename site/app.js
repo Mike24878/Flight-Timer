@@ -916,7 +916,7 @@ function holdCheck(p,r,now){if(!S.arrPaths||p.hex==='sim'||p.stub||!r){S.hold=nu
   const x=HOLD.extraMin(st);S.hold={...st,at:now,extra:x};return x}
 function holdOn(p){return !!(S.hold&&p&&p.hex===S.sel&&!S.landedAt&&Date.now()-S.hold.at<3*MIN)}
 function holdTxt(){return S.hold&&S.hold.fix?'Holding at '+S.hold.fix:'Holding'}
-function holdLine(p){if(!holdOn(p))return '';const h=S.hold,m=Math.max(1,Math.round(h.mins)),x=Math.round(h.extra);
+function holdLine(p){if(!holdOn(p))return '';const h=S.hold,m=Math.max(1,Math.round(h.mins)),x=h.extra>=.5?Math.max(1,Math.round(h.extra)):0;
   return `<div class="wnd hold" style="grid-column:1/-1"><span>${esc(holdTxt())} for ${m} min${x>=1?` · about ${x} min added for the rest of the circle`:''}</span></div>`}
 
 // ---------- arrival estimate ----------
