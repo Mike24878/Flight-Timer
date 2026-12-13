@@ -85,10 +85,10 @@ export const tests=[
   const b=await openApp({api:mocks([]),ext:EXT,storage:{'ft2.push':true}});
   try{await prep(b.page,{sub:false},'off');assert.equal((await ui(b.page)).on,'false');assert.deepEqual(b.errors,[])}finally{await b.close()}}},
 {name:'screenshots: push alerts switch',timeout:180000,fn:async({shots4,openApp,shot,assert})=>{
-  const st={'ft2.planned':PLANNED};
-  await shots4('push-off',{api:mocks([]),ext:EXT,storage:st},page=>prep(page,{standalone:true},'off'));
-  await shots4('push-on',{api:mocks([]),ext:EXT,storage:{...st,'ft2.push':true}},page=>prep(page,{standalone:true,sub:true},'on'));
+  const st={'ft2.planned':PLANNED};let n=0;const dump=async(page,name)=>{const b=await page.screenshot({type:'jpeg',quality:45,scale:'css'});console.log('SHOT '+name+' '+b.toString('base64'))};// TEMP: artifact host unreachable from the dev box
+  await shots4('push-off',{api:mocks([]),ext:EXT,storage:st},async page=>{await prep(page,{standalone:true},'off');await dump(page,'push-off-'+(n++))});
+  await shots4('push-on',{api:mocks([]),ext:EXT,storage:{...st,'ft2.push':true}},async page=>{await prep(page,{standalone:true,sub:true},'on');await dump(page,'push-on-'+(n++))});
   for(const [name,o,m,state] of [['push-ios-phone-light',{viewport:'phone'},{},'ios'],['push-noserver-desktop-dark',{scheme:'dark',storage:{'ft2.theme':'dark'},key:false},{},'noserver'],['push-denied-phone-dark',{viewport:'phone',scheme:'dark',storage:{'ft2.theme':'dark'}},{standalone:true,perm:'denied'},'denied'],['push-none-desktop-light',{},{noPush:true},'none']]){
     const a=await openApp({...o,api:mocks([],{key:o.key!==false}),ext:EXT,storage:{...st,...(o.storage||{})}});
-    try{await prep(a.page,m,state);await shot(a.page,name);assert.deepEqual(a.errors,[])}finally{await a.close()}}}},
+    try{await prep(a.page,m,state);await shot(a.page,name);await dump(a.page,name);assert.deepEqual(a.errors,[])}finally{await a.close()}}}},
 ];
