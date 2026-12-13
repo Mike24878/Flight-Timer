@@ -63,9 +63,19 @@ export const tests=[
   try{await a.page.click('#nav [data-v=logbook]');await a.page.waitForSelector('#mdlOn',{state:'attached'});assert.equal(await a.page.isChecked('#mdlOn'),false);
     await a.page.click('label:has(#mdlOn)');assert.equal(await a.page.evaluate(()=>localStorage.getItem('ft2.model')),'true');assert.equal(await a.page.evaluate(()=>window.__ft.S.mdl),true);
     await a.page.click('label:has(#mdlOn)');assert.equal(await a.page.evaluate(()=>localStorage.getItem('ft2.model')),'false');assert.deepEqual(a.errors,[])}finally{await a.close()}}},
-{name:'screenshots: model card and logbook switch, phone and desktop, light and dark',timeout:240000,fn:async({shots4})=>{
-  await shots4('model-card',OPTS({storage:{'ft2.model':true}}),showCard);
+{name:'screenshots: model card and logbook switch, phone and desktop, light and dark',timeout:240000,fn:async({shots4,assert})=>{
+  // layout checks on each of the 4 renders (the PNGs are for people; these catch overflow and unreadable text in CI)
+  const lum=c=>{const k=/^color\(/.test(c)?255:1,m=c.replace(/^color\(srgb/,'').match(/[\d.]+/g).map(v=>Number(v)*k),f=v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4;return .2126*f(m[0])+.7152*f(m[1])+.0722*f(m[2])};
+  const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+  const check=async(page,sel,tag)=>{const m=await page.evaluate(sel=>{const card=document.querySelector(sel),cb=card.getBoundingClientRect(),bg=el=>{for(;el;el=el.parentElement){const c=getComputedStyle(el).backgroundColor;if(!/rgba\(.*, 0\)|transparent/.test(c))return c}return 'rgb(255,255,255)'};
+      const items=[...card.querySelectorAll('b,span,small,p,h3,input')].filter(e=>e.getClientRects().length),out=items.filter(e=>{const r=e.getBoundingClientRect();return r.left<cb.left-1||r.right>cb.right+1});
+      const txt=[...card.querySelectorAll('b,small,p,h3,.mn')].filter(e=>e.textContent.trim()).map(e=>[e.textContent.trim().slice(0,20),getComputedStyle(e).color,bg(e)]);
+      return {w:cb.width,out:out.map(e=>e.className||e.tagName),txt}},sel);
+    assert.deepEqual(m.out,[],`${tag}: elements outside ${sel}`);const low=m.txt.filter(([t,c,b])=>ratio(c,b)<3).map(([t,c,b])=>`${t} ${c} on ${b} = ${ratio(c,b).toFixed(2)}`);
+    assert.deepEqual(low,[],`${tag}: low contrast`);console.log(`    ${tag}: ${sel} ${Math.round(m.w)} px wide, ${m.txt.length} text items, min contrast ${Math.min(...m.txt.map(([t,c,b])=>ratio(c,b))).toFixed(2)}`)};
+  let n=0;const tag=()=>['phone light','phone dark','desktop light','desktop dark'][n++%4];
+  await shots4('model-card',OPTS({storage:{'ft2.model':true}}),async page=>{await showCard(page);assert.equal((await cardRows(page)).length,3);await check(page,'#fMdl .card','card '+tag())});
   const log=[{id:1765000000000,from:'FRA',fromCity:'Frankfurt',to:'CDG',toCity:'Paris',flight:'LH1028',airline:'Lufthansa',start:1765000000000,end:1765003600000,minutes:60,distanceNm:240,status:'Landed'}];
   await shots4('model-switch',OPTS({storage:{'ft2.model':true,'ft2.log':log}}),async page=>{await page.click('#nav [data-v=logbook]');await page.waitForSelector('#mdlOn',{state:'attached'});
-    await page.evaluate(()=>document.getElementById('mdlOn').scrollIntoView({block:'center'}));await page.waitForTimeout(400)})}},
+    await page.evaluate(()=>document.getElementById('mdlOn').scrollIntoView({block:'center'}));await page.waitForTimeout(400);await check(page,'label:has(#mdlOn)','switch '+tag())})}},
 ];
