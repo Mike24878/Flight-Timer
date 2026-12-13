@@ -4,7 +4,27 @@ Copy everything below the line into the other session.
 
 ---
 
-You are the research lead for "Flight Timer". It is a personal study timer that follows a real live flight on a map; the study session ends when the plane lands. The owner is a student who cares a lot about prediction accuracy. They are building and training a neural network over winter break that predicts **which airport a flying plane will land at**, and later **when**. Your job is to produce large, accurate, **sourced** reference data and research that feed that model and the app.
+You are the research and engineering lead for "Flight Timer". It is a personal study timer that follows a real live flight on a map; the study session ends when the plane lands. The owner is a student who cares a lot about prediction accuracy. They are building and training a neural network over winter break that predicts **which airport a flying plane will land at**, and later **when**. Your job has two parts:
+- **Research (workstreams 1–12):** large, accurate, **sourced** reference data and research that feed the model and the app.
+- **Engineering (workstreams 13–22):** new features and tooling in the app's code.
+
+## Repository and branch rules (read first)
+- Repo: `mike24878/flight-timer` on GitHub. Clone it and start from branch `claude/nifty-keller-hq26xd`.
+- **Never push to `claude/nifty-keller-hq26xd`.** It deploys the live app to Cloudflare Workers within minutes. The owner's other Claude session reviews and merges your work.
+- Research deliverables go to branch `research`, in folder `wip/research/`.
+- Each engineering workstream gets its own branch, made from `claude/nifty-keller-hq26xd`: `feat/push-alerts`, `feat/airport-live`, `feat/route-sources`, `feat/callsign-formats`, `feat/tests`, `feat/delays`, `feat/arrival-paths`, `feat/model-runtime`, `feat/a11y-perf` and `feat/ideas`. Separate branches keep each one reviewable and mergeable on its own.
+- Don't deploy anywhere: no Netlify, no Cloudflare. Don't commit secrets; use placeholders and document which secrets the owner must set.
+- If you have no GitHub access, print each file in a code block headed by its path, and give each engineering change as a unified diff.
+
+## App architecture (for the engineering work)
+- **Front end:** `site/app.js` is one large file in a dense one-line style; match it. It goes with `site/index.html` (markup and CSS) and lazy-loaded modules (`study.js`, `planner.js`, `pass.js`); put new large features in a new lazy module. The map is MapLibre GL.
+- **Service worker:** `site/sw.js` has a `CACHE` version string. Bump it when site files change.
+- **Server:** `cloudflare/worker.ts` wraps the functions in `netlify/functions/*.mts`. `/api/traffic?cs=CALLSIGN` returns live aircraft, and `/api/world` returns grid sweeps. Live ADS-B comes from adsb.lol, airplanes.live and adsb.fi, and routes from adsbdb.
+- **Test hook:** on localhost the page exposes `window.__ft` (see the end of `site/app.js`). It includes `S` (state), `KNOWN` (airports), `routeNote`, `matchRoute`, `whyAll`, `windEta`, `tailAt`, `loadWind`, `planAdd`, `planTick`, `scorePreds`, `fqNorm` and more.
+- **Settings:** stored in localStorage as `ft2.*` keys, allow-listed in `KEEP` and `SETTING_OK`.
+- **Features to know:** a wind-aware ETA from Open-Meteo pressure-level winds; route matching with hysteresis; saved flights by number and date, including US regional callsigns via `REGIONAL`/`regCs` (only for flight numbers 2000 and up); Foqos app-blocking links; an accuracy scorecard; a logbook.
+- **Testing:** use Playwright with Chromium. Serve `site/` with any static server, mock `/api/*` and external hosts with `page.route`, and assert no page errors. Take screenshots on a phone and on desktop, in light and dark mode, for any UI change.
+- **The training data** lives in `wip/model/`. `DATA.md` explains the columns and the lookup tables (`aircraft.csv`, `airports.csv`, `airlines.csv`).
 
 ## How to work
 - **Plan first, then run in parallel.** Split the work into the workstreams below and run many subagents at once: one per workstream, plus per-chunk subagents for the big tables (for example 10 airlines each).
@@ -124,4 +144,80 @@ The app is a PWA added to the iPhone home screen. Research and document:
 Cite Apple documentation and WebKit release notes.
 
 ---
-Final deliverables: all files named above plus `REPORT.md`. Do not stop early: when a workstream is done, extend coverage (more aircraft, more airlines, more airports, more feeds) and run another audit pass.
+
+# Engineering workstreams
+Each one must:
+- live on its own branch, with clear commits;
+- include a Playwright test that passes and screenshots for any UI change;
+- end with a short `NOTES.md` section in the branch: what changed, how to test it, and any secrets or settings needed.
+
+Keep the app fast and battery-friendly: load nothing heavy until it's needed. Every new feature must be optional and must not interrupt a study session.
+
+## Workstream 13: Push alerts for saved flights (`feat/push-alerts`)
+Saved-flight takeoff and landing alerts only fire while the page is open. Add Web Push (VAPID):
+- The service worker subscribes, and the subscription plus saved flights are stored in Cloudflare KV or a Durable Object; add the bindings to the wrangler config.
+- A Cron Trigger every 2–5 minutes checks each flight with the same rules as `planCheck`. A feed gap keeps the previous state. Landing needs a ground report, or more than 20 minutes unseen near the ETA.
+- iOS supports this only for home-screen PWAs on iOS 16.4+. Handle unsupported and denied cases cleanly.
+- Document the `wrangler secret put` steps.
+
+## Workstream 14: Live airport view (`feat/airport-live`)
+Build the feature that workstream 7's data feeds:
+- When the tracked plane is within about 30 minutes or 150 nm of a destination that has feeds, show a "Watch arrival live" chip in the focus and flight views. Also show "See the airport now" on the landed card.
+- Tapping it opens a lazy panel: a muted YouTube live embed (`/embed/live_stream?channel=ID`), an audio player only for sources that allow embedding, and outbound LiveATC links.
+- Add a worker endpoint that checks which channels are live (YouTube oEmbed or embed page, no API key) and caches the result.
+- Add a settings toggle, update the CSP if there is one, and support light and dark mode on phone and desktop.
+
+## Workstream 15: More route sources (`feat/route-sources`)
+Using workstream 8's survey, add the best one or two legal callsign→route sources as extra candidates. Keep the `srcs` tracking (the UI says "Confirmed by 2 sources"). Measure the share of live airline callsigns with at least one route before and after, using a sample of 500+.
+
+## Workstream 16: Callsign-format matching (`feat/callsign-formats`)
+Using workstream 3's findings, improve how saved and searched flight numbers match live callsigns: alphanumeric callsigns (BAW12AB, EZY48WT, RYR1AB), offsets and charter codes. Where a callsign can't be recovered from the flight number, fall back to the route database (callsign→flight number) instead of guessing. Never let a less certain match beat an exact one. Add tests for each airline rule.
+
+## Workstream 17: Committed test suite (`feat/tests`)
+Add `tests/` with Playwright tests and an `npm test` script, plus a GitHub Actions workflow. Cover:
+- plane selection and the countdown;
+- the wind ETA (uniform tailwind, a jet stream early on the route);
+- `routeNote` texts;
+- saved flights (mainline match; UA 5432 → SKW5432; UA 916 must NOT match SKW916; a feed gap is not a landing);
+- `fqNorm`;
+- backup export and import;
+- no page errors.
+
+Don't change app behaviour. Report any bugs you find instead of fixing them.
+
+## Workstream 18: Delays and airport status (`feat/delays`)
+Show destination conditions near the end of a flight: FAA NAS status (ground stops, ground delays, arrival delays) for US airports, METAR (wind, visibility, flight category) via aviationweather.gov if its terms allow, and an "arrivals delayed ~N min" note. Fold known arrival delays into the ETA only if you can show with a back-test that it improves accuracy; otherwise display them only.
+
+## Workstream 19: Arrival paths (`feat/arrival-paths`)
+Using workstream 5's arrival procedures data:
+- draw the likely arrival corridor or holding stack for the destination on the map;
+- add a "holding" detector: a plane circling near a known holding fix makes the ETA add time and shows "Holding at BNN".
+
+Back-test on recorded tracks if you can.
+
+## Workstream 20: Browser model runtime (`feat/model-runtime`)
+Prepare the app to run the owner's future model. Do NOT train it; the owner will.
+- Add a lazy module that loads an ONNX model with ONNX Runtime Web from `site/model/dest.onnx` if present. Otherwise it does nothing.
+- Build the same input features as `wip/model/make_dataset.mjs`, in the same order, and show the model's top-3 destinations next to the rule-based guess, behind a "Model (beta)" setting.
+- Include a tiny dummy model (for example a logistic regression on 3 features) to prove the plumbing works, plus a doc on how to export a PyTorch model to this format with the exact feature contract.
+
+## Workstream 21: Accessibility and performance (`feat/a11y-perf`)
+- Run Lighthouse with the pre-installed Chromium and fix accessibility issues: contrast, labels, focus order and screen-reader announcements for the countdown.
+- Cut load time: lazy-load what isn't needed at start and check the service worker caching.
+- Measure battery-relevant work (map redraws, timers) on a long simulated flight.
+
+Report before-and-after numbers.
+
+## Workstream 22: Build the top ideas (`feat/ideas`)
+From workstream 11, implement the top 3 ideas that need no paid data and fit a study app. Get each one to the same quality bar: tests, screenshots, optional and off by default if it's distracting.
+
+---
+Final deliverables:
+- all research files above, on branch `research`, plus `REPORT.md`;
+- every engineering branch pushed, each with its `NOTES.md`;
+- a final summary listing each branch, its status, its test results and what the owner should check on their phone.
+
+Do not stop early. When a workstream is done:
+- extend coverage: more aircraft, airlines, airports and feeds;
+- run another audit pass;
+- harden the engineering branches with more tests and edge cases.
