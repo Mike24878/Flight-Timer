@@ -19,9 +19,11 @@ const METRICS={'first-contentful-paint':'FCP ms','largest-contentful-paint':'LCP
 const targets={baseline:await serve(baseDir),branch:await serve(branchDir)};const R={};
 // LH_PROBE=1: one short Lighthouse run per browser set-up, to find one that loads the app (diagnostics only)
 if(process.env.LH_PROBE){const shell=process.env.SHELL_PATH,full=process.env.CHROME_PATH,SW='--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist';
-  for(const [label,bin,flags] of [['shell+swiftshader',shell,'--headless --no-sandbox '+SW],['full, no GPU flags',full,'--headless=new --no-sandbox'],['full+swiftshader, no blocklist flag',full,'--headless=new --no-sandbox --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader'],['shell, no GPU flags',shell,'--headless --no-sandbox']]){
+  fs.writeFileSync(path.join(path.resolve(branchDir),'lh-probe.html'),'<!doctype html><html lang=en><title>probe</title><h1>Hello</h1>');
+  const sys=process.env.SYS_CHROME;
+  for(const [label,bin,flags,page] of [['plain page, playwright chrome',full,'--headless=new --no-sandbox','lh-probe.html'],['plain page, runner google-chrome',sys,'--headless=new --no-sandbox','lh-probe.html'],['app, runner google-chrome',sys,'--headless=new --no-sandbox '+SW,'']]){if(!bin){console.log('probe '+label+': no browser');continue}
     const file=path.join(out,'probe-'+label.replace(/\W+/g,'-'));const t0=Date.now();
-    try{execFileSync(LH,[targets.branch.url,'--output=json',`--output-path=${file}.json`,'--only-categories=accessibility,performance',`--chrome-flags=${flags}`,'--max-wait-for-load=30000'],{stdio:['ignore','ignore','pipe'],timeout:150e3,env:{...process.env,CHROME_PATH:bin}});
+    try{execFileSync(LH,[targets.branch.url+page,'--output=json',`--output-path=${file}.json`,'--only-categories=accessibility,performance',`--chrome-flags=${flags}`,'--max-wait-for-load=30000'],{stdio:['ignore','ignore','pipe'],timeout:150e3,env:{...process.env,CHROME_PATH:bin}});
       const j=JSON.parse(fs.readFileSync(file+'.json','utf8'));console.log(`probe ${label}: ${Math.round((Date.now()-t0)/1000)} s, perf ${j.categories.performance.score}, a11y ${j.categories.accessibility.score}, FCP ${Math.round(j.audits['first-contentful-paint'].numericValue)}, runtimeError ${j.runtimeError?.code||'-'}`)}
     catch(e){console.log(`probe ${label}: failed after ${Math.round((Date.now()-t0)/1000)} s: ${String(e.stderr||e.message).split('\n').filter(l=>/error|ERR/i.test(l)).slice(0,4).join(' | ')}`)}}
   process.exit(0)}
