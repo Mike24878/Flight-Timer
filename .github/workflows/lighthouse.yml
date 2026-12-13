@@ -10,9 +10,6 @@ on:
       runs:
         description: Lighthouse runs per preset and copy
         default: '3'
-      probe:
-        description: Diagnostics only - try browser set-ups for Lighthouse (1 = on)
-        default: ''
       flight_min:
         description: Simulated flight length in minutes (battery job)
         default: '120'
@@ -39,13 +36,7 @@ jobs:
       - name: Point Lighthouse at Playwright's Chromium
         run: echo "CHROME_PATH=$(node -e "console.log(require('playwright').chromium.executablePath())")" >> "$GITHUB_ENV"
       - name: Lighthouse (mobile + desktop, 3 runs each)
-        env:
-          LH_PROBE: ${{ github.event.inputs.probe }}
-        run: |
-          export SYS_CHROME="$(command -v google-chrome || true)"; [ -n "$SYS_CHROME" ] && "$SYS_CHROME" --version || true
-          export SHELL_PATH="$(ls -d "$HOME"/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell | head -1)"
-          if [ "$LH_PROBE" = 2 ]; then node scripts/perf/hang-probe.mjs site; exit 0; fi
-          node scripts/perf/lighthouse-compare.mjs baseline/site site lh-out "${{ github.event.inputs.runs || '3' }}"
+        run: node scripts/perf/lighthouse-compare.mjs baseline/site site lh-out "${{ github.event.inputs.runs || '3' }}"
       - if: always()
         run: cat lh-out/summary.md >> "$GITHUB_STEP_SUMMARY" || true
       - if: always()
