@@ -1,0 +1,1502 @@
+{
+ "KATL": {
+  "name": "Hartsfield/Jackson Atlanta International",
+  "faa_locid": "ATL",
+  "enplanements_cy2025": 51459786,
+  "enplanement_rank_cy2025": 1,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KDFW": {
+  "name": "Dallas-Fort Worth International",
+  "faa_locid": "DFW",
+  "enplanements_cy2025": 41297009,
+  "enplanement_rank_cy2025": 2,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KORD": {
+  "name": "Chicago O'Hare International",
+  "faa_locid": "ORD",
+  "enplanements_cy2025": 40680735,
+  "enplanement_rank_cy2025": 3,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KDEN": {
+  "name": "Denver International",
+  "faa_locid": "DEN",
+  "enplanements_cy2025": 39976695,
+  "enplanement_rank_cy2025": 4,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KLAX": {
+  "name": "Los Angeles International",
+  "faa_locid": "LAX",
+  "enplanements_cy2025": 36497303,
+  "enplanement_rank_cy2025": 5,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KJFK": {
+  "name": "John F Kennedy International",
+  "faa_locid": "JFK",
+  "enplanements_cy2025": 30792806,
+  "enplanement_rank_cy2025": 6,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KMCO": {
+  "name": "Orlando International",
+  "faa_locid": "MCO",
+  "enplanements_cy2025": 27999709,
+  "enplanement_rank_cy2025": 7,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KLAS": {
+  "name": "Harry Reid International",
+  "faa_locid": "LAS",
+  "enplanements_cy2025": 26531765,
+  "enplanement_rank_cy2025": 8,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KMIA": {
+  "name": "Miami International",
+  "faa_locid": "MIA",
+  "enplanements_cy2025": 26450972,
+  "enplanement_rank_cy2025": 9,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KSFO": {
+  "name": "San Francisco International Airport",
+  "faa_locid": "SFO",
+  "enplanements_cy2025": 26251850,
+  "enplanement_rank_cy2025": 10,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KCLT": {
+  "name": "Charlotte/Douglas International",
+  "faa_locid": "CLT",
+  "enplanements_cy2025": 25873555,
+  "enplanement_rank_cy2025": 11,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KSEA": {
+  "name": "Seattle-Tacoma International",
+  "faa_locid": "SEA",
+  "enplanements_cy2025": 25417071,
+  "enplanement_rank_cy2025": 12,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KPHX": {
+  "name": "Phoenix Sky Harbor International",
+  "faa_locid": "PHX",
+  "enplanements_cy2025": 25094817,
+  "enplanement_rank_cy2025": 13,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KEWR": {
+  "name": "Newark Liberty International",
+  "faa_locid": "EWR",
+  "enplanements_cy2025": 23464492,
+  "enplanement_rank_cy2025": 14,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KIAH": {
+  "name": "George Bush Intcntl/Houston",
+  "faa_locid": "IAH",
+  "enplanements_cy2025": 23265028,
+  "enplanement_rank_cy2025": 15,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KBOS": {
+  "name": "General Edward Lawrence Logan International",
+  "faa_locid": "BOS",
+  "enplanements_cy2025": 21021153,
+  "enplanement_rank_cy2025": 16,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KMSP": {
+  "name": "Minneapolis-St Paul International/Wold-Chamberlain",
+  "faa_locid": "MSP",
+  "enplanements_cy2025": 17488261,
+  "enplanement_rank_cy2025": 17,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KDTW": {
+  "name": "Detroit Metro Wayne County",
+  "faa_locid": "DTW",
+  "enplanements_cy2025": 16294768,
+  "enplanement_rank_cy2025": 18,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KLGA": {
+  "name": "New York Laguardia",
+  "faa_locid": "LGA",
+  "enplanements_cy2025": 16278532,
+  "enplanement_rank_cy2025": 19,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KFLL": {
+  "name": "Fort Lauderdale/Hollywood International",
+  "faa_locid": "FLL",
+  "enplanements_cy2025": 15646752,
+  "enplanement_rank_cy2025": 20,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KPHL": {
+  "name": "Philadelphia International",
+  "faa_locid": "PHL",
+  "enplanements_cy2025": 14779849,
+  "enplanement_rank_cy2025": 21,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KIAD": {
+  "name": "Washington Dulles International",
+  "faa_locid": "IAD",
+  "enplanements_cy2025": 13859569,
+  "enplanement_rank_cy2025": 22,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KSLC": {
+  "name": "Salt Lake City International",
+  "faa_locid": "SLC",
+  "enplanements_cy2025": 13429128,
+  "enplanement_rank_cy2025": 23,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KSAN": {
+  "name": "San Diego International",
+  "faa_locid": "SAN",
+  "enplanements_cy2025": 12675684,
+  "enplanement_rank_cy2025": 24,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KBNA": {
+  "name": "Nashville International",
+  "faa_locid": "BNA",
+  "enplanements_cy2025": 12549304,
+  "enplanement_rank_cy2025": 25,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KBWI": {
+  "name": "Baltimore/Washington International Thurgood Marshall",
+  "faa_locid": "BWI",
+  "enplanements_cy2025": 12274134,
+  "enplanement_rank_cy2025": 26,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KTPA": {
+  "name": "Tampa International",
+  "faa_locid": "TPA",
+  "enplanements_cy2025": 12110427,
+  "enplanement_rank_cy2025": 27,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KDCA": {
+  "name": "Ronald Reagan Washington Ntl",
+  "faa_locid": "DCA",
+  "enplanements_cy2025": 12003594,
+  "enplanement_rank_cy2025": 28,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KAUS": {
+  "name": "Austin-Bergstrom International",
+  "faa_locid": "AUS",
+  "enplanements_cy2025": 10651727,
+  "enplanement_rank_cy2025": 29,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "PHNL": {
+  "name": "Daniel K Inouye International",
+  "faa_locid": "HNL",
+  "enplanements_cy2025": 10430353,
+  "enplanement_rank_cy2025": 30,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KMDW": {
+  "name": "Chicago Midway International",
+  "faa_locid": "MDW",
+  "enplanements_cy2025": 9367712,
+  "enplanement_rank_cy2025": 31,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KPDX": {
+  "name": "Portland International",
+  "faa_locid": "PDX",
+  "enplanements_cy2025": 9054394,
+  "enplanement_rank_cy2025": 32,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KDAL": {
+  "name": "Dallas Love Field",
+  "faa_locid": "DAL",
+  "enplanements_cy2025": 8151354,
+  "enplanement_rank_cy2025": 33,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KRDU": {
+  "name": "Raleigh-Durham International",
+  "faa_locid": "RDU",
+  "enplanements_cy2025": 7670956,
+  "enplanement_rank_cy2025": 34,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KSTL": {
+  "name": "St Louis Lambert International",
+  "faa_locid": "STL",
+  "enplanements_cy2025": 7483526,
+  "enplanement_rank_cy2025": 35,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KSMF": {
+  "name": "Sacramento International",
+  "faa_locid": "SMF",
+  "enplanements_cy2025": 6805910,
+  "enplanement_rank_cy2025": 36,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KHOU": {
+  "name": "William P Hobby",
+  "faa_locid": "HOU",
+  "enplanements_cy2025": 6790274,
+  "enplanement_rank_cy2025": 37,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "TJSJ": {
+  "name": "Luis Munoz Marin International",
+  "faa_locid": "SJU",
+  "enplanements_cy2025": 6658037,
+  "enplanement_rank_cy2025": 38,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KMSY": {
+  "name": "Louis Armstrong New Orleans International",
+  "faa_locid": "MSY",
+  "enplanements_cy2025": 6221146,
+  "enplanement_rank_cy2025": 39,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KMCI": {
+  "name": "Kansas City International",
+  "faa_locid": "MCI",
+  "enplanements_cy2025": 5613974,
+  "enplanement_rank_cy2025": 40,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KSNA": {
+  "name": "John Wayne/Orange County",
+  "faa_locid": "SNA",
+  "enplanements_cy2025": 5521729,
+  "enplanement_rank_cy2025": 41,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KRSW": {
+  "name": "Southwest Florida International",
+  "faa_locid": "RSW",
+  "enplanements_cy2025": 5504420,
+  "enplanement_rank_cy2025": 42,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KSJC": {
+  "name": "Mineta San Jose International",
+  "faa_locid": "SJC",
+  "enplanements_cy2025": 5257421,
+  "enplanement_rank_cy2025": 43,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KSAT": {
+  "name": "San Antonio International",
+  "faa_locid": "SAT",
+  "enplanements_cy2025": 5237816,
+  "enplanement_rank_cy2025": 44,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KIND": {
+  "name": "Indianapolis International",
+  "faa_locid": "IND",
+  "enplanements_cy2025": 5221447,
+  "enplanement_rank_cy2025": 45,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KCLE": {
+  "name": "Cleveland-Hopkins International",
+  "faa_locid": "CLE",
+  "enplanements_cy2025": 4855943,
+  "enplanement_rank_cy2025": 46,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KPIT": {
+  "name": "Pittsburgh International",
+  "faa_locid": "PIT",
+  "enplanements_cy2025": 4792035,
+  "enplanement_rank_cy2025": 47,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KOAK": {
+  "name": "Oakland San Francisco Bay",
+  "faa_locid": "OAK",
+  "enplanements_cy2025": 4532494,
+  "enplanement_rank_cy2025": 48,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KCMH": {
+  "name": "John Glenn Columbus International",
+  "faa_locid": "CMH",
+  "enplanements_cy2025": 4396625,
+  "enplanement_rank_cy2025": 49,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KCVG": {
+  "name": "Cincinnati/Northern Kentucky International",
+  "faa_locid": "CVG",
+  "enplanements_cy2025": 4366865,
+  "enplanement_rank_cy2025": 50,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KDJT": {
+  "name": "President Donald J Trump International",
+  "faa_locid": "DJT",
+  "enplanements_cy2025": 4257185,
+  "enplanement_rank_cy2025": 51,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KJAX": {
+  "name": "Jacksonville International",
+  "faa_locid": "JAX",
+  "enplanements_cy2025": 3719723,
+  "enplanement_rank_cy2025": 52,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KONT": {
+  "name": "Ontario International",
+  "faa_locid": "ONT",
+  "enplanements_cy2025": 3473874,
+  "enplanement_rank_cy2025": 53,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "PHOG": {
+  "name": "Kahului",
+  "faa_locid": "OGG",
+  "enplanements_cy2025": 3450472,
+  "enplanement_rank_cy2025": 54,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KBDL": {
+  "name": "Bradley International",
+  "faa_locid": "BDL",
+  "enplanements_cy2025": 3283397,
+  "enplanement_rank_cy2025": 55,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KBUR": {
+  "name": "Hollywood Burbank",
+  "faa_locid": "BUR",
+  "enplanements_cy2025": 3218222,
+  "enplanement_rank_cy2025": 56,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KCHS": {
+  "name": "Charleston AFB/International",
+  "faa_locid": "CHS",
+  "enplanements_cy2025": 3142402,
+  "enplanement_rank_cy2025": 57,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KMKE": {
+  "name": "General Mitchell International",
+  "faa_locid": "MKE",
+  "enplanements_cy2025": 2889040,
+  "enplanement_rank_cy2025": 58,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "PANC": {
+  "name": "Ted Stevens Anchorage International",
+  "faa_locid": "ANC",
+  "enplanements_cy2025": 2729285,
+  "enplanement_rank_cy2025": 59,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KBOI": {
+  "name": "Boise Air Trml/Gowen Field",
+  "faa_locid": "BOI",
+  "enplanements_cy2025": 2579647,
+  "enplanement_rank_cy2025": 60,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KOMA": {
+  "name": "Eppley Airfield",
+  "faa_locid": "OMA",
+  "enplanements_cy2025": 2565135,
+  "enplanement_rank_cy2025": 61,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KABQ": {
+  "name": "Albuquerque International Sunport",
+  "faa_locid": "ABQ",
+  "enplanements_cy2025": 2562028,
+  "enplanement_rank_cy2025": 62,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KBUF": {
+  "name": "Buffalo Niagara International",
+  "faa_locid": "BUF",
+  "enplanements_cy2025": 2533180,
+  "enplanement_rank_cy2025": 63,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KRIC": {
+  "name": "Richmond International",
+  "faa_locid": "RIC",
+  "enplanements_cy2025": 2481863,
+  "enplanement_rank_cy2025": 64,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KORF": {
+  "name": "Norfolk International",
+  "faa_locid": "ORF",
+  "enplanements_cy2025": 2466474,
+  "enplanement_rank_cy2025": 65,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KRNO": {
+  "name": "Reno/Tahoe International",
+  "faa_locid": "RNO",
+  "enplanements_cy2025": 2420373,
+  "enplanement_rank_cy2025": 66,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KMEM": {
+  "name": "Frederick W Smith International/Memphis",
+  "faa_locid": "MEM",
+  "enplanements_cy2025": 2368014,
+  "enplanement_rank_cy2025": 67,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KOKC": {
+  "name": "Okc Will Rogers International",
+  "faa_locid": "OKC",
+  "enplanements_cy2025": 2242888,
+  "enplanement_rank_cy2025": 68,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KSRQ": {
+  "name": "Sarasota/Bradenton International",
+  "faa_locid": "SRQ",
+  "enplanements_cy2025": 2242138,
+  "enplanement_rank_cy2025": 69,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KSDF": {
+  "name": "Louisville Muhammad Ali International",
+  "faa_locid": "SDF",
+  "enplanements_cy2025": 2237842,
+  "enplanement_rank_cy2025": 70,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KGRR": {
+  "name": "Gerald R Ford International",
+  "faa_locid": "GRR",
+  "enplanements_cy2025": 2127668,
+  "enplanement_rank_cy2025": 71,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KPVD": {
+  "name": "Rhode Island Tf Green International",
+  "faa_locid": "PVD",
+  "enplanements_cy2025": 2117401,
+  "enplanement_rank_cy2025": 72,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KGEG": {
+  "name": "Spokane International",
+  "faa_locid": "GEG",
+  "enplanements_cy2025": 2106307,
+  "enplanement_rank_cy2025": 73,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KSAV": {
+  "name": "Savannah/Hilton Head International",
+  "faa_locid": "SAV",
+  "enplanements_cy2025": 2064691,
+  "enplanement_rank_cy2025": 74,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "PHKO": {
+  "name": "Ellison Onizuka Kona International at Keahole",
+  "faa_locid": "KOA",
+  "enplanements_cy2025": 2034749,
+  "enplanement_rank_cy2025": 75,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KELP": {
+  "name": "El Paso International",
+  "faa_locid": "ELP",
+  "enplanements_cy2025": 1940314,
+  "enplanement_rank_cy2025": 76,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KTUS": {
+  "name": "Tucson International Airport",
+  "faa_locid": "TUS",
+  "enplanements_cy2025": 1891548,
+  "enplanement_rank_cy2025": 77,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KLGB": {
+  "name": "Long Beach (Daugherty Field)",
+  "faa_locid": "LGB",
+  "enplanements_cy2025": 1867498,
+  "enplanement_rank_cy2025": 78,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "PHLI": {
+  "name": "Lihue",
+  "faa_locid": "LIH",
+  "enplanements_cy2025": 1822008,
+  "enplanement_rank_cy2025": 79,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KTYS": {
+  "name": "McGhee Tyson",
+  "faa_locid": "TYS",
+  "enplanements_cy2025": 1786752,
+  "enplanement_rank_cy2025": 80,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KMYR": {
+  "name": "Myrtle Beach International",
+  "faa_locid": "MYR",
+  "enplanements_cy2025": 1743132,
+  "enplanement_rank_cy2025": 81,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KPSP": {
+  "name": "Palm Springs International",
+  "faa_locid": "PSP",
+  "enplanements_cy2025": 1654109,
+  "enplanement_rank_cy2025": 82,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KBHM": {
+  "name": "Birmingham-Shuttlesworth International",
+  "faa_locid": "BHM",
+  "enplanements_cy2025": 1615940,
+  "enplanement_rank_cy2025": 83,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KTUL": {
+  "name": "Tulsa International",
+  "faa_locid": "TUL",
+  "enplanements_cy2025": 1597865,
+  "enplanement_rank_cy2025": 84,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KDSM": {
+  "name": "Des Moines International",
+  "faa_locid": "DSM",
+  "enplanements_cy2025": 1596784,
+  "enplanement_rank_cy2025": 85,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KALB": {
+  "name": "Albany International",
+  "faa_locid": "ALB",
+  "enplanements_cy2025": 1573771,
+  "enplanement_rank_cy2025": 86,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KSFB": {
+  "name": "Orlando Sanford International",
+  "faa_locid": "SFB",
+  "enplanements_cy2025": 1553711,
+  "enplanement_rank_cy2025": 87,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KPNS": {
+  "name": "Pensacola International",
+  "faa_locid": "PNS",
+  "enplanements_cy2025": 1519799,
+  "enplanement_rank_cy2025": 88,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KGSP": {
+  "name": "Greenville Spartanburg International",
+  "faa_locid": "GSP",
+  "enplanements_cy2025": 1499920,
+  "enplanement_rank_cy2025": 89,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KSYR": {
+  "name": "Syracuse Hancock International",
+  "faa_locid": "SYR",
+  "enplanements_cy2025": 1415346,
+  "enplanement_rank_cy2025": 90,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KBZN": {
+  "name": "Bozeman Yellowstone International",
+  "faa_locid": "BZN",
+  "enplanements_cy2025": 1406833,
+  "enplanement_rank_cy2025": 91,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KPIE": {
+  "name": "St Pete-Clearwater International",
+  "faa_locid": "PIE",
+  "enplanements_cy2025": 1398845,
+  "enplanement_rank_cy2025": 92,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KFAT": {
+  "name": "Fresno Yosemite International",
+  "faa_locid": "FAT",
+  "enplanements_cy2025": 1394397,
+  "enplanement_rank_cy2025": 93,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KROC": {
+  "name": "Frederick Douglass/Greater Rochester International",
+  "faa_locid": "ROC",
+  "enplanements_cy2025": 1385078,
+  "enplanement_rank_cy2025": 94,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KPWM": {
+  "name": "Portland International Jetport",
+  "faa_locid": "PWM",
+  "enplanements_cy2025": 1287041,
+  "enplanement_rank_cy2025": 95,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KXNA": {
+  "name": "Northwest Arkansas Ntl",
+  "faa_locid": "XNA",
+  "enplanements_cy2025": 1234923,
+  "enplanement_rank_cy2025": 96,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KCOS": {
+  "name": "City of Colorado Springs Municipal",
+  "faa_locid": "COS",
+  "enplanements_cy2025": 1230941,
+  "enplanement_rank_cy2025": 97,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KMSN": {
+  "name": "Dane County Regional/Truax Field",
+  "faa_locid": "MSN",
+  "enplanements_cy2025": 1226462,
+  "enplanement_rank_cy2025": 98,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KVPS": {
+  "name": "Eglin AFB/Destin-Ft Walton Beach",
+  "faa_locid": "VPS",
+  "enplanements_cy2025": 1221553,
+  "enplanement_rank_cy2025": 99,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ },
+ "KHPN": {
+  "name": "Westchester County",
+  "faa_locid": "HPN",
+  "enplanements_cy2025": 1198585,
+  "enplanement_rank_cy2025": 100,
+  "enplanement_source": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf"
+  ]
+ }
+}

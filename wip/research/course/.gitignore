@@ -1,0 +1,3 @@
+# training outputs of lessons 06-09 (models, ONNX exports, plots) are written to solutions/out/
+0[6-9]-*/solutions/out/
+__pycache__/
