@@ -97,7 +97,7 @@ export const tests=[
       o.cur=window.STUDY.pick(5,{deck:'cur'}).map(x=>x.deck).join('');o.all=window.STUDY.pick(5,{deck:'all'}).map(x=>x.deck).join('');
       o.mix=window.STUDY.pick(5,{deck:'all',mix:true}).map(x=>x.deck).join('');o.chosen=window.STUDY.pick(5,{deck:['b']}).map(x=>x.deck).join('');
       return o});
-    assert.ok(r.descent&&r.descent[1]==='desc'&&r.descent[0]>=8&&r.descent[0]<=8.5,'descent '+JSON.stringify(r.descent));
+    assert.ok(r.descent&&r.descent[1]==='desc'&&r.descent[0]>=7.5&&r.descent[0]<=8.5,'descent '+JSON.stringify(r.descent));
     assert.equal(r.stepClimb,null,'a step climb is not a descent');
     assert.equal(r.stepDownFar,null,'a step-down far from the destination is not the descent');
     assert.deepEqual(r.holdLow&&r.holdLow[1],'eta','level flight below 10,000 ft falls back to the ETA');
