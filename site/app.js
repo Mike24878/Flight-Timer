@@ -480,8 +480,11 @@ async function gridDirect(){
 fgEvery(gridDirect,()=>quiet()?5e3:1100);
 function gridPump(){gridDirect();gridServer()}
 // the selected plane is polled directly, also while the tab is hidden during a session (the pop-out relies on it)
+// hidden (a locked phone) the session still polls for the landing, but every 30 s: the radio wakes a quarter as often
+let selPolled=0;
 async function pollSel(){
   const hex=S.sel;if(!hex||hex==='sim'||(document.hidden&&!S.focus))return;
+  if(document.hidden&&Date.now()-selPolled<29e3)return;selPolled=Date.now();
   // browser-direct first (free, own rate limit); the server only when the direct feed is failing
   let ac=null,now=Date.now();
   if(Date.now()>=dir.off)try{const r=await fetch(`https://api.airplanes.live/v2/hex/${hex}`,{signal:AbortSignal.timeout(6000)});if(!r.ok)throw new Error(r.status);
