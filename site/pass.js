@@ -1,6 +1,8 @@
 /* Flight Timer — "Focus Pass" boarding-pass share image.
  * window.PASS = { render(d) -> Promise<canvas>, download(d) -> Promise<'downloaded'>,
  *                 share(d) -> Promise<'shared'|'downloaded'|'cancelled'> }
+ * d: {from, fromCity, to, toCity, flight, airline, start, end, minutes, distanceNm, status, plan?}; plan = the
+ * boarding plan's if-then line, printed in place of the passenger name.
  * No dependencies. Canvas 1080x1350 (4:5 portrait).
  */
 (function () {
@@ -154,7 +156,8 @@
       distanceNm: d.distanceNm || 0,
       diverted: /divert/i.test(String(d.status || '')),
       early: /ended early/i.test(String(d.status || '')),
-      name: d.name ? String(d.name) : ''
+      name: d.name ? String(d.name) : '',
+      plan: d.plan ? String(d.plan).replace(/\s+/g, ' ').trim().slice(0, 80) : ''
     };
   }
 
@@ -291,8 +294,18 @@
     var ps = Math.min(vs + 8,
       fitSize(ctx, pName, 700, 44, COND, colW * 2 - 24, 30),
       fitSize(ctx, pAir, 700, 44, COND, colW * 2 - 24, 30));
-    field(ctx, 'PASSENGER', pName, L, y3, colW * 2 - 24, ps);
-    field(ctx, 'OPERATED BY', pAir, L + colW * 2, y3, colW * 2 - 24, ps);
+    if (d.plan) {
+      // boarding plan (if-then line) in place of the passenger name; the airline keeps the last column
+      var pw = colW * 3 - 24, as = Math.min(vs + 8, fitSize(ctx, pAir, 700, 44, COND, colW - 24, 24));
+      ctx.textAlign = 'left'; ctx.fillStyle = C.label; ctx.font = font(600, 18, COND);
+      spacedText(ctx, 'FLIGHT PLAN · IF I REACH FOR MY PHONE', L, y3, 3, 'left');
+      ctx.fillStyle = C.ink; ctx.font = font(600, fitSize(ctx, d.plan, 600, 34, SANS, pw, 24), SANS);
+      ctx.fillText(ellipsize(ctx, d.plan, pw), L, y3 + 46);
+      field(ctx, 'OPERATED BY', pAir, L + colW * 3, y3, colW - 24, as);
+    } else {
+      field(ctx, 'PASSENGER', pName, L, y3, colW * 2 - 24, ps);
+      field(ctx, 'OPERATED BY', pAir, L + colW * 2, y3, colW * 2 - 24, ps);
+    }
 
     // ---- perforation ----
     ctx.fillStyle = C.rule;
