@@ -1,0 +1,137 @@
+# Model (beta): your destination model in the app
+
+Put two files in this folder and turn on **Model (beta)** in the Logbook (the switch under "Show my routes on the map"):
+
+- `site/model/dest.onnx` – the network
+- `site/model/dest.json` – what the app needs to build its input and read its output
+
+The flight view then shows a "Model (beta)" card under the route: the model's three likeliest destination airports
+(IATA code, city, %) for the selected plane, and the app's own rule-based answer on the line below (the listed route's
+destination, or the airport it is descending toward). Without the two files the setting does nothing at all.
+
+How it runs: `site/model.js` is loaded only while the setting is on and a plane is open. It fetches `dest.json`, checks
+it, fetches `dest.onnx`, and only then loads ONNX Runtime Web **1.31.1** (WebAssembly build, `ort.wasm.min.js`, with a
+subresource-integrity hash) from `cdn.jsdelivr.net`. The library and its 15 MB `.wasm` are cached by the service worker
+after the first use. The model runs once per new position report of the selected plane, never while the page is hidden,
+never during a study session (the focus screen), and the session is dropped when you turn the setting off.
+
+## The contract (v1)
+
+ONNX graph:
+
+- exactly one input named `x`, float32, shape `[batch, F]` (batch dimension dynamic);
+- exactly one output (any name), float32, shape `[batch, C]`;
+- opset 17 or lower, standard ops only (no custom domains).
+
+`dest.json`:
+
+```json
+{"version": 1,
+ "inputs":  ["lat", "lon", "alt_ft", ...],
+ "classes": ["CDG", "AMS", ...],
+ "output":  "logits",
+ "mean": [...], "std": [...],
+ "vocab": {"airline": ["<unk>", "DLH", ...], "aircraft_type": ["<unk>", "A320", ...]}}
+```
+
+| key | meaning |
+|---|---|
+| `version` | must be `1` |
+| `inputs` | the F input names, in the column order of `x`, unique |
+| `classes` | the C IATA codes, in the order of the output columns, unique, 3 upper-case letters or digits |
+| `output` | `"logits"` (the app applies softmax) or `"probs"` (the app only rescales them to sum to 1) |
+| `mean`, `std` | optional, both or neither, F finite numbers each, every std above 0; the app feeds `(v - mean) / std` |
+| `vocab` | optional; index 0 means unknown |
+
+A **missing value** is fed as the mean, which is 0 after scaling (0 when there is no mean/std). Train with the same rule.
+
+### Input names the app can compute
+
+Exactly as `wip/model/make_dataset.mjs` computes the dataset columns (units as in `wip/model/DATA.md`):
+
+| name | value |
+|---|---|
+| `lat`, `lon` | degrees, rounded to 4 decimals |
+| `alt_ft` | feet |
+| `gs_kt` | knots (missing if the feed has none) |
+| `vrate_fpm` | feet per minute, missing → 0 (as in the dataset) |
+| `track_now` | degrees 0–360 |
+| `track_avg5` | circular mean of the tracks of the fixes in the past 5 minutes (incl. now), rounded to 0.1; missing with under 2 fixes |
+| `turn_rate` | signed degrees per minute from the oldest fix in that window to now, rounded to 0.1; missing with under 1 minute of history |
+| `sin_track_now`, `cos_track_now`, `sin_track_avg5`, `cos_track_avg5` | sin/cos of the degree value in radians (missing if the angle is missing) |
+| `track_avg5_missing`, `turn_rate_missing` | 1 when that column is missing, else 0 |
+| `has_origin` | 1 when the app saw where this trip started (OpenSky's track starts at an airport, or the plane was seen climbing out of one), else 0 |
+| `airline_idx` | index of the callsign's first 3 letters in `vocab.airline`; 0 when unknown or no vocab |
+| `aircraft_type_idx` | index of the ICAO type in `vocab.aircraft_type`; 0 when unknown or no vocab |
+
+Any other name and the app **refuses** the model: the card says the files don't match, and the browser console
+(Safari: Develop menu; Chrome: DevTools) says why, starting with `[Model (beta)]`. The same happens for any other
+problem in `dest.json`, an ONNX file without exactly one input `x` and one output, or an output whose width is not the
+number of classes. Nothing is ever guessed.
+
+As in the dataset, the app only makes a row for an airline-style callsign (3 letters and a digit), a plane in the air
+(altitude above 0) with a track. Otherwise the card says why it shows no answer yet.
+
+### What this runtime adds to the contract (compatible extensions)
+
+- Unknown top-level keys in `dest.json` are ignored, so you may add notes such as `"trained": "2027-01-05"`.
+- `mean`/`std` may be left out entirely (raw values are fed; missing → 0).
+- `vocab` may be left out even when an `_idx` input is used (every index is then 0); the course checker is stricter here.
+- Position reports: `make_dataset.mjs` keeps a fix only when it is more than 20 s after the previous kept one. The app
+  applies the same rule walking back from the newest report, so the current report is always the row's moment. On fixes
+  that are already more than 20 s apart (the recorded sweeps) this gives exactly the dataset columns; the Node test
+  `tests/model-features.test.mjs` checks this on 87,413 rows of `wip/model/data/sweeps.jsonl.gz`.
+
+## Exporting from PyTorch
+
+```python
+import json, torch
+model.eval()                                       # dropout off, or the browser gets random answers
+F = len(FEATURES)                                  # your input names, all from the table above
+dummy = torch.zeros(2, F, dtype=torch.float32)
+torch.onnx.export(model, (dummy,), "dest.onnx",
+                  input_names=["x"], output_names=["logits"],
+                  dynamic_axes={"x": {0: "batch"}, "logits": {0: "batch"}},
+                  opset_version=17, dynamo=False)
+json.dump({"version": 1, "inputs": FEATURES, "classes": classes, "output": "logits",
+           "mean": mean.tolist(), "std": std.tolist()}, open("dest.json", "w"))
+```
+
+- `inputs` must be in the exact column order of your training matrix, `classes` in the exact order of the output columns,
+  and `mean`/`std` the values you normalised with on the training split. A mismatch still loads and runs, and gives
+  confident nonsense, so always check (next section).
+- If you trained with an "other" class, drop that output column before export; `classes` must be real airports.
+- Embedding inputs (`airline_idx`, `aircraft_type_idx`): store mean 0 and std 1 for them so scaling leaves the index alone,
+  and round/clamp the index inside the model before casting to an integer.
+- Course lesson 09 (`wip/research/course/09-export-to-browser/` on the `research` branch) has a full exporter (`export_onnx.py`) and checker (`check_contract.py`).
+
+## Checking with onnxruntime
+
+`pip install --user onnx onnxruntime numpy`, then at least:
+
+```python
+import json, numpy as np, onnx, onnxruntime as ort
+m = onnx.load("dest.onnx"); onnx.checker.check_model(m)
+spec = json.load(open("dest.json"))
+s = ort.InferenceSession("dest.onnx", providers=["CPUExecutionProvider"])
+assert [i.name for i in s.get_inputs()] == ["x"] and len(s.get_outputs()) == 1
+x = np.zeros((5, len(spec["inputs"])), np.float32)          # 5 rows of "all at the mean"
+y = s.run(None, {"x": x})[0]
+assert y.shape == (5, len(spec["classes"])) and np.isfinite(y).all()
+```
+
+Better: the course's `check_contract.py` rebuilds the input from `dest.json` and the raw `val.csv.gz` columns the way
+the app does, runs onnxruntime on every val row, and compares with PyTorch. The app's own feature code gives the same
+input as that checker bit for bit (checked on 20,000 sweep rows with the course export: identical features and logits).
+
+## Putting it in the app
+
+1. Copy **both** files from the same training run into `site/model/` (never mix a `dest.json` from one run with a
+   `dest.onnx` from another).
+2. Commit and deploy as usual. Files over 25 MB are a problem for some static hosts; the course models are 0.1–0.7 MB.
+3. Open the app, Logbook → turn on **Model (beta)**, open a plane. If no card shows, the files were not found; if the card
+   says the files don't match, read the console.
+4. To try it locally: `python3 -m http.server -d site 8000` and open `http://localhost:8000/`.
+
+The browser test `tests/model-runtime.test.mjs` serves the tiny fixture `tests/fixtures/model/` (built by
+`tests/fixtures/model/make_dummy.py`, a 3-class logistic regression) instead of anything in this folder.
