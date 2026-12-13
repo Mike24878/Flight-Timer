@@ -1,0 +1,6 @@
+# Test fixtures for /api/conditions
+
+- `nas-status.xml`: FAA NAS Status feed (https://nasstatus.faa.gov/api/airport-status-information). Element names, nesting and the values for ATL, SAN, MIA and SNA come from the live feed as read on 2026-12-13 (feed update time Wed Nov 4 17:05:45 2026 GMT). The fetch tool could describe the document but not copy it byte for byte, so the file was rebuilt from that description; the NOTAM text of the SAN, LAS and LAX general-aviation closures was summarised by the tool and is reconstructed.
+- `nas-constructed.xml`: built from the same structure to cover cases the live sample lacked (an arrival delay with both Arrival and Departure entries, an `&amp;` entity, two GDPs, a ground stop at JFK, an unknown Deicing section, current and future closures). Not real data.
+- `metar-kmci.json`: one aviationweather.gov METAR record (https://aviationweather.gov/api/site/metar?ids=KMCI&format=json, report of 2026-12-11 08:00 UTC). Every key and value was read from the live reply; the file was rebuilt from them in the same key order.
+- `metar-constructed.json`: records in the same format with gusts, broken/overcast layers, a fractional visibility, VRB wind, `6+` visibility and vertical visibility. Not real data.
