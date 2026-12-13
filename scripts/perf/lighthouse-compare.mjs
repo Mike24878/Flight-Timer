@@ -30,6 +30,9 @@ for(let i=0;i<RUNS;i++)for(const preset of ['mobile','desktop'])for(const name o
   row.requests=j.audits['network-requests']?.details?.items?.length??NaN;
   row.failing=Object.entries(j.categories.accessibility.auditRefs.filter(a=>a.weight>0).reduce((m,a)=>{const x=j.audits[a.id];if(x&&x.score!==null&&x.score<1)m[a.id]=x.details?.items?.length??1;return m},{}));
   row.bpFailing=j.categories['best-practices'].auditRefs.map(a=>j.audits[a.id]).filter(x=>x&&x.score!==null&&x.score<1).map(x=>x.id);
+  // what fails, item by item (first run of each copy and preset only), so the log says where to look
+  if(i===0)for(const x of Object.values(j.audits))if(x.score!==null&&x.score<1&&(row.failing.some(f=>f[0]===x.id)||row.bpFailing.includes(x.id)))
+    for(const it of (x.details?.items||[]).slice(0,6))console.log(`  ${name} ${preset} ${x.id}: `+String(it.node?.selector||it.node?.snippet||it.description||it.url||it.source?.url||JSON.stringify(it)).slice(0,220))
   (R[name+'|'+preset]=R[name+'|'+preset]||[]).push(row);console.log(name,preset,i+1,JSON.stringify(row))}
 for(const t of Object.values(targets))t.server.close();
 const med=a=>{const v=a.filter(x=>Number.isFinite(x)).sort((x,y)=>x-y);return v.length?v[(v.length-1)>>1]:NaN};// lower median for even counts
