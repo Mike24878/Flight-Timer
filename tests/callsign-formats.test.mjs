@@ -30,10 +30,9 @@ export const tests=[
 
   {name:'search: alphanumeric airline matches only through the route database',fn:async({openApp,assert})=>{
     // near the map centre so the list looks up their routes: BAW29G is BA 238 per the database; BAW238 is a different flight
-    const m=mocks({near:[['bb0001','BAW29G',0.1,0.1,35000,450,90,0,'B772','G-VIIA',0,'A5'],['bb0002','BAW238',0.2,0.1,35000,450,90,0,'A320','G-EUPA',0,'A3']],
-      db:{BAW29G:['BAW29G','BA238'],BAW238:['BAW238','BA9']}});
+    const m=mocks({db:{BAW29G:['BAW29G','BA238'],BAW238:['BAW238','BA9']}});
     const a=await openApp(m);try{const {page}=a;
-      await page.waitForFunction(()=>window.__ft.S.planes.has('bb0001'),null,{timeout:20000});
+      await page.evaluate(()=>{const c=window.__ft.map.getCenter();window.__ft.ingest([['bb0001','BAW29G',c.lat+.1,c.lng+.1,35000,450,90,0,'B772','G-VIIA',0,'A5'],['bb0002','BAW238',c.lat+.2,c.lng+.1,35000,450,90,0,'A320','G-EUPA',0,'A3']],Date.now())});
       // the list looks the routes up in the background: search again until the database's answer is in
       await page.waitForFunction(()=>{const el=document.getElementById('q');el.value='BA 238';el.dispatchEvent(new Event('input',{bubbles:true}));return !!document.querySelector('#res .fl[data-hex="bb0001"] .why')},null,{timeout:30000,polling:500});
       const r=await rows(page);
@@ -62,11 +61,14 @@ export const tests=[
       await toastIs(page,/U2 1234: Matched as EZY1234 via route database/);assert.equal(await page.evaluate(()=>window.__ft.S.sel),'dd0002');
       assert.deepEqual(a.errors,[])}finally{await a.close()}}},
 
-  {name:'find anywhere: exact first, then zero-padded (KE 17, KE 6)',fn:async({openApp,assert})=>{
-    const log=[];const a=await openApp(mocks({cs:{KAL17:[row('ee0001','KAL17')],KAL017:[row('ee0002','KAL017')],KAL006:[row('ee0003','KAL006')]}},log));try{const {page}=a;
+  {name:'find anywhere: exact first (KE 17)',fn:async({openApp,assert})=>{
+    const log=[];const a=await openApp(mocks({cs:{KAL17:[row('ee0001','KAL17')],KAL017:[row('ee0002','KAL017')]}},log));try{const {page}=a;
       await searchFor(page,'KE17');await page.click('#res [data-find="KE17"]');
       await page.waitForFunction(()=>window.__ft.S.sel==='ee0001',null,{timeout:10000});assert.deepEqual(log,['KAL17'],'exact found: no padded request');
-      log.length=0;
+      assert.deepEqual(a.errors,[])}finally{await a.close()}}},
+
+  {name:'find anywhere: zero-padded when the exact callsign is not flying (KE 6)',fn:async({openApp,assert})=>{
+    const log=[];const a=await openApp(mocks({cs:{KAL006:[row('ee0003','KAL006')]}},log));try{const {page}=a;
       await searchFor(page,'KE6');await page.click('#res [data-find="KE6"]');
       await toastIs(page,/KE 6: Matched as KAL006 \(zero-padded callsign\)/);assert.deepEqual(log,['KAL6','KAL006']);
       assert.equal(await page.evaluate(()=>window.__ft.S.sel),'ee0003');
