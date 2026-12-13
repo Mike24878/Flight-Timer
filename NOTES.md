@@ -6,8 +6,10 @@
 - **Arrival corridor on the map.** When a flight with a known route is shown, faint dashed wedges (12 to 100 nm out) mark the
   compass sectors its destination's arrivals came from, labelled "Usual arrivals · from your recorded flights". Opacity follows each
   sector's share. Data: `site/arrivals.json` (13 KB, 207 airports), loaded lazily on first use. Published holding fixes are drawn
-  as small rings only when a fix has numeric coordinates and a source URL in the research files. **Today none has** (EHAM has
-  names only, the US file is empty), so no ring and no fix name appears yet.
+  as small rings only when a fix has numeric coordinates and a source URL in the research files. As of this build only two do:
+  BLD for LAS (a lost-communications hold on the BLAID TWO STAR etc.; coordinates from OurAirports navaids matched to the FAA chart)
+  and the SEA VORTAC for SEA, from the research helper's in-progress `arrivals.us.more.json`. EHAM's ARTIP/RIVER/SUGOL/NARSO have
+  names only, so Amsterdam shows "Holding", never "Holding at ARTIP".
 - **Holding detector** (`site/holding.js`, 4 KB, lazy-loaded when the selected plane is within 150 nm of its destination). A plane is
   holding when, within the last 12 min, it has turned a net >= 360 degrees one way; the ground track itself also turned >= 270
   degrees; it stayed within 4,000 ft and changed height at <= 600 ft/min; it was 5 to 80 nm from the destination, above 3,000 ft,
@@ -76,8 +78,9 @@ landing time; each flight counts once (its fixes averaged).
 None.
 
 ### Known limits
-- No holding fix has sourced coordinates yet, so "Holding at <FIX>" and the stack rings never show until the research files gain
-  them (then rerun `make-arrivals.mjs`). The detector never names a fix otherwise.
+- Almost no holding fix has sourced coordinates yet (2 so far), so "Holding at <FIX>" and the stack rings will rarely show until the
+  research files gain more (then rerun `make-arrivals.mjs`; it reads every `_parts/arrivals.*.json`). The detector never names a
+  fix without coordinates. Because the research helper was still writing `arrivals.*.more.json` when this was built, rerun it.
 - Corridor sectors come from 2.5 days of recordings (US night, Europe morning, one runway direction per airport); 207 airports.
   Airports outside that list show no corridor.
 - Detection needs ~4 to 12 min of track near the destination: a plane selected mid-hold is called "Holding" only after it has
