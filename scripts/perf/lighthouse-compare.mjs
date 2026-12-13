@@ -17,6 +17,14 @@ const FLAGS='--headless=new --no-sandbox --use-gl=angle --use-angle=swiftshader 
 const CATS=['performance','accessibility','best-practices'];
 const METRICS={'first-contentful-paint':'FCP ms','largest-contentful-paint':'LCP ms','total-blocking-time':'TBT ms','speed-index':'SI ms','cumulative-layout-shift':'CLS','total-byte-weight':'KB'};
 const targets={baseline:await serve(baseDir),branch:await serve(branchDir)};const R={};
+// LH_PROBE=1: one short Lighthouse run per browser set-up, to find one that loads the app (diagnostics only)
+if(process.env.LH_PROBE){const shell=process.env.SHELL_PATH,full=process.env.CHROME_PATH,SW='--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist';
+  for(const [label,bin,flags] of [['shell+swiftshader',shell,'--headless --no-sandbox '+SW],['full, no GPU flags',full,'--headless=new --no-sandbox'],['full+swiftshader, no blocklist flag',full,'--headless=new --no-sandbox --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader'],['shell, no GPU flags',shell,'--headless --no-sandbox']]){
+    const file=path.join(out,'probe-'+label.replace(/\W+/g,'-'));const t0=Date.now();
+    try{execFileSync(LH,[targets.branch.url,'--output=json',`--output-path=${file}.json`,'--only-categories=accessibility,performance',`--chrome-flags=${flags}`,'--max-wait-for-load=30000'],{stdio:['ignore','ignore','pipe'],timeout:150e3,env:{...process.env,CHROME_PATH:bin}});
+      const j=JSON.parse(fs.readFileSync(file+'.json','utf8'));console.log(`probe ${label}: ${Math.round((Date.now()-t0)/1000)} s, perf ${j.categories.performance.score}, a11y ${j.categories.accessibility.score}, FCP ${Math.round(j.audits['first-contentful-paint'].numericValue)}, runtimeError ${j.runtimeError?.code||'-'}`)}
+    catch(e){console.log(`probe ${label}: failed after ${Math.round((Date.now()-t0)/1000)} s: ${String(e.stderr||e.message).split('\n').filter(l=>/error|ERR/i.test(l)).slice(0,4).join(' | ')}`)}}
+  process.exit(0)}
 for(let i=0;i<RUNS;i++)for(const preset of ['mobile','desktop'])for(const name of ['baseline','branch']){// interleaved, so drift hits both alike
   const file=path.join(out,`${name}-${preset}-${i+1}`);
   const args=[targets[name].url,'--output=json','--output=html',`--output-path=${file}`,`--only-categories=${CATS.join(',')}`,`--chrome-flags=${FLAGS}`,'--max-wait-for-load=45000',...(preset==='desktop'?['--preset=desktop']:[])];

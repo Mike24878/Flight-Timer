@@ -12,7 +12,7 @@ if(mode==='run'){
   const browser=await launch();const {server,url}=await serve(path.resolve(dir));
   try{console.log(`${name}: simulating...`);const r=await measureFlight(o=>openApp(browser,url,o),{flightMin:+(process.env.FT_FLIGHT_MIN||120),log:console.log});
     const res={name,phases:r.phases,total:r.total,byHost:r.byHost,landed:r.state.landed,ann:r.state.ann.map(x=>[Math.round((x[0]-r.t0)/6e4),x[1]]),errors:r.a.errors};await r.a.close();
-    console.log(`\n## ${name} (${dir})\n`+table([...r.phases,r.total],COLS)+'\nframes by reason: '+JSON.stringify(r.total.why)+'\nrequests: '+JSON.stringify(r.byHost)+'\nannouncements: '+JSON.stringify(res.ann)+`\nlanded: ${r.state.landed}, page errors: ${r.a.errors.length}`);
+    console.log(`\n## ${name} (${dir})\n`+table([...r.phases,r.total],COLS)+'\nframes by reason: '+JSON.stringify(r.total.why)+'\ncamera moves: '+r.phases.map(p=>p.phase+' '+JSON.stringify(p.easeWhy)).join('; ')+'\nrequests: '+JSON.stringify(r.byHost)+'\nannouncements: '+JSON.stringify(res.ann)+`\nlanded: ${r.state.landed}, page errors: ${JSON.stringify(r.a.errors)}`);
     fs.writeFileSync(path.join(out,`battery-${name}.json`),JSON.stringify(res,null,1))}
   finally{server.close();await browser.close()}}
 else if(mode==='compare'){
