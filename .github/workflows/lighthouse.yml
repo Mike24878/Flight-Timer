@@ -43,6 +43,7 @@ jobs:
           LH_PROBE: ${{ github.event.inputs.probe }}
         run: |
           export SHELL_PATH="$(ls -d "$HOME"/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell | head -1)"
+          if [ "$LH_PROBE" = 2 ]; then node scripts/perf/hang-probe.mjs site; exit 0; fi
           node scripts/perf/lighthouse-compare.mjs baseline/site site lh-out "${{ github.event.inputs.runs || '3' }}"
       - if: always()
         run: cat lh-out/summary.md >> "$GITHUB_STEP_SUMMARY" || true
