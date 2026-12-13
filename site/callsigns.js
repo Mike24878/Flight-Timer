@@ -46,7 +46,7 @@ WZZ:'a'};
   // Regional numbers are 2000+, so lower ones never try them, and the number has to be the same.
   var REGIONAL = { UA: ['SKW', 'RPA', 'ASH', 'GJS'], DL: ['SKW', 'EDV', 'RPA'], AA: ['ENY', 'PDT', 'JIA', 'SKW', 'RPA'], AS: ['QXE', 'SKW'] };
   var MAP = {}, BACK = {};
-  function use(m) { MAP = m || {}; BACK = {}; for (var k in MAP) if (!BACK[MAP[k]]) BACK[MAP[k]] = k; }
+  function use(m) { MAP = m || {}; BACK = {}; memoQ = null; for (var k in MAP) if (!BACK[MAP[k]]) BACK[MAP[k]] = k; }
   function parse(s) {
     s = String(s || '').toUpperCase().replace(/[\s-]+/g, '');
     var m = /^([A-Z0-9]{2})(\d{1,4})([A-Z]?)$/.exec(s);
@@ -82,10 +82,12 @@ WZZ:'a'};
     regs(q).forEach(function (cs) { if (!seen[cs]) { seen[cs] = 1; out.push({ cs: cs, why: 'reg', confirm: 0 }); } });
     return out;
   }
+  var memoQ = null, memoL = [];
   function rank(q, cs, iatas) {
     if (!cs) return null; q = String(q || '').toUpperCase().replace(/[\s-]+/g, '');
     if (cs === q) return { rank: 0, why: '' };
-    var L = cands(q, false), c = null;
+    if (q !== memoQ) { memoQ = q; memoL = cands(q, false); }// search ranks every plane on the map against one query
+    var L = memoL, c = null;
     for (var i = 0; i < L.length; i++) if (L[i].cs === cs) { c = L[i]; break; }
     if (c && !c.confirm && c.why === '') return { rank: 0, why: '' };
     if ((iatas || []).some(function (x) { return x && same(x, q); })) return { rank: 0.2, why: 'db' };
