@@ -3,11 +3,16 @@
  * - cache-first:   MapLibre from unpkg.com, Google Fonts CSS + font files
  * - pass-through:  /api/*, and every other cross-origin request (tiles, adsbdb, spotify, ...)
  */
-var CACHE = 'ft-v41';
+var CACHE = 'ft-v42';
+// MapLibre must match the version in index.html. Precaching it (and the airport table that every flight lookup reads)
+// makes the app start offline after the first visit; the runtime cache alone only filled on the second visit, because
+// the first page load runs before the worker controls the page.
+var MAPLIBRE = 'https://unpkg.com/maplibre-gl@5.23.0/dist/maplibre-gl';
 var PRECACHE = [
-  '/', '/index.html', '/app.js', '/quotes.js', '/sched.js', '/pass.js', '/study.js', '/planner.js', '/grid.json', '/manifest.webmanifest',
+  '/', '/index.html', '/app.js', '/quotes.js', '/sched.js', '/pass.js', '/study.js', '/planner.js', '/grid.json', '/airports.json', '/manifest.webmanifest',
   '/icons/icon.svg', '/icons/icon-192.png', '/icons/icon-512.png',
-  '/icons/icon-maskable-512.png', '/icons/apple-touch-icon.png'
+  '/icons/icon-maskable-512.png', '/icons/apple-touch-icon.png',
+  MAPLIBRE + '.js', MAPLIBRE + '.css'
 ];
 var STATIC_RE = /\.(?:html|js|css|webmanifest|json|png|svg|ico|jpg|jpeg|webp|woff2?)$/i;
 var CDN_HOSTS = ['unpkg.com', 'fonts.googleapis.com', 'fonts.gstatic.com', 'cdnjs.cloudflare.com'];

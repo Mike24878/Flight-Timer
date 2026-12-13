@@ -1,12 +1,20 @@
-# Lighthouse and battery measurements: the live app's site/ (baseline, from claude/nifty-keller-hq26xd) against this branch.
-# Runs on pushes to feat/a11y-perf and by hand. It deploys nothing. External hosts are live, so numbers vary between runs.
+# Lighthouse, axe and battery measurements: the live app's site/ (baseline, from claude/nifty-keller-hq26xd) against
+# this branch's site/. Runs on pushes to feat/a11y-perf and by hand. It deploys nothing. External hosts (map tiles,
+# unpkg, fonts, flight feeds) are live during the Lighthouse runs, so performance numbers vary between runs.
 name: lighthouse
 on:
   push:
     branches: [feat/a11y-perf]
   workflow_dispatch:
+    inputs:
+      runs:
+        description: Lighthouse runs per preset and copy
+        default: '3'
+      flight_min:
+        description: Simulated flight length in minutes (battery job)
+        default: '120'
 jobs:
-  measure:
+  lighthouse:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -24,16 +32,62 @@ jobs:
       - name: Point Lighthouse at Playwright's Chromium
         run: echo "CHROME_PATH=$(node -e "console.log(require('playwright').chromium.executablePath())")" >> "$GITHUB_ENV"
       - name: Lighthouse (mobile + desktop, 3 runs each)
-        run: node scripts/perf/lighthouse-compare.mjs baseline/site site lh-out 3
-      - name: Battery (2-hour simulated flight)
-        if: always()
-        run: node scripts/perf/battery-compare.mjs baseline/site site lh-out
-      - name: Summary
-        if: always()
-        run: cat lh-out/summary.md lh-out/battery.md >> "$GITHUB_STEP_SUMMARY" || true
+        run: node scripts/perf/lighthouse-compare.mjs baseline/site site lh-out "${{ github.event.inputs.runs || '3' }}"
+      - if: always()
+        run: cat lh-out/summary.md >> "$GITHUB_STEP_SUMMARY" || true
       - if: always()
         uses: actions/upload-artifact@v4
         with:
           name: lighthouse-reports
           path: lh-out/
+          retention-days: 14
+  axe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baseline copy of site/
+        run: |
+          git fetch --depth=1 origin claude/nifty-keller-hq26xd
+          mkdir -p baseline && git archive FETCH_HEAD site | tar -x -C baseline
+          git log -1 --format='baseline commit %H %s' FETCH_HEAD
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm i --no-save --no-package-lock playwright@1.63.0 lighthouse@13.8.0
+      - run: npx playwright install --with-deps chromium
+      - name: axe-core over the main screens
+        run: node scripts/perf/axe-sweep.mjs baseline/site site axe-out
+      - if: always()
+        run: cat axe-out/axe.md >> "$GITHUB_STEP_SUMMARY" || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: axe-results
+          path: axe-out/
+          retention-days: 14
+  battery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baseline copy of site/
+        run: |
+          git fetch --depth=1 origin claude/nifty-keller-hq26xd
+          mkdir -p baseline && git archive FETCH_HEAD site | tar -x -C baseline
+          git log -1 --format='baseline commit %H %s' FETCH_HEAD
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm i --no-save --no-package-lock playwright@1.63.0 lighthouse@13.8.0
+      - run: npx playwright install --with-deps chromium
+      - name: Battery (simulated flight, baseline then branch on the same runner)
+        run: FT_FLIGHT_MIN="${{ github.event.inputs.flight_min || '120' }}" node scripts/perf/battery-compare.mjs baseline/site site battery-out
+      - if: always()
+        run: cat battery-out/battery.md >> "$GITHUB_STEP_SUMMARY" || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: battery-results
+          path: battery-out/
           retention-days: 14

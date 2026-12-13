@@ -26,7 +26,7 @@ const COUNT=()=>{const P=window.__perf={to:0,iv:0,raf:0,ann:[]};const w=window,s
   w.requestAnimationFrame=function(f){return ra.call(w,function(){P.raf++;return f.apply(this,arguments)})};
   // test-only stand-in for a hidden tab: headless Chromium is always visible
   w.__hid=false;Object.defineProperty(document,'hidden',{configurable:true,get:()=>w.__hid});Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>w.__hid?'hidden':'visible'})};
-export async function measureFlight(openApp,{flightMin=120,hideFrom=60,hideMin=30,afterMin=5,step=5e3}={}){
+export async function measureFlight(openApp,{flightMin=120,hideFrom=flightMin/2,hideMin=flightMin/4,afterMin=5,step=5e3,size={width:900,height:560},log=()=>{}}={}){
   const t0=Math.floor(Date.now()/MIN)*MIN;let now=t0;const net=[];
   const traffic=()=>({ac:[packAc(planeAt(now,t0,flightMin))]});
   const focus={hex:HEX,cs:CS,fn:'TS 123',route:{o:O,d:D,airline:'Test Air',iata:'TS123'},start:t0,seen:t0,maxAlt:0,preds:[],task:'Chapter 4',eta:t0+flightMin*MIN,landedAt:null,trail:[],alts:[],chimed:false,startFrac:0,sim:null};
@@ -36,18 +36,20 @@ export async function measureFlight(openApp,{flightMin=120,hideFrom=60,hideMin=3
       {match:'api.adsbdb.com',status:404,json:{response:'unknown'}},{match:'opensky-network.org',json:{states:[]}},{match:'api.adsb.lol',json:[]},{match:'open-meteo.com',json:{}},
       {match:'open.spotify.com',body:'',type:'text/html'},{match:'wikipedia.org',status:404,json:{}},{match:'airport-data.com',status:404,body:''}]});
   const {page,ctx}=a;
-  await page.clock.install({time:t0});await ctx.addInitScript(COUNT);
+  // a smaller desktop window than usual: every map repaint is drawn by a software GPU here, so pixels cost real time
+  if(size)await page.setViewportSize(size);await page.clock.install({time:t0});await ctx.addInitScript(COUNT);
   page.on('request',r=>{const u=new URL(r.url());net.push(u.host===new URL(page.url()).host?u.pathname:u.host+u.pathname.replace(/\/[^/]*\d[^/]*$/,'/…'))});
   await page.reload();await page.waitForFunction(()=>!!(window.__ft&&window.__ft.map),null,{timeout:20000});
   await page.waitForFunction(()=>window.__ft.map.isStyleLoaded()&&!!window.__ft.map.getSource('planes'),null,{timeout:20000}).catch(()=>{});
   await page.evaluate(()=>{const P=window.__perf;P.ren=0;window.__ft.map.on('render',()=>P.ren++);
     // what the countdown's live region says, and when (to check it stays quiet)
-    const sr=document.getElementById('xSr');if(sr)new MutationObserver(()=>{const t=sr.textContent.trim();if(t)P.ann.push([Date.now(),t])}).observe(sr,{childList:true,characterData:true,subtree:true})});
+    for(const id of ['xSr','toast']){const el=document.getElementById(id);if(el)new MutationObserver(()=>{const t=el.textContent.trim();if(t)P.ann.push([Date.now(),t,id])}).observe(el,{childList:true,characterData:true,subtree:true})}});
   const cdp=await ctx.newCDPSession(page);await cdp.send('Performance.enable');
   const snap=async()=>{const m=Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(x=>[x.name,x.value]));const p=await page.evaluate(()=>({...window.__perf,ann:window.__perf.ann.length}));return {...p,m,net:net.length,real:Date.now()}};
   const diff=(x,y,label,mins)=>({phase:label,minutes:mins,timeouts:y.to-x.to,intervals:y.iv-x.iv,timers:y.to-x.to+y.iv-x.iv,raf:y.raf-x.raf,renders:y.ren-x.ren,requests:y.net-x.net,
     scriptMs:Math.round((y.m.ScriptDuration-x.m.ScriptDuration)*1e3),taskMs:Math.round((y.m.TaskDuration-x.m.TaskDuration)*1e3),layouts:y.m.LayoutCount-x.m.LayoutCount,styles:y.m.RecalcStyleCount-x.m.RecalcStyleCount,realS:Math.round((y.real-x.real)/100)/10});
-  const run=async mins=>{const end=now+mins*MIN;while(now<end){const d=Math.min(step,end-now);now+=d;await page.clock.runFor(d);await page.waitForTimeout(5)}};
+  const run=async mins=>{const end=now+mins*MIN;while(now<end){const d=Math.min(step,end-now);now+=d;await page.clock.runFor(d);await page.waitForTimeout(5);
+    if((now-t0)%(10*MIN)===0)log(`  ${(now-t0)/MIN} min: ${JSON.stringify(await page.evaluate(()=>{const P=window.__perf;return {timers:P.to+P.iv,raf:P.raf,renders:P.ren}}))} after ${Math.round((Date.now()-real0)/1000)} s`)}};const real0=Date.now();
   const setHidden=h=>page.evaluate(h=>{window.__hid=h;document.dispatchEvent(new Event('visibilitychange'))},h);
   const phases=[];const s0=await snap();
   await run(hideFrom);const s1=await snap();phases.push(diff(s0,s1,'visible',hideFrom));
@@ -58,19 +60,52 @@ export async function measureFlight(openApp,{flightMin=120,hideFrom=60,hideMin=3
   const byHost={};for(const u of net.slice(s0.net)){byHost[u]=(byHost[u]||0)+1}
   return {phases,total,state,byHost,a,t0}}
 export function table(rows,cols){const head='| '+cols.join(' | ')+' |\n|'+cols.map(()=>'---').join('|')+'|\n';return head+rows.map(r=>'| '+cols.map(c=>r[c]??'').join(' | ')+' |').join('\n')}
+// The service worker precaches every file the app loads (offline use) and the MapLibre build index.html uses.
+const SITE=path.resolve(HERE,'..','site');
+function swCheck(assert){const sw=fs.readFileSync(path.join(SITE,'sw.js'),'utf8'),html=fs.readFileSync(path.join(SITE,'index.html'),'utf8'),app=fs.readFileSync(path.join(SITE,'app.js'),'utf8');
+  const ml=/var MAPLIBRE = '([^']+)'/.exec(sw)[1];for(const ext of ['.js','.css'])assert.ok(html.includes(ml+ext),'index.html loads '+ml+ext);
+  const pre=[...sw.slice(sw.indexOf('PRECACHE = ['),sw.indexOf('];',sw.indexOf('PRECACHE = ['))).matchAll(/'(\/[^']*)'/g)].map(m=>m[1]);
+  for(const f of pre)if(f!=='/')assert.ok(fs.existsSync(path.join(SITE,f)),'precached file exists: '+f);
+  const all=(t,re)=>[...t.matchAll(re)].map(m=>m[1]);
+  const used=new Set([...all(html,/<script src="([a-z]+\.js)"/g),...all(app,/s\.src='([a-z]+\.js)'/g),...all(app,/fetch\('\/([a-z]+\.json)'\)/g)]);
+  assert.ok(used.size>=6,'found the files the app loads: '+[...used]);for(const f of used)assert.ok(pre.includes('/'+f),'precached: '+f)}
 const COLS=['phase','minutes','timers','raf','renders','requests','scriptMs','taskMs','layouts','styles','realS'];
+// mocks for a restored session with the plane in cruise (screenshots and the dialog checks)
+export function sessionOpts(minLeft=40){const t0=Date.now()-20*MIN,fl=20+minLeft,now=()=>Date.now();
+  const focus={hex:HEX,cs:CS,fn:'TS 123',route:{o:O,d:D,airline:'Test Air',iata:'TS123'},start:t0,seen:Date.now(),maxAlt:35000,preds:[],task:'Chapter 4',eta:t0+fl*MIN,landedAt:null,trail:[],alts:[],chimed:false,startFrac:0,sim:null};
+  return {storage:{'ft2.focus':focus,'ft2.chime':false,'ft2.view':{c:[-78,38],z:5.5}},api:{'/api/traffic':()=>({ac:[packAc(planeAt(now(),t0,fl))]}),'/api/world':{ac:[]},'/api/geo':{},'/api/config':{}},
+    ext:[{match:'api.airplanes.live/v2/hex/',fn:()=>({ac:[planeAt(now(),t0,fl)]})},{match:'api.airplanes.live/v2/point/',fn:()=>({ac:[planeAt(now(),t0,fl),...crowd(now())]})},
+      {match:'api.adsbdb.com',status:404,json:{response:'unknown'}},{match:'opensky-network.org',json:{states:[]}},{match:'api.adsb.lol',json:[]},{match:'open-meteo.com',json:{}},
+      {match:'open.spotify.com',body:'',type:'text/html'},{match:'wikipedia.org',status:404,json:{}},{match:'airport-data.com',status:404,body:''}]}}
+// keyboard focus lands on el with :focus-visible (Tab from the control before it)
+const tabTo=(page,sel)=>page.evaluate(s=>{const all=[...document.querySelectorAll('button,a[href],input,[tabindex="0"]')].filter(e=>e.offsetParent||e.getClientRects().length);const i=all.indexOf(document.querySelector(s));all[i-1].focus()},sel).then(()=>page.keyboard.press('Tab'));
 export const tests=[
-  {name:'2-hour flight: battery counters and sparse countdown announcements',timeout:900e3,fn:async({openApp,assert})=>{
-    const r=await measureFlight(openApp,{flightMin:+(process.env.FT_FLIGHT_MIN||120)});const {a}=r;
+  {name:'session screen and keyboard focus rings (screenshots)',timeout:240e3,fn:async({shots4,openApp,assert})=>{
+    await shots4('a11y-session',sessionOpts(),async page=>{await page.waitForSelector('#xT .fp',{timeout:15000});await page.waitForTimeout(800)});
+    await shots4('a11y-focus-map',{},async page=>{await page.waitForTimeout(600);const sel=await page.evaluate(()=>getComputedStyle(document.querySelector('.mgrp.zoom')).display==='none'?'#filt':'#zOut');await tabTo(page,sel);
+      assert.equal(await page.evaluate(s=>document.activeElement===document.querySelector(s)&&document.activeElement.matches(':focus-visible'),sel),true)});
+    await shots4('a11y-focus-chip',{},async page=>{await page.waitForSelector('#fams [data-fam=""]');await tabTo(page,'#fams [data-fam=""]')});
+    const a=await openApp(sessionOpts());try{await a.page.waitForSelector('#xT .fp',{timeout:15000});
+      // the countdown is a timer that is not live; one polite region speaks milestones; the feed pill is not a live region
+      const x=await a.page.evaluate(()=>({t:document.getElementById('xT').getAttribute('aria-live'),lab:document.getElementById('xT').getAttribute('aria-label'),sr:document.getElementById('xSr').getAttribute('aria-live'),feed:document.getElementById('feed').getAttribute('role')}));
+      assert.equal(x.t,'off');assert.match(x.lab,/^(\d+ hours? )?(\d+ minutes? )?until landing$/);assert.equal(x.sr,'polite');assert.equal(x.feed,null);
+      assert.deepEqual(a.errors,[])}finally{await a.close()}}},
+  {name:'service worker precaches what the app loads',fn:async({assert})=>swCheck(assert)},
+  // The 2-hour flight (FT_FLIGHT_MIN=120) runs in .github/workflows/lighthouse.yml for baseline and branch; every map
+  // repaint is drawn in software there, so this run, which must fit the shared test job, flies 40 minutes.
+  {name:'simulated flight: battery counters and sparse countdown announcements',timeout:900e3,fn:async({openApp,assert})=>{
+    const r=await measureFlight(openApp,{flightMin:+(process.env.FT_FLIGHT_MIN||40),log:console.log});const {a}=r;
     try{
       console.log(table([...r.phases,r.total],COLS));console.log('requests:',JSON.stringify(r.byHost));console.log('announcements:',JSON.stringify(r.state.ann.map(x=>[Math.round((x[0]-r.t0)/MIN),x[1]])));
       if(a.unmocked.length)console.log('unmocked:',[...new Set(a.unmocked.map(u=>new URL(u).host))].join(', '));
       fs.mkdirSync(path.join(HERE,'out'),{recursive:true});fs.writeFileSync(path.join(HERE,'out','battery-branch.json'),JSON.stringify({phases:r.phases,total:r.total,byHost:r.byHost,ann:r.state.ann},null,1));
       assert.ok(r.state.landed,'the session should have landed');
       const hid=r.phases[1];assert.equal(hid.renders,0,'no map repaints while hidden');
-      // live-region announcements: a handful over two hours, never one per second or minute
-      const ann=r.state.ann;assert.ok(ann.length>=3&&ann.length<=10,`announcements: ${ann.length}`);
-      assert.ok(ann.some(x=>/landed/i.test(x[1])),'landing is announced');
+      // live-region announcements: the countdown speaks at 30, 10, 5 and 1 minutes to go, the landing toast speaks once
+      const sr=r.state.ann.filter(x=>x[2]==='xSr').map(x=>x[1]);
+      assert.deepEqual(sr.map(t=>+t.split(' ')[0]),[30,10,5,1],'countdown announcements: '+JSON.stringify(sr));
+      assert.ok(sr.every(t=>/ to landing in Boston\.$/.test(t)));
+      assert.ok(r.state.ann.some(x=>x[2]==='toast'&&/has landed/.test(x[1])),'landing is announced');
       assert.deepEqual(a.errors,[]);
     }finally{await a.close()}}},
 ];

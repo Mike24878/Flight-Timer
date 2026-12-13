@@ -388,7 +388,13 @@ function nightPoly(now){
   const pole=dd>0?-85:85;pts.push([180,pole],[-180,pole],pts[0]);
   return {type:'Feature',geometry:{type:'Polygon',coordinates:[pts]},properties:{}};
 }
-setInterval(()=>{if(map.getSource('night'))map.getSource('night').setData(nightPoly(Date.now()))},60e3);
+// the night shade moves a quarter degree a minute: not redrawn while the page is hidden, and caught up when it shows again
+const nightTick=()=>{if(!document.hidden&&map.getSource('night'))map.getSource('night').setData(nightPoly(Date.now()))};setInterval(nightTick,60e3);
+// Polling that only serves a visible page (it returns at once while hidden) is paused while hidden instead of waking the
+// page to do nothing; the visibilitychange handler restarts it and catches up (gridPump(), render(true)). ms may be a
+// function: during a session the map lanes only refresh on-screen cells every 10 minutes, so they look less often.
+const fgT=[];function fgEvery(fn,ms){const t={id:0};t.go=()=>{t.id=setTimeout(()=>{t.id=0;if(!document.hidden)t.go();fn()},typeof ms==='function'?ms():ms)};fgT.push(t);if(!document.hidden)t.go()}
+document.addEventListener('visibilitychange',()=>{for(const t of fgT){if(document.hidden){clearTimeout(t.id);t.id=0}else if(!t.id)t.go()}});
 prefersDark.addEventListener('change',()=>{if(!S.theme)setTheme()});
 function camPad(){return mobile()?{left:0,right:0,top:0,bottom:sheetH(S.sheet)}:{left:428,right:0,top:0,bottom:0}}
 
@@ -445,7 +451,7 @@ async function gridServer(){
     G.srvFails=0;feedState(true);srcNote('Map (server)',true,`${j.ac.length} planes in ${ids.length} areas`)}
   catch(e){ids.forEach(cellFail);G.srvFails++;G.srvOff=Date.now()+Math.min(120e3,4e3*2**G.srvFails);feedState(false,e.message);srcNote('Map (server)',false,e.message)}
   finally{G.srvBusy--}}
-setInterval(gridServer,500);
+fgEvery(gridServer,()=>quiet()?5e3:500);
 // OpenSky fills regions our feed reaches poorly (Asia, Africa, South America), straight from the browser.
 // Anonymous use is rate-limited per visitor, so it runs only on the zoomed-out globe and backs off on errors.
 const osky={last:0,off:0,fails:0};
@@ -458,7 +464,7 @@ async function pumpOpenSky(){
     ingest(arr,t);for(const a of arr){const p=S.planes.get(a[0]);if(p&&!p.type)p.osky=1}osky.fails=0;feedState(true);srcNote('OpenSky',true,`${arr.length} new planes`)}
   catch(e){srcNote('OpenSky',false,e.message);osky.fails++;osky.off=now+Math.min(3600e3,120e3*2**osky.fails)}
 }
-setInterval(pumpOpenSky,5000);
+fgEvery(pumpOpenSky,()=>quiet()?30e3:5e3);
 // browser-direct lane (airplanes.live allows it). The free feeds limit requests per IP address; our server shares
 // its addresses with many other sites and gets refused, while each visitor has their own quota. One cell every ~1.1 s.
 const dir={off:0,fails:0,busy:0};
@@ -471,7 +477,7 @@ async function gridDirect(){
     cellDone(i,arr.length);dir.fails=0;feedState(true);srcNote('airplanes.live',true,`${arr.length} planes`)}
   catch(e){cellFail(i);srcNote('airplanes.live',false,e.message);dir.fails++;dir.off=Date.now()+Math.min(600e3,5e3*2**dir.fails)}
   finally{dir.busy=0}}
-setInterval(gridDirect,1100);
+fgEvery(gridDirect,()=>quiet()?5e3:1100);
 function gridPump(){gridDirect();gridServer()}
 // the selected plane is polled directly, also while the tab is hidden during a session (the pop-out relies on it)
 async function pollSel(){
@@ -540,8 +546,7 @@ function feedTick(now){
   if(now-lastList>3000&&!listHover&&!kbIn('#list,#fams,#saved,#soon')){lastList=now;if(S.view==='home')renderList();if(S.view==='saved')renderSavedList()}
   feedRoutes()}
 setInterval(()=>render(false),1000);
-function feedPill(){const el=$('feed'),ok=Date.now()-feedOk<90e3;el.className='live '+(ok?'ok':feedErr?'warn':'');
-  el.lastChild.textContent=S.signedOut?'Reload to sign in':ok?`${n0(S.feed.n)} live`:feedErr?'Reconnecting':'Connecting'}
+function feedPill(){if(document.hidden)return;const el=$('feed'),ok=Date.now()-feedOk<90e3;setLive(el,[ok?'ok':feedErr?'warn':'',S.signedOut?'Reload to sign in':ok?`${n0(S.feed.n)} live`:feedErr?'Reconnecting':'Connecting'])}
 
 // ---------- lists ----------
 const rinfo=new Map();
@@ -596,6 +601,8 @@ function feedRoutes(){
 }
 const SKEL='<div class="sk"></div>'.repeat(5);
 const setHTML=(el,h)=>{if(el._h!==h){el._h=h;el.innerHTML=h}};
+// per-second redraws write only what changed (an unchanged write still costs a style pass)
+const setText=(el,t)=>{if(el.textContent!==t)el.textContent=t},setAttr=(el,k,v)=>{if(el.getAttribute(k)!==v)el.setAttribute(k,v)};
 function famChips(){
   const cnt=new Map();for(const p of inViewAll()){const f=famOf(p.type);if(f)cnt.set(f,(cnt.get(f)||0)+1)}
   const n=nFilters();
@@ -1013,7 +1020,7 @@ function setFlown(now,force){
   map.getSource('route').setData(S.landedAt||left<2?EMPTY:{type:'Feature',geometry:{type:'LineString',coordinates:p.alt===-1||p.hex==='sim'?arc(here,r.d.ll):curve(here,selTrk(now),r.d.ll,null)},properties:{}});
 }
 function liveState(p,now){if(p.hex==='sim')return S.sim&&S.sim.kind==='sched'?['','Timetable']:['warn','Simulated'];const age=now-p.t;return age<30e3?['ok','Live']:age<120e3?['','Weak signal']:['warn','No signal']}
-function setLive(el,[c,t]){el.className='live '+c;el.lastChild.textContent=t}
+function setLive(el,[c,t]){if(el.className!=='live '+c)el.className='live '+c;if(el.lastChild.textContent!==t)el.lastChild.textContent=t}
 function progress(r,now){const q=selPos(now),a=gcd(r.o.ll,q),b=gcd(q,r.d.ll);return {f:Math.min(1,Math.max(0,a/(a+b||1))),left:b,flown:a,total:gcd(r.o.ll,r.d.ll)}}
 const PH=['Gate','Climb','Cruise','Descent','Landed'];
 function phIdx(p){if(S.landedAt)return 4;const ph=phaseOf(p);if(/gate|Taxi out|On ground/i.test(ph))return 0;if(/Climb|Departing/.test(ph))return 1;if(/Descen|Final|Approach/.test(ph))return 3;if(/Taxi in|Arrived/.test(ph))return 4;
@@ -1108,18 +1115,18 @@ function acName(p){const a=S.ac;return a?`${a.manufacturer} ${String(a.type||'')
 function renderFlight(){
   const p=S.planes.get(S.sel);if(!p)return;const r=S.route,now=Date.now();
   const al=(r&&r.airline)||alName(p)||'',fn=fnOf(r,p),code=(r&&r.iata||'').slice(0,2)||ICAO2IATA[alOf(p)]||alOf(p);
-  $('fKick').innerHTML=`${al?`<span class="alc" style="--h:${hue(code||al)}">${esc((code||al).slice(0,2))}</span>`:''}${esc(fn)}${al?' · '+esc(al):''}`;
+  setHTML($('fKick'),`${al?`<span class="alc" style="--h:${hue(code||al)}">${esc((code||al).slice(0,2))}</span>`:''}${esc(fn)}${al?' · '+esc(al):''}`);
   $('fTitle').textContent=r?`${r.o.city} to ${r.d.city}`:(acName(p)||'Aircraft');
-  const [c,a,b]=bannerOf(p,r,now);$('fBanner').className='banner '+c;$('fBanner').innerHTML=`${a}${b?`<small>${b}</small>`:''}`;
+  const [c,a,b]=bannerOf(p,r,now);if($('fBanner').className!=='banner '+c)$('fBanner').className='banner '+c;setHTML($('fBanner'),`${a}${b?`<small>${b}</small>`:''}`);
   const img=S.ac&&(S.ac.url_photo||S.ac.url_photo_thumbnail),name=acName(p),sub=[p.reg||(S.ac&&S.ac.registration),p.type].filter(Boolean).join(' · ');
   const showImg=img&&!badImg.has(img);
   if(showImg&&$('fImg').dataset.src!==img){$('fImg').dataset.src=img;$('fImg').classList.remove('on');$('fImg').src=img}
   $('fPhoto').hidden=!showImg;$('fAcName').textContent=name;$('fAcSub').textContent=sub;
   $('fAcBar').hidden=!!showImg||!name;$('fAcName2').textContent=name;$('fAcSub2').textContent=sub;
-  $('fLegs').innerHTML=legsHTML(r,p,now);
-  $('fWx').innerHTML=wxHTML(r);
-  $('fProf').innerHTML=profHTML(r,p,now);
-  $('fStats').innerHTML=statsHTML(p,r,now);
+  setHTML($('fLegs'),legsHTML(r,p,now));
+  setHTML($('fWx'),wxHTML(r));
+  setHTML($('fProf'),profHTML(r,p,now));
+  setHTML($('fStats'),statsHTML(p,r,now));
   const can=!!(r&&S.eta&&!S.landedAt&&S.eta>now+60e3);$('fStart').disabled=!can;$('fStart').textContent=can?`Board · ${durS(S.eta-now)} of focus`:'Board this flight';
   $('fSim').hidden=!r||S.sel==='sim'&&S.sim&&S.sim.kind==='sim';$('fFit').hidden=!r;
   $('fNote').textContent=!r?'':S.landedAt?'This flight has landed. Fly it from the gate to study for the whole trip.':S.eta&&S.eta<=now+60e3?'Less than a minute to go. Pick another flight, or fly this one from the gate.':'';
@@ -1209,7 +1216,7 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
 document.addEventListener('submit',e=>{if(e.target.id!=='pForm')return;e.preventDefault();
   const err=planAdd($('pFn').value,$('pDate').value,$('pLb').value);if(err){$('pErr').textContent=err;return}
   planFormOpen=false;renderSaved()});
-setTimeout(()=>planTick(true),2500);setInterval(()=>planTick(),30e3);
+setTimeout(()=>planTick(true),2500);fgEvery(()=>planTick(),30e3);
 function renderSavedList(){const el=$('savedL');if(!el)return;const now=Date.now();
   if(now-savedPoll>30e3){savedPoll=now;S.saved.slice(0,10).forEach((x,i)=>setTimeout(()=>api('hex='+x.hex).then(j=>{ingest(j.ac,j.now)}).catch(()=>{}),i*400))}
   el.innerHTML=S.saved.map(x=>{const p=S.planes.get(x.hex),r=x.route;
@@ -1230,7 +1237,7 @@ function startFocus(noFq){
   // first flight: turn landing alerts on (the Board tap allows the notification prompt); Alerts turns them off
   if(store.get('chime',null)===null){S.chime=true;store.set('chime',true);if('Notification' in window&&Notification.permission==='default')Notification.requestPermission().catch(()=>{});setTimeout(()=>toast('Landing alerts are on. Tap Alerts to turn them off.'),1200)}if(mobile())snap('half');renderFocus();ensureAudio();chime([523,784]);
 }
-function endFocus(){S.badge=0;deckShown=-1;try{navigator.clearAppBadge?.()?.catch(()=>{})}catch(e){}const f=S.focus;if(f&&!f.logged)logSession(S.landedAt?S.diverted?'Diverted':'Landed':'Ended early');if(f&&S.shortNote)toast('Sessions under a minute aren’t logged.');fqEnded(f);S.focus=null;S.lastLog=null;store.set('focus',null);fqBar();releaseWake();closePip();noiseSet(false);S.follow=false;delete $('xDone').dataset.on;show('flight');renderFlight()}
+function endFocus(){S.badge=0;$('xSr').textContent='';deckShown=-1;try{navigator.clearAppBadge?.()?.catch(()=>{})}catch(e){}const f=S.focus;if(f&&!f.logged)logSession(S.landedAt?S.diverted?'Diverted':'Landed':'Ended early');if(f&&S.shortNote)toast('Sessions under a minute aren’t logged.');fqEnded(f);S.focus=null;S.lastLog=null;store.set('focus',null);fqBar();releaseWake();closePip();noiseSet(false);S.follow=false;delete $('xDone').dataset.on;show('flight');renderFlight()}
 function announce(p,r){
   if(S.landedAt){const l=localAt(r.d.code,Date.now());return `Welcome to ${r.d.city}.${l?` Local time is ${tsplit(l).t}.`:''}`}
   if(!p)return 'Reconnecting to the aircraft…';
@@ -1319,21 +1326,33 @@ function cityHeroFill(code){ // insert into the already-rendered landed card wit
   el.dataset.done='1';const im=new Image();im.alt=el.dataset.city||'';im.referrerPolicy='no-referrer';im.decoding='async';
   im.onload=()=>{el.hidden=false;requestAnimationFrame(()=>im.classList.add('on'))};im.onerror=()=>{el.remove()};
   el.prepend(im);if(v.page){const a=document.createElement('a');a.className='cr';a.href=v.page;a.target='_blank';a.rel='noopener';a.textContent='Wikipedia';el.append(a)}im.src=v.u}
+// Screen readers: the countdown speaks through #xSr (a polite live region) only at 30, 10, 5 and 1 minutes to go, never
+// every second. The thresholds already passed when a session starts or is restored stay quiet; a later estimate that
+// moves the landing back does not repeat one. Landing is spoken by the landing toast (also a live region).
+const SR_AT=[30,10,5,1];let srK=null,srSaid=Infinity;// srSaid: the last threshold spoken or already passed
+function srTick(f,left,done,r){const t=SR_AT.filter(x=>left<=x*MIN).pop();// the smallest threshold reached
+  if(srK!==f.start){srK=f.start;srSaid=t??Infinity;return}
+  if(done||t==null||t>=srSaid)return;srSaid=t;$('xSr').textContent=`${t} minute${t===1?'':'s'} to landing in ${r.d.city}.`}
 function renderFocus(){
   const f=S.focus;if(!f)return;if(f.route&&f.route.d)cityFetch(f.route.d);const now=Date.now(),p=S.planes.get(f.hex),r=f.route,fn=f.fn||fmtFn(r.iata)||f.cs;
-  const left=S.landedAt?0:Math.max(0,(S.eta||f.eta)-now),[h,m,s]=hms(left),done=!!S.landedAt;
+  const left=S.landedAt?0:Math.max(0,(S.eta||f.eta)-now),[h,m,s]=hms(left),done=!!S.landedAt;srTick(f,left,done,r);
+  const clk=`${+h?h+':':''}${pad(m)}:${pad(s)}`;
+  // a hidden page draws nothing: landing, alerts, the badge, the title and the pop-out timer below still run
+  if(!document.hidden){
   $('xKick').textContent=done?S.diverted?'Diverted':'Arrived':p?phaseOf(p):'In flight';$('xTitle').textContent=`${r.o.city} to ${r.d.city}`;
   const img=S.ac&&(S.ac.url_photo||S.ac.url_photo_thumbnail),showImg=img&&!badImg.has(img);$('xPhoto').hidden=!showImg;
   if(showImg&&$('xImg').dataset.src!==img){$('xImg').dataset.src=img;$('xImg').classList.remove('on');$('xImg').src=img;$('xAcName').textContent=acName(p||{});$('xAcSub').textContent=[S.ac.registration,S.ac.registered_owner&&title(S.ac.registered_owner)].filter(Boolean).join(' · ')}
   const tk=ticketHTML(f,r);if($('xTicket').dataset.v!==tk){$('xTicket').dataset.v=tk;$('xTicket').innerHTML=tk}
-  const clk=`${+h?h+':':''}${pad(m)}:${pad(s)}`;flaps($('xT'),clk);$('studyT').textContent=done?'Landed':clk;{const c=cardsSince(f.start),t=c?`Flashcards · ${c}`:'Flashcards';if($('xStudyL').textContent!==t)$('xStudyL').textContent=t}$('xT').classList.toggle('mmss',!+h);
-  $('xT').setAttribute('aria-label',done?'Landed':[[+h,'hour'],[+m,'minute'],[+s,'second']].filter(x=>x[0]).map(([v,u])=>`${v} ${u}${v===1?'':'s'}`).join(' ')+' until landing');
-  $('xSub').innerHTML=left>0?`until touchdown in <b>${esc(r.d.city)}</b> · <span style="white-space:nowrap">${esc(landLocal(r,S.eta||f.eta))}</span>`:`Any moment now · waiting for touchdown in <b>${esc(r.d.city)}</b>`;
-  $('xAnn').lastChild.textContent=announce(p,r);fqRender(f,done);{const n=routeNote(r,p),e=$('xWhy');if(e.textContent!==n)e.textContent=n;e.hidden=!n}
-  $('xMid').innerHTML=p?midHTML(r,now):'';
-  renderDeck(f,now,done);
-  $('xStats').innerHTML=p?statsHTML(p,r,now,true):'';
+  flaps($('xT'),clk);$('studyT').textContent=done?'Landed':clk;{const c=cardsSince(f.start),t=c?`Flashcards · ${c}`:'Flashcards';if($('xStudyL').textContent!==t)$('xStudyL').textContent=t}$('xT').classList.toggle('mmss',!+h);
+  // the timer's name changes once a minute, not every second (it is not a live region; #xSr speaks)
+  setAttr($('xT'),'aria-label',done?'Landed':left<MIN?'Less than a minute until landing':[[+h,'hour'],[+m,'minute']].filter(x=>x[0]).map(([v,u])=>`${v} ${u}${v===1?'':'s'}`).join(' ')+' until landing');
+  setHTML($('xSub'),left>0?`until touchdown in <b>${esc(r.d.city)}</b> · <span style="white-space:nowrap">${esc(landLocal(r,S.eta||f.eta))}</span>`:`Any moment now · waiting for touchdown in <b>${esc(r.d.city)}</b>`);
+  setText($('xAnn').lastChild,announce(p,r));fqRender(f,done);{const n=routeNote(r,p),e=$('xWhy');if(e.textContent!==n)e.textContent=n;e.hidden=!n}
+  setHTML($('xMid'),p?midHTML(r,now):'');
+  setHTML($('xStats'),p?statsHTML(p,r,now,true):'');
   setLive($('xLive'),p?liveState(p,now):['warn','Reconnecting']);
+  }
+  renderDeck(f,now,done);
   $('xDone').hidden=!done;$('xScratch').hidden=done;if(done&&!$('xDone').dataset.on)window.PLAN?.unmountScratch();$('xT').hidden=done;$('xSub').hidden=done;$('xAnn').hidden=done;$('xStats').hidden=done;$('xMid').hidden=done;$('xLive').hidden=done;$('xPip').hidden=done||!canPip;
   if(done){
     if(!f.chimed){f.chimed=true;S.landSeen=Date.now();store.set('focus',f);logSession(S.diverted?'Diverted':'Landed');notify(`${fn} has landed${S.diverted?' away from '+r.d.city:''}`,`${(d=>d[0].toUpperCase()+d.slice(1))(dur(S.landedAt-f.start))} of focus. Welcome to ${r.d.city}.${f.foqos?' Tap to unblock your apps.':''}`,[523,659,784])}
@@ -1342,19 +1361,19 @@ function renderFocus(){
       <div class="lgoal">${ringSVG(todayMins()/S.goal,36)}<span>${todayMins()>=S.goal?`Daily goal reached: ${durS(todayMins()*MIN)} today`:`${durS(todayMins()*MIN)} of your ${durS(S.goal*MIN)} goal today`}</span></div>
       ${f.foqos&&fqNorm(f.fql||S.fq)?`<a class="go fqun" data-fq="unblock" href="${esc(fqNorm(f.fql||S.fq))}" target="_blank" rel="noopener noreferrer">Unblock apps</a>`:''}${S.lastLog?'<button class="go" data-share="last">Share boarding pass</button>':''}${(m=>m?`<button class="go conn" data-act="planDone" data-id="${esc(m.id)}">Mark “${esc(f.task)}” done</button>`:'')(planMatch(f.task))}${(n=>n?`<button class="go conn" data-act="scratchPlan">Add ${n} scratch note${n===1?'':'s'} to your planner</button>`:'')(scratchOpen(f))}${(a=>!a?'':`<button class="go conn" data-act="connect" data-ap="${esc(a.code)}" data-ll="${a.ll.join(',')}">Take a connecting flight from ${esc(a.code)}</button>`)(S.diverted?S.diverted.code&&KNOWN.get(S.diverted.code):r.d)}<div class="brk"><span>Layover:</span><button data-act="layover" data-m="5">5 min</button><button data-act="layover" data-m="10">10 min</button><button data-act="layover" data-m="15">15 min</button></div><div class="row2"><button data-act="again">Find another flight</button><button data-act="log">Logbook</button></div></div>`;cityHeroFill(r.d.code)}
   }else delete $('xDone').dataset.on;
-  $('xEnd').textContent=done?'Close session':endArm&&now-endArm<3500?'Tap again to end':'End session early';
-  $('xFollow').setAttribute('aria-pressed',String(S.follow));$('xChime').setAttribute('aria-pressed',String(S.chime));
+  setText($('xEnd'),done?'Close session':endArm&&now-endArm<3500?'Tap again to end':'End session early');
+  setAttr($('xFollow'),'aria-pressed',String(S.follow));setAttr($('xChime'),'aria-pressed',String(S.chime));
   // installed app: minutes left on the app icon (Badging API; iOS 16.4+ home-screen apps, desktop PWAs)
   const bm=done?0:Math.max(1,Math.ceil(left/MIN));if(bm!==S.badge){S.badge=bm;try{(bm?navigator.setAppBadge?.(bm):navigator.clearAppBadge?.())?.catch(()=>{})}catch(e){}}
   document.title=done?'Landed · Flight Timer':`${clk} · ${r.o.code}→${r.d.code}`;
-  spTick();if(S.noise)mediaState();
+  if(!document.hidden)spTick();if(S.noise)mediaState();
   pipUpdate(h,m,s,r,p,now,done);
 }
 // the viewer's own time-zone abbreviation ("CST"), for times shown in their clock next to airport-local ones
 const myZone=ms=>{try{return new Intl.DateTimeFormat([],{timeZoneName:'short'}).formatToParts(ms).find(x=>x.type==='timeZoneName').value}catch(e){return ''}};
 function landLocal(r,ms){const l=localAt(r.d.code,ms);return l?`${tsplit(l).t} local`:`${clock(ms)} your time`}
 setInterval(()=>{const now=Date.now();layTick(now);
-  if(S.sel&&S.view==='flight')renderFlight();
+  if(S.sel&&S.view==='flight'&&!document.hidden)renderFlight();
   // landing fallback for when the feed never reports "on ground" (coverage gaps, ocean arrivals)
   if(S.sel&&S.route&&!S.landedAt&&S.sel!=='sim'){const p=S.planes.get(S.sel);
     // only when the plane is (or by extrapolation should be) near the destination, or the feed has been silent a long time; otherwise keep waiting
@@ -1365,7 +1384,7 @@ setInterval(()=>{const now=Date.now();layTick(now);
   if(S.focus&&S.sel===S.focus.hex&&!S.focus.logged&&!S.landedAt&&S.eta&&!S.focus.sim){const P=S.focus.preds||(S.focus.preds=[]);if(!P.length||now-P[P.length-1][0]>=5*MIN){P.push(predSnap(now));if(P.length>60)P.shift();saveFocus()}}// prediction scorecard snapshots
   if(S.focus)renderFocus();
   // follow camera: an ease keeps the map repainting every frame, so skip it while the plane is within 2 px of the view centre (zoomed out that is minutes of flight)
-  if(S.follow&&S.sel&&!map.isMoving()){const c=selPos(now),pd=camPad(),mp=map.getPadding(),a=map.project(c),b=map.project(map.getCenter());
+  if(S.follow&&S.sel&&!document.hidden&&!map.isMoving()){const c=selPos(now),pd=camPad(),mp=map.getPadding(),a=map.project(c),b=map.project(map.getCenter());
     if(Math.hypot(a.x-b.x,a.y-b.y)>=2||['left','right','top','bottom'].some(k=>(pd[k]||0)!==(mp[k]||0)))map.easeTo({center:c,padding:pd,duration:900,easing:t=>t})}
   if(!S.focus&&!S.lay)document.title='Flight Timer';
 },1000);
@@ -1454,7 +1473,7 @@ function loadStudy(){if(!studyReq)studyReq=new Promise((ok,no)=>{const s=documen
 // Home: flashcards due for review (study.js is preloaded at idle only when there are decks)
 function dueTick(){const el=$('due');let n=0;try{n=window.STUDY?.dueCount?STUDY.dueCount():0}catch(e){}if(!n||S.focus){el.hidden=true;return}$('dueN').textContent=n>99?'99+':n;$('dueT').textContent=`${n} flashcard${n===1?'':'s'} due`;el.setAttribute('aria-label',`${n} flashcard${n===1?'':'s'} due. Review now`);el.hidden=false}
 $('due').addEventListener('click',()=>{const u=store.get('study',{})||{};store.set('study',{...u,mode:'review'});S.studyTab='cards';store.set('studyTab','cards');show('study')});
-setInterval(()=>{if(S.view==='home')dueTick()},60e3);
+fgEvery(()=>{if(S.view==='home')dueTick()},60e3);
 function openStudy(){loadStudy();
   studyReq.then(()=>{if(S.view!=='study'||S.studyTab!=='cards'||!window.STUDY)return;STUDY.mount($('studyMount'),{toast});
     // keyboard users start on the card (Space flips it), not on the back button
@@ -1480,14 +1499,17 @@ async function sharePass(x){if(!x)return;if(!window.PASS){loadPass();toast('Shar
 // ---------- messages from the flight deck ----------
 // One of the owner's quotes every 10 minutes. The order is a shuffle seeded by the
 // session start, so a reload shows the same message; "Next" moves ahead by one.
-const QS=window.QUOTES||[],DECK_EVERY=10*MIN;S.deck=store.get('deck',true);
+// quotes.js is only needed during a session, so it loads when the session screen first draws (it is precached for offline use)
+let QS=window.QUOTES||[],quotesReq=null;const DECK_EVERY=10*MIN;
+function loadQuotes(){if(QS.length||quotesReq)return;quotesReq=1;const s=document.createElement('script');s.src='quotes.js';s.onload=()=>{QS=window.QUOTES||[];deckOrd=null;if(S.focus)renderFocus()};s.onerror=()=>{quotesReq=null};document.head.appendChild(s)}
+S.deck=store.get('deck',true);
 let deckOrd=null,deckSeed=0,deckShown=-1;
 function deckOrder(seed){if(deckSeed===seed&&deckOrd)return deckOrd;const a=QS.map((_,i)=>i);let x=(seed%2147483647)||1;
   for(let i=a.length-1;i>0;i--){x=x*16807%2147483647;const j=x%(i+1);[a[i],a[j]]=[a[j],a[i]]}deckSeed=seed;return deckOrd=a}
 function deckN(f,now){return Math.max(0,Math.floor((now-f.start)/DECK_EVERY))+(f.qOff||0)}
 function deckQuote(f,now){if(!QS.length||!f)return null;const o=deckOrder(f.start);const q=QS[o[deckN(f,now)%o.length]];return [q[0].charAt(0).toUpperCase()+q[0].slice(1),q[1]]}
 function renderDeck(f,now,done){
-  const box=$('xDeck');box.hidden=done||!QS.length;if(box.hidden)return;
+  if(!QS.length)loadQuotes();const box=$('xDeck');box.hidden=done||!QS.length;if(box.hidden)return;
   $('xDeckBody').hidden=!S.deck;$('xDeckMuted').hidden=S.deck;if(!S.deck){deckShown=-1;return}
   const n=deckN(f,now);if(n===deckShown)return;
   const q=deckQuote(f,now),slot=f.start+Math.floor((now-f.start)/DECK_EVERY)*DECK_EVERY;
@@ -1573,9 +1595,15 @@ const b64u=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,
 const spRedirect=()=>location.origin+'/';
 const spCid=()=>spA.cid||spA.cfg;
 function spPath(s){s=String(s||'').trim();const m=/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(playlist|album|track|episode|show|artist)\/([A-Za-z0-9]{10,40})/.exec(s)||/^spotify:(playlist|album|track|episode|show|artist):([A-Za-z0-9]{10,40})$/.exec(s);return m?`${m[1]}/${m[2]}`:null}
-function spEmbed(path){if(!path)return;store.set('sp',path);
-  $('spBox').innerHTML=`<iframe title="Spotify player" src="https://open.spotify.com/embed/${esc(path)}?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+// The Spotify player is a heavy third-party page: it is built when its card scrolls near the view (or at once once it exists),
+// not while the app starts.
+let spPend=null,spIO=null;
+function spEmbed(path){if(!path)return;store.set('sp',path);spPend=path;
+  if($('spBox').firstElementChild||!('IntersectionObserver' in window))spEmbedNow();
+  else if(!spIO){spIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))spEmbedNow()},{root:$('pb'),rootMargin:'200px'});spIO.observe($('spBox'))}
   for(const b of $('sp').children)b.setAttribute('aria-pressed',String(b.dataset.p===path))}
+function spEmbedNow(){const path=spPend;if(!path)return;spPend=null;if(spIO){spIO.disconnect();spIO=null}
+  $('spBox').innerHTML=`<iframe title="Spotify player" src="https://open.spotify.com/embed/${esc(path)}?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`}
 async function spLogin(){
   if(!spCid()){$('spSetup').hidden=false;$('spRedir').textContent=spRedirect();$('spCid').focus();return}
   const v=b64u(crypto.getRandomValues(new Uint8Array(48))),st=b64u(crypto.getRandomValues(new Uint8Array(12)));
@@ -1601,7 +1629,7 @@ async function spApi(path,method='GET',body){const t=await spToken();if(!t)throw
     throw new Error(m==='PREMIUM_REQUIRED'?'Controlling Spotify needs Premium.':m==='NO_ACTIVE_DEVICE'||/no active device/i.test(m)?'NO_DEVICE':m)}
   return j}
 async function spPoll(){if(!spA.tok||!['focus','home'].includes(S.view)||document.hidden)return;try{spA.st=await spApi('/me/player');spA.at=Date.now()}catch(e){spA.st=null}spRender()}
-setInterval(spPoll,5000);
+fgEvery(spPoll,5000);
 const mmss=ms=>{const s=Math.max(0,Math.floor(ms/1000));return `${Math.floor(s/60)}:${pad(s%60)}`};
 const PLAY_I='<path d="M7 4v16l13-8z"/>',PAUSE_I='<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
 let volT=0,volBusy=0;
@@ -1696,6 +1724,8 @@ $('fams').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 // ---------- mobile sheet with detents ----------
 function sheetH(st){const H=innerHeight;return st==='peek'?Math.round(Math.min(132,H*.2)):st==='full'?Math.round(H*.93):Math.round(H*.52)}
 function snap(st){S.sheet=st;$('panel').style.height=mobile()?sheetH(st)+'px':''}
+// keyboard and switch users: Enter or Space on the handle steps through the sizes, as a tap does (a pointer press is handled below)
+$('grab').addEventListener('click',e=>{if(e.detail===0&&mobile())snap(S.sheet==='peek'?'half':S.sheet==='half'?'full':'peek')});
 {let y0=0,h0=0,dragging=false,moved=false,yl=0,tl=0,v=0;const P=$('panel');
   const down=e=>{if(!mobile()||e.target.closest('button:not(#grab),input,a,.live'))return;dragging=true;moved=false;y0=yl=e.clientY;tl=performance.now();v=0;h0=P.getBoundingClientRect().height;P.classList.add('drag');e.target.setPointerCapture&&e.target.setPointerCapture(e.pointerId)};
   const move=e=>{if(!dragging)return;const dy=e.clientY-y0,t=performance.now();if(Math.abs(dy)>4)moved=true;v=(e.clientY-yl)/Math.max(1,t-tl);yl=e.clientY;tl=t;
@@ -1729,7 +1759,7 @@ $('soon').addEventListener('click',e=>{const b=e.target.closest('[data-sk]');if(
 $('res').addEventListener('click',e=>{const b=e.target.closest('[data-find]');if(b)findAnywhere(b.dataset.find)});
 $('q').addEventListener('input',search);
 $('res').addEventListener('click',e=>{const b=e.target.closest('[data-rq]');if(!b)return;$('q').value=b.dataset.rq;search();$('q').focus()});
-setInterval(()=>{if(S.rq&&$('q').value.trim()&&!$('resG').hidden&&!kbIn('#res'))search()},2000);
+fgEvery(()=>{if(S.rq&&$('q').value.trim()&&!$('resG').hidden&&!kbIn('#res'))search()},()=>quiet()?10e3:2e3);
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){const q=$('q').value.trim().toUpperCase().replace(/\s+/g,'');if(!q)return;if(S.hits&&S.hits.length){const h=S.hits[0];$('q').value='';search();$('q').blur();select(h,true)}else if(/^[A-Z0-9]{2,3}\d{1,4}[A-Z]?$/.test(q))findAnywhere(q)}if(e.key==='Escape'){$('q').value='';search();$('q').blur()}});
 $('dur').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;S.dur=+b.dataset.m;for(const c of $('dur').children)c.setAttribute('aria-pressed',String(c===b))});
 $('surprise').addEventListener('click',surprise);
@@ -1802,7 +1832,7 @@ document.addEventListener('keydown',e=>{
   else if(k==='t')$('thm').click();
   else if(e.key==='?')$('keys').showModal();
 });
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){planTick(Date.now()-planLast>30e3);render(true);gridPump();pollSel();spPoll();if($('xWake').getAttribute('aria-pressed')==='true'&&!S.wake)getWake()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){planTick(Date.now()-planLast>30e3);render(true);nightTick();if(S.focus)renderFocus();if(S.view==='home')dueTick();gridPump();pollSel();spPoll();if($('xWake').getAttribute('aria-pressed')==='true'&&!S.wake)getWake()}});
 $('helloGo').addEventListener('click',()=>{store.set('hello',1);$('hello').close()});
 $('hello').addEventListener('close',()=>store.set('hello',1));
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d)d.close()});

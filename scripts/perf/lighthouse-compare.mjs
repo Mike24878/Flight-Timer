@@ -20,7 +20,8 @@ const targets={baseline:await serve(baseDir),branch:await serve(branchDir)};cons
 for(let i=0;i<RUNS;i++)for(const preset of ['mobile','desktop'])for(const name of ['baseline','branch']){// interleaved, so drift hits both alike
   const file=path.join(out,`${name}-${preset}-${i+1}`);
   const args=[targets[name].url,'--quiet','--output=json','--output=html',`--output-path=${file}`,`--only-categories=${CATS.join(',')}`,`--chrome-flags=${FLAGS}`,'--max-wait-for-load=45000',...(preset==='desktop'?['--preset=desktop']:[])];
-  try{execFileSync(LH,args,{stdio:['ignore','inherit','inherit'],timeout:240e3})}catch(e){console.log(`lighthouse failed: ${name} ${preset} ${i+1}: ${e.message}`);continue}
+  const t0=Date.now();try{execFileSync(LH,args,{stdio:['ignore','inherit','inherit'],timeout:240e3})}catch(e){console.log(`lighthouse failed: ${name} ${preset} ${i+1} after ${Math.round((Date.now()-t0)/1000)} s: ${e.message}`);continue}
+  console.log(`${name} ${preset} run ${i+1}: ${Math.round((Date.now()-t0)/1000)} s`);
   const j=JSON.parse(fs.readFileSync(file+'.report.json','utf8'));const row={};
   for(const c of CATS)row[c]=Math.round((j.categories[c]?.score??NaN)*100);
   for(const [k,lab] of Object.entries(METRICS)){const v=j.audits[k]?.numericValue;row[lab]=v==null?NaN:k==='cumulative-layout-shift'?Math.round(v*1000)/1000:k==='total-byte-weight'?Math.round(v/1024):Math.round(v)}

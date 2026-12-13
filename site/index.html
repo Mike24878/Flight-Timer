@@ -13,8 +13,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
-<link href="https://unpkg.com/maplibre-gl@5.23.0/dist/maplibre-gl.css" rel="stylesheet">
+<link rel="preconnect" href="https://unpkg.com">
+<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+<!-- Neither stylesheet holds up the first paint: Inter is a fallback after the system font (display=swap), and the map
+     controls these styles cover appear only once maplibre-gl.js (much larger) has loaded and built the map. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://unpkg.com/maplibre-gl@5.23.0/dist/maplibre-gl.css" rel="stylesheet" media="print" onload="this.media='all'">
 <style id="appcss">
 /* Apple system palette. Dark is the default; light follows the system or the toggle. */
 :root{color-scheme:dark;
@@ -37,10 +41,13 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-selec
 [hidden]{display:none!important}
 a{color:var(--blue)}
 .num{font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 :focus-visible{outline:2.5px solid var(--blue);outline-offset:2px;border-radius:10px}
 h2[tabindex="-1"]:focus{outline:none}
 .hero :focus-visible,.landed :focus-visible{outline-color:#fff}
 .search input:focus-visible{outline:2.5px solid var(--blue);outline-offset:0}
+/* inside rounded groups and sideways scrollers that clip their overflow, the ring is drawn inside the control so it stays whole */
+.mgrp .mb:focus-visible,.group button:focus-visible,.group a:focus-visible,.chips>button:focus-visible,.chips>a:focus-visible{outline-offset:-3px}
 #map{position:fixed;inset:0}
 .maplibregl-ctrl-attrib{font-size:10.5px}
 
@@ -457,7 +464,7 @@ dialog::backdrop{background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(4px);ba
   <header class="ph" id="ph">
     <div class="app" aria-hidden="true"><svg viewBox="-15 -15 30 30"><use href="#pl"/></svg></div>
     <h1>Flight Timer</h1>
-    <span class="live" id="feed" role="status"><i></i><span>Connecting</span></span>
+    <span class="live" id="feed"><i></i><span>Connecting</span></span>
   </header>
   <div class="pb" id="pb">
 
@@ -500,7 +507,7 @@ dialog::backdrop{background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(4px);ba
         <div class="ghead"><h3>Departing soon</h3><span>Next 3 hours</span></div>
         <div class="group"><div id="soon"></div></div>
         <div class="note" id="src"></div>
-        <div class="upl"><label class="btn" for="csv" tabindex="0">Load schedule (.csv)</label><input id="csv" type="file" accept=".csv,text/csv" hidden><input id="restore" type="file" accept=".json,application/json" hidden><button class="btn plain" id="csvReset" hidden>Use sample</button></div>
+        <div class="upl"><label class="btn" for="csv" tabindex="0" role="button">Load schedule (.csv)</label><input id="csv" type="file" accept=".csv,text/csv" hidden><input id="restore" type="file" accept=".json,application/json" hidden><button class="btn plain" id="csvReset" hidden>Use sample</button></div>
         <div class="note" id="skip"></div>
       </div>
       <p class="note" style="margin-top:18px">Positions from <a href="https://adsb.fi" target="_blank" rel="noopener">adsb.fi</a>, <a href="https://adsb.lol" target="_blank" rel="noopener">adsb.lol</a> and <a href="https://opensky-network.org" target="_blank" rel="noopener">OpenSky</a>. Routes from <a href="https://www.adsbdb.com" target="_blank" rel="noopener">adsbdb</a>. Weather from <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>. Times are estimates. <button class="btn link" id="keysBtn">Keyboard shortcuts</button></p>
@@ -620,6 +627,8 @@ dialog::backdrop{background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(4px);ba
 <div class="tip" id="tip"></div>
 <div class="fqbar" id="fqBar" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<!-- spoken countdown milestones (30, 10, 5 and 1 minutes to go); outside the panel so it speaks on every screen -->
+<div class="sr" id="xSr" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <dialog id="hello" aria-labelledby="helloH">
   <div class="dlg">
@@ -660,7 +669,6 @@ dialog::backdrop{background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(4px);ba
 
 <script src="https://unpkg.com/maplibre-gl@5.23.0/dist/maplibre-gl.js"></script>
 <script src="sched.js"></script>
-<script src="quotes.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
