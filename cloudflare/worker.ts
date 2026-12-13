@@ -8,8 +8,10 @@ import traffic from "../netlify/functions/traffic.mts"
 import world from "../netlify/functions/world.mts"
 import GRID from "../site/grid.json"
 import routeset from "../netlify/functions/routeset.mts"
+import { handlePush, runCron, adsbdbRoute } from "./push.ts"
+import type { PushEnv } from "./push.ts"
 
-interface Env {
+interface Env extends PushEnv {
   ASSETS: { fetch: (req: Request) => Promise<Response> }
   SPOTIFY_CLIENT_ID?: string
 }
@@ -89,7 +91,22 @@ export default {
         return json({ lat: n(cf.latitude), lon: n(cf.longitude), city: cf.city ?? null, country: cf.country ?? null })
       }
     }
+    // Web Push for planned flights (cloudflare/push.ts); answers 501 until the PUSH KV namespace and VAPID keys are set
+    if (url.pathname.startsWith("/api/push/")) return handlePush(req, env)
     if (url.pathname.startsWith("/api/")) return json({ error: "Not found" }, "no-store", 404)
     return env.ASSETS.fetch(req)
   },
+  // Cron Trigger (wrangler.toml [triggers]): checks planned flights for devices with push alerts on
+  async scheduled(_ev: unknown, env: Env, ctx: Ctx): Promise<void> {
+    ctx.waitUntil(runCron(env, pushIO).then(() => {}, e => console.error("push cron", e)))
+  },
+}
+
+// Live data for the cron: the same /api/traffic handler the page uses, and adsbdb for the route.
+const pushIO = {
+  async lookup(cs: string) {
+    const r = await traffic(new Request("https://flight-timer.internal/api/traffic?cs=" + encodeURIComponent(cs)))
+    return r.ok ? ((await r.json()) as { now?: number; ac?: unknown[][] }) : null // a failed feed keeps the previous state
+  },
+  route: (cs: string) => adsbdbRoute(cs),
 }
