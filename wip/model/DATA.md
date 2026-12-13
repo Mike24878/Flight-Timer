@@ -88,17 +88,20 @@ Rebuild with `node make_features.mjs` (it downloads the sources from GitHub; nee
 **Idea:** these columns describe the *candidate destinations* (and the plane). They fit a model that scores each candidate airport for a row, for example "remaining range vs distance to this candidate" or "longest runway vs aircraft type".
 
 ### `aircraft.csv` - one row per aircraft type
-Join: `aircraft_type` (dataset) -> `icao_type`. Source: OpenAP (TU Delft), LGPL-3.0, plus its WRAP files.
+Join: `aircraft_type` (dataset) -> `icao_type`. Source: OpenAP (TU Delft), LGPL-3.0, plus its WRAP files, plus 25 hand-entered rows (see `source`).
 - `name`, `engines`, `engine_type` (turbofan/turboprop).
 - `mtow_kg` max takeoff weight, `mlw_kg` max landing weight, `oew_kg` empty weight, all kg.
 - `max_fuel_l` fuel tank size. OpenAP calls it `mfc` without a unit; the values match tank volumes in **litres**, so it is not kg.
 - `pax_max` max seats; `pax_typical_low` / `pax_typical_high` OpenAP's usual seat range.
 - `range_km` OpenAP "cruise range" (km): a typical trip length, often well below the published maximum (B738: 3,700 here vs about 5,400 km max). Treat it as "this type usually flies up to about this far", not as a hard limit.
+- `range_published_km`: the manufacturer's published maximum range (km), a different meaning from `range_km`, so the two columns are never mixed. It is empty for most rows: filled for the hand-entered types where known (BCS3, BCS1, AT76, A306, E295, E290, DH8D, E55P, CL35, C68A), and for 11 big OpenAP types (B738, B77W, B789, B788, B744, B748, A359, A388, A332, A333, A320). Manual rows leave `range_km` empty.
 - `cruise_mach`, `cruise_alt_ft` (OpenAP metres converted to feet), `ceiling_ft`, `wingspan_m`.
 - `wrap_takeoff_dist_m`, `wrap_landing_brake_dist_m` (braking after touchdown, not the whole landing run), `wrap_touchdown_speed_mps`: typical values from WRAP, only for 17 big types (alias rows copy them), empty otherwise.
 - `based_on`: empty for real OpenAP types. If filled, OpenAP has no file for this type and we copied the numbers of a close variant of the same family (B77L from B772, A339 from A333, B78X from B789, A35K from A359, B762/B764 from B763, CRJ7/CRJX from CRJ9). Weights can be off by up to about 15%.
 
-Coverage: 45 types (37 from OpenAP, 8 aliases). **85.0% of all rows** have their type in the table (80.8% without aliases); 1.9% of rows have no type at all. Missing big types: BCS3/BCS1 (A220), AT76/AT75/AT72, A306, E295, PC12, MD11, small jets.
+Manual rows: OpenAP has no file for 25 common types, so `data/aircraft_manual.csv` holds figures written from the model's knowledge of manufacturer and type-certificate data (the `source` column says "manufacturer figures (from model knowledge, not downloaded)"; they were not checked against a download). `make_features.mjs` merges that file only for types OpenAP lacks (OpenAP and the aliases win on conflict), so a rerun keeps them. Only values we are confident of are filled; many cells are empty on purpose (mixed sub-variants, or unsure), and the WRAP columns are always empty for manual rows. For A306 and MD11 (mostly freighters here) `pax_max` is empty. Added types: BCS3, BCS1, AT76, AT75, AT72, A306, E295, E290, MD11, CRJ2, DH8D, E135, B753, E55P, PC12, C56X, CL35, CL60, C68A, GLEX, GLF4, SW4, C208, BE20, P28A.
+
+Coverage: 70 types (37 from OpenAP, 8 aliases, 25 manual). **95.3% of all rows** have their type in the table (91.1% without aliases; manual rows count as exact); 1.9% of rows have no type at all. Largest missing types now: E75S, GLF5, PA27, A310, MU2, B733, MD83, FA20, B712, CL30.
 
 ### `airports.csv` - one row per candidate destination
 Join: candidate code -> `code` (IATA). 3245 airports: the 450 from `airports_in_labels.csv` plus every airport in `site/airports.json` (`in_labels`, `in_app_list` show which). Source: OurAirports (public domain) for everything except the city columns.

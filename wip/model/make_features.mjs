@@ -95,7 +95,14 @@ for (const t of [...wanted].sort()) {
     based_on: '' })
 }
 for (const [t, [base, nm]] of Object.entries(ALIASES)) if (!aircraft.has(t) && aircraft.has(base)) aircraft.set(t, { ...aircraft.get(base), icao_type: t, name: nm, based_on: base })
-const ACOLS = ['icao_type', 'name', 'engines', 'engine_type', 'mtow_kg', 'mlw_kg', 'oew_kg', 'max_fuel_l', 'pax_max', 'pax_typical_low', 'pax_typical_high', 'range_km', 'cruise_mach', 'cruise_alt_ft', 'ceiling_ft', 'wingspan_m', 'wrap_takeoff_dist_m', 'wrap_landing_brake_dist_m', 'wrap_touchdown_speed_mps', 'based_on']
+// Hand-entered rows (data/aircraft_manual.csv) for types OpenAP has no file for. OpenAP (and the aliases above) win on conflict.
+// range_published_km = manufacturer's published max range; range_km stays OpenAP's typical range (empty for manual rows).
+// Published max range for a few OpenAP types (manufacturer figures, from model knowledge); range_km is not touched.
+const PUBRANGE = { B738: 5436, B77W: 13649, B789: 14010, B788: 13530, B744: 13450, A359: 15000, A388: 15200, A332: 13450, A333: 11750, A320: 6150 }
+for (const [t, v] of Object.entries(PUBRANGE)) if (aircraft.has(t) && !aircraft.get(t).based_on) aircraft.get(t).range_published_km = v
+const manualFile = D + 'aircraft_manual.csv'
+if (fs.existsSync(manualFile)) for (const m of table(fs.readFileSync(manualFile, 'utf8'))) if (m.icao_type && !aircraft.has(m.icao_type)) aircraft.set(m.icao_type, m)
+const ACOLS = ['icao_type', 'name', 'engines', 'engine_type', 'mtow_kg', 'mlw_kg', 'oew_kg', 'max_fuel_l', 'pax_max', 'pax_typical_low', 'pax_typical_high', 'range_km', 'range_published_km', 'cruise_mach', 'cruise_alt_ft', 'ceiling_ft', 'wingspan_m', 'wrap_takeoff_dist_m', 'wrap_landing_brake_dist_m', 'wrap_touchdown_speed_mps', 'based_on', 'source']
 writeCSV(D + 'aircraft.csv', ACOLS, [...aircraft.values()].sort((a, b) => a.icao_type < b.icao_type ? -1 : 1))
 { const cov = rows.filter(r => aircraft.has(r.type)), exact = cov.filter(r => !aircraft.get(r.type).based_on)
   console.log(`aircraft.csv: ${aircraft.size} types (${[...aircraft.values()].filter(a => a.based_on).length} aliases); coverage ${(100 * cov.length / rows.length).toFixed(1)}% of rows (${(100 * exact.length / rows.length).toFixed(1)}% exact, no alias); rows with blank type: ${rows.filter(r => !r.type).length}`)
