@@ -1,1 +1,1 @@
-export {tests} from './known-bugs/backup-ffam.test.mjs';// temporary probe: confirms the known bug fails in CI
+export {tests} from './known-bugs/planned-reload.test.mjs';// temporary probe
