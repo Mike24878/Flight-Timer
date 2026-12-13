@@ -44,7 +44,9 @@ export async function measureFlight(openApp,{flightMin=120,hideFrom=flightMin/2,
   await page.evaluate(()=>{const P=window.__perf,map=window.__ft.map;P.ren=0;P.ease=0;P.setData=0;P.paint=0;P.why={};
     // why each frame was drawn (diagnostics): camera moving, a paint transition, label fades, the globe's own animation, tiles
     map.on('render',()=>{P.ren++;const st=map.style,f=(o,k,...a)=>{try{return !!(o&&o[k]&&o[k](...a))}catch(e){return false}};
-      const k=[map.isMoving()&&'move',f(st,'hasTransitions')&&'trans',st&&f(st.placement,'hasTransitions',performance.now())&&'fade',st&&f(st.projection,'isRenderingDirty')&&'proj',!f(map,'areTilesLoaded')&&'tiles'].filter(Boolean).join('+')||'other';P.why[k]=(P.why[k]||0)+1});
+      const tr=[];if(f(st,'hasTransitions')){for(const n of ['light','sky','projection'])if(f(st[n],'hasTransition'))tr.push(n);
+        for(const [id,l] of Object.entries(st._layers||{}))if(f(l,'hasTransition'))tr.push(id);for(const [id,c] of Object.entries(st.sourceCaches||st.tileManagers||{}))if(f(c,'hasTransition'))tr.push('src:'+id);if(!tr.length)tr.push('?')}
+      const k=[map.isMoving()&&'move',tr.length&&'trans('+tr.join(',')+')',st&&f(st.placement,'hasTransitions',performance.now())&&'fade',st&&f(st.projection,'isRenderingDirty')&&'proj',!f(map,'areTilesLoaded')&&'tiles'].filter(Boolean).join('+')||'other';P.why[k]=(P.why[k]||0)+1});
     for(const m of ['easeTo','flyTo','jumpTo']){const o=map[m];map[m]=function(){P.ease++;return o.apply(this,arguments)}}
     {const o=map.setPaintProperty;map.setPaintProperty=function(){P.paint++;return o.apply(this,arguments)}}
     {const src=map.getSource('sel'),pr=src&&Object.getPrototypeOf(src),o=pr&&pr.setData;if(o)pr.setData=function(){P.setData++;return o.apply(this,arguments)}}
