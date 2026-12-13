@@ -22,7 +22,10 @@ export const tests=[{name:'backup: export from one profile and restore into anot
   let bk;
   try{
     await a.page.locator('#nav [data-v="logbook"]').click();
-    const btn=a.page.locator('#logbook [data-act="backup"]');await btn.waitFor({state:'visible',timeout:10000});
+    await a.page.waitForFunction(()=>window.__ft.S.view==='logbook',null,{timeout:10000});await a.page.waitForTimeout(500);
+    const diag=await a.page.evaluate(()=>{const el=document.getElementById('logbook'),b=el.querySelector('[data-act="backup"]');return {hidden:el.hidden,len:el.innerHTML.length,btn:!!b,box:b&&JSON.stringify(b.getBoundingClientRect()),text:el.innerText.slice(0,300)}});
+    assert.ok(diag.btn,`no Back up button: errors ${JSON.stringify(a.errors)} ${JSON.stringify(diag)}`);
+    const btn=a.page.locator('#logbook [data-act="backup"]');await btn.scrollIntoViewIfNeeded();
     const [dl]=await Promise.all([a.page.waitForEvent('download',{timeout:15000}),btn.click()]);
     assert.match(dl.suggestedFilename(),/^flight-timer-backup-\d{4}-\d\d-\d\d\.json$/);
     await dl.saveAs(file);bk=JSON.parse(fs.readFileSync(file,'utf8'));
