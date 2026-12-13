@@ -234,19 +234,19 @@ h2[tabindex="-1"]:focus{outline:none}
 .prof .lg i.e{border-top:2px dashed var(--ink3)}
 .wx{display:flex;align-items:center;gap:14px}
 .cond .cal{margin-top:8px;font-size:14px;font-weight:600;padding:7px 10px;border-radius:10px;background:var(--fill2)}
-.cond .cal.bad{color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent)}
-.cond .cal.warn{color:var(--orange);background:color-mix(in srgb,var(--orange) 12%,transparent)}
+.cond .cal.bad,.condl b.bad{--c:var(--red)}.cond .cal.warn,.condl b.warn{--c:var(--orange)}
+.cond .cal.bad,.cond .cal.warn{color:color-mix(in srgb,var(--c) 72%,var(--ink));background:color-mix(in srgb,var(--c) 10%,transparent)}
 .cond .cal.ok{color:var(--ink2);font-weight:500}
 .cond .cmet{margin-top:8px;font-size:14px;font-variant-numeric:tabular-nums}
 .cond .cmet span{color:var(--ink2)}
 .cond .cft{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:8px;font-size:12px;color:var(--ink2)}
 .cond .cft .lnk{color:var(--ink2);font-weight:500;padding:0}
-.ccat{flex:none;font-size:12px;font-weight:700;letter-spacing:.02em;padding:2px 7px;border-radius:6px;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent)}
+.ccat,.card .hd .ccat{flex:none;font-size:12px;font-weight:700;letter-spacing:.02em;padding:2px 7px;border-radius:6px;color:color-mix(in srgb,var(--c) 72%,var(--ink));background:color-mix(in srgb,var(--c) 12%,transparent)}
 .ccat.cVFR{--c:var(--green)}.ccat.cMVFR{--c:var(--blue)}.ccat.cIFR{--c:var(--red)}.ccat.cLIFR{--c:var(--purple)}
 .condl{display:flex;align-items:center;gap:8px;margin-top:10px;padding:8px 12px;border-radius:12px;background:var(--s1);font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
 .condl>span:not(.ccat){flex:1}
 .condl .cc{color:var(--ink);font-weight:600}
-.condl b{font-weight:600}.condl b.bad{color:var(--red)}.condl b.warn{color:var(--orange)}
+.condl b{font-weight:600;color:color-mix(in srgb,var(--c,var(--ink)) 72%,var(--ink))}
 .condl .lnk{padding:2px 0;color:var(--ink2);font-weight:500;font-size:12px}
 .condoff{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font-size:13px;color:var(--ink2);padding:0 4px}
 .condoff .lnk{padding:4px 0}

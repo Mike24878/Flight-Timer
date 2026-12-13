@@ -19,7 +19,7 @@ export const tests=[
   const log=[];const a=await openApp({storage:session(15),api:{'/api/traffic':traffic(NEAR),'/api/conditions':condApi(log)}});
   try{const {page}=a;await page.waitForSelector('#xCond:not([hidden]) .condl',{timeout:15000});
     const t=await page.textContent('#xCond');
-    assert.match(t,/JFK/);assert.match(t,/Ground stop until 9:45 am EST/);assert.match(t,/Arrivals delayed ~1 h 4 min \(up to 2 h 15 min\)/);assert.match(t,/IFR/);assert.match(t,/Wind 040° 18 kt, gusts 29/);assert.match(t,/Vis 1½ sm/);assert.match(t,/Ceiling 700 ft/);
+    assert.match(t,/JFK/);assert.match(t,/Ground stop until 9:45 am EST/);assert.match(t,/Arrivals ~1 h 4 min late/);assert.match(t,/IFR/);assert.match(t,/Wind 040° 18 kt, gusts 29/);assert.doesNotMatch(t,/Ceiling/,'session line stays short when there are alerts');
     assert.equal(log.length,1);assert.match(log[0],/icao=KJFK/);assert.match(log[0],/faa=JFK/);
     await page.waitForTimeout(3500);assert.equal(log.length,1,'no refetch within 5 minutes');
     // the session's landing time is not touched by the conditions
@@ -50,7 +50,7 @@ export const tests=[
 {name:'flight view near the destination: card; turned off shows a Turn on line; outside the US only METAR',fn:async({openApp,assert})=>{
   const log=[];const a=await openApp({api:{'/api/traffic':traffic(NEAR),'/api/conditions':condApi(log)}});
   try{const {page}=a;await openFlight(page,NEAR);await page.waitForSelector('#fCond:not([hidden]) .cond',{timeout:15000});
-    const t=await page.textContent('#fCond');assert.match(t,/Arriving at JFK/);assert.match(t,/Ground stop/);assert.match(t,/Arrivals delayed ~1 h 4 min/);assert.match(t,/12 min old/);assert.match(t,/landing time doesn’t use it/);
+    const t=await page.textContent('#fCond');assert.match(t,/Arriving at JFK/);assert.match(t,/Vis 1½ sm/);assert.match(t,/Ceiling 700 ft/);assert.match(t,/Ground stop/);assert.match(t,/Arrivals delayed ~1 h 4 min/);assert.match(t,/12 min old/);assert.match(t,/landing time doesn’t use it/);
     await page.click('#fCond [data-cond="off"]');await page.waitForSelector('#fCond .condoff');
     await page.click('#fCond [data-cond="on"]');await page.waitForSelector('#fCond .cond');assert.equal(await page.evaluate(()=>localStorage.getItem('ft2.cond')),'true');
     // non-US airport: NAS null -> no FAA line, METAR still shown
@@ -83,7 +83,7 @@ export const tests=[
       const m2=await page.evaluate(measure);
       console.log(`  [${viewport}/${scheme}] `+JSON.stringify({box:[...m1.box,...m2.box.filter(b=>b.sel==='#fCond')],contrast:[...m1.out,...m2.out.filter(o=>o.sel.startsWith('#fCond'))]}));
       for(const b of [...m1.box,...m2.box]){assert.ok(b.left>=0&&b.right<=b.vw+1,`${b.sel} inside the viewport (${viewport})`);assert.equal(b.overflow,0,`${b.sel} has no clipped text`)}
-      const xl=m1.box.find(b=>b.sel==='#xCond');assert.ok(xl.h<=110,`session line stays small (${xl.h}px)`);
+      const xl=m1.box.find(b=>b.sel==='#xCond');assert.ok(xl.h<=80,`session line stays small (${xl.h}px)`);
       for(const o of [...m1.out,...m2.out])assert.ok(o.ratio>=4.5,`${o.sel} contrast ${o.ratio} in ${scheme}`);
       assert.deepEqual(a.errors,[])}finally{await a.close()}}}},
 {name:'screenshots: session line and flight card (phone/desktop, light/dark)',timeout:180000,fn:async({shots4,assert})=>{
