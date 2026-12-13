@@ -1,6 +1,6 @@
 // Logbook → Back up downloads a JSON file; Restore merges it into another browser's data (logbook and saved flights
 // unioned, settings only fill gaps). Round trip: export from one profile, import into a fresh one, compare storage.
-import fs from 'node:fs';import path from 'node:path';import {OUT} from './lib.mjs';import {mocks} from './flightmock.mjs';
+import fs from 'node:fs';import path from 'node:path';import {OUT} from './lib.mjs';import {mocks,ft2} from './flightmock.mjs';
 const DAY=864e5,T=Date.UTC(2026,10,20,15,0);
 const pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const ORD={code:'ORD',city:'Chicago',ll:[-87.9048,41.9786]},SFO={code:'SFO',city:'San Francisco',ll:[-122.375,37.619]},BOS={code:'BOS',city:'Boston',ll:[-71.0052,42.3643]};
@@ -18,7 +18,7 @@ const toastIs=(page,re)=>page.waitForFunction(s=>new RegExp(s).test(document.get
 export const tests=[{name:'backup: export from one profile and restore into another',timeout:120000,fn:async({openApp,assert})=>{
   fs.mkdirSync(OUT,{recursive:true});const file=path.join(OUT,'backup-roundtrip.json');
   // 1. a profile with a logbook, saved and planned flights and settings: Back up
-  const a=await openApp({...mocks([]),storage:{log:LOG,saved:SAVED,planned:PLANNED,...SETTINGS}});
+  const a=await openApp({...mocks([]),storage:ft2({log:LOG,saved:SAVED,planned:PLANNED,...SETTINGS})});
   let bk;
   try{
     await a.page.locator('#nav [data-v="logbook"]').click();
@@ -36,7 +36,7 @@ export const tests=[{name:'backup: export from one profile and restore into anot
     assert.deepEqual(a.errors,[])}finally{await a.close()}
   // 2. a fresh profile that already has one flight and its own daily goal: Restore
   const own={id:T+DAY,from:'DEN',fromCity:'Denver',to:'PHX',toCity:'Phoenix',flight:'WN 2201',airline:'Southwest',start:T+DAY,end:T+DAY+100*6e4,minutes:100,distanceNm:520,status:'Landed'};
-  const b=await openApp({...mocks([]),storage:{log:[own],goal:45}});
+  const b=await openApp({...mocks([]),storage:ft2({log:[own],goal:45})});
   try{
     await b.page.locator('#nav [data-v="logbook"]').click();
     await b.page.setInputFiles('#restore',file);

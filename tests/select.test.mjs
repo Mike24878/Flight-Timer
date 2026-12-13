@@ -1,10 +1,10 @@
 // Plane selection and the session countdown, with /api/traffic and /api/world serving a realistic moving fleet.
-import {FLEET,mocks} from './flightmock.mjs';
+import {FLEET,mocks,ft2} from './flightmock.mjs';
 const secs=t=>{const m=/^(?:(\d+):)?(\d\d):(\d\d) · ORD→SFO$/.exec(t);return m?(+(m[1]||0))*3600+(+m[2])*60+(+m[3]):null};
 export const tests=[
 {name:'list shows the live fleet; selecting a plane shows its route and arrival',timeout:120000,fn:async({openApp,assert,shot})=>{
   const fleet=FLEET(),m=mocks(fleet);
-  const a=await openApp({...m,storage:{view:{c:[-95,40],z:4}}});const {page}=a;
+  const a=await openApp({...m,storage:ft2({view:{c:[-95,40],z:4}})});const {page}=a;
   try{
     const row=page.locator('#list [data-hex="a1b2c3"]');await row.waitFor({state:'visible',timeout:30000});
     const txt=await page.locator('#list').innerText();assert.match(txt,/Chicago to San Francisco|UAL1234|United/,'list row for UAL1234');
@@ -21,7 +21,7 @@ export const tests=[
     assert.deepEqual(a.errors,[])}finally{await a.close()}}},
 {name:'boarding starts a countdown that ticks down every second',timeout:120000,fn:async({openApp,assert,shot})=>{
   const fleet=FLEET(),m=mocks(fleet);
-  const a=await openApp({...m,storage:{view:{c:[-95,40],z:4},chime:false}});const {page}=a;
+  const a=await openApp({...m,storage:ft2({view:{c:[-95,40],z:4},chime:false})});const {page}=a;
   try{
     await page.locator('#list [data-hex="a1b2c3"]').click({timeout:30000});
     await page.waitForFunction(()=>window.__ft.S.route&&window.__ft.S.eta,null,{timeout:20000});

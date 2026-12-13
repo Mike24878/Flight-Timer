@@ -1,10 +1,10 @@
 // Winds-aloft arrival estimate (window.__ft.windEta) with Open-Meteo mocked. The plane's true airspeed is 460 kt in every
 // case, so its ground speed is 460 kt in calm air and 560 kt inside a 100 kt tailwind.
-import {FLEET,mocks,windAnswer,ll,packed} from './flightmock.mjs';
+import {FLEET,mocks,windAnswer,ll,packed,ft2} from './flightmock.mjs';
 const DEST=ll('SFO');
 async function etaWith(openApp,assert,{gs,speed}){
   const fleet=FLEET(),pl=fleet[0];pl.gs=gs;const m=mocks(fleet,{world:false,wind:u=>windAnswer(u,DEST,speed)});
-  const a=await openApp({...m,storage:{view:{c:[-100,40],z:4}}});const {page}=a;
+  const a=await openApp({...m,storage:ft2({view:{c:[-100,40],z:4}})});const {page}=a;
   try{
     await page.evaluate(async row=>{window.__ft.ingest([row],Date.now());await window.__ft.select('a1b2c3',false)},packed(pl));
     await page.waitForFunction(()=>{const S=window.__ft.S;return S.route&&S.wind&&S.wind.pts&&S.wind.pts.length===6},null,{timeout:20000});

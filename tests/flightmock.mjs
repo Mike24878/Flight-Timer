@@ -60,3 +60,5 @@ export function windAnswer(u,dest,speed){const la=u.searchParams.get('latitude')
     return {latitude:lat,longitude:lo[i],hourly:h}})}
 // today's date in the browser's own clock, as the app writes it (YYYY-MM-DD)
 export const todayIn=page=>page.evaluate(()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())});
+// openApp's storage option takes full localStorage keys: ft2({log:[...]}) -> {'ft2.log':[...]}
+export const ft2=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>['ft2.'+k,v]));
