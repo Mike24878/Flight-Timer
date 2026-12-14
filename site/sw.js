@@ -1,16 +1,16 @@
 /* Flight Timer service worker.
  * - network-first: navigations + same-origin static files (falls back to cache offline)
- * - cache-first:   MapLibre from unpkg.com, Google Fonts CSS + font files
+ * - cache-first:   MapLibre from unpkg.com, Google Fonts CSS + font files, ONNX Runtime Web (pinned version) from cdn.jsdelivr.net
  * - pass-through:  /api/*, and every other cross-origin request (tiles, adsbdb, spotify, ...)
  */
 var CACHE = 'ft-v42';
 var PRECACHE = [
-  '/', '/index.html', '/app.js', '/quotes.js', '/sched.js', '/pass.js', '/study.js', '/planner.js', '/callsigns.js', '/live.js', '/airport_live.json', '/grid.json', '/manifest.webmanifest', '/cond.js', '/holding.js', '/arrivals.json',
+  '/', '/index.html', '/app.js', '/quotes.js', '/sched.js', '/pass.js', '/study.js', '/planner.js', '/callsigns.js', '/live.js', '/airport_live.json', '/model.js', '/grid.json', '/manifest.webmanifest', '/cond.js', '/holding.js', '/arrivals.json',
   '/icons/icon.svg', '/icons/icon-192.png', '/icons/icon-512.png',
   '/icons/icon-maskable-512.png', '/icons/apple-touch-icon.png'
 ];
-var STATIC_RE = /\.(?:html|js|css|webmanifest|json|png|svg|ico|jpg|jpeg|webp|woff2?)$/i;
-var CDN_HOSTS = ['unpkg.com', 'fonts.googleapis.com', 'fonts.gstatic.com', 'cdnjs.cloudflare.com'];
+var STATIC_RE = /\.(?:html|js|css|webmanifest|json|png|svg|ico|jpg|jpeg|webp|woff2?|onnx)$/i; // .onnx: the optional model in /model/
+var CDN_HOSTS = ['unpkg.com', 'fonts.googleapis.com', 'fonts.gstatic.com', 'cdnjs.cloudflare.com', 'cdn.jsdelivr.net'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
@@ -77,6 +77,7 @@ self.addEventListener('fetch', function (e) {
   if (CDN_HOSTS.indexOf(url.hostname) !== -1) {
     if (url.hostname === 'unpkg.com' && !/maplibre/i.test(url.pathname)) return;
     if (url.hostname === 'cdnjs.cloudflare.com' && !/\/pdf\.js\//.test(url.pathname)) return; // only pdf.js, for flashcard import
+    if (url.hostname === 'cdn.jsdelivr.net' && !/^\/npm\/onnxruntime-web@\d+\.\d+\.\d+\//.test(url.pathname)) return; // only the pinned ONNX Runtime Web, for Model (beta)
     e.respondWith(cacheFirst(req));
   }
   // any other cross-origin request: no respondWith, browser handles it
