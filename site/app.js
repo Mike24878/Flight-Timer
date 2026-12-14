@@ -13,7 +13,9 @@ const store={get(k,d){try{const v=localStorage.getItem('ft2.'+k);return v==null?
 const FQ_RE=/^(?:https:\/\/foqos\.app\/profile\/)?([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\/?$/i;
 function fqNorm(s){const m=typeof s==='string'&&FQ_RE.exec(s.trim());return m?'https://foqos.app/profile/'+m[1].toLowerCase():''}
 function fqOpen(u){u=fqNorm(u);if(!u)return false;try{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener noreferrer';a.style.display='none';document.body.appendChild(a);a.click();a.remove();return true}catch(e){return false}}
-const KEEP=['log','saved','goal','theme','units','chime','deck','noiseVol','showLog','fFam','sp','spCid','csv','hello','decks','studylog','study','plan','scratch','planned','foqos','foqosOn','cond','arrPaths','apLive','model','push'];
+const KEEP=['log','saved','goal','theme','units','chime','deck','noiseVol','showLog','fFam','sp','spCid','csv','hello','decks','studylog','study','plan','scratch','planned','foqos','foqosOn','cond','arrPaths','apLive','model','push',
+  // in-flight study tools (cabin.js)
+  'descentQuiz','descentQuizN','descentQuizDeck','descentQuizMix','breaks','breakEvery','breakLen','intent','debrief','cabinCount','preflight','intentLast'];
 function backupData(){const d={};for(const k of KEEP){const v=localStorage.getItem('ft2.'+k);if(v!=null)try{d[k]=JSON.parse(v)}catch(e){}}return {app:'flight-timer',v:1,at:Date.now(),data:d}}
 // Imported data comes from a file or a link anyone can craft: keep only well-formed values.
 const isN=v=>typeof v==='number'&&isFinite(v),str=(v,n)=>typeof v==='string'&&v.length<=n?v:'';
@@ -24,7 +26,10 @@ function cleanLog(x){if(!x||!isN(x.id)||!isN(x.start)||!isN(x.end)||!isN(x.minut
   if(e.status==='Diverted'){const dv=str(x.divCity,80);if(dv)e.divCity=dv}
   if(e.status==='Landed'&&x.pred&&typeof x.pred==='object'){const q={};for(const k of ['m60','m30','m10'])if(isN(x.pred[k])&&Math.abs(x.pred[k])<=600)q[k]=Math.round(x.pred[k]*10)/10;if(Object.keys(q).length)e.pred=q}
   if(e.pred&&x.predB&&typeof x.predB==='object'){const q={};for(const k of ['m60','m30','m10'])if(isN(x.predB[k])&&Math.abs(x.predB[k])<=600)q[k]=Math.round(x.predB[k]*10)/10;if(Object.keys(q).length)e.predB=q}
-  if(isLL(x.fromLL))e.fromLL=x.fromLL;if(isLL(x.toLL))e.toLL=x.toLL;const t=str(x.task,60);if(t)e.task=t;if(isN(x.cards)&&x.cards>0)e.cards=Math.min(1e5,Math.round(x.cards));if(x.sim)e.sim=1;return e}
+  if(isLL(x.fromLL))e.fromLL=x.fromLL;if(isLL(x.toLL))e.toLL=x.toLL;const t=str(x.task,60);if(t)e.task=t;if(isN(x.cards)&&x.cards>0)e.cards=Math.min(1e5,Math.round(x.cards));if(x.sim)e.sim=1;
+  // in-flight study tools: boarding plan, debrief, hidden count, descent review [correct, graded], breaks [taken, skipped]
+  const it=str(x.intent,80);if(it)e.intent=it;const ln=str(x.learned,280);if(ln)e.learned=ln;if(Number.isInteger(x.focus)&&x.focus>=1&&x.focus<=5)e.focus=x.focus;if(Number.isInteger(x.hidden)&&x.hidden>=0&&x.hidden<=1e4)e.hidden=x.hidden;
+  const pr=(a,hi)=>Array.isArray(a)&&a.length===2&&a.every(v=>Number.isInteger(v)&&v>=0&&v<=hi);if(pr(x.dq,50)&&x.dq[0]<=x.dq[1]&&x.dq[1]>0)e.dq=[x.dq[0],x.dq[1]];if(pr(x.brk,100)&&x.brk[0]+x.brk[1]>0)e.brk=[x.brk[0],x.brk[1]];return e}
 const cleanAp=a=>a&&typeof a==='object'&&str(a.code,8)&&isLL(a.ll)?{code:a.code,city:str(a.city,80)||a.code,ll:a.ll}:null;
 function cleanSaved(x){if(!x||!/^[0-9a-f]{6}$/i.test(x.hex||''))return null;const r=x.route,o=r&&cleanAp(r.o),d=r&&cleanAp(r.d);
   return {hex:x.hex.toLowerCase(),cs:str(x.cs,12),fn:str(x.fn,24),route:o&&d?{o,d,airline:str(r.airline,80),iata:str(r.iata,12)}:null,ts:isN(x.ts)?x.ts:Date.now()}}
@@ -37,7 +42,10 @@ function cleanPlanned(x){if(!x||typeof x!=='object')return null;const fn=str(x.f
 const SETTING_OK={goal:v=>isN(v)&&v>=15&&v<=600,theme:v=>v===null||v==='light'||v==='dark',units:v=>v===0||v===1||v===2,
   chime:v=>typeof v==='boolean',deck:v=>typeof v==='boolean',cond:v=>typeof v==='boolean',showLog:v=>typeof v==='boolean',noiseVol:v=>isN(v)&&v>=0&&v<=100,
   fFam:v=>Array.isArray(v)&&v.length<=40&&v.every(x=>typeof x==='string'&&x.length<=24),sp:v=>typeof v==='string'&&/^(playlist|album|artist|show|episode|track)\/[A-Za-z0-9]{10,40}$/.test(v),
-  spCid:v=>typeof v==='string'&&/^[0-9a-f]{32}$/i.test(v),csv:v=>v===null||typeof v==='string'&&v.length<1e6,hello:v=>v===1||v===true||v==='1',foqos:v=>v===''||typeof v==='string'&&fqNorm(v)===v,foqosOn:v=>typeof v==='boolean',arrPaths:v=>typeof v==='boolean',apLive:v=>typeof v==='boolean',model:v=>typeof v==='boolean',push:v=>typeof v==='boolean'};
+  spCid:v=>typeof v==='string'&&/^[0-9a-f]{32}$/i.test(v),csv:v=>v===null||typeof v==='string'&&v.length<1e6,hello:v=>v===1||v===true||v==='1',foqos:v=>v===''||typeof v==='string'&&fqNorm(v)===v,foqosOn:v=>typeof v==='boolean',arrPaths:v=>typeof v==='boolean',apLive:v=>typeof v==='boolean',model:v=>typeof v==='boolean',push:v=>typeof v==='boolean',
+  descentQuiz:v=>typeof v==='boolean',descentQuizN:v=>v===3||v===5||v===10,descentQuizDeck:v=>v==='cur'||v==='all'||Array.isArray(v)&&v.length<=50&&v.every(x=>typeof x==='string'&&x.length>0&&x.length<64),descentQuizMix:v=>typeof v==='boolean',
+  breaks:v=>v==='off'||v==='phase'||v==='fixed',breakEvery:v=>v===25||v===50||v===90,breakLen:v=>v==='auto'||v===3||v===5||v===10,intent:v=>typeof v==='boolean',debrief:v=>typeof v==='boolean',cabinCount:v=>typeof v==='boolean',
+  preflight:v=>Array.isArray(v)&&v.length<=4&&v.every(x=>['foc','ntf','wat','mat'].includes(x)),intentLast:v=>typeof v==='string'&&v.length<=80};
 // Merge a backup: logbook and saved flights are unioned, settings only fill gaps.
 function mergeBackup(b){
   if(!b||b.app!=='flight-timer'||!b.data||typeof b.data!=='object')throw new Error('This file is not a Flight Timer backup.');
@@ -58,7 +66,7 @@ async function mergeExtras(d){const r={decks:0,tasks:0,courses:0,scratch:0,revie
   return r}
 const plu=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
 function extrasText(x){const p=[];if(x.decks)p.push(plu(x.decks,'deck'));if(x.tasks)p.push(plu(x.tasks,'task'));if(x.courses)p.push(plu(x.courses,'course'));if(x.scratch)p.push(plu(x.scratch,'scratch list'));return p}
-function afterRestore(){try{if(S.view==='study')mountStudyTab();dueTick();fillTasks()}catch(e){}}
+function afterRestore(){try{window.CABIN?.reload();if(S.view==='study')mountStudyTab();dueTick();fillTasks()}catch(e){}}
 const txt64={enc:s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),
   dec:s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))))};
 // Arriving from the old address with data in the URL (#import=...): merge it before anything reads storage.
@@ -676,7 +684,7 @@ function simTick(now){
     type:'',reg:'',cat:'A3',desc:s.desc||'',op:'',sq:'',t:now,simPh:st.ph});
   const p=S.planes.get('sim');if(S.sel==='sim'&&S.route&&now-(S.lastSimAlt||0)>20e3){S.lastSimAlt=now;if(p.alt>0){S.alts.push([fracAt(S.route,[p.lon,p.lat]),p.alt]);S.maxAlt=Math.max(S.maxAlt,p.alt)}}
   if(!S.landedAt&&now>=m.arr-m.tIn){S.landedAt=m.arr-m.tIn;if(S.focus&&S.focus.hex==='sim'){S.focus.landedAt=S.landedAt;store.set('focus',S.focus)}}
-  topOfDescent(p);
+  topOfDescent(p);window.CABIN?.onFix(p);
 }
 function fitRoute(){const r=S.route;if(!r)return;S.follow=false;const D=gcd(r.o.ll,r.d.ll),pad0=camPad();
   if(D>2200){map.easeTo({center:interp(r.o.ll,r.d.ll,.5),zoom:D>5500?1.2:D>3500?1.7:2.3,padding:pad0,duration:1100});return}
@@ -956,7 +964,7 @@ function rawEta(p,r,now){
 }
 function onFix(p){mdlFix(p);
   if(!p.stub){const T=S.trail,l=T[T.length-1];if(!l||gcd([l[0],l[1]],[p.lon,p.lat])>.05){T.push([p.lon,p.lat,p.trk,p.t,p.alt,p.gs]);if(T.length>2000)T.shift()}}
-  topOfDescent(p);
+  topOfDescent(p);window.CABIN?.onFix(p);
   if(!S.route&&!p.stub&&p.hex!=='sim'){S.guess=guessDest(p);
     // no route yet: as the plane climbs out or starts down, one of the candidates (or a leg through a stop) may now fit
     if(S.cands&&S.cands.length&&!S.focus&&Date.now()-(S.rematchT||0)>20e3){S.rematchT=Date.now();const m=matchRoute(S.cands,p,S.takeoff);if(m.r)setRoute(m.r,p)}return}
@@ -1007,7 +1015,7 @@ function show(which){
   if(['home','saved','logbook'].includes(which)||which==='study'&&!S.focus){const nav=$('nav');el.prepend(nav);for(const b of nav.children)b.setAttribute('aria-pressed',String(b.dataset.v===which))}
   if(which==='home')$('home').insertBefore($('spot'),$('home').lastElementChild);if(which==='focus')$('focus').insertBefore($('spot'),$('xEnd').parentNode);
   $('pb').scrollTop=0;if(mobile()&&S.sheet==='peek')snap('half');
-  if(which==='logbook')renderLog();if(which==='flight'){fillTasks();const p=S.sel&&S.planes.get(S.sel);if(p)mdlFix(p)}if(which==='home'){renderList();dueTick()}if(which==='saved')renderSaved();if(which==='focus')spPoll();if(which==='study')mountStudyTab();if(which==='focus')mountScratch();
+  if(which==='logbook')renderLog();if(which==='flight'){fillTasks();const p=S.sel&&S.planes.get(S.sel);if(p)mdlFix(p);loadCabin().then(()=>{if(S.view==='flight')CABIN.board($('fCab'))}).catch(()=>{})}if(which==='home'){renderList();dueTick()}if(which==='saved')renderSaved();if(which==='focus')spPoll();if(which==='study')mountStudyTab();if(which==='focus')mountScratch();
   // keyboard and screen-reader users land on the new view, not on <body>, when the control they used disappears
   if(prev!==which){const a=document.activeElement;if(!a||a===document.body||!a.offsetParent||!a.isConnected){
     const t=which==='flight'?$('fTitle'):which==='focus'?$('xTitle'):which==='study'&&S.focus?$('studyBack'):[...$('nav').children].find(b=>b.dataset.v===which);if(t)t.focus({preventScroll:true})}}
@@ -1312,7 +1320,7 @@ function startFocus(noFq){
   const p=S.planes.get(S.sel);if(!p||!S.route||!S.eta)return;
   const task=$('fTask').value.replace(/\s+/g,' ').trim().slice(0,60);
   S.focus={hex:p.hex,cs:p.cs,fn:fnOf(S.route,p),route:S.route,start:Date.now(),seen:Date.now(),maxAlt:S.maxAlt,preds:S.eta&&!S.sim?[[Date.now(),S.eta]]:[],task,eta:S.eta,landedAt:null,trail:S.trail.slice(-600),alts:S.alts.slice(-400),chimed:false,startFrac:progress(S.route,Date.now()).f,
-    sim:S.sim?{m:S.sim.m,kind:S.sim.kind,desc:S.sim.desc}:null};const fqPend=fqNorm(store.get('fqPend',''));if(!noFq&&S.fq&&S.fqOn){S.focus.foqos=1;S.focus.fql=S.fq;if(fqPend)fqDone();else fqOpen(S.fq)}store.set('focus',S.focus);fqBar();
+    sim:S.sim?{m:S.sim.m,kind:S.sim.kind,desc:S.sim.desc}:null};if(window.CABIN){const it=CABIN.boarding();if(it)S.focus.intent=it;if(CABIN.cfg().cabinCount)S.focus.hid=0}else loadCabin().catch(()=>{});const fqPend=fqNorm(store.get('fqPend',''));if(!noFq&&S.fq&&S.fqOn){S.focus.foqos=1;S.focus.fql=S.fq;if(fqPend)fqDone();else fqOpen(S.fq)}store.set('focus',S.focus);fqBar();
   if(S.lay)endLayover();S.follow=true;deckShown=-1;show('focus');
   // first flight: turn landing alerts on (the Board tap allows the notification prompt); Alerts turns them off
   if(store.get('chime',null)===null){S.chime=true;store.set('chime',true);if('Notification' in window&&Notification.permission==='default')Notification.requestPermission().catch(()=>{});setTimeout(()=>toast('Landing alerts are on. Tap Alerts to turn them off.'),1200)}if(mobile())snap('half');renderFocus();ensureAudio();chime([523,784]);
@@ -1331,7 +1339,7 @@ function flaps(el,str){
 }
 function ticketHTML(f,r){const eta=S.landedAt||S.eta||f.eta;
   return `<div class="top"><div><div class="c">${esc(r.o.code)}</div><div class="city">${esc(r.o.city)}</div></div><div class="mid2"><svg viewBox="-15 -15 30 30"><use href="#pl"/></svg></div><div class="r"><div class="c">${esc(r.d.code)}</div><div class="city">${esc(r.d.city)}</div></div></div>
-  <div class="perf"></div><div class="bot"><div><span>Flight</span><b>${esc(f.fn||fmtFn(r.iata)||f.cs)}</b></div><div><span>Boarded</span><b class="num">${clock(f.start)}</b></div><div><span>${S.landedAt?'Landed':'Lands'} <i class="tz">${esc(myZone(eta))}</i></span><b class="num">${clock(eta)}</b></div><div><span>Seat</span><b>1A</b></div></div>${f.task?`<div class="tsk"><span>Working on</span><b>${esc(f.task)}</b></div>`:''}`}
+  <div class="perf"></div><div class="bot"><div><span>Flight</span><b>${esc(f.fn||fmtFn(r.iata)||f.cs)}</b></div><div><span>Boarded</span><b class="num">${clock(f.start)}</b></div><div><span>${S.landedAt?'Landed':'Lands'} <i class="tz">${esc(myZone(eta))}</i></span><b class="num">${clock(eta)}</b></div><div><span>Seat</span><b>1A</b></div></div>${f.task?`<div class="tsk"><span>Working on</span><b>${esc(f.task)}</b></div>`:''}${f.intent?`<div class="tsk"><span>Flight plan · if I reach for my phone</span><b>I will ${esc(f.intent)}</b></div>`:''}`}
 let endArm=0;
 function fqRender(f,done){const el=$('xFq');if(!el)return;const u=fqNorm(f.fql||S.fq);let h='';
   if(!done){if(f.foqos)h='<button class="chip fq on" data-fq="chip">Apps blocked · Foqos</button>';else if(S.fq)h=`<a class="chip fq" data-fq="block" href="${esc(S.fq)}" target="_blank" rel="noopener noreferrer">Block apps</a>`}
@@ -1427,9 +1435,10 @@ function renderFocus(){
   if(done){
     if(!f.chimed){f.chimed=true;S.landSeen=Date.now();store.set('focus',f);logSession(S.diverted?'Diverted':'Landed');notify(`${fn} has landed${S.diverted?' away from '+r.d.city:''}`,`${(d=>d[0].toUpperCase()+d.slice(1))(dur(S.landedAt-f.start))} of focus. Welcome to ${r.d.city}.${f.foqos?' Tap to unblock your apps.':''}`,[523,659,784])}
     if(!$('xDone').dataset.on){$('xDone').dataset.on='1';
-      $('xDone').innerHTML=`<div class="landed${S.diverted?' div':''}">${S.diverted?'':`<div class="lhero" hidden data-code="${esc(r.d.code)}" data-city="${esc(r.d.city)}"></div>`}<div class="k">${S.diverted?'Diverted · session complete':'Session complete'}</div><h2>${S.diverted?esc(S.diverted.city?`Landed in ${S.diverted.city} instead of ${r.d.city}`:`Landed away from ${r.d.city}`):`Welcome to ${esc(r.d.city)}`}</h2><p>You focused for <b>${dur(S.landedAt-f.start)}</b>${f.task?` on ${esc(f.task)}`:''} while ${esc(fn)} flew ${esc(r.o.code)} → ${esc(r.d.code)}.${(c=>c?` You reviewed <b>${c} flashcard${c===1?'':'s'}</b>.`:'')(cardsSince(f.start,S.landedAt))}${(t=>t?` ${esc(t)}`:'')(predLine(S.lastLog&&S.lastLog.pred))}${S.shortNote?' Sessions under a minute aren’t logged.':''}</p>
-      <div class="lgoal">${ringSVG(todayMins()/S.goal,36)}<span>${todayMins()>=S.goal?`Daily goal reached: ${durS(todayMins()*MIN)} today`:`${durS(todayMins()*MIN)} of your ${durS(S.goal*MIN)} goal today`}</span></div>
-      ${f.foqos&&fqNorm(f.fql||S.fq)?`<a class="go fqun" data-fq="unblock" href="${esc(fqNorm(f.fql||S.fq))}" target="_blank" rel="noopener noreferrer">Unblock apps</a>`:''}${S.lastLog?'<button class="go" data-share="last">Share boarding pass</button>':''}${(m=>m?`<button class="go conn" data-act="planDone" data-id="${esc(m.id)}">Mark “${esc(f.task)}” done</button>`:'')(planMatch(f.task))}${(n=>n?`<button class="go conn" data-act="scratchPlan">Add ${n} scratch note${n===1?'':'s'} to your planner</button>`:'')(scratchOpen(f))}${(a=>!a?'':`<button class="go conn" data-act="connect" data-ap="${esc(a.code)}" data-ll="${a.ll.join(',')}">Take a connecting flight from ${esc(a.code)}</button>`)(S.diverted?S.diverted.code&&KNOWN.get(S.diverted.code):r.d)}${camLanded(S.diverted?S.diverted.code&&KNOWN.get(S.diverted.code):r.d)}<div class="brk"><span>Layover:</span><button data-act="layover" data-m="5">5 min</button><button data-act="layover" data-m="10">10 min</button><button data-act="layover" data-m="15">15 min</button></div><div class="row2"><button data-act="again">Find another flight</button><button data-act="log">Logbook</button></div></div>`;cityHeroFill(r.d.code)}
+      $('xDone').innerHTML=`<div class="landed${S.diverted?' div':''}">${S.diverted?'':`<div class="lhero" hidden data-code="${esc(r.d.code)}" data-city="${esc(r.d.city)}"></div>`}<div class="k">${S.diverted?'Diverted · session complete':'Session complete'}</div><h2>${S.diverted?esc(S.diverted.city?`Landed in ${S.diverted.city} instead of ${r.d.city}`:`Landed away from ${r.d.city}`):`Welcome to ${esc(r.d.city)}`}</h2><p>You focused for <b>${dur(S.landedAt-f.start)}</b>${f.task?` on ${esc(f.task)}`:''} while ${esc(fn)} flew ${esc(r.o.code)} → ${esc(r.d.code)}.${(c=>c?` You reviewed <b>${c} flashcard${c===1?'':'s'}</b>.`:'')(cardsSince(f.start,S.landedAt))}${(q=>q&&q.g?` Descent review: <b>${q.ok}/${q.g}</b>.`:'')(f.cab&&f.cab.dq)}${(t=>t?` ${esc(t)}`:'')(predLine(S.lastLog&&S.lastLog.pred))}${S.shortNote?' Sessions under a minute aren’t logged.':''}</p>
+      <div id="xDeb" hidden></div><div class="lgoal">${ringSVG(todayMins()/S.goal,36)}<span>${todayMins()>=S.goal?`Daily goal reached: ${durS(todayMins()*MIN)} today`:`${durS(todayMins()*MIN)} of your ${durS(S.goal*MIN)} goal today`}</span></div>
+      ${f.foqos&&fqNorm(f.fql||S.fq)?`<a class="go fqun" data-fq="unblock" href="${esc(fqNorm(f.fql||S.fq))}" target="_blank" rel="noopener noreferrer">Unblock apps</a>`:''}${S.lastLog?'<button class="go" data-share="last">Share boarding pass</button>':''}${(m=>m?`<button class="go conn" data-act="planDone" data-id="${esc(m.id)}">Mark “${esc(f.task)}” done</button>`:'')(planMatch(f.task))}${(n=>n?`<button class="go conn" data-act="scratchPlan">Add ${n} scratch note${n===1?'':'s'} to your planner</button>`:'')(scratchOpen(f))}${(a=>!a?'':`<button class="go conn" data-act="connect" data-ap="${esc(a.code)}" data-ll="${a.ll.join(',')}">Take a connecting flight from ${esc(a.code)}</button>`)(S.diverted?S.diverted.code&&KNOWN.get(S.diverted.code):r.d)}${camLanded(S.diverted?S.diverted.code&&KNOWN.get(S.diverted.code):r.d)}<div class="brk"><span>Layover:</span><button data-act="layover" data-m="5">5 min</button><button data-act="layover" data-m="10">10 min</button><button data-act="layover" data-m="15">15 min</button></div><div class="row2"><button data-act="again">Find another flight</button><button data-act="log">Logbook</button></div></div>`;cityHeroFill(r.d.code);
+      {const le=S.lastLog||S.log.find(x=>x.id===f.start);if(le)loadCabin().then(()=>{if(S.focus===f)CABIN.debrief($('xDeb'),le)}).catch(()=>{})}}
   }else delete $('xDone').dataset.on;
   $('xEnd').textContent=done?'Close session':endArm&&now-endArm<3500?'Tap again to end':'End session early';
   $('xFollow').setAttribute('aria-pressed',String(S.follow));$('xChime').setAttribute('aria-pressed',String(S.chime));
@@ -1437,7 +1446,7 @@ function renderFocus(){
   const bm=done?0:Math.max(1,Math.ceil(left/MIN));if(bm!==S.badge){S.badge=bm;try{(bm?navigator.setAppBadge?.(bm):navigator.clearAppBadge?.())?.catch(()=>{})}catch(e){}}
   document.title=done?'Landed · Flight Timer':`${clk} · ${r.o.code}→${r.d.code}`;
   spTick();if(S.noise)mediaState();
-  pipUpdate(h,m,s,r,p,now,done);
+  pipUpdate(h,m,s,r,p,now,done);window.CABIN?.tick(now);
 }
 // the viewer's own time-zone abbreviation ("CST"), for times shown in their clock next to airport-local ones
 const myZone=ms=>{try{return new Intl.DateTimeFormat([],{timeZoneName:'short'}).formatToParts(ms).find(x=>x.type==='timeZoneName').value}catch(e){return ''}};
@@ -1469,6 +1478,7 @@ function logSession(status,endAt){
   f.logged=true;store.set('focus',f);S.lastLog=null;S.shortNote=minutes<1;if(minutes<1)return;
   const D=gcd(r.o.ll,r.d.ll),tl=(f.trail||[]).at(-1),endFrac=status==='Landed'?1:(landed||endAt)&&tl?fracAt(r,[tl[0],tl[1]]):S.planes.get(f.hex)?progress(r,Date.now()).f:f.startFrac||0;
   const e={id:f.start,from:r.o.code,fromCity:r.o.city,fromLL:r.o.ll,to:r.d.code,toCity:r.d.city,toLL:r.d.ll,flight:f.fn||fmtFn(r.iata)||f.cs,airline:r.airline||'',start:f.start,end,minutes,distanceNm:Math.round(Math.max(0,D*(endFrac-(f.startFrac||0)))),status};if(f.task)e.task=f.task;if(f.sim)e.sim=1;const cards=cardsSince(f.start,end);if(cards)e.cards=cards;
+  {const c=f.cab||{};if(f.intent)e.intent=f.intent;if(c.dq&&c.dq.g)e.dq=[c.dq.ok||0,c.dq.g];if(c.b&&(c.b.t||c.b.s))e.brk=[c.b.t||0,c.b.s||0];if(isN(f.hid))e.hidden=f.hid}
   if(status==='Diverted'&&S.diverted&&S.diverted.city)e.divCity=S.diverted.city;if(status==='Landed'&&!f.sim&&!f.landGuess){const q=scorePreds(f,end);if(q){if(q.B){e.predB=q.B;delete q.B}e.pred=q}}
   S.log.unshift(e);S.log=S.log.slice(0,500);S.lastLog=e;if(!store.set('log',S.log))toast('Storage is full, so this flight may not be saved.');setLogLayer();
 }
@@ -1518,7 +1528,7 @@ function tasksHTML(){const since=Date.now()-30*864e5,m=new Map();for(const x of 
 function renderLog(){
   const el=$('logbook'),nav=$('nav');el.innerHTML='';el.append(nav);
   const L=S.log,st=logStats();
-  if(!L.length){el.insertAdjacentHTML('beforeend',`<div class="lgempty"><div class="ico"><svg viewBox="-15 -15 30 30"><use href="#pl"/></svg></div><b>Your logbook is empty</b>Board a flight and every study session lands here, with hours, miles and airports.<div style="margin-top:18px"><button class="btn pri" data-act="again">Find my first flight</button></div><div style="margin-top:10px"><label class="btn plain" for="restore" tabindex="0">Restore from a backup</label></div></div>${fqCard()}<div class="group"><label class="sw">Arrival paths and holding<input type="checkbox" class="tog" id="arrPaths" ${S.arrPaths?'checked':''}></label></div><div class="group">${mdlTog()}</div>`);return}
+  if(!L.length){el.insertAdjacentHTML('beforeend',`<div class="lgempty"><div class="ico"><svg viewBox="-15 -15 30 30"><use href="#pl"/></svg></div><b>Your logbook is empty</b>Board a flight and every study session lands here, with hours, miles and airports.<div style="margin-top:18px"><button class="btn pri" data-act="again">Find my first flight</button></div><div style="margin-top:10px"><label class="btn plain" for="restore" tabindex="0">Restore from a backup</label></div></div>${fqCard()}<div class="group"><label class="sw">Arrival paths and holding<input type="checkbox" class="tog" id="arrPaths" ${S.arrPaths?'checked':''}></label></div><div class="group">${mdlTog()}</div><div id="cabSet"></div>`);cabSettings();return}
   const mx=Math.max(30,...st.week.map(w=>w.m)),earth=st.dist/21639;
   el.insertAdjacentHTML('beforeend',`<div class="pass" style="margin-top:14px"><div class="k">Flight Timer passport</div><h2>Your time in the air</h2><div class="g">
     <div><span>Focus time</span><b class="num">${durS(st.mins*MIN)}</b><small>${st.n} session${st.n===1?'':'s'} · longest ${durS(st.longest*MIN)}</small></div>
@@ -1529,11 +1539,12 @@ function renderLog(){
   <div class="card"><div class="hd"><h3>This week</h3><span class="num">${durS(st.week.reduce((a,w)=>a+w.m,0)*MIN)}</span></div>
     <div class="week">${st.week.map((w,i)=>`<div class="${i===6?'td':''}"><span class="v">${w.m?durS(w.m*MIN):''}</span><i class="${w.m?'':'z'}" style="height:${w.m?Math.max(4,Math.round(w.m/mx*78))+'%':'2px'}"></i>${w.d.toLocaleDateString([],{weekday:'narrow'})}</div>`).join('')}</div></div>
   ${heatHTML()}${tasksHTML()}${accHTML()}
-  ${fqCard()}<div class="group"><label class="sw">Show my routes on the map<input type="checkbox" class="tog" id="showLog" ${S.showLog?'checked':''}></label>${mdlTog()}<label class="sw">Arrival paths and holding<input type="checkbox" class="tog" id="arrPaths" ${S.arrPaths?'checked':''}></label><label class="sw">Live airport cameras near landing<input type="checkbox" class="tog" id="apLive" ${S.apLive?'checked':''}></label></div>
+  ${fqCard()}<div id="cabSet"></div><div class="group"><label class="sw">Show my routes on the map<input type="checkbox" class="tog" id="showLog" ${S.showLog?'checked':''}></label>${mdlTog()}<label class="sw">Arrival paths and holding<input type="checkbox" class="tog" id="arrPaths" ${S.arrPaths?'checked':''}></label><label class="sw">Live airport cameras near landing<input type="checkbox" class="tog" id="apLive" ${S.apLive?'checked':''}></label></div>
   <div class="ghead"><h3>${S.logTask?`Flights · ${esc(S.logTask)}`:'Flights'}</h3>${S.logTask?'<button class="btn link" data-act="logAll">Show all</button>':'<span>Tap to share</span>'}</div>
-  <div class="group">${L.map((x,i)=>[x,i]).filter(([x])=>!S.logTask||(x.task||'').toLowerCase()===S.logTask.toLowerCase()).slice(0,100).map(([x,i])=>{const [v,u]=bigNum(x.minutes*MIN);return `<button class="fl" data-share="${i}"><span class="big"><b class="num">${v}</b><small>${u}</small></span><span class="m"><small>${esc(x.flight)} · ${new Date(x.start).toLocaleDateString([],{month:'short',day:'numeric'})}</small><b>${esc(x.fromCity)} to ${esc(x.toCity)}</b>${x.task||x.cards?`<span class="lgtask">${[x.task&&esc(x.task),x.cards&&`${x.cards} card${x.cards===1?'':'s'}`].filter(Boolean).join(' · ')}</span>`:''}</span><span class="rt">${x.sim?'<span class="tag neu">Simulated</span> ':''}<span class="tag ${x.status==='Landed'?'ok':x.status==='Ended early'?'neu':'warn'}">${esc(x.status)}</span></span></button>`}).join('')}</div>
-  <div class="lgtools"><button class="btn plain" data-act="backup">Back up</button><label class="btn plain" for="restore" tabindex="0">Restore</label></div><div class="lgclear"><button class="btn plain danger" id="lClear">Clear logbook</button></div>`);
+  <div class="group">${L.map((x,i)=>[x,i]).filter(([x])=>!S.logTask||(x.task||'').toLowerCase()===S.logTask.toLowerCase()).slice(0,100).map(([x,i])=>{const [v,u]=bigNum(x.minutes*MIN);return `<button class="fl" data-share="${i}"><span class="big"><b class="num">${v}</b><small>${u}</small></span><span class="m"><small>${esc(x.flight)} · ${new Date(x.start).toLocaleDateString([],{month:'short',day:'numeric'})}</small><b>${esc(x.fromCity)} to ${esc(x.toCity)}</b>${(t=>t?`<span class="lgtask">${t}</span>`:'')([x.task&&esc(x.task),x.cards&&`${x.cards} card${x.cards===1?'':'s'}`,x.focus&&`Focus ${x.focus}/5`,x.dq&&`Descent review: ${x.dq[0]}/${x.dq[1]}`,x.brk&&x.brk[0]&&plu(x.brk[0],'break')].filter(Boolean).join(' · '))}${x.learned?`<span class="lgtask lglearn">“${esc(x.learned)}”</span>`:''}</span><span class="rt">${x.sim?'<span class="tag neu">Simulated</span> ':''}<span class="tag ${x.status==='Landed'?'ok':x.status==='Ended early'?'neu':'warn'}">${esc(x.status)}</span></span></button>`}).join('')}</div>
+  <div class="lgtools"><button class="btn plain" data-act="backup">Back up</button><label class="btn plain" for="restore" tabindex="0">Restore</label></div><div class="lgclear"><button class="btn plain danger" id="lClear">Clear logbook</button></div>`);cabSettings();
 }
+function cabSettings(){loadCabin().then(()=>{if(S.view==='logbook')CABIN.settings($('cabSet'))}).catch(()=>{})}
 function setLogLayer(){if(!map.getSource('logr'))return;map.getSource('logr').setData(S.showLog?{type:'FeatureCollection',features:S.log.filter(x=>x.fromLL&&x.toLL).map(x=>({type:'Feature',geometry:{type:'LineString',coordinates:arc(x.fromLL,x.toLL,48)},properties:{}}))}:EMPTY)}
 // flashcards reviewed during a session (study.js keeps a review log)
 function cardsSince(a,b=Date.now()){try{return window.STUDY?.stats?STUDY.stats(a).reviewed:0}catch(e){return 0}}
@@ -1588,8 +1599,13 @@ function condHTML(r,eta,where){if(!r||!r.d||!r.d.ll||S.landedAt||!eta)return '';
   try{return COND.html({icao,faa:/^[A-Z0-9]{3}$/.test(a.code||'')?a.code:'',code:a.code||icao,where,units:S.units,esc})}catch(e){return ''}}
 function condSet(el,r,eta,where){const h=condHTML(r,eta,where);if(el.dataset.v!==h){el.dataset.v=h;el.innerHTML=h}el.hidden=!h}
 for(const id of ['fCond','xCond'])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-cond]');if(!b)return;S.cond=b.dataset.cond==='on';store.set('cond',S.cond);if(S.view==='flight')renderFlight();if(S.focus)renderFocus()});
+// ---------- in-flight study tools (descent review, breaks, boarding plan, debrief): cabin.js loads at idle ----------
+let cabReq=null;function loadCabin(){if(window.CABIN&&cabReq)return cabReq;if(!cabReq)cabReq=new Promise((ok,no)=>{const s=document.createElement('script');s.src='cabin.js';
+  s.onload=()=>{try{CABIN.init({S,store,esc,gcd,phaseOf,chime,durS,loadStudy,logPatch,ok:SETTING_OK,save:()=>{if(S.focus)store.set('focus',S.focus)},render:()=>{if(S.focus&&S.view==='focus')renderFocus()}});ok()}catch(e){cabReq=null;no(e)}};s.onerror=()=>{cabReq=null;no(new Error('cabin.js'))};document.head.appendChild(s)});return cabReq}
+// change a logbook entry in place (the landing debrief); values are cleaned the same way as a restored backup
+function logPatch(id,o){const i=S.log.findIndex(x=>x.id===id);if(i<0)return false;const e=cleanLog({...S.log[i],...o});if(!e)return false;for(const k of ['learned','focus'])if(k in o&&!(k in e))delete S.log[i][k];S.log[i]={...S.log[i],...e};if(S.lastLog&&S.lastLog.id===id)S.lastLog=S.log[i];return store.set('log',S.log)}
 let passReq=null;function loadPass(){if(window.PASS||passReq)return passReq;passReq=new Promise(ok=>{const s=document.createElement('script');s.src='pass.js';s.onload=ok;s.onerror=()=>{passReq=null;ok()};document.head.appendChild(s)});return passReq}
-(window.requestIdleCallback||(f=>setTimeout(f,3000)))(()=>{loadPass();loadPlan().then(fillTasks).catch(()=>{});try{if(localStorage.getItem('ft2.decks'))loadStudy().then(dueTick).catch(()=>{})}catch(e){}},{timeout:8000});
+(window.requestIdleCallback||(f=>setTimeout(f,3000)))(()=>{loadPass();loadCabin().catch(()=>{});loadPlan().then(fillTasks).catch(()=>{});try{if(localStorage.getItem('ft2.decks'))loadStudy().then(dueTick).catch(()=>{})}catch(e){}},{timeout:8000});
 // ---------- Model (beta) ----------
 // The owner's destination model (site/model/dest.onnx + dest.json) runs in model.js, which is loaded only while this setting is on
 // and the flight view shows a plane. One run per new fix of the selected plane, none while the page is hidden.
@@ -1609,7 +1625,7 @@ function renderMdl(){const el=$('fMdl');if(!el)return;const m=S.mdlRes,p=S.plane
     :`<p>${m.state==='skip'?(m.why==='airline'?'It only knows airline flights.':'It waits until the plane is in the air with a heading.'):m.state==='bad'?'The model files don’t match what the app expects. The browser console says why.':'The model couldn’t run here.'}</p>`;
   el.hidden=false;el.innerHTML=`<div class="card"><div class="hd"><h3>Model (beta)</h3><span>Where it lands</span></div>${body}<p class="mrule">Rule-based guess: ${rule}</p></div>`}
 async function sharePass(x){if(!x)return;if(!window.PASS){loadPass();toast('Sharing is still loading. Try again in a second.');return}
-  try{const res=await PASS.share({from:x.from,fromCity:x.fromCity,to:x.to,toCity:x.toCity,flight:x.flight,airline:x.airline,start:x.start,end:x.end,minutes:x.minutes,distanceNm:x.distanceNm,status:x.status});
+  try{const res=await PASS.share({from:x.from,fromCity:x.fromCity,to:x.to,toCity:x.toCity,flight:x.flight,airline:x.airline,start:x.start,end:x.end,minutes:x.minutes,distanceNm:x.distanceNm,status:x.status,plan:x.intent||''});
     if(res==='downloaded')toast('Boarding pass saved to Downloads')}catch(e){toast('Couldn’t make the boarding pass.')}}
 
 // ---------- messages from the flight deck ----------
@@ -1943,7 +1959,7 @@ $('hello').addEventListener('close',()=>store.set('hello',1));
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d)d.close()});
 
 // ---------- start ----------
-if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__ft={routeNote,fqNorm,fqOpen,fqSave,fqCard,fqBar,fqRender,windEta,tailAt,loadWind,windUrl,windLine,planTick,planNorm,planAdd,cleanPlanned,pst,planPrune,logStats,rawEta,onFix,gsAvg,scorePreds,predSnap,etaBase,windAccStat,windAcc,predLine,accHTML,logSession,renderFocus,saveFocus,map,S,legsHTML,apFind,etaMin,ticketHTML,phaseOf,pickRoute,depWhy,lolLegs,takeoffOf,lolCache,obsSync,obsFor,obsF,along,arc,curve,routeWhy,resolveRoute,guessDest,routeFor,KNOWN,ingest,select,TUNE,whyAll,matchRoute,routeCands,routeScore,lolFor,motion,trkOf,departAp,loadAirports,onFix,setRoute,condHTML,holdCheck,setArr,arrWedges,renderFlight,camNear,camHas,camData,mdlSet,mdlFix,renderMdl};// test hook, local only
+if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__ft={routeNote,fqNorm,fqOpen,fqSave,fqCard,fqBar,fqRender,windEta,tailAt,loadWind,windUrl,windLine,planTick,planNorm,planAdd,cleanPlanned,pst,planPrune,logStats,rawEta,onFix,gsAvg,scorePreds,predSnap,etaBase,windAccStat,windAcc,predLine,accHTML,logSession,renderFocus,saveFocus,map,S,legsHTML,apFind,etaMin,ticketHTML,phaseOf,pickRoute,depWhy,lolLegs,takeoffOf,lolCache,obsSync,obsFor,obsF,along,arc,curve,routeWhy,resolveRoute,guessDest,routeFor,KNOWN,ingest,select,TUNE,whyAll,matchRoute,routeCands,routeScore,lolFor,motion,trkOf,departAp,loadAirports,onFix,setRoute,condHTML,holdCheck,setArr,arrWedges,renderFlight,camNear,camHas,camData,mdlSet,mdlFix,renderMdl,cleanLog,backupData,mergeBackup,loadCabin,logPatch,startFocus,endFocus,simModel,startSim,show,SETTING_OK,KEEP};// test hook, local only
 (async()=>{
   snap('half');filtersChanged();
   fetch('/api/config').then(r=>r.ok?r.json():{}).then(c=>{spA.cfg=c.spotifyClientId||'';}).catch(()=>{});
@@ -1975,7 +1991,7 @@ if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__ft={routeNote,f
         const q=interp(f.route.o.ll,f.route.d.ll,Math.min(1,Math.max(0,(now0-f.start)/Math.max(MIN,f.eta-f.start))));S.planes.set(f.hex,pl={hex:f.hex,cs:f.cs,lat:q[1],lon:q[0],alt:null,gs:0,trk:bearing(f.route.o.ll,f.route.d.ll),rate:0,type:'',t:now0-5*MIN,stub:1})}
       if(pl&&!pl.stub&&!f.sim){S.lastSelFix=pl.t;onFix(pl)}else S.lastSelFix=pl?pl.t:0;// the first fresh fix counts
       if(!f.sim)aircraftFor(f.hex).then(a=>{if(S.focus&&S.focus.hex===f.hex){S.ac=a;renderFocus()}});
-      show('focus');setRouteLayers();renderFocus();restored=true;
+      show('focus');setRouteLayers();renderFocus();restored=true;loadCabin().then(()=>renderFocus()).catch(()=>{});
     }else{
       if(f){if(!f.logged){S.landedAt=f.landedAt||f.eta;logSession(S.diverted||f.diverted?'Diverted':'Landed');S.landedAt=null}fqEnded(f);S.focus=null;store.set('focus',null)}
     }

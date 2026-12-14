@@ -6,7 +6,7 @@
 var CACHE = 'ft-v42';
 var PUSH_CACHE = 'ft-push'; // takeoff/landing alerts already shown by push, read by push.js (never cleared on update)
 var PRECACHE = [
-  '/', '/index.html', '/app.js', '/quotes.js', '/sched.js', '/pass.js', '/study.js', '/planner.js', '/callsigns.js', '/live.js', '/airport_live.json', '/model.js', '/push.js', '/grid.json', '/manifest.webmanifest', '/cond.js', '/holding.js', '/arrivals.json',
+  '/', '/index.html', '/app.js', '/quotes.js', '/sched.js', '/pass.js', '/study.js', '/planner.js', '/callsigns.js', '/live.js', '/airport_live.json', '/model.js', '/push.js', '/cabin.js', '/grid.json', '/manifest.webmanifest', '/cond.js', '/holding.js', '/arrivals.json',
   '/icons/icon.svg', '/icons/icon-192.png', '/icons/icon-512.png',
   '/icons/icon-maskable-512.png', '/icons/apple-touch-icon.png'
 ];

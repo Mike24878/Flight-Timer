@@ -6,6 +6,7 @@
  *   dueCount()        cards due for review now across all decks (reads storage, never throws)
  *   stats(sinceMs)    {reviewed, correct, decks} from the study log since sinceMs
  *   streak()          days in a row (local time) with at least one review
+ *   pick(n, {deck, mix}) due cards for the descent recall round; grade(deckId, cardId, 1..4) SM-2 step + review log
  *   _parseItems(items) pure Quizlet-print row parser: [{text,x,y}] -> [{t,d}]
  *   _parseText(str)    pure paste parser -> [{t,d}]
  *   _parseFile(name, text) pure CSV/TSV/Anki txt parser -> {cards:[{t,d}], name}
@@ -1767,6 +1768,42 @@
     resetSessions();
     render();
   }
+  // ---------- descent recall round (cabin.js): due cards reviewed outside the Study view ----------
+  // pick(n, {deck:'cur'|'all'|[ids], mix}) -> [{deck, card, name, q, ql, a, al}] most overdue first. mix interleaves decks
+  // (round robin); otherwise one deck at a time, the deck with the most due cards first. Only cards already in review.
+  function pick(n, o) {
+    o = o || {}; n = Math.max(0, Math.min(50, Math.floor(+n) || 0));
+    var ds = load(), now = Date.now(), out = [], u = loadUi(), w = o.deck;
+    var cur = typeof u.cur === 'string' && ds.some(function (d) { return d.id === u.cur; }) ? u.cur : ds[0] && ds[0].id;
+    var per = ds.filter(function (d) { return w === 'all' || (Array.isArray(w) ? w.indexOf(d.id) >= 0 : d.id === cur); }).map(function (d) {
+      var a = cardPool(d).filter(function (i) { var s = d.srs[i]; return s.reps > 0 && s.due <= now; });
+      a.sort(function (x, y) { return d.srs[x].due - d.srs[y].due; });
+      return { d: d, a: a };
+    }).filter(function (x) { return x.a.length; });
+    if (!o.mix) per.sort(function (x, y) { return y.a.length - x.a.length; });
+    var take = function (x) {
+      var i = x.a.shift(), c = qa(x.d, i, dirFor(x.d));
+      out.push({ deck: x.d.id, card: x.d.cards[i].id, name: x.d.name, q: c.q, ql: c.ql, a: c.a, al: c.al });
+    };
+    if (o.mix) { while (out.length < n && per.some(function (x) { return x.a.length; })) per.forEach(function (x) { if (x.a.length && out.length < n) take(x); }); }
+    else per.forEach(function (x) { while (x.a.length && out.length < n) take(x); });
+    return out;
+  }
+  // grade(deckId, cardId, 1..4): the same SM-2 step and review log as the Review mode. Returns true when saved.
+  function grade(deckId, cardId, g) {
+    g = Math.round(+g); if (!(g >= 1 && g <= 4)) return false;
+    var ds = load(), d = null, i;
+    for (var k = 0; k < ds.length; k++) if (ds[k].id === deckId) { d = ds[k]; break; }
+    if (!d || (i = idxOf(d, cardId)) < 0) return false;
+    var s = d.srs[i];
+    if (!s.reps) { var dk = dayKey(Date.now()); if (d.nd.k !== dk) d.nd = { k: dk, n: 0 }; d.nd.n++; }
+    d.srs[i] = sched(s, g, Date.now());
+    try { localStorage.setItem(KEY, serial(ds)); } catch (e) { return false; }
+    if (root) { decks = ds; rv = null; }
+    logReview(d, g > 1 ? 1 : 0);
+    return true;
+  }
+
   function unmount() {
     stopTick(); clearTimeout(delTimer); clearTimeout(statusTimer);
     if (canSpeak) try { window.speechSynthesis.cancel(); } catch (e) {}
@@ -1777,7 +1814,7 @@
 
   window.STUDY = {
     mount: mount, unmount: unmount, handleKey: handleKey,
-    dueCount: dueCount, stats: stats, streak: streak,
+    dueCount: dueCount, stats: stats, streak: streak, pick: pick, grade: grade,
     _parseItems: parseItems, _parseText: parseText, _parseFile: parseFile, _sanitize: sanitize, importAll: importAll,
     _toCsv: toCsv, _toTsv: toTsv, _sched: sched, _check: check
   };
