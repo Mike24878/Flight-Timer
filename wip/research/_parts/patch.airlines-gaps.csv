@@ -1,0 +1,1321 @@
+table,key,column,value,source_url,secondary,as_of,note
+airlines,RYR,fleet_size,651,https://en.wikipedia.org/wiki/Ryanair,Y,2026-04,"Ryanair Holdings group fleet table (as of April 2026), includes the group AOCs (Ryanair DAC, Malta Air, Buzz, Lauda Europe, Ryanair UK) and 4 Challenger 3500 business jets; not the RYR AOC alone"
+airlines,RYR,fleet_by_type,"{""A320"":26,""B737"":1,""B738"":410,""B38M"":210,""CL35"":4}",https://en.wikipedia.org/wiki/Ryanair,Y,2026-04,"Ryanair Holdings group fleet table (as of April 2026), includes the group AOCs (Ryanair DAC, Malta Air, Buzz, Lauda Europe, Ryanair UK) and 4 Challenger 3500 business jets; not the RYR AOC alone"
+airlines,RYR,business_model,ultra-low-cost,https://en.wikipedia.org/wiki/Ryanair,Y,2026-12,
+airlines,RYR,parent_group,Ryanair Holdings plc,https://en.wikipedia.org/wiki/Ryanair,Y,2026-12,
+airlines,RYR,long_haul,N,https://en.wikipedia.org/wiki/Ryanair,Y,2026-12,"page describes ~3,500 short-haul flights/day; no transatlantic plans (2023)"
+airlines,SAS,iata,SK,https://en.wikipedia.org/wiki/Scandinavian_Airlines,Y,2025-09,
+airlines,SAS,alliance,SkyTeam,https://en.wikipedia.org/wiki/Scandinavian_Airlines,Y,2025-09,"left Star Alliance, joined SkyTeam 2024-09-01"
+airlines,SAS,business_model,full-service,https://en.wikipedia.org/wiki/Scandinavian_Airlines,Y,2025-09,
+airlines,SAS,parent_group,SAS Group,https://en.wikipedia.org/wiki/Scandinavian_Airlines,Y,2025-09,
+airlines,SAS,hubs,CPH; OSL; ARN,https://en.wikipedia.org/wiki/Scandinavian_Airlines,Y,2025-09,
+airlines,SAS,focus_cities,BGO; GOT; SVG; TOS; TRD,https://en.wikipedia.org/wiki/Scandinavian_Airlines,Y,2025-09,
+airlines,SAS,long_haul,Y,https://en.wikipedia.org/wiki/Scandinavian_Airlines,Y,2025-09,
+airlines,SAS,fleet_size,72,https://en.wikipedia.org/wiki/Scandinavian_Airlines,Y,2025-09,"mainline table total as stated (rows sum to 74); infobox says 135 incl. subsidiaries and wet-leases (SAS Connect 34 A20N, SAS Link 15 E195, Braathens 7 AT76, CityJet 4 CRJ9 as of 2025-08)"
+airlines,AFR,fleet_size,228,https://en.wikipedia.org/wiki/Air_France_fleet,Y,2026-07,mainline table total; per-type sub-rows ambiguous so fleet_by_type left blank; Air France Cargo adds 2 B77L
+airlines,WZZ,iata,W6,https://en.wikipedia.org/wiki/Wizz_Air,Y,2025-11-30,
+airlines,WZZ,business_model,ultra-low-cost,https://en.wikipedia.org/wiki/Wizz_Air,Y,2025-11-30,
+airlines,WZZ,parent_group,Wizz Air Holdings Plc,https://en.wikipedia.org/wiki/Wizz_Air,Y,2025-11-30,
+airlines,WZZ,fleet_size,241,https://en.wikipedia.org/wiki/Wizz_Air,Y,2025-11-30,fleet table total as of 2025-11-30 (type rows sum to 227; infobox says 257 undated); group-wide incl. Wizz Air Malta/UK
+airlines,WZZ,long_haul,N,https://en.wikipedia.org/wiki/Wizz_Air,Y,2025-11-30,"longest routes ~2,500 nm with A321XLR (LGW-JED); no widebodies"
+airlines,WZZ,bases,BEG; BTS; BBU; OTP; BUD; CTA; RMO; CLJ; CRA; GDN; IAS; KTW; KRK; KUT; LCA; LGW; LTN; MAD; MXP; NAP; PMO; TGD; PRN; FCO; SBZ; SKP; SOF; SCV; TGM; TSR; TIA; TRN; TZL; VLC; VAR; VCE; VNO; WAW; WMI; WRO; EVN,https://en.wikipedia.org/wiki/Wizz_Air,Y,2026-12,"group operating bases from infobox (city names mapped to IATA by helper); excludes bases opening after 2026-12-13 (Brasov 2026-12-18, Santiago de Compostela 2027-02-01); group-wide incl. Wizz Air Malta/UK AOCs"
+airlines,AFR,iata,AF,https://en.wikipedia.org/wiki/Air_France,Y,2026-12,
+airlines,AFR,business_model,full-service,https://en.wikipedia.org/wiki/Air_France,Y,2026-12,
+airlines,AFR,parent_group,Air France-KLM,https://en.wikipedia.org/wiki/Air_France,Y,2026-12,
+airlines,AFR,hubs,CDG,https://en.wikipedia.org/wiki/Air_France,Y,2026-12,
+airlines,AFR,focus_cities,LYS; MRS; NCE; NTE; TLS,https://en.wikipedia.org/wiki/Air_France,Y,2026-12,
+airlines,AFR,long_haul,Y,https://en.wikipedia.org/wiki/Air_France,Y,2026-12,
+airlines,THY,iata,TK,https://en.wikipedia.org/wiki/Turkish_Airlines,Y,2025,
+airlines,THY,business_model,full-service,https://en.wikipedia.org/wiki/Turkish_Airlines,Y,2025,
+airlines,THY,hubs,IST,https://en.wikipedia.org/wiki/Turkish_Airlines,Y,2025,
+airlines,THY,long_haul,Y,https://en.wikipedia.org/wiki/Turkish_Airlines,Y,2025,
+airlines,KLM,iata,KL,https://en.wikipedia.org/wiki/KLM,Y,2026-12,
+airlines,KLM,business_model,full-service,https://en.wikipedia.org/wiki/KLM,Y,2026-12,
+airlines,KLM,parent_group,Air France-KLM,https://en.wikipedia.org/wiki/KLM,Y,2026-12,
+airlines,KLM,hubs,AMS,https://en.wikipedia.org/wiki/KLM,Y,2026-12,
+airlines,KLM,long_haul,Y,https://en.wikipedia.org/wiki/KLM,Y,2026-12,
+airlines,BAW,iata,BA,https://en.wikipedia.org/wiki/British_Airways,Y,2026-12,
+airlines,BAW,business_model,full-service,https://en.wikipedia.org/wiki/British_Airways,Y,2026-12,
+airlines,BAW,parent_group,International Airlines Group,https://en.wikipedia.org/wiki/British_Airways,Y,2026-12,
+airlines,BAW,hubs,LHR; LGW,https://en.wikipedia.org/wiki/British_Airways,Y,2026-12,
+airlines,BAW,long_haul,Y,https://en.wikipedia.org/wiki/British_Airways,Y,2026-12,
+airlines,THY,fleet_size,388,https://en.wikipedia.org/wiki/Turkish_Airlines_fleet,Y,2026-06,"fleet table total as of 2026-06: 370 passenger + 18 cargo (A332 = 12 A330-200 + 10 A330-200F); excludes AJet (own AOC since 2024-03). Main article gives 516 for 2025 (group, incl. AJet)"
+airlines,THY,fleet_by_type,"{""A319"":6,""A320"":21,""A321"":67,""A21N"":58,""A332"":22,""A333"":37,""A359"":30,""B738"":40,""B739"":15,""B38M"":20,""B39M"":5,""B77W"":34,""B789"":25,""B77L"":8}",https://en.wikipedia.org/wiki/Turkish_Airlines_fleet,Y,2026-06,"fleet table total as of 2026-06: 370 passenger + 18 cargo (A332 = 12 A330-200 + 10 A330-200F); excludes AJet (own AOC since 2024-03). Main article gives 516 for 2025 (group, incl. AJet)"
+airlines,BAW,fleet_size,254,https://en.wikipedia.org/wiki/British_Airways_fleet,Y,2025-10,mainline fleet table stated total; per-type rows sum to 257 (garbled sub-rows) so fleet_by_type left blank
+airlines,KLM,fleet_size,126,https://en.wikipedia.org/wiki/KLM_fleet,Y,2026-09,fleet table stated total incl. cargo; rows sum to 127 so fleet_by_type left blank
+airlines,ITY,name,Italia Trasporto Aereo S.p.A. (ITA Airways),https://en.wikipedia.org/wiki/ITA_Airways,Y,2026-12,new row; code missing from the existing table; FAA 7340.2P section for I not readable (fetch truncates at 120k chars)
+airlines,ITY,country,Italy,https://en.wikipedia.org/wiki/ITA_Airways,Y,2026-12,
+airlines,ITY,radio_callsign,ITARROW,https://en.wikipedia.org/wiki/ITA_Airways,Y,2026-12,
+airlines,ITY,iata,AZ,https://en.wikipedia.org/wiki/ITA_Airways,Y,2026-12,
+airlines,ITY,alliance,Star Alliance,https://en.wikipedia.org/wiki/ITA_Airways,Y,2026-12,joined Star Alliance 2026-04-01 (left SkyTeam 2025-04-30)
+airlines,ITY,business_model,full-service,https://en.wikipedia.org/wiki/ITA_Airways,Y,2026-12,
+airlines,ITY,parent_group,Government of Italy (59%); Lufthansa Group (41%),https://en.wikipedia.org/wiki/ITA_Airways,Y,2026-12,
+airlines,ITY,hubs,FCO,https://en.wikipedia.org/wiki/ITA_Airways,Y,2026-12,
+airlines,ITY,focus_cities,LIN,https://en.wikipedia.org/wiki/ITA_Airways,Y,2026-12,
+airlines,ITY,long_haul,Y,https://en.wikipedia.org/wiki/ITA_Airways,Y,2026-12,
+airlines,ITY,fleet_size,110,https://en.wikipedia.org/wiki/ITA_Airways,Y,2026-09,
+airlines,ITY,fleet_by_type,"{""BCS1"":12,""BCS3"":19,""A319"":10,""A320"":17,""A20N"":19,""A21N"":9,""A332"":1,""A339"":17,""A359"":6}",https://en.wikipedia.org/wiki/ITA_Airways,Y,2026-09,"two unlabelled sub-rows (15 and 3) assigned to the type row above them (A220-300, A320-200); with that the sum equals the stated total 110"
+airlines,EZY,iata,U2,https://en.wikipedia.org/wiki/EasyJet,Y,2026-03,
+airlines,EZY,business_model,low-cost,https://en.wikipedia.org/wiki/EasyJet,Y,2026-03,
+airlines,EZY,parent_group,easyJet plc,https://en.wikipedia.org/wiki/EasyJet,Y,2026-03,"group; page lists easyJet UK, easyJet Europe, easyJet Switzerland (40%) as subsidiaries"
+airlines,EZY,long_haul,N,https://en.wikipedia.org/wiki/EasyJet,Y,2026-03,all-A320-family short-haul; no long-haul operations described
+airlines,EZY,fleet_size,356,https://en.wikipedia.org/wiki/EasyJet,Y,2026-03,"easyJet group fleet table stated total (rows sum to 358); spans easyJet UK (EZY), easyJet Europe (EJU) and easyJet Switzerland (EZS) AOCs"
+airlines,TAP,iata,TP,https://en.wikipedia.org/wiki/TAP_Air_Portugal,Y,2026-05,
+airlines,TAP,business_model,full-service,https://en.wikipedia.org/wiki/TAP_Air_Portugal,Y,2026-05,
+airlines,TAP,hubs,LIS; OPO,https://en.wikipedia.org/wiki/TAP_Air_Portugal,Y,2026-05,
+airlines,TAP,focus_cities,FNC,https://en.wikipedia.org/wiki/TAP_Air_Portugal,Y,2026-05,
+airlines,TAP,long_haul,Y,https://en.wikipedia.org/wiki/TAP_Air_Portugal,Y,2026-05,
+airlines,TAP,fleet_size,97,https://en.wikipedia.org/wiki/TAP_Air_Portugal,Y,2026-05,fleet table total as of 2026-05 (infobox 94 undated); excludes TAP Express (Embraer)
+airlines,TAP,fleet_by_type,"{""A319"":3,""A320"":14,""A20N"":18,""A321"":3,""A21N"":37,""A332"":3,""A339"":19}",https://en.wikipedia.org/wiki/TAP_Air_Portugal,Y,2026-05,A21N = 13 A321LR + 24 A321neo
+airlines,PGT,iata,PC,https://en.wikipedia.org/wiki/Pegasus_Airlines,Y,2025-08,
+airlines,PGT,business_model,low-cost,https://en.wikipedia.org/wiki/Pegasus_Airlines,Y,2025-08,
+airlines,PGT,parent_group,Esas Holding (52.81%),https://en.wikipedia.org/wiki/Pegasus_Airlines,Y,2025-08,
+airlines,PGT,long_haul,N,https://en.wikipedia.org/wiki/Pegasus_Airlines,Y,2025-08,"no long-haul operations described; Europe, Asia, North Africa network"
+airlines,PGT,fleet_size,129,https://en.wikipedia.org/wiki/Pegasus_Airlines,Y,2025-08,fleet table total as of 2025-08 (infobox: 131 as of 2026-06)
+airlines,PGT,fleet_by_type,"{""A320"":9,""A20N"":46,""A21N"":65,""B738"":9}",https://en.wikipedia.org/wiki/Pegasus_Airlines,Y,2025-08,
+airlines,PGT,hubs,SAW,https://en.wikipedia.org/wiki/Pegasus_Airlines,Y,2026-12,Sabiha Gokcen named as primary operating base
+airlines,PGT,bases,ESB; AYT; BJV; DLM; ECN; SAW; ADB; ASR; SZF; TZX,https://en.wikipedia.org/wiki/Pegasus_Airlines,Y,2026-12,"operating bases from infobox, mapped to IATA by helper; 'Adana/Mersin' (ambiguous ADA vs COV) and the plain 'Istanbul' entry not mapped"
+airlines,QTR,iata,QR,https://en.wikipedia.org/wiki/Qatar_Airways,Y,2026-12,
+airlines,QTR,business_model,full-service,https://en.wikipedia.org/wiki/Qatar_Airways,Y,2026-12,
+airlines,QTR,parent_group,Government of Qatar,https://en.wikipedia.org/wiki/Qatar_Airways,Y,2026-12,
+airlines,QTR,hubs,DOH,https://en.wikipedia.org/wiki/Qatar_Airways,Y,2026-12,
+airlines,QTR,long_haul,Y,https://en.wikipedia.org/wiki/Qatar_Airways,Y,2026-12,
+airlines,QTR,fleet_size,230,https://en.wikipedia.org/wiki/Qatar_Airways,Y,2026-12,"infobox/fleet-section figure, undated (page copy 2026-12-07); key-trends table gives 284 for FY to 2024-03-31; passenger fleet only?"
+airlines,SWR,iata,LX,https://en.wikipedia.org/wiki/Swiss_International_Air_Lines,Y,2026-07,
+airlines,SWR,business_model,full-service,https://en.wikipedia.org/wiki/Swiss_International_Air_Lines,Y,2026-07,
+airlines,SWR,parent_group,Lufthansa Group,https://en.wikipedia.org/wiki/Swiss_International_Air_Lines,Y,2026-07,
+airlines,SWR,hubs,ZRH; GVA,https://en.wikipedia.org/wiki/Swiss_International_Air_Lines,Y,2026-07,"ZRH main, GVA secondary"
+airlines,SWR,long_haul,Y,https://en.wikipedia.org/wiki/Swiss_International_Air_Lines,Y,2026-07,
+airlines,SWR,fleet_size,86,https://en.wikipedia.org/wiki/Swiss_International_Air_Lines,Y,2026-07,fleet table total as of 2026-07; excludes 10 Helvetic E190 flown for SWISS
+airlines,SWR,fleet_by_type,"{""BCS1"":3,""BCS3"":21,""A320"":6,""A20N"":11,""A321"":6,""A21N"":7,""A333"":14,""A343"":4,""A359"":2,""B77W"":12}",https://en.wikipedia.org/wiki/Swiss_International_Air_Lines,Y,2026-07,
+airlines,KLC,iata,WA,https://en.wikipedia.org/wiki/KLM_Cityhopper,Y,2026-09,
+airlines,KLC,alliance,SkyTeam (affiliate),https://en.wikipedia.org/wiki/KLM_Cityhopper,Y,2026-09,
+airlines,KLC,business_model,regional,https://en.wikipedia.org/wiki/KLM_Cityhopper,Y,2026-09,
+airlines,KLC,parent_group,KLM (Air France-KLM),https://en.wikipedia.org/wiki/KLM_Cityhopper,Y,2026-09,
+airlines,KLC,hubs,AMS,https://en.wikipedia.org/wiki/KLM_Cityhopper,Y,2026-09,
+airlines,KLC,operates_for,KLM,https://en.wikipedia.org/wiki/KLM_Cityhopper,Y,2026-09,
+airlines,KLC,long_haul,N,https://en.wikipedia.org/wiki/KLM_Cityhopper,Y,2026-09,
+airlines,KLC,fleet_size,58,https://en.wikipedia.org/wiki/KLM_Cityhopper,Y,2026-09,
+airlines,KLC,fleet_by_type,"{""E75L"":17,""E190"":16,""E295"":25}",https://en.wikipedia.org/wiki/KLM_Cityhopper,Y,2026-09,"Embraer 175 mapped to E75L (long-wing designator, matches owner ADS-B types for KLC)"
+airlines,BCS,iata,QY,https://en.wikipedia.org/wiki/European_Air_Transport_Leipzig,Y,2025-08,
+airlines,BCS,business_model,cargo,https://en.wikipedia.org/wiki/European_Air_Transport_Leipzig,Y,2025-08,
+airlines,BCS,parent_group,DHL (Deutsche Post),https://en.wikipedia.org/wiki/European_Air_Transport_Leipzig,Y,2025-08,
+airlines,BCS,hubs,BRU; LEJ,https://en.wikipedia.org/wiki/European_Air_Transport_Leipzig,Y,2025-08,
+airlines,BCS,operates_for,DHL,https://en.wikipedia.org/wiki/European_Air_Transport_Leipzig,Y,2025-08,
+airlines,BCS,fleet_size,40,https://en.wikipedia.org/wiki/European_Air_Transport_Leipzig,Y,2025-08,
+airlines,BCS,fleet_by_type,"{""A306"":27,""A332"":3,""A333"":3,""B752"":7}",https://en.wikipedia.org/wiki/European_Air_Transport_Leipzig,Y,2025-08,
+airlines,ANE,iata,YW,https://en.wikipedia.org/wiki/Air_Nostrum,Y,2025-08,
+airlines,ANE,alliance,oneworld (affiliate),https://en.wikipedia.org/wiki/Air_Nostrum,Y,2025-08,
+airlines,ANE,business_model,regional,https://en.wikipedia.org/wiki/Air_Nostrum,Y,2025-08,
+airlines,ANE,parent_group,Strategic Alliance of Regional Airlines (SARA),https://en.wikipedia.org/wiki/Air_Nostrum,Y,2025-08,
+airlines,ANE,hubs,BCN; MAD; VLC,https://en.wikipedia.org/wiki/Air_Nostrum,Y,2025-08,infobox hubs; text also names Palma de Mallorca as hub and Valencia as main base
+airlines,ANE,operates_for,Iberia (as Iberia Regional); Brussels Airlines (wet-lease),https://en.wikipedia.org/wiki/Air_Nostrum,Y,2025-08,
+airlines,ANE,long_haul,N,https://en.wikipedia.org/wiki/Air_Nostrum,Y,2025-08,
+airlines,ANE,fleet_size,40,https://en.wikipedia.org/wiki/Air_Nostrum,Y,2025-08,stated fleet table total (rows 12 AT76 + 30 CRJX sum to 42) so fleet_by_type left blank
+airlines,TAY,name,ASL Airlines Belgium,https://en.wikipedia.org/wiki/ASL_Airlines_Belgium,Y,2025-10,existing name 'TNT Airways' is from FAA 7340.2E (2015); airline renamed ASL Airlines Belgium (former name TNT Airways per Wikipedia)
+airlines,TAY,iata,3V,https://en.wikipedia.org/wiki/ASL_Airlines_Belgium,Y,2025-10,
+airlines,TAY,business_model,cargo,https://en.wikipedia.org/wiki/ASL_Airlines_Belgium,Y,2025-10,
+airlines,TAY,parent_group,ASL Aviation Holdings,https://en.wikipedia.org/wiki/ASL_Airlines_Belgium,Y,2025-10,
+airlines,TAY,hubs,LGG; CDG,https://en.wikipedia.org/wiki/ASL_Airlines_Belgium,Y,2025-10,
+airlines,TAY,fleet_size,34,https://en.wikipedia.org/wiki/ASL_Airlines_Belgium,Y,2025-10,fleet table total as of 2025-10 (infobox 35)
+airlines,TAY,fleet_by_type,"{""B734"":5,""B738"":24,""B744"":5}",https://en.wikipedia.org/wiki/ASL_Airlines_Belgium,Y,2025-10,
+airlines,ETD,iata,EY,https://en.wikipedia.org/wiki/Etihad_Airways,Y,2025-07,
+airlines,ETD,business_model,full-service,https://en.wikipedia.org/wiki/Etihad_Airways,Y,2025-07,
+airlines,ETD,parent_group,Etihad Aviation Group,https://en.wikipedia.org/wiki/Etihad_Airways,Y,2025-07,
+airlines,ETD,hubs,AUH,https://en.wikipedia.org/wiki/Etihad_Airways,Y,2025-07,
+airlines,ETD,long_haul,Y,https://en.wikipedia.org/wiki/Etihad_Airways,Y,2025-07,
+airlines,ETD,fleet_size,107,https://en.wikipedia.org/wiki/Etihad_Airways,Y,2025-07,"article body figure as of 2025-07; infobox 110 undated, 2025 statistics row 127 - conflicting"
+airlines,AEA,iata,UX,https://en.wikipedia.org/wiki/Air_Europa,Y,2025-11,
+airlines,AEA,alliance,SkyTeam,https://en.wikipedia.org/wiki/Air_Europa,Y,2025-11,
+airlines,AEA,business_model,full-service,https://en.wikipedia.org/wiki/Air_Europa,Y,2025-11,
+airlines,AEA,parent_group,Globalia (IAG 20%),https://en.wikipedia.org/wiki/Air_Europa,Y,2025-11,
+airlines,AEA,hubs,MAD,https://en.wikipedia.org/wiki/Air_Europa,Y,2025-11,
+airlines,AEA,long_haul,Y,https://en.wikipedia.org/wiki/Air_Europa,Y,2025-11,
+airlines,AEA,fleet_size,47,https://en.wikipedia.org/wiki/Air_Europa,Y,2025-11,fleet table total as of 2025-11 (infobox 45 undated)
+airlines,AEA,fleet_by_type,"{""B738"":14,""B38M"":4,""B788"":11,""B789"":18}",https://en.wikipedia.org/wiki/Air_Europa,Y,2025-11,
+airlines,AUA,iata,OS,https://en.wikipedia.org/wiki/Austrian_Airlines,Y,2026-07,
+airlines,AUA,business_model,full-service,https://en.wikipedia.org/wiki/Austrian_Airlines,Y,2026-07,
+airlines,AUA,parent_group,Lufthansa Group,https://en.wikipedia.org/wiki/Austrian_Airlines,Y,2026-07,
+airlines,AUA,hubs,VIE,https://en.wikipedia.org/wiki/Austrian_Airlines,Y,2026-07,
+airlines,AUA,long_haul,Y,https://en.wikipedia.org/wiki/Austrian_Airlines,Y,2026-07,
+airlines,AUA,fleet_size,65,https://en.wikipedia.org/wiki/Austrian_Airlines,Y,2026-07,stated fleet table total as of 2026-07 (rows sum to 67) so fleet_by_type left blank
+airlines,TVF,iata,TO,https://en.wikipedia.org/wiki/Transavia_France,Y,2026-10,
+airlines,TVF,business_model,low-cost,https://en.wikipedia.org/wiki/Transavia_France,Y,2026-10,
+airlines,TVF,parent_group,Air France-KLM,https://en.wikipedia.org/wiki/Transavia_France,Y,2026-10,
+airlines,TVF,bases,LYS; MPL; NTE; ORY,https://en.wikipedia.org/wiki/Transavia_France,Y,2026-10,"infobox hubs/bases, mapped to IATA by helper"
+airlines,TVF,long_haul,N,https://en.wikipedia.org/wiki/Transavia_France,Y,2026-10,
+airlines,TVF,fleet_size,95,https://en.wikipedia.org/wiki/Transavia_France,Y,2026-10,fleet table total as of 2026-10 (infobox 86 undated)
+airlines,TVF,fleet_by_type,"{""A20N"":31,""B738"":64}",https://en.wikipedia.org/wiki/Transavia_France,Y,2026-10,
+airlines,VLG,iata,VY,https://en.wikipedia.org/wiki/Vueling,Y,2025-08,
+airlines,VLG,business_model,low-cost,https://en.wikipedia.org/wiki/Vueling,Y,2025-08,
+airlines,VLG,parent_group,IAG (97.52%),https://en.wikipedia.org/wiki/Vueling,Y,2025-08,
+airlines,VLG,hubs,BCN; FCO,https://en.wikipedia.org/wiki/Vueling,Y,2025-08,"BCN main, FCO secondary"
+airlines,VLG,long_haul,N,https://en.wikipedia.org/wiki/Vueling,Y,2025-08,
+airlines,VLG,fleet_size,142,https://en.wikipedia.org/wiki/Vueling,Y,2025-08,fleet table total as of 2025-08 (infobox 136 undated)
+airlines,VLG,fleet_by_type,"{""A319"":6,""A320"":92,""A20N"":22,""A321"":18,""A21N"":4}",https://en.wikipedia.org/wiki/Vueling,Y,2025-08,
+airlines,VLG,bases,ALC; AMS; BCN; BIO; FLR; LPA; IBZ; LGW; AGP; PMI; ORY; FCO; SCQ; SVQ; TFN; VLC,https://en.wikipedia.org/wiki/Vueling,Y,2026-12,infobox focus cities/bases mapped to IATA by helper
+airlines,TKJ,name,AJet Hava Tasimaciligi A.S. (AJet),https://en.wikipedia.org/wiki/AJet,Y,2026-12,"new row; FAA 7340.2E (2015) listed TKJ as Tarkim, so the code was reassigned; current FAA section for T not readable"
+airlines,TKJ,country,Turkey,https://en.wikipedia.org/wiki/AJet,Y,2026-12,
+airlines,TKJ,radio_callsign,ANATOLIA,https://en.wikipedia.org/wiki/AJet,Y,2026-12,
+airlines,TKJ,iata,VF,https://en.wikipedia.org/wiki/AJet,Y,2026-12,
+airlines,TKJ,business_model,low-cost,https://en.wikipedia.org/wiki/AJet,Y,2026-12,
+airlines,TKJ,parent_group,Turkish Airlines,https://en.wikipedia.org/wiki/AJet,Y,2026-12,
+airlines,TKJ,hubs,ESB; AYT; SAW,https://en.wikipedia.org/wiki/AJet,Y,2026-12,infobox hubs/bases
+airlines,TKJ,long_haul,N,https://en.wikipedia.org/wiki/AJet,Y,2026-12,
+airlines,TKJ,fleet_size,126,https://en.wikipedia.org/wiki/AJet,Y,2025-12,fleet table total as of 2025-12 (infobox 86 undated)
+airlines,TKJ,fleet_by_type,"{""A320"":5,""A20N"":27,""A321"":8,""A21N"":17,""B738"":44,""B38M"":25}",https://en.wikipedia.org/wiki/AJet,Y,2025-12,
+airlines,WMT,name,Wizz Air Malta,https://en.wikipedia.org/wiki/Wizz_Air_Malta,Y,2026-12,new row; code missing from the existing table; FAA 7340.2P section for W not readable
+airlines,WMT,country,Malta,https://en.wikipedia.org/wiki/Wizz_Air_Malta,Y,2026-12,
+airlines,WMT,radio_callsign,WIZZ MALTA,https://en.wikipedia.org/wiki/Wizz_Air_Malta,Y,2026-12,
+airlines,WMT,iata,W4,https://en.wikipedia.org/wiki/Wizz_Air_Malta,Y,2026-12,
+airlines,WMT,business_model,ultra-low-cost,https://en.wikipedia.org/wiki/Wizz_Air_Malta,Y,2026-12,page says 'low-cost airline' subsidiary of Wizz Air (group described as ultra-low-cost on Wizz Air page)
+airlines,WMT,parent_group,Wizz Air Holdings plc,https://en.wikipedia.org/wiki/Wizz_Air_Malta,Y,2026-12,
+airlines,WMT,long_haul,N,https://en.wikipedia.org/wiki/Wizz_Air_Malta,Y,2026-12,A320-family-only fleet
+airlines,WMT,fleet_size,127,https://en.wikipedia.org/wiki/Wizz_Air_Malta,Y,2026-07,
+airlines,WMT,fleet_by_type,"{""A320"":10,""A20N"":6,""A321"":4,""A21N"":107}",https://en.wikipedia.org/wiki/Wizz_Air_Malta,Y,2026-07,
+airlines,NSZ,name,Norwegian Air Sweden AB,https://en.wikipedia.org/wiki/Norwegian_Air_Sweden,Y,2026-12,"new row; infobox gives ICAO NSZ, callsign REDNOSE, IATA D8; article body mentions an older IATA LE / ICAO NSW / NORDIC identity (conflict, infobox used)"
+airlines,NSZ,country,Sweden,https://en.wikipedia.org/wiki/Norwegian_Air_Sweden,Y,2026-12,
+airlines,NSZ,radio_callsign,REDNOSE,https://en.wikipedia.org/wiki/Norwegian_Air_Sweden,Y,2026-12,
+airlines,NSZ,iata,D8,https://en.wikipedia.org/wiki/Norwegian_Air_Sweden,Y,2026-12,
+airlines,NSZ,business_model,low-cost,https://en.wikipedia.org/wiki/Norwegian_Air_Sweden,Y,2026-12,
+airlines,NSZ,parent_group,Norwegian Air Shuttle,https://en.wikipedia.org/wiki/Norwegian_Air_Sweden,Y,2026-12,
+airlines,NSZ,bases,ALC; CPH; HEL; AGP; ARN,https://en.wikipedia.org/wiki/Norwegian_Air_Sweden,Y,2026-12,infobox operating bases mapped to IATA by helper
+airlines,NSZ,long_haul,N,https://en.wikipedia.org/wiki/Norwegian_Air_Sweden,Y,2026-12,737 only since 787s left in 2021
+airlines,NSZ,fleet_size,53,https://en.wikipedia.org/wiki/Norwegian_Air_Sweden,Y,2025-10,fleet table total as of 2025-10 (infobox says 45)
+airlines,NSZ,fleet_by_type,"{""B738"":24,""B38M"":29}",https://en.wikipedia.org/wiki/Norwegian_Air_Sweden,Y,2025-10,
+airlines,LHX,name,Lufthansa City Airlines GmbH,https://en.wikipedia.org/wiki/Lufthansa_City_Airlines,Y,2026-12,new row; code missing from the existing table
+airlines,LHX,country,Germany,https://en.wikipedia.org/wiki/Lufthansa_City_Airlines,Y,2026-12,
+airlines,LHX,radio_callsign,CITYAIR,https://en.wikipedia.org/wiki/Lufthansa_City_Airlines,Y,2026-12,
+airlines,LHX,iata,VL,https://en.wikipedia.org/wiki/Lufthansa_City_Airlines,Y,2026-12,
+airlines,LHX,alliance,Star Alliance (affiliate),https://en.wikipedia.org/wiki/Lufthansa_City_Airlines,Y,2026-12,
+airlines,LHX,business_model,regional,https://en.wikipedia.org/wiki/Lufthansa_City_Airlines,Y,2026-12,short/medium-haul feeder flights for Lufthansa hubs
+airlines,LHX,parent_group,Lufthansa Group,https://en.wikipedia.org/wiki/Lufthansa_City_Airlines,Y,2026-12,
+airlines,LHX,hubs,MUC; FRA,https://en.wikipedia.org/wiki/Lufthansa_City_Airlines,Y,2026-12,
+airlines,LHX,operates_for,Lufthansa,https://en.wikipedia.org/wiki/Lufthansa_City_Airlines,Y,2026-12,
+airlines,LHX,long_haul,N,https://en.wikipedia.org/wiki/Lufthansa_City_Airlines,Y,2026-12,
+airlines,LHX,fleet_size,18,https://en.wikipedia.org/wiki/Lufthansa_City_Airlines,Y,2026-07,
+airlines,LHX,fleet_by_type,"{""A319"":4,""A20N"":14}",https://en.wikipedia.org/wiki/Lufthansa_City_Airlines,Y,2026-07,
+airlines,FIN,iata,AY,https://en.wikipedia.org/wiki/Finnair,Y,2026-03,
+airlines,FIN,business_model,full-service,https://en.wikipedia.org/wiki/Finnair,Y,2026-03,
+airlines,FIN,parent_group,Finnair Group (Finnish state majority),https://en.wikipedia.org/wiki/Finnair,Y,2026-03,
+airlines,FIN,hubs,HEL,https://en.wikipedia.org/wiki/Finnair,Y,2026-03,
+airlines,FIN,long_haul,Y,https://en.wikipedia.org/wiki/Finnair,Y,2026-03,
+airlines,FIN,fleet_size,53,https://en.wikipedia.org/wiki/Finnair,Y,2026-03,mainline table total as of 2026-03; Nordic Regional Airlines flies a further 12 AT75 + 12 E190 for Finnair (infobox 80 incl. Norra)
+airlines,FIN,fleet_by_type,"{""A319"":5,""A320"":10,""A321"":14,""A333"":6,""A359"":18}",https://en.wikipedia.org/wiki/Finnair,Y,2026-03,
+airlines,IBE,iata,IB,https://en.wikipedia.org/wiki/Iberia_(airline),Y,2025-12,
+airlines,IBE,business_model,full-service,https://en.wikipedia.org/wiki/Iberia_(airline),Y,2025-12,
+airlines,IBE,parent_group,International Airlines Group,https://en.wikipedia.org/wiki/Iberia_(airline),Y,2025-12,
+airlines,IBE,hubs,MAD,https://en.wikipedia.org/wiki/Iberia_(airline),Y,2025-12,
+airlines,IBE,long_haul,Y,https://en.wikipedia.org/wiki/Iberia_(airline),Y,2025-12,
+airlines,IBE,fleet_size,99,https://en.wikipedia.org/wiki/Iberia_(airline),Y,2025-12,fleet table total as of 2025-12 (infobox 92 undated)
+airlines,IBE,fleet_by_type,"{""A319"":3,""A320"":11,""A20N"":21,""A321"":14,""A21N"":7,""A332"":12,""A333"":8,""A359"":23}",https://en.wikipedia.org/wiki/Iberia_(airline),Y,2025-12,A21N = A321XLR
+airlines,LOT,iata,LO,https://en.wikipedia.org/wiki/LOT_Polish_Airlines,Y,2026-07,
+airlines,LOT,business_model,full-service,https://en.wikipedia.org/wiki/LOT_Polish_Airlines,Y,2026-07,
+airlines,LOT,parent_group,State-owned (69.3%); Polish Aviation Group (30.7%),https://en.wikipedia.org/wiki/LOT_Polish_Airlines,Y,2026-07,
+airlines,LOT,hubs,WAW; KRK,https://en.wikipedia.org/wiki/LOT_Polish_Airlines,Y,2026-07,"WAW main, KRK secondary"
+airlines,LOT,long_haul,Y,https://en.wikipedia.org/wiki/LOT_Polish_Airlines,Y,2026-07,
+airlines,LOT,fleet_size,96,https://en.wikipedia.org/wiki/LOT_Polish_Airlines,Y,2026-07,"fleet table total as of 2026-07 incl. 3 wet-leased aircraft (one of unnamed type) so fleet_by_type left blank; rows: B738 6, B38M 29, B788 8, B789 7, E170 4, E175 13, E190 8, E195 15, E295 3, wet-leased A320 1, B772 1, unknown 1"
+airlines,VOE,iata,V7,https://en.wikipedia.org/wiki/Volotea,Y,2025-08,
+airlines,VOE,business_model,low-cost,https://en.wikipedia.org/wiki/Volotea,Y,2025-08,
+airlines,VOE,long_haul,N,https://en.wikipedia.org/wiki/Volotea,Y,2025-08,
+airlines,VOE,fleet_size,41,https://en.wikipedia.org/wiki/Volotea,Y,2025-08,fleet table total as of 2025-08 (infobox 45)
+airlines,VOE,fleet_by_type,"{""A319"":17,""A320"":24}",https://en.wikipedia.org/wiki/Volotea,Y,2025-08,
+airlines,VOE,bases,OVD; BRI; BIO; BOD; FLR; LIL; LDE; LYS; MRS; MPL; NTE; NAP; OLB; PMO; SXB; TLS; VCE; VRN,https://en.wikipedia.org/wiki/Volotea,Y,2026-12,infobox operating bases mapped to IATA by helper
+airlines,SIA,iata,SQ,https://en.wikipedia.org/wiki/Singapore_Airlines,Y,2025-09,
+airlines,SIA,business_model,full-service,https://en.wikipedia.org/wiki/Singapore_Airlines,Y,2025-09,
+airlines,SIA,parent_group,Temasek Holdings (53%),https://en.wikipedia.org/wiki/Singapore_Airlines,Y,2025-09,
+airlines,SIA,hubs,SIN,https://en.wikipedia.org/wiki/Singapore_Airlines,Y,2025-09,
+airlines,SIA,long_haul,Y,https://en.wikipedia.org/wiki/Singapore_Airlines,Y,2025-09,
+airlines,SIA,fleet_size,163,https://en.wikipedia.org/wiki/Singapore_Airlines,Y,2025-09,body text as of 2025-09: 151 passenger + 12 freighters (infobox 160 undated)
+airlines,BAW,alliance,oneworld,https://www.oneworld.com/members,N,2026-12,alliance member list page (copy retrieved 2026-12-13)
+airlines,CPA,alliance,oneworld,https://www.oneworld.com/members,N,2026-12,alliance member list page (copy retrieved 2026-12-13)
+airlines,FIN,alliance,oneworld,https://www.oneworld.com/members,N,2026-12,alliance member list page (copy retrieved 2026-12-13)
+airlines,IBE,alliance,oneworld,https://www.oneworld.com/members,N,2026-12,alliance member list page (copy retrieved 2026-12-13)
+airlines,JAL,alliance,oneworld,https://www.oneworld.com/members,N,2026-12,alliance member list page (copy retrieved 2026-12-13)
+airlines,QFA,alliance,oneworld,https://www.oneworld.com/members,N,2026-12,alliance member list page (copy retrieved 2026-12-13)
+airlines,QTR,alliance,oneworld,https://www.oneworld.com/members,N,2026-12,alliance member list page (copy retrieved 2026-12-13)
+airlines,ALK,alliance,oneworld,https://www.oneworld.com/members,N,2026-12,alliance member list page (copy retrieved 2026-12-13)
+airlines,CFE,alliance,oneworld (affiliate),https://en.wikipedia.org/wiki/Oneworld,Y,2026-11,affiliate listed under its parent member
+airlines,IBS,alliance,oneworld (affiliate),https://en.wikipedia.org/wiki/Oneworld,Y,2026-11,affiliate listed under its parent member
+airlines,JTA,alliance,oneworld (affiliate),https://en.wikipedia.org/wiki/Oneworld,Y,2026-11,affiliate listed under its parent member
+airlines,QLK,alliance,oneworld (affiliate),https://en.wikipedia.org/wiki/Oneworld,Y,2026-11,affiliate listed under its parent member
+airlines,AEE,alliance,Star Alliance,https://en.wikipedia.org/wiki/Star_Alliance,Y,2026-12,current full member per members table
+airlines,CCA,alliance,Star Alliance,https://en.wikipedia.org/wiki/Star_Alliance,Y,2026-12,current full member per members table
+airlines,AIC,alliance,Star Alliance,https://en.wikipedia.org/wiki/Star_Alliance,Y,2026-12,current full member per members table
+airlines,ANZ,alliance,Star Alliance,https://en.wikipedia.org/wiki/Star_Alliance,Y,2026-12,current full member per members table
+airlines,ANA,alliance,Star Alliance,https://en.wikipedia.org/wiki/Star_Alliance,Y,2026-12,current full member per members table
+airlines,AAR,alliance,Star Alliance,https://en.wikipedia.org/wiki/Star_Alliance,Y,2026-12,current full member per members table
+airlines,AUA,alliance,Star Alliance,https://en.wikipedia.org/wiki/Star_Alliance,Y,2026-12,current full member per members table
+airlines,BEL,alliance,Star Alliance,https://en.wikipedia.org/wiki/Star_Alliance,Y,2026-12,current full member per members table
+airlines,CTN,alliance,Star Alliance,https://en.wikipedia.org/wiki/Star_Alliance,Y,2026-12,current full member per members table
+airlines,MSR,alliance,Star Alliance,https://en.wikipedia.org/wiki/Star_Alliance,Y,2026-12,current full member per members table
+airlines,ETH,alliance,Star Alliance,https://en.wikipedia.org/wiki/Star_Alliance,Y,2026-12,current full member per members table
+airlines,EVA,alliance,Star Alliance,https://en.wikipedia.org/wiki/Star_Alliance,Y,2026-12,current full member per members table
+airlines,LOT,alliance,Star Alliance,https://en.wikipedia.org/wiki/Star_Alliance,Y,2026-12,current full member per members table
+airlines,DLH,alliance,Star Alliance,https://en.wikipedia.org/wiki/Star_Alliance,Y,2026-12,current full member per members table
+airlines,CSZ,alliance,Star Alliance,https://en.wikipedia.org/wiki/Star_Alliance,Y,2026-12,current full member per members table
+airlines,SIA,alliance,Star Alliance,https://en.wikipedia.org/wiki/Star_Alliance,Y,2026-12,current full member per members table
+airlines,SAA,alliance,Star Alliance,https://en.wikipedia.org/wiki/Star_Alliance,Y,2026-12,current full member per members table
+airlines,SWR,alliance,Star Alliance,https://en.wikipedia.org/wiki/Star_Alliance,Y,2026-12,current full member per members table
+airlines,TAP,alliance,Star Alliance,https://en.wikipedia.org/wiki/Star_Alliance,Y,2026-12,current full member per members table
+airlines,THA,alliance,Star Alliance,https://en.wikipedia.org/wiki/Star_Alliance,Y,2026-12,current full member per members table
+airlines,THY,alliance,Star Alliance,https://en.wikipedia.org/wiki/Star_Alliance,Y,2026-12,current full member per members table
+airlines,OAL,alliance,Star Alliance (affiliate),https://en.wikipedia.org/wiki/Star_Alliance,Y,2026-12,affiliate of Aegean Airlines
+airlines,AFR,alliance,SkyTeam,https://en.wikipedia.org/wiki/SkyTeam,Y,2025-05,current full member per members table (table dated May 2025)
+airlines,CAL,alliance,SkyTeam,https://en.wikipedia.org/wiki/SkyTeam,Y,2025-05,current full member per members table (table dated May 2025)
+airlines,CES,alliance,SkyTeam,https://en.wikipedia.org/wiki/SkyTeam,Y,2025-05,current full member per members table (table dated May 2025)
+airlines,KQA,alliance,SkyTeam,https://en.wikipedia.org/wiki/SkyTeam,Y,2025-05,current full member per members table (table dated May 2025)
+airlines,KLM,alliance,SkyTeam,https://en.wikipedia.org/wiki/SkyTeam,Y,2025-05,current full member per members table (table dated May 2025)
+airlines,KAL,alliance,SkyTeam,https://en.wikipedia.org/wiki/SkyTeam,Y,2025-05,current full member per members table (table dated May 2025)
+airlines,MEA,alliance,SkyTeam,https://en.wikipedia.org/wiki/SkyTeam,Y,2025-05,current full member per members table (table dated May 2025)
+airlines,SVA,alliance,SkyTeam,https://en.wikipedia.org/wiki/SkyTeam,Y,2025-05,current full member per members table (table dated May 2025)
+airlines,ROT,alliance,SkyTeam,https://en.wikipedia.org/wiki/SkyTeam,Y,2025-05,current full member per members table (table dated May 2025)
+airlines,VIR,alliance,SkyTeam,https://en.wikipedia.org/wiki/SkyTeam,Y,2025-05,current full member per members table (table dated May 2025)
+airlines,CXA,alliance,SkyTeam,https://en.wikipedia.org/wiki/SkyTeam,Y,2025-05,current full member per members table (table dated May 2025)
+airlines,CSH,alliance,SkyTeam (affiliate),https://en.wikipedia.org/wiki/SkyTeam,Y,2025-05,affiliate of China Eastern; left Star Alliance 2010-10-31
+airlines,AFL,alliance,SkyTeam (suspended),https://en.wikipedia.org/wiki/SkyTeam,Y,2025-05,membership suspended April 2022
+airlines,RAM,name,Royal Air Maroc,https://en.wikipedia.org/wiki/Royal_Air_Maroc,Y,2026-12,new row; code missing from the existing table; FAA 7340.2P section for R not readable
+airlines,RAM,country,Morocco,https://en.wikipedia.org/wiki/Royal_Air_Maroc,Y,2026-12,
+airlines,RAM,radio_callsign,ROYAL AIR MAROC,https://en.wikipedia.org/wiki/Royal_Air_Maroc,Y,2026-12,
+airlines,RAM,iata,AT,https://en.wikipedia.org/wiki/Royal_Air_Maroc,Y,2026-12,
+airlines,RAM,business_model,full-service,https://en.wikipedia.org/wiki/Royal_Air_Maroc,Y,2026-12,
+airlines,RAM,parent_group,Moroccan Government,https://en.wikipedia.org/wiki/Royal_Air_Maroc,Y,2026-12,
+airlines,RAM,hubs,CMN; TNG,https://en.wikipedia.org/wiki/Royal_Air_Maroc,Y,2026-12,
+airlines,RAM,long_haul,Y,https://en.wikipedia.org/wiki/Royal_Air_Maroc,Y,2026-12,787 fleet; scheduled service to North and South America and Asia
+airlines,RAM,alliance,oneworld,https://www.oneworld.com/members,N,2026-12,alliance member list page
+airlines,RAM,fleet_size,61,https://en.wikipedia.org/wiki/Royal_Air_Maroc,Y,2025-07,
+airlines,RAM,fleet_by_type,"{""B738"":27,""B38M"":17,""B788"":7,""B789"":6,""E190"":4}",https://en.wikipedia.org/wiki/Royal_Air_Maroc,Y,2025-07,an unlabelled 787-9 sub-row of 2 added to the 787-9 row (4+2); with it the sum equals the stated total 61
+airlines,THA,iata,TG,https://en.wikipedia.org/wiki/Thai_Airways_International,Y,2026-01,
+airlines,THA,business_model,full-service,https://en.wikipedia.org/wiki/Thai_Airways_International,Y,2026-01,
+airlines,THA,parent_group,"Ministry of Finance, Thailand (42.94%)",https://en.wikipedia.org/wiki/Thai_Airways_International,Y,2026-01,
+airlines,THA,hubs,BKK,https://en.wikipedia.org/wiki/Thai_Airways_International,Y,2026-01,
+airlines,THA,long_haul,Y,https://en.wikipedia.org/wiki/Thai_Airways_International,Y,2026-01,"network dominated by Europe, Asia and Oceania flights"
+airlines,THA,fleet_size,80,https://en.wikipedia.org/wiki/Thai_Airways_International,Y,2026-01,text figure as of 2026-01; no per-type table on page
+airlines,AEE,iata,A3,https://en.wikipedia.org/wiki/Aegean_Airlines,Y,2026-07,
+airlines,AEE,business_model,full-service,https://en.wikipedia.org/wiki/Aegean_Airlines,Y,2026-07,
+airlines,AEE,hubs,ATH; SKG,https://en.wikipedia.org/wiki/Aegean_Airlines,Y,2026-07,
+airlines,AEE,focus_cities,CHQ; HER; KLX; LCA; RHO,https://en.wikipedia.org/wiki/Aegean_Airlines,Y,2026-07,infobox 'secondary hubs'
+airlines,AEE,long_haul,N,https://en.wikipedia.org/wiki/Aegean_Airlines,Y,2026-07,no widebodies; A321LR with long-haul cabin on order (deliveries 2027-2028)
+airlines,AEE,fleet_size,70,https://en.wikipedia.org/wiki/Aegean_Airlines,Y,2026-07,
+airlines,AEE,fleet_by_type,"{""A320"":24,""A20N"":21,""A321"":3,""A21N"":22}",https://en.wikipedia.org/wiki/Aegean_Airlines,Y,2026-07,
+airlines,CFG,iata,DE,https://en.wikipedia.org/wiki/Condor_(airline),Y,2025-11,
+airlines,CFG,business_model,leisure,https://en.wikipedia.org/wiki/Condor_(airline),Y,2025-11,"leisure airline, scheduled and charter"
+airlines,CFG,parent_group,Attestor Capital (51%); SG Luftfahrtgesellschaft (49%),https://en.wikipedia.org/wiki/Condor_(airline),Y,2025-11,
+airlines,CFG,hubs,FRA,https://en.wikipedia.org/wiki/Condor_(airline),Y,2025-11,long-haul flights usually depart from Frankfurt
+airlines,CFG,bases,BER; DUS; FRA; HAM; MUC; STR; ZRH,https://en.wikipedia.org/wiki/Condor_(airline),Y,2025-11,infobox hubs/bases mapped to IATA by helper
+airlines,CFG,long_haul,Y,https://en.wikipedia.org/wiki/Condor_(airline),Y,2025-11,
+airlines,CFG,fleet_size,50,https://en.wikipedia.org/wiki/Condor_(airline),Y,2025-11,
+airlines,CFG,fleet_by_type,"{""A320"":10,""A20N"":3,""A321"":13,""A21N"":6,""A339"":18}",https://en.wikipedia.org/wiki/Condor_(airline),Y,2025-11,
+airlines,ETH,iata,ET,https://en.wikipedia.org/wiki/Ethiopian_Airlines,Y,2026-12,
+airlines,ETH,business_model,full-service,https://en.wikipedia.org/wiki/Ethiopian_Airlines,Y,2026-12,
+airlines,ETH,parent_group,Ethiopian Investment Holdings (100%),https://en.wikipedia.org/wiki/Ethiopian_Airlines,Y,2026-12,
+airlines,ETH,hubs,ADD,https://en.wikipedia.org/wiki/Ethiopian_Airlines,Y,2026-12,"secondary hubs listed: Liege (cargo), Lilongwe, Lome, Lusaka"
+airlines,ETH,long_haul,Y,https://en.wikipedia.org/wiki/Ethiopian_Airlines,Y,2026-12,
+airlines,ETH,fleet_size,170,https://en.wikipedia.org/wiki/Ethiopian_Airlines,Y,2026-12,"infobox, undated (page copy 2026-11-23); performance table: 156 for FY to 2024-06-30"
+airlines,WIF,iata,WF,https://en.wikipedia.org/wiki/Wider%C3%B8e,Y,2025-08,
+airlines,WIF,business_model,regional,https://en.wikipedia.org/wiki/Wider%C3%B8e,Y,2025-08,
+airlines,WIF,parent_group,Norwegian Air Shuttle,https://en.wikipedia.org/wiki/Wider%C3%B8e,Y,2025-08,
+airlines,WIF,bases,BGO; BOO; OSL; TRF; TOS,https://en.wikipedia.org/wiki/Wider%C3%B8e,Y,2025-08,infobox operating bases mapped to IATA by helper
+airlines,WIF,long_haul,N,https://en.wikipedia.org/wiki/Wider%C3%B8e,Y,2025-08,
+airlines,WIF,fleet_size,50,https://en.wikipedia.org/wiki/Wider%C3%B8e,Y,2025-08,
+airlines,WIF,fleet_by_type,"{""DH8A"":22,""DH8B"":4,""DH8C"":3,""DH8D"":18,""E290"":3}",https://en.wikipedia.org/wiki/Wider%C3%B8e,Y,2025-08,
+airlines,HOP,name,Air France Hop,https://en.wikipedia.org/wiki/Air_France_Hop,Y,2026-12,new row; code missing from the existing table; FAA section for H beyond HGR not readable
+airlines,HOP,country,France,https://en.wikipedia.org/wiki/Air_France_Hop,Y,2026-12,
+airlines,HOP,radio_callsign,AIR HOP,https://en.wikipedia.org/wiki/Air_France_Hop,Y,2026-12,
+airlines,HOP,iata,A5,https://en.wikipedia.org/wiki/Air_France_Hop,Y,2026-12,
+airlines,HOP,alliance,SkyTeam (affiliate),https://en.wikipedia.org/wiki/Air_France_Hop,Y,2026-12,
+airlines,HOP,business_model,regional,https://en.wikipedia.org/wiki/Air_France_Hop,Y,2026-12,
+airlines,HOP,parent_group,Air France (Air France-KLM),https://en.wikipedia.org/wiki/Air_France_Hop,Y,2026-12,
+airlines,HOP,bases,LYS; CDG,https://en.wikipedia.org/wiki/Air_France_Hop,Y,2026-12,infobox operating bases
+airlines,HOP,operates_for,Air France,https://en.wikipedia.org/wiki/Air_France_Hop,Y,2026-12,
+airlines,HOP,long_haul,N,https://en.wikipedia.org/wiki/Air_France_Hop,Y,2026-12,
+airlines,HOP,fleet_size,38,https://en.wikipedia.org/wiki/Air_France_Hop,Y,2026-07,table as of 2026-07 (another note as of 2025-08: 13 E170 + 26 E190)
+airlines,HOP,fleet_by_type,"{""E170"":10,""E190"":28}",https://en.wikipedia.org/wiki/Air_France_Hop,Y,2026-07,
+airlines,VIR,iata,VS,https://en.wikipedia.org/wiki/Virgin_Atlantic,Y,2026-12,
+airlines,VIR,business_model,full-service,https://en.wikipedia.org/wiki/Virgin_Atlantic,Y,2026-12,
+airlines,VIR,parent_group,Virgin Group (51%); Delta Air Lines (49%),https://en.wikipedia.org/wiki/Virgin_Atlantic,Y,2026-12,
+airlines,VIR,hubs,LHR; MAN,https://en.wikipedia.org/wiki/Virgin_Atlantic,Y,2026-12,"LHR main, MAN secondary"
+airlines,VIR,long_haul,Y,https://en.wikipedia.org/wiki/Virgin_Atlantic,Y,2026-12,
+airlines,VIR,fleet_size,43,https://en.wikipedia.org/wiki/Virgin_Atlantic,Y,2026-12,"infobox, undated (page copy 2026-11-30)"
+airlines,DLH,iata,LH,https://en.wikipedia.org/wiki/Lufthansa,Y,2026-12,
+airlines,DLH,business_model,full-service,https://en.wikipedia.org/wiki/Lufthansa,Y,2026-12,
+airlines,DLH,parent_group,Lufthansa Group,https://en.wikipedia.org/wiki/Lufthansa,Y,2026-12,
+airlines,DLH,hubs,FRA; MUC,https://en.wikipedia.org/wiki/Lufthansa,Y,2026-12,
+airlines,DLH,long_haul,Y,https://en.wikipedia.org/wiki/Lufthansa,Y,2026-12,
+airlines,UAE,iata,EK,https://en.wikipedia.org/wiki/Emirates_(airline),Y,2026-06,
+airlines,UAE,alliance,none,https://en.wikipedia.org/wiki/Emirates_(airline),Y,2026-06,"body text: not a member of oneworld, SkyTeam or Star Alliance"
+airlines,UAE,business_model,full-service,https://en.wikipedia.org/wiki/Emirates_(airline),Y,2026-06,
+airlines,UAE,parent_group,The Emirates Group (Government of Dubai),https://en.wikipedia.org/wiki/Emirates_(airline),Y,2026-06,
+airlines,UAE,hubs,DXB,https://en.wikipedia.org/wiki/Emirates_(airline),Y,2026-06,
+airlines,UAE,long_haul,Y,https://en.wikipedia.org/wiki/Emirates_(airline),Y,2026-06,
+airlines,UAE,fleet_size,266,https://en.wikipedia.org/wiki/Emirates_(airline),Y,2026-06,passenger fleet as of 2026-06 from fleet prose; excludes 24 Emirates SkyCargo freighters (types not split) and 1 A319 executive jet; infobox says 261
+airlines,UAE,fleet_by_type,"{""A388"":116,""B77L"":10,""B77W"":117,""A359"":23}",https://en.wikipedia.org/wiki/Emirates_(airline),Y,2026-06,
+airlines,CCA,iata,CA,https://en.wikipedia.org/wiki/Air_China,Y,2026-12,
+airlines,CCA,business_model,full-service,https://en.wikipedia.org/wiki/Air_China,Y,2026-12,
+airlines,CCA,parent_group,Air China Group (53.46%); Cathay Pacific (18.13%),https://en.wikipedia.org/wiki/Air_China,Y,2026-12,
+airlines,CCA,hubs,PEK; PKX; CTU; TFU; PVG,https://en.wikipedia.org/wiki/Air_China,Y,2026-12,PVG listed as secondary hub
+airlines,CCA,focus_cities,CKG; DLC; HGH; HET; HKG; KMG; SZX; TSN; WUH,https://en.wikipedia.org/wiki/Air_China,Y,2026-12,
+airlines,CCA,long_haul,Y,https://en.wikipedia.org/wiki/Air_China,Y,2026-12,
+airlines,CCA,fleet_size,536,https://en.wikipedia.org/wiki/Air_China,Y,2026-12,"fleet table (undated, page copy 2026-12-07) total 539 minus 3 business jets (ACJ319, BBJ1, G650ER; split not given); infobox 537"
+airlines,CCA,fleet_by_type,"{""A319"":19,""A19N"":8,""A320"":38,""A20N"":53,""A321"":61,""A21N"":46,""A332"":15,""A333"":28,""A359"":30,""B737"":14,""B738"":98,""B38M"":31,""B744"":2,""B748"":7,""B77W"":28,""B789"":14,""AJ27"":35,""C919"":9}",https://en.wikipedia.org/wiki/Air_China,Y,2026-12,Comac C909 (ARJ21) mapped to AJ27
+airlines,BEL,iata,SN,https://en.wikipedia.org/wiki/Brussels_Airlines,Y,2026-12,
+airlines,BEL,business_model,full-service,https://en.wikipedia.org/wiki/Brussels_Airlines,Y,2026-12,
+airlines,BEL,parent_group,Lufthansa Group,https://en.wikipedia.org/wiki/Brussels_Airlines,Y,2026-12,
+airlines,BEL,hubs,BRU,https://en.wikipedia.org/wiki/Brussels_Airlines,Y,2026-12,
+airlines,BEL,long_haul,Y,https://en.wikipedia.org/wiki/Brussels_Airlines,Y,2026-12,
+airlines,EZY,bases,BFS; BHX; BRS; EDI; GLA; LPL; LGW; LTN; SEN; MAN; NCL,https://en.wikipedia.org/wiki/EasyJet | https://en.wikipedia.org/wiki/EasyJet_Europe | https://en.wikipedia.org/wiki/EasyJet_Switzerland,Y,2026-12,derived by helper: easyJet group base list (EasyJet page infobox) minus the bases listed for easyJet Europe and easyJet Switzerland; city names mapped to IATA
+airlines,EJU,iata,EC,https://en.wikipedia.org/wiki/EasyJet_Europe,Y,2025-08,
+airlines,EJU,business_model,low-cost,https://en.wikipedia.org/wiki/EasyJet_Europe,Y,2025-08,
+airlines,EJU,parent_group,easyJet plc,https://en.wikipedia.org/wiki/EasyJet_Europe,Y,2025-08,
+airlines,EJU,long_haul,N,https://en.wikipedia.org/wiki/EasyJet_Europe,Y,2025-08,
+airlines,EJU,fleet_size,135,https://en.wikipedia.org/wiki/EasyJet_Europe,Y,2025-08,
+airlines,EJU,fleet_by_type,"{""A319"":35,""A320"":74,""A20N"":18,""A21N"":8}",https://en.wikipedia.org/wiki/EasyJet_Europe,Y,2025-08,
+airlines,EJU,bases,ALC; AMS; BCN; BER; BOD; FAO; LIS; LYS; AGP; RAK; MXP; NTE; NAP; NCE; PMI; CDG; ORY; OPO; FCO; LIN,https://en.wikipedia.org/wiki/EasyJet_Europe,Y,2026-12,"infobox operating bases mapped to IATA by helper; ALC, FAO, AGP, PMI seasonal; MXP largest base"
+airlines,EZS,iata,DS,https://en.wikipedia.org/wiki/EasyJet_Switzerland,Y,2025-08,
+airlines,EZS,business_model,low-cost,https://en.wikipedia.org/wiki/EasyJet_Switzerland,Y,2025-08,
+airlines,EZS,parent_group,easyJet plc (40%),https://en.wikipedia.org/wiki/EasyJet_Switzerland,Y,2025-08,infobox 40%; history section says 49% in 2013 (conflict)
+airlines,EZS,bases,BSL; GVA,https://en.wikipedia.org/wiki/EasyJet_Switzerland,Y,2025-08,
+airlines,EZS,long_haul,N,https://en.wikipedia.org/wiki/EasyJet_Switzerland,Y,2025-08,
+airlines,EZS,fleet_size,31,https://en.wikipedia.org/wiki/EasyJet_Switzerland,Y,2025-08,
+airlines,EZS,fleet_by_type,"{""A320"":24,""A20N"":7}",https://en.wikipedia.org/wiki/EasyJet_Switzerland,Y,2025-08,
+airlines,SEH,iata,GQ,https://en.wikipedia.org/wiki/Sky_Express_(Greece),Y,2026-07,
+airlines,SEH,parent_group,Aviareps Hellas,https://en.wikipedia.org/wiki/Sky_Express_(Greece),Y,2026-07,
+airlines,SEH,bases,ATH; HER; SKG,https://en.wikipedia.org/wiki/Sky_Express_(Greece),Y,2026-07,
+airlines,SEH,long_haul,N,https://en.wikipedia.org/wiki/Sky_Express_(Greece),Y,2026-07,
+airlines,SEH,fleet_size,29,https://en.wikipedia.org/wiki/Sky_Express_(Greece),Y,2026-07,"stated table total as of 2026-07; per-type rows inconsistent (sum 53) so fleet_by_type blank; types A320, A20N, A21N, AT45, AT76"
+airlines,CPA,iata,CX,https://en.wikipedia.org/wiki/Cathay_Pacific,Y,2025-12-31,
+airlines,CPA,business_model,full-service,https://en.wikipedia.org/wiki/Cathay_Pacific,Y,2025-12-31,
+airlines,CPA,parent_group,Swire Pacific; Air China (major shareholders),https://en.wikipedia.org/wiki/Cathay_Pacific,Y,2025-12-31,
+airlines,CPA,hubs,HKG,https://en.wikipedia.org/wiki/Cathay_Pacific,Y,2025-12-31,
+airlines,CPA,long_haul,Y,https://en.wikipedia.org/wiki/Cathay_Pacific,Y,2025-12-31,
+airlines,CPA,fleet_size,179,https://en.wikipedia.org/wiki/Cathay_Pacific,Y,2025-12-31,"key-trends table, FY ending 2025-12-31, incl. cargo (infobox 180 incl. cargo, undated)"
+airlines,IGO,name,InterGlobe Aviation Limited (IndiGo),https://en.wikipedia.org/wiki/IndiGo,Y,2026-12,new row; legal name from a reference title on the page; FAA 7340.2P section for I not readable
+airlines,IGO,country,India,https://en.wikipedia.org/wiki/IndiGo,Y,2026-12,
+airlines,IGO,radio_callsign,IFLY,https://en.wikipedia.org/wiki/IndiGo,Y,2026-12,
+airlines,IGO,iata,6E,https://en.wikipedia.org/wiki/IndiGo,Y,2026-12,
+airlines,IGO,business_model,low-cost,https://en.wikipedia.org/wiki/IndiGo,Y,2026-12,
+airlines,IGO,parent_group,InterGlobe Enterprises,https://en.wikipedia.org/wiki/IndiGo,Y,2026-12,
+airlines,IGO,hubs,DEL,https://en.wikipedia.org/wiki/IndiGo,Y,2026-12,
+airlines,IGO,bases,BLR; MAA; HYD; CCU; BOM; COK,https://en.wikipedia.org/wiki/IndiGo,Y,2026-12,"bases named in body text, mapped to IATA by helper"
+airlines,IGO,fleet_size,425,https://en.wikipedia.org/wiki/IndiGo,Y,2026-07,"stated total as of 2026-07 (incl. wet-leased widebodies: 2 B777 from Turkish, B787 from Norse); per-type counts not given"
+airlines,MAS,name,Malaysia Airlines Berhad,https://en.wikipedia.org/wiki/Malaysia_Airlines,Y,2026-12,new row; code missing from the existing table; FAA section for M not readable
+airlines,MAS,country,Malaysia,https://en.wikipedia.org/wiki/Malaysia_Airlines,Y,2026-12,
+airlines,MAS,radio_callsign,MALAYSIAN,https://en.wikipedia.org/wiki/Malaysia_Airlines,Y,2026-12,
+airlines,MAS,iata,MH,https://en.wikipedia.org/wiki/Malaysia_Airlines,Y,2026-12,
+airlines,MAS,business_model,full-service,https://en.wikipedia.org/wiki/Malaysia_Airlines,Y,2026-12,
+airlines,MAS,parent_group,Khazanah Nasional Berhad,https://en.wikipedia.org/wiki/Malaysia_Airlines,Y,2026-12,
+airlines,MAS,hubs,KUL; BKI,https://en.wikipedia.org/wiki/Malaysia_Airlines,Y,2026-12,"KUL primary, BKI secondary"
+airlines,MAS,long_haul,Y,https://en.wikipedia.org/wiki/Malaysia_Airlines,Y,2026-12,A350-900 long-haul flagship (e.g. London)
+airlines,MAS,alliance,oneworld,https://www.oneworld.com/members,N,2026-12,alliance member list page
+airlines,MAS,fleet_size,86,https://en.wikipedia.org/wiki/Malaysia_Airlines,Y,2025-09-05,stated total; unclear whether the 3 MASkargo A330-200F are included
+airlines,HVN,name,Vietnam Airlines JSC,https://en.wikipedia.org/wiki/Vietnam_Airlines,Y,2026-12,new row; code missing from the existing table; FAA section for H beyond HGR not readable
+airlines,HVN,country,Vietnam,https://en.wikipedia.org/wiki/Vietnam_Airlines,Y,2026-12,
+airlines,HVN,radio_callsign,VIET NAM AIRLINES,https://en.wikipedia.org/wiki/Vietnam_Airlines,Y,2026-12,
+airlines,HVN,iata,VN,https://en.wikipedia.org/wiki/Vietnam_Airlines,Y,2026-12,
+airlines,HVN,alliance,SkyTeam,https://en.wikipedia.org/wiki/Vietnam_Airlines,Y,2026-12,
+airlines,HVN,business_model,full-service,https://en.wikipedia.org/wiki/Vietnam_Airlines,Y,2026-12,
+airlines,HVN,hubs,HAN; SGN; DAD,https://en.wikipedia.org/wiki/Vietnam_Airlines,Y,2026-12,DAD listed as secondary hub
+airlines,HVN,long_haul,Y,https://en.wikipedia.org/wiki/Vietnam_Airlines,Y,2026-12,A350/787 widebodies; SGN-SFO nonstop
+airlines,HVN,fleet_size,97,https://en.wikipedia.org/wiki/Vietnam_Airlines,Y,2026-07,stated table total and infobox; per-type rows contain duplicates (sum 206) so fleet_by_type blank
+airlines,EIN,iata,EI,https://en.wikipedia.org/wiki/Aer_Lingus,Y,2026-07,
+airlines,EIN,alliance,none,https://en.wikipedia.org/wiki/Aer_Lingus,Y,2026-07,left oneworld 2007-03-31
+airlines,EIN,business_model,hybrid,https://en.wikipedia.org/wiki/Aer_Lingus,Y,2026-07,self-described hybrid ('small frills'); full-service on transatlantic
+airlines,EIN,parent_group,International Airlines Group,https://en.wikipedia.org/wiki/Aer_Lingus,Y,2026-07,
+airlines,EIN,hubs,DUB,https://en.wikipedia.org/wiki/Aer_Lingus,Y,2026-07,
+airlines,EIN,focus_cities,ORK,https://en.wikipedia.org/wiki/Aer_Lingus,Y,2026-07,
+airlines,EIN,long_haul,Y,https://en.wikipedia.org/wiki/Aer_Lingus,Y,2026-07,
+airlines,EIN,fleet_size,64,https://en.wikipedia.org/wiki/Aer_Lingus,Y,2026-07,mainline only; Aer Lingus Regional is flown by Emerald Airlines (EAI)
+airlines,EIN,fleet_by_type,"{""A320"":27,""A20N"":8,""A21N"":14,""A332"":3,""A333"":12}",https://en.wikipedia.org/wiki/Aer_Lingus,Y,2026-07,A21N = 8 A321LR + 6 A321XLR
+airlines,GIA,name,PT Garuda Indonesia (Persero) Tbk,https://en.wikipedia.org/wiki/Garuda_Indonesia,Y,2026-12,new row; code missing from the existing table; FAA section for G beyond FSH not readable
+airlines,GIA,country,Indonesia,https://en.wikipedia.org/wiki/Garuda_Indonesia,Y,2026-12,
+airlines,GIA,radio_callsign,INDONESIA,https://en.wikipedia.org/wiki/Garuda_Indonesia,Y,2026-12,
+airlines,GIA,iata,GA,https://en.wikipedia.org/wiki/Garuda_Indonesia,Y,2026-12,
+airlines,GIA,alliance,SkyTeam,https://en.wikipedia.org/wiki/Garuda_Indonesia,Y,2026-12,
+airlines,GIA,business_model,full-service,https://en.wikipedia.org/wiki/Garuda_Indonesia,Y,2026-12,
+airlines,GIA,parent_group,PT Danantara Asset Management (92.03%),https://en.wikipedia.org/wiki/Garuda_Indonesia,Y,2026-12,
+airlines,GIA,hubs,CGK; DPS; UPG,https://en.wikipedia.org/wiki/Garuda_Indonesia,Y,2026-12,"CGK primary; DPS, UPG secondary"
+airlines,GIA,long_haul,Y,https://en.wikipedia.org/wiki/Garuda_Indonesia,Y,2026-12,
+airlines,GIA,fleet_size,78,https://en.wikipedia.org/wiki/Garuda_Indonesia,Y,2026-10,
+airlines,GIA,fleet_by_type,"{""A332"":3,""A333"":16,""A339"":5,""B738"":45,""B38M"":1,""B77W"":8}",https://en.wikipedia.org/wiki/Garuda_Indonesia,Y,2026-10,table repeats the count on cabin-configuration sub-rows; counting each type once gives the stated total 78
+airlines,PAL,name,"Philippine Airlines, Inc.",https://en.wikipedia.org/wiki/Philippine_Airlines,Y,2026-12,new row; code missing from the existing table; FAA section for P not readable
+airlines,PAL,country,Philippines,https://en.wikipedia.org/wiki/Philippine_Airlines,Y,2026-12,
+airlines,PAL,radio_callsign,PHILIPPINE,https://en.wikipedia.org/wiki/Philippine_Airlines,Y,2026-12,
+airlines,PAL,iata,PR,https://en.wikipedia.org/wiki/Philippine_Airlines,Y,2026-12,
+airlines,PAL,business_model,full-service,https://en.wikipedia.org/wiki/Philippine_Airlines,Y,2026-12,
+airlines,PAL,parent_group,"PAL Holdings, Inc. (LT Group)",https://en.wikipedia.org/wiki/Philippine_Airlines,Y,2026-12,
+airlines,PAL,hubs,MNL; CEB,https://en.wikipedia.org/wiki/Philippine_Airlines,Y,2026-12,"MNL primary, CEB secondary"
+airlines,PAL,long_haul,Y,https://en.wikipedia.org/wiki/Philippine_Airlines,Y,2026-12,
+airlines,PAL,alliance,none (oneworld future member),https://www.oneworld.com/members,N,2026-12,listed as 'Future Member' on oneworld member page; Wikipedia says joining 2027
+airlines,PAL,fleet_size,50,https://en.wikipedia.org/wiki/Philippine_Airlines,Y,2026-01,"mainline fleet as of 2026-01, excludes PAL Express (infobox 51 undated)"
+airlines,OMA,name,Oman Air,https://en.wikipedia.org/wiki/Oman_Air,Y,2026-12,new row; code missing from the existing table; FAA section for O not readable
+airlines,OMA,country,Oman,https://en.wikipedia.org/wiki/Oman_Air,Y,2026-12,
+airlines,OMA,radio_callsign,OMAN AIR,https://en.wikipedia.org/wiki/Oman_Air,Y,2026-12,
+airlines,OMA,iata,WY,https://en.wikipedia.org/wiki/Oman_Air,Y,2026-12,
+airlines,OMA,business_model,full-service,https://en.wikipedia.org/wiki/Oman_Air,Y,2026-12,
+airlines,OMA,parent_group,Oman Investment Authority,https://en.wikipedia.org/wiki/Oman_Air,Y,2026-12,
+airlines,OMA,hubs,MCT,https://en.wikipedia.org/wiki/Oman_Air,Y,2026-12,
+airlines,OMA,long_haul,Y,https://en.wikipedia.org/wiki/Oman_Air,Y,2026-12,"long-haul since 2007 (Bangkok, London); B787-9 fleet"
+airlines,OMA,alliance,oneworld,https://www.oneworld.com/members,N,2026-12,alliance member list page
+airlines,OMA,fleet_size,33,https://en.wikipedia.org/wiki/Oman_Air,Y,2025-11,
+airlines,OMA,fleet_by_type,"{""B738"":4,""B739"":2,""B38M"":18,""B789"":9}",https://en.wikipedia.org/wiki/Oman_Air,Y,2025-11,
+airlines,SJX,name,Starlux Airlines,https://en.wikipedia.org/wiki/Starlux_Airlines,Y,2026-12,new row; code missing from the existing table; FAA section for S not readable
+airlines,SJX,country,Taiwan,https://en.wikipedia.org/wiki/Starlux_Airlines,Y,2026-12,"FAA lists Taiwan carriers under CHINA (see EVA, CAL rows)"
+airlines,SJX,radio_callsign,STARWALKER,https://en.wikipedia.org/wiki/Starlux_Airlines,Y,2026-12,
+airlines,SJX,iata,JX,https://en.wikipedia.org/wiki/Starlux_Airlines,Y,2026-12,
+airlines,SJX,alliance,none,https://en.wikipedia.org/wiki/Starlux_Airlines,Y,2026-12,pursuing oneworld; oneworld page says plan delayed
+airlines,SJX,business_model,full-service,https://en.wikipedia.org/wiki/Starlux_Airlines,Y,2026-12,
+airlines,SJX,hubs,TPE,https://en.wikipedia.org/wiki/Starlux_Airlines,Y,2026-12,
+airlines,SJX,focus_cities,RMQ,https://en.wikipedia.org/wiki/Starlux_Airlines,Y,2026-12,
+airlines,SJX,long_haul,Y,https://en.wikipedia.org/wiki/Starlux_Airlines,Y,2026-12,
+airlines,SJX,fleet_size,34,https://en.wikipedia.org/wiki/Starlux_Airlines,Y,2026-04,
+airlines,SJX,fleet_by_type,"{""A21N"":13,""A339"":8,""A359"":10,""A35K"":3}",https://en.wikipedia.org/wiki/Starlux_Airlines,Y,2026-04,
+airlines,PIA,name,Pakistan International Airlines Corporation Limited,https://en.wikipedia.org/wiki/Pakistan_International_Airlines,Y,2026-12,new row; code missing from the existing table; FAA section for P not readable
+airlines,PIA,country,Pakistan,https://en.wikipedia.org/wiki/Pakistan_International_Airlines,Y,2026-12,
+airlines,PIA,radio_callsign,PAKISTAN,https://en.wikipedia.org/wiki/Pakistan_International_Airlines,Y,2026-12,
+airlines,PIA,iata,PK,https://en.wikipedia.org/wiki/Pakistan_International_Airlines,Y,2026-12,
+airlines,PIA,alliance,none,https://en.wikipedia.org/wiki/Pakistan_International_Airlines,Y,2026-12,
+airlines,PIA,business_model,full-service,https://en.wikipedia.org/wiki/Pakistan_International_Airlines,Y,2026-12,
+airlines,PIA,parent_group,Arif Habib Consortium (75%); Government of Pakistan (25%),https://en.wikipedia.org/wiki/Pakistan_International_Airlines,Y,2026-12,body text 75/25; infobox says consortium 100% (conflict)
+airlines,PIA,hubs,KHI; ISB; LHE,https://en.wikipedia.org/wiki/Pakistan_International_Airlines,Y,2026-12,"KHI primary; ISB, LHE secondary"
+airlines,PIA,long_haul,Y,https://en.wikipedia.org/wiki/Pakistan_International_Airlines,Y,2026-12,
+airlines,PIA,fleet_size,35,https://en.wikipedia.org/wiki/Pakistan_International_Airlines,Y,2026-02,
+airlines,PIA,fleet_by_type,"{""AT45"":3,""A320"":20,""B772"":6,""B77L"":2,""B77W"":4}",https://en.wikipedia.org/wiki/Pakistan_International_Airlines,Y,2026-02,
+airlines,RJA,name,Royal Jordanian Airlines,https://en.wikipedia.org/wiki/Royal_Jordanian,Y,2026-12,new row; code missing from the existing table; FAA section for R not readable
+airlines,RJA,country,Jordan,https://en.wikipedia.org/wiki/Royal_Jordanian,Y,2026-12,
+airlines,RJA,radio_callsign,JORDANIAN,https://en.wikipedia.org/wiki/Royal_Jordanian,Y,2026-12,
+airlines,RJA,iata,RJ,https://en.wikipedia.org/wiki/Royal_Jordanian,Y,2026-12,
+airlines,RJA,business_model,full-service,https://en.wikipedia.org/wiki/Royal_Jordanian,Y,2026-12,
+airlines,RJA,hubs,AMM,https://en.wikipedia.org/wiki/Royal_Jordanian,Y,2026-12,
+airlines,RJA,long_haul,Y,https://en.wikipedia.org/wiki/Royal_Jordanian,Y,2026-12,"787s on Far East, London and North America routes"
+airlines,RJA,alliance,oneworld,https://www.oneworld.com/members,N,2026-12,alliance member list page
+airlines,RJA,fleet_size,40,https://en.wikipedia.org/wiki/Royal_Jordanian,Y,2025-08,"stated total incl. 1 A321P2F; rows: A320 7, A20N 10, A321 2, A21N 1, B788 7, B789 1, E175 2, E195 1, E290 4, E295 4, A321P2F 1; fleet_by_type blank because the E175 wing variant (E75S/E75L) is not stated"
+airlines,EXS,iata,LS,https://en.wikipedia.org/wiki/Jet2.com,Y,2025-10,
+airlines,EXS,business_model,low-cost,https://en.wikipedia.org/wiki/Jet2.com,Y,2025-10,described as low-cost; leisure scheduled and charter
+airlines,EXS,parent_group,Jet2 plc,https://en.wikipedia.org/wiki/Jet2.com,Y,2025-10,
+airlines,EXS,long_haul,N,https://en.wikipedia.org/wiki/Jet2.com,Y,2025-10,757s phased out by 2025-01; no current long-haul
+airlines,EXS,fleet_size,133,https://en.wikipedia.org/wiki/Jet2.com,Y,2025-10,"fleet table total as of 2025-10 (infobox 120, citation needed)"
+airlines,EXS,fleet_by_type,"{""A321"":5,""A21N"":23,""B733"":7,""B738"":98}",https://en.wikipedia.org/wiki/Jet2.com,Y,2025-10,
+airlines,EXS,bases,BFS; BHX; BOH; BRS; EMA; EDI; GLA; LBA; LPL; LGW; LTN; STN; MAN; NCL,https://en.wikipedia.org/wiki/Jet2.com,Y,2026-12,infobox operating bases mapped to IATA by helper
+airlines,LGL,iata,LG,https://en.wikipedia.org/wiki/Luxair,Y,2026-07,
+airlines,LGL,business_model,full-service,https://en.wikipedia.org/wiki/Luxair,Y,2026-07,
+airlines,LGL,parent_group,"State of Luxembourg (52.04%), BCEE (21.81%), BIL (13.14%), others",https://en.wikipedia.org/wiki/Luxair,Y,2026-07,ownership as of 2015-11 per article
+airlines,LGL,hubs,LUX,https://en.wikipedia.org/wiki/Luxair,Y,2026-07,
+airlines,LGL,long_haul,N,https://en.wikipedia.org/wiki/Luxair,Y,2026-07,no current long-haul network; historical only
+airlines,LGL,fleet_size,23,https://en.wikipedia.org/wiki/Luxair,Y,2026-07,
+airlines,LGL,fleet_by_type,"{""B737"":3,""B738"":4,""B38M"":2,""DH8D"":10,""E295"":4}",https://en.wikipedia.org/wiki/Luxair,Y,2026-07,
+airlines,EAI,iata,EA,https://en.wikipedia.org/wiki/Emerald_Airlines,Y,2026-07,
+airlines,EAI,business_model,regional,https://en.wikipedia.org/wiki/Emerald_Airlines,Y,2026-07,
+airlines,EAI,hubs,DUB; BHD,https://en.wikipedia.org/wiki/Emerald_Airlines,Y,2026-07,
+airlines,EAI,operates_for,Aer Lingus (Aer Lingus Regional franchise); British Airways (one LGW route),https://en.wikipedia.org/wiki/Emerald_Airlines,Y,2026-07,
+airlines,EAI,long_haul,N,https://en.wikipedia.org/wiki/Emerald_Airlines,Y,2026-07,
+airlines,EAI,fleet_size,20,https://en.wikipedia.org/wiki/Emerald_Airlines,Y,2026-07,"20 ATR 72-600 incl. 7 operated by Emerald Airlines UK (ICAO EAG, callsign EMERALD CITY)"
+airlines,EAI,fleet_by_type,"{""AT76"":20}",https://en.wikipedia.org/wiki/Emerald_Airlines,Y,2026-07,
+airlines,ROT,iata,RO,https://en.wikipedia.org/wiki/TAROM,Y,2026-09,
+airlines,ROT,business_model,full-service,https://en.wikipedia.org/wiki/TAROM,Y,2026-09,
+airlines,ROT,parent_group,Government of Romania (98.0141%),https://en.wikipedia.org/wiki/TAROM,Y,2026-09,
+airlines,ROT,hubs,OTP,https://en.wikipedia.org/wiki/TAROM,Y,2026-09,
+airlines,ROT,long_haul,N,https://en.wikipedia.org/wiki/TAROM,Y,2026-09,no current long-haul (ended 2001-2003)
+airlines,ROT,fleet_size,14,https://en.wikipedia.org/wiki/TAROM,Y,2026-09,stated table total as of 2026-09 (rows sum to 16) so fleet_by_type blank
+airlines,BTI,iata,BT,https://en.wikipedia.org/wiki/AirBaltic,Y,2026-04,
+airlines,BTI,alliance,none,https://en.wikipedia.org/wiki/AirBaltic,Y,2026-04,
+airlines,BTI,business_model,full-service,https://en.wikipedia.org/wiki/AirBaltic,Y,2026-04,flag carrier (classification by helper; page gives no explicit model)
+airlines,BTI,parent_group,Government of Latvia (88.37%); Lufthansa Group (10%),https://en.wikipedia.org/wiki/AirBaltic,Y,2026-04,
+airlines,BTI,hubs,RIX; TLL; VNO; TMP,https://en.wikipedia.org/wiki/AirBaltic,Y,2026-04,"RIX main; TLL, VNO, TMP secondary hubs/bases"
+airlines,BTI,focus_cities,LPA,https://en.wikipedia.org/wiki/AirBaltic,Y,2026-04,
+airlines,BTI,long_haul,N,https://en.wikipedia.org/wiki/AirBaltic,Y,2026-04,page: does not operate long-haul flights
+airlines,BTI,fleet_size,55,https://en.wikipedia.org/wiki/AirBaltic,Y,2026-04,
+airlines,BTI,fleet_by_type,"{""BCS3"":55}",https://en.wikipedia.org/wiki/AirBaltic,Y,2026-04,
+airlines,CTN,iata,OU,https://en.wikipedia.org/wiki/Croatia_Airlines,Y,2026-07,
+airlines,CTN,business_model,full-service,https://en.wikipedia.org/wiki/Croatia_Airlines,Y,2026-07,
+airlines,CTN,parent_group,Republic of Croatia (99.64%),https://en.wikipedia.org/wiki/Croatia_Airlines,Y,2026-07,
+airlines,CTN,hubs,ZAG,https://en.wikipedia.org/wiki/Croatia_Airlines,Y,2026-07,
+airlines,CTN,focus_cities,DBV; SPU; ZAD,https://en.wikipedia.org/wiki/Croatia_Airlines,Y,2026-07,
+airlines,CTN,long_haul,N,https://en.wikipedia.org/wiki/Croatia_Airlines,Y,2026-07,
+airlines,CTN,fleet_size,17,https://en.wikipedia.org/wiki/Croatia_Airlines,Y,2026-07,fleet table total as of 2026-07 (infobox 16)
+airlines,CTN,fleet_by_type,"{""BCS1"":2,""BCS3"":9,""A319"":4,""DH8D"":2}",https://en.wikipedia.org/wiki/Croatia_Airlines,Y,2026-07,
+airlines,CSN,iata,CZ,https://en.wikipedia.org/wiki/China_Southern_Airlines,Y,2026-07,
+airlines,CSN,alliance,none,https://en.wikipedia.org/wiki/China_Southern_Airlines,Y,2026-07,SkyTeam member 2007-2018 only
+airlines,CSN,business_model,full-service,https://en.wikipedia.org/wiki/China_Southern_Airlines,Y,2026-07,
+airlines,CSN,parent_group,China Southern Air Holding,https://en.wikipedia.org/wiki/China_Southern_Airlines,Y,2026-07,
+airlines,CSN,hubs,PKX; CAN; SZX,https://en.wikipedia.org/wiki/China_Southern_Airlines,Y,2026-07,
+airlines,CSN,focus_cities,BKK; CGQ; CSX; TFU; DLC; KWE; HAK; HGH; HRB; SWA; KMG; NNG; SYX; ICN; SHE; XIY; ZUH,https://en.wikipedia.org/wiki/China_Southern_Airlines,Y,2026-07,infobox list mapped to IATA by helper (Jieyang=SWA)
+airlines,CSN,long_haul,Y,https://en.wikipedia.org/wiki/China_Southern_Airlines,Y,2026-07,
+airlines,CSN,fleet_size,705,https://en.wikipedia.org/wiki/China_Southern_Airlines,Y,2026-07,"stated table total as of 2026-07 (rows sum to 695; infobox 708) so fleet_by_type blank; includes 19 B77F (cargo, ICAO CSG)"
+airlines,CES,iata,MU,https://en.wikipedia.org/wiki/China_Eastern_Airlines,Y,2025-12,
+airlines,CES,business_model,full-service,https://en.wikipedia.org/wiki/China_Eastern_Airlines,Y,2025-12,
+airlines,CES,parent_group,China Eastern Air Holding Company (Delta Air Lines 3.55%),https://en.wikipedia.org/wiki/China_Eastern_Airlines,Y,2025-12,
+airlines,CES,hubs,KMG; SHA; PVG; XIY,https://en.wikipedia.org/wiki/China_Eastern_Airlines,Y,2025-12,
+airlines,CES,focus_cities,DLC; CAN; HRB; HFE; TNA; LHW; KHN; NGB; SZX; TYN; WUX; XMN; XNN; YNT,https://en.wikipedia.org/wiki/China_Eastern_Airlines,Y,2025-12,mapped to IATA by helper
+airlines,CES,long_haul,Y,https://en.wikipedia.org/wiki/China_Eastern_Airlines,Y,2025-12,
+airlines,CES,fleet_size,685,https://en.wikipedia.org/wiki/China_Eastern_Airlines,Y,2025-12,fleet table total as of 2025-12 (infobox 680)
+airlines,CES,fleet_by_type,"{""A319"":31,""A320"":134,""A20N"":123,""A321"":74,""A21N"":30,""A332"":30,""A333"":26,""A359"":20,""B737"":36,""B738"":100,""B38M"":5,""B77W"":20,""B789"":7,""AJ27"":32,""C919"":17}",https://en.wikipedia.org/wiki/China_Eastern_Airlines,Y,2025-12,Comac C909 mapped to AJ27
+airlines,KAL,iata,KE,https://en.wikipedia.org/wiki/Korean_Air,Y,2026-01,
+airlines,KAL,business_model,full-service,https://en.wikipedia.org/wiki/Korean_Air,Y,2026-01,
+airlines,KAL,parent_group,Hanjin Group,https://en.wikipedia.org/wiki/Korean_Air,Y,2026-01,
+airlines,KAL,hubs,ICN; GMP,https://en.wikipedia.org/wiki/Korean_Air,Y,2026-01,
+airlines,KAL,focus_cities,PUS; CJU,https://en.wikipedia.org/wiki/Korean_Air,Y,2026-01,
+airlines,KAL,long_haul,Y,https://en.wikipedia.org/wiki/Korean_Air,Y,2026-01,
+airlines,KAL,fleet_size,174,https://en.wikipedia.org/wiki/Korean_Air,Y,2026-01,"stated table total as of 2026-01 incl. VIP and business jets (infobox 169); airline rows: BCS3 10, A21N 20, A333 17, A359 3, A388 6, B738 2, B739 15 (9 -900 + 6 -900ER), B38M 6, B748 4, B773 4, B77W 25, B789 14, B78X 12, freighters B744 4, B748 7, B77L 12"
+airlines,QFA,iata,QF,https://en.wikipedia.org/wiki/Qantas,Y,2026-12,
+airlines,QFA,business_model,full-service,https://en.wikipedia.org/wiki/Qantas,Y,2026-12,
+airlines,QFA,parent_group,Qantas Airways Limited,https://en.wikipedia.org/wiki/Qantas,Y,2026-12,
+airlines,QFA,hubs,BNE; MEL; PER; SYD,https://en.wikipedia.org/wiki/Qantas,Y,2026-12,
+airlines,QFA,long_haul,Y,https://en.wikipedia.org/wiki/Qantas,Y,2026-12,
+airlines,QFA,fleet_size,132,https://en.wikipedia.org/wiki/Qantas,Y,2026-12,"infobox, undated (page copy 2026-11-30); group total 308 as of 2024-11 incl. Jetstar 85, QantasLink 90, Express Freighters 8"
+airlines,JAL,iata,JL,https://en.wikipedia.org/wiki/Japan_Airlines,Y,2026-12,
+airlines,JAL,business_model,full-service,https://en.wikipedia.org/wiki/Japan_Airlines,Y,2026-12,
+airlines,JAL,parent_group,JAL Group,https://en.wikipedia.org/wiki/Japan_Airlines,Y,2026-12,
+airlines,JAL,hubs,HND; NRT; ITM; KIX,https://en.wikipedia.org/wiki/Japan_Airlines,Y,2026-12,"HND, NRT hubs; ITM, KIX secondary hubs"
+airlines,JAL,focus_cities,FUK; NGO; OKA; CTS,https://en.wikipedia.org/wiki/Japan_Airlines,Y,2026-12,
+airlines,JAL,long_haul,Y,https://en.wikipedia.org/wiki/Japan_Airlines,Y,2026-12,international hubs NRT/HND/KIX; A350-1000 long-haul cabin
+airlines,JAL,fleet_size,146,https://en.wikipedia.org/wiki/Japan_Airlines,Y,2026-12,"mainline, infobox undated (page copy 2026-11-30)"
+airlines,ANA,iata,NH,https://en.wikipedia.org/wiki/All_Nippon_Airways,Y,2026-12,
+airlines,ANA,business_model,full-service,https://en.wikipedia.org/wiki/All_Nippon_Airways,Y,2026-12,
+airlines,ANA,parent_group,ANA Holdings Inc.,https://en.wikipedia.org/wiki/All_Nippon_Airways,Y,2026-12,
+airlines,ANA,hubs,HND; NRT,https://en.wikipedia.org/wiki/All_Nippon_Airways,Y,2026-12,
+airlines,ANA,focus_cities,FUK; NGO; OKA; CTS,https://en.wikipedia.org/wiki/All_Nippon_Airways,Y,2026-12,
+airlines,ANA,long_haul,Y,https://en.wikipedia.org/wiki/All_Nippon_Airways,Y,2026-12,
+airlines,ANA,fleet_size,259,https://en.wikipedia.org/wiki/All_Nippon_Airways,Y,2026-12,"stated table total, undated (cargo rows as of 2025-07); readable type rows sum to ~214 so fleet_by_type blank"
+airlines,EVA,iata,BR,https://en.wikipedia.org/wiki/EVA_Air,Y,2025-12,
+airlines,EVA,business_model,full-service,https://en.wikipedia.org/wiki/EVA_Air,Y,2025-12,
+airlines,EVA,parent_group,Evergreen Group,https://en.wikipedia.org/wiki/EVA_Air,Y,2025-12,
+airlines,EVA,hubs,TPE,https://en.wikipedia.org/wiki/EVA_Air,Y,2025-12,
+airlines,EVA,long_haul,Y,https://en.wikipedia.org/wiki/EVA_Air,Y,2025-12,
+airlines,EVA,fleet_size,87,https://en.wikipedia.org/wiki/EVA_Air,Y,2025-12,"stated table total as of 2025-12 (rows A321 17, A333 9, B77W 32, B789 8, B78X 13, B77L 9 sum to 88) so fleet_by_type blank"
+airlines,CHH,iata,HU,https://en.wikipedia.org/wiki/Hainan_Airlines,Y,2026-07,
+airlines,CHH,business_model,full-service,https://en.wikipedia.org/wiki/Hainan_Airlines,Y,2026-07,
+airlines,CHH,parent_group,Fangda Group; HNA Aviation Group,https://en.wikipedia.org/wiki/Hainan_Airlines,Y,2026-07,
+airlines,CHH,hubs,PEK; CKG; HAK; SZX; XIY,https://en.wikipedia.org/wiki/Hainan_Airlines,Y,2026-07,
+airlines,CHH,focus_cities,CSX; CAN; LHW; SYX; PVG; TYN; URC,https://en.wikipedia.org/wiki/Hainan_Airlines,Y,2026-07,
+airlines,CHH,long_haul,Y,https://en.wikipedia.org/wiki/Hainan_Airlines,Y,2026-07,"connects Asia, Europe, North America, Oceania; 787/A330 widebodies"
+airlines,CHH,fleet_size,233,https://en.wikipedia.org/wiki/Hainan_Airlines,Y,2026-07,stated table total as of 2026-07 (rows sum to 237) so fleet_by_type blank
+airlines,LNI,name,PT Lion Mentari Airlines (Lion Air),https://en.wikipedia.org/wiki/Lion_Air,Y,2026-12,new row; code missing from the existing table; FAA section for L not readable
+airlines,LNI,country,Indonesia,https://en.wikipedia.org/wiki/Lion_Air,Y,2026-12,
+airlines,LNI,radio_callsign,LION INTER,https://en.wikipedia.org/wiki/Lion_Air,Y,2026-12,
+airlines,LNI,iata,JT,https://en.wikipedia.org/wiki/Lion_Air,Y,2026-12,
+airlines,LNI,business_model,low-cost,https://en.wikipedia.org/wiki/Lion_Air,Y,2026-12,
+airlines,LNI,parent_group,Lion Air Group,https://en.wikipedia.org/wiki/Lion_Air,Y,2026-12,
+airlines,LNI,bases,BTH; DPS; CGK; UPG; MDC; KNO; PLM; SUB; YIA,https://en.wikipedia.org/wiki/Lion_Air,Y,2026-12,infobox operating bases mapped to IATA by helper
+airlines,LNI,fleet_size,99,https://en.wikipedia.org/wiki/Lion_Air,Y,2026-02,"stated total as of 2026-02; main rows (A333 4, A339 8, B738 22, B739 54, B39M 4) sum to 92 so fleet_by_type blank"
+airlines,HKE,name,Hong Kong Express Airways Limited,https://en.wikipedia.org/wiki/HK_Express,Y,2026-12,new row; code missing from the existing table; FAA section for H beyond HGR not readable
+airlines,HKE,country,Hong Kong,https://en.wikipedia.org/wiki/HK_Express,Y,2026-12,"FAA lists Hong Kong carriers under CHINA (see CPA, AHK rows)"
+airlines,HKE,radio_callsign,HONGKONG SHUTTLE,https://en.wikipedia.org/wiki/HK_Express,Y,2026-12,
+airlines,HKE,iata,UO,https://en.wikipedia.org/wiki/HK_Express,Y,2026-12,
+airlines,HKE,alliance,none,https://en.wikipedia.org/wiki/HK_Express,Y,2026-12,
+airlines,HKE,business_model,low-cost,https://en.wikipedia.org/wiki/HK_Express,Y,2026-12,
+airlines,HKE,parent_group,Cathay Pacific,https://en.wikipedia.org/wiki/HK_Express,Y,2026-12,
+airlines,HKE,hubs,HKG,https://en.wikipedia.org/wiki/HK_Express,Y,2026-12,
+airlines,HKE,long_haul,N,https://en.wikipedia.org/wiki/HK_Express,Y,2026-12,
+airlines,HKE,fleet_size,44,https://en.wikipedia.org/wiki/HK_Express,Y,2025-12,fleet table total as of 2025-12 (infobox 40)
+airlines,HKE,fleet_by_type,"{""A320"":6,""A20N"":10,""A321"":12,""A21N"":16}",https://en.wikipedia.org/wiki/HK_Express,Y,2025-12,
+airlines,IRA,name,The Airline of the Islamic Republic of Iran (Iran Air),https://en.wikipedia.org/wiki/Iran_Air,Y,2026-12,new row; code missing from the existing table; FAA section for I not readable
+airlines,IRA,country,Iran,https://en.wikipedia.org/wiki/Iran_Air,Y,2026-12,
+airlines,IRA,radio_callsign,IRANAIR,https://en.wikipedia.org/wiki/Iran_Air,Y,2026-12,
+airlines,IRA,iata,IR,https://en.wikipedia.org/wiki/Iran_Air,Y,2026-12,
+airlines,IRA,business_model,full-service,https://en.wikipedia.org/wiki/Iran_Air,Y,2026-12,
+airlines,IRA,parent_group,Ministry of Roads and Urban Development (60%),https://en.wikipedia.org/wiki/Iran_Air,Y,2026-12,
+airlines,IRA,hubs,IKA; THR,https://en.wikipedia.org/wiki/Iran_Air,Y,2026-12,
+airlines,IRA,long_haul,N,https://en.wikipedia.org/wiki/Iran_Air,Y,2026-12,no current long-haul routes listed; EU flights cancelled 2024-10
+airlines,IRA,fleet_size,31,https://en.wikipedia.org/wiki/Iran_Air,Y,2026-03,stated table total as of 2026-03 (rows sum to 28; infobox 32) so fleet_by_type blank
+airlines,FJI,name,Fiji Airways,https://en.wikipedia.org/wiki/Fiji_Airways,Y,2026-12,new row; code missing from the existing table; FAA section for F beyond FSH not readable
+airlines,FJI,country,Fiji,https://en.wikipedia.org/wiki/Fiji_Airways,Y,2026-12,
+airlines,FJI,radio_callsign,FIJI,https://en.wikipedia.org/wiki/Fiji_Airways,Y,2026-12,
+airlines,FJI,iata,FJ,https://en.wikipedia.org/wiki/Fiji_Airways,Y,2026-12,
+airlines,FJI,business_model,full-service,https://en.wikipedia.org/wiki/Fiji_Airways,Y,2026-12,
+airlines,FJI,parent_group,Government of Fiji (50%); FNPF (30%); Qantas (16%); Air New Zealand (4%),https://en.wikipedia.org/wiki/Fiji_Airways,Y,2026-12,
+airlines,FJI,hubs,NAN; SUV,https://en.wikipedia.org/wiki/Fiji_Airways,Y,2026-12,"NAN primary, SUV secondary"
+airlines,FJI,long_haul,Y,https://en.wikipedia.org/wiki/Fiji_Airways,Y,2026-12,
+airlines,FJI,alliance,oneworld,https://www.oneworld.com/members,N,2026-12,alliance member list page
+airlines,FJI,fleet_size,14,https://en.wikipedia.org/wiki/Fiji_Airways,Y,2026-07,
+airlines,FJI,fleet_by_type,"{""A332"":3,""A333"":1,""A359"":4,""B738"":1,""B38M"":5}",https://en.wikipedia.org/wiki/Fiji_Airways,Y,2026-07,
+airlines,SVA,iata,SV,https://en.wikipedia.org/wiki/Saudia,Y,2025-09,
+airlines,SVA,business_model,full-service,https://en.wikipedia.org/wiki/Saudia,Y,2025-09,
+airlines,SVA,parent_group,Saudia Group (Government of Saudi Arabia),https://en.wikipedia.org/wiki/Saudia,Y,2025-09,
+airlines,SVA,hubs,JED; MED; DMM; RUH,https://en.wikipedia.org/wiki/Saudia,Y,2025-09,"JED main; MED, DMM, RUH secondary"
+airlines,SVA,long_haul,Y,https://en.wikipedia.org/wiki/Saudia,Y,2025-09,"777-300ER/787 fleet; scheduled service to Europe, North America"
+airlines,SVA,fleet_size,153,https://en.wikipedia.org/wiki/Saudia,Y,2025-09,fleet table total as of 2025-09 (infobox 157 for 2025)
+airlines,SVA,fleet_by_type,"{""A320"":37,""A321"":15,""A21N"":12,""A333"":31,""B77W"":37,""B789"":13,""B78X"":8}",https://en.wikipedia.org/wiki/Saudia,Y,2025-09,
+airlines,AIC,iata,AI,https://en.wikipedia.org/wiki/Air_India,Y,2025-11,
+airlines,AIC,business_model,full-service,https://en.wikipedia.org/wiki/Air_India,Y,2025-11,
+airlines,AIC,parent_group,Air India Limited,https://en.wikipedia.org/wiki/Air_India,Y,2025-11,
+airlines,AIC,hubs,DEL; BLR; BOM,https://en.wikipedia.org/wiki/Air_India,Y,2025-11,"DEL primary; BLR, BOM secondary"
+airlines,AIC,long_haul,Y,https://en.wikipedia.org/wiki/Air_India,Y,2025-11,
+airlines,AIC,fleet_size,189,https://en.wikipedia.org/wiki/Air_India,Y,2025-11,stated total as of 2025-11; no per-type counts
+airlines,ELY,iata,LY,https://en.wikipedia.org/wiki/El_Al,Y,2025-12,
+airlines,ELY,business_model,full-service,https://en.wikipedia.org/wiki/El_Al,Y,2025-12,
+airlines,ELY,hubs,TLV,https://en.wikipedia.org/wiki/El_Al,Y,2025-12,
+airlines,ELY,long_haul,Y,https://en.wikipedia.org/wiki/El_Al,Y,2025-12,
+airlines,ELY,fleet_size,48,https://en.wikipedia.org/wiki/El_Al,Y,2025-12,fleet table total as of 2025-12 incl. 2 B738 flown by Sun d'Or and 1 B737-800BCF of El Al Cargo (infobox 47)
+airlines,ELY,fleet_by_type,"{""B738"":17,""B739"":8,""B772"":6,""B788"":4,""B789"":13}",https://en.wikipedia.org/wiki/El_Al,Y,2025-12,
+airlines,GFA,iata,GF,https://en.wikipedia.org/wiki/Gulf_Air,Y,2026-01,
+airlines,GFA,business_model,full-service,https://en.wikipedia.org/wiki/Gulf_Air,Y,2026-01,
+airlines,GFA,parent_group,Gulf Air Holding B.S.C.,https://en.wikipedia.org/wiki/Gulf_Air,Y,2026-01,
+airlines,GFA,hubs,BAH,https://en.wikipedia.org/wiki/Gulf_Air,Y,2026-01,
+airlines,GFA,fleet_size,47,https://en.wikipedia.org/wiki/Gulf_Air,Y,2026-01,fleet table total as of 2026-01 (infobox 46); configuration sub-rows counted once
+airlines,GFA,fleet_by_type,"{""A320"":8,""A20N"":9,""A321"":4,""A21N"":16,""B789"":10}",https://en.wikipedia.org/wiki/Gulf_Air,Y,2026-01,A21N = 8 A321neo + 8 A321LR
+airlines,SRR,business_model,cargo,https://en.wikipedia.org/wiki/Star_Air_(Maersk),Y,2026-07,
+airlines,SRR,parent_group,Maersk Group,https://en.wikipedia.org/wiki/Star_Air_(Maersk),Y,2026-07,
+airlines,SRR,bases,CGN; EMA; BLL,https://en.wikipedia.org/wiki/Star_Air_(Maersk),Y,2026-07,"lead names CGN and EMA, body names BLL"
+airlines,SRR,operates_for,UPS; Maersk; Royal Mail,https://en.wikipedia.org/wiki/Star_Air_(Maersk),Y,2026-07,
+airlines,SRR,fleet_size,22,https://en.wikipedia.org/wiki/Star_Air_(Maersk),Y,2026-07,lead text: 22 Boeing 767 and 777F freighters (undated; page copy 2026-07-25); type split not given
+airlines,SWT,iata,WT,https://en.wikipedia.org/wiki/Swiftair,Y,2025-08,
+airlines,SWT,business_model,cargo,https://en.wikipedia.org/wiki/Swiftair,Y,2025-08,"mostly freighter fleet; also passenger charter (ATR 72-500, A320-family not listed)"
+airlines,SWT,parent_group,Lusat Air SL,https://en.wikipedia.org/wiki/Swiftair,Y,2025-08,
+airlines,SWT,hubs,MAD,https://en.wikipedia.org/wiki/Swiftair,Y,2025-08,
+airlines,SWT,operates_for,DHL (several aircraft),https://en.wikipedia.org/wiki/Swiftair,Y,2025-08,
+airlines,SWT,fleet_size,44,https://en.wikipedia.org/wiki/Swiftair,Y,2025-08,stated table total as of 2025-08 (rows sum to 45) so fleet_by_type blank
+airlines,CCM,iata,XK,https://en.wikipedia.org/wiki/Air_Corsica,Y,2025-08,
+airlines,CCM,business_model,regional,https://en.wikipedia.org/wiki/Air_Corsica,Y,2025-08,Corsica flag carrier serving mainland France (classification by helper)
+airlines,CCM,parent_group,Collectivite Territoriale de Corse; Air France-KLM,https://en.wikipedia.org/wiki/Air_Corsica,Y,2025-08,
+airlines,CCM,hubs,AJA; BIA; CLY; FSC,https://en.wikipedia.org/wiki/Air_Corsica,Y,2025-08,"AJA hub; BIA, CLY, FSC secondary hubs"
+airlines,CCM,operates_for,Air France (franchise flights); ITA Airways,https://en.wikipedia.org/wiki/Air_Corsica,Y,2025-08,
+airlines,CCM,long_haul,N,https://en.wikipedia.org/wiki/Air_Corsica,Y,2025-08,
+airlines,CCM,fleet_size,13,https://en.wikipedia.org/wiki/Air_Corsica,Y,2025-08,
+airlines,CCM,fleet_by_type,"{""A320"":2,""A20N"":4,""AT76"":7}",https://en.wikipedia.org/wiki/Air_Corsica,Y,2025-08,
+airlines,DHK,iata,D0,https://en.wikipedia.org/wiki/DHL_Air_UK,Y,2025-08,
+airlines,DHK,business_model,cargo,https://en.wikipedia.org/wiki/DHL_Air_UK,Y,2025-08,
+airlines,DHK,parent_group,DHL (Deutsche Post),https://en.wikipedia.org/wiki/DHL_Air_UK,Y,2025-08,
+airlines,DHK,hubs,BRU; EMA; LEJ,https://en.wikipedia.org/wiki/DHL_Air_UK,Y,2025-08,
+airlines,DHK,operates_for,DHL,https://en.wikipedia.org/wiki/DHL_Air_UK,Y,2025-08,
+airlines,DHK,fleet_size,20,https://en.wikipedia.org/wiki/DHL_Air_UK,Y,2025-08,
+airlines,DHK,fleet_by_type,"{""B752"":5,""B763"":8,""B77L"":7}",https://en.wikipedia.org/wiki/DHL_Air_UK,Y,2025-08,B763 = 5 767-300ER/BCF + 3 767-300F; B77L = 777F
+airlines,EWG,iata,EW,https://en.wikipedia.org/wiki/Eurowings,Y,2026-12,
+airlines,EWG,business_model,low-cost,https://en.wikipedia.org/wiki/Eurowings,Y,2026-12,
+airlines,EWG,parent_group,Lufthansa Group,https://en.wikipedia.org/wiki/Eurowings,Y,2026-12,
+airlines,EWG,bases,BER; CGN; DTM; DUS; HAM; HAJ; NUE; PRG; STR,https://en.wikipedia.org/wiki/Eurowings,Y,2026-12,infobox operating bases mapped to IATA by helper
+airlines,EWG,long_haul,N,https://en.wikipedia.org/wiki/Eurowings,Y,2026-12,long-haul dropped 2019-2021 (moved to Eurowings Discover)
+airlines,CRL,iata,SS,https://en.wikipedia.org/wiki/Corsair_International,Y,2025-11,
+airlines,CRL,business_model,leisure,https://en.wikipedia.org/wiki/Corsair_International,Y,2025-11,scheduled long-haul leisure + charter
+airlines,CRL,parent_group,Intro Aviation (53%); TUI Group (27%),https://en.wikipedia.org/wiki/Corsair_International,Y,2025-11,body text; infobox says 'Consortium of West Indian Investors' (conflict)
+airlines,CRL,hubs,ORY,https://en.wikipedia.org/wiki/Corsair_International,Y,2025-11,
+airlines,CRL,long_haul,Y,https://en.wikipedia.org/wiki/Corsair_International,Y,2025-11,
+airlines,CRL,fleet_size,9,https://en.wikipedia.org/wiki/Corsair_International,Y,2025-11,
+airlines,CRL,fleet_by_type,"{""A339"":9}",https://en.wikipedia.org/wiki/Corsair_International,Y,2025-11,
+airlines,CLX,iata,CV,https://en.wikipedia.org/wiki/Cargolux,Y,2026-07,
+airlines,CLX,business_model,cargo,https://en.wikipedia.org/wiki/Cargolux,Y,2026-07,
+airlines,CLX,hubs,LUX,https://en.wikipedia.org/wiki/Cargolux,Y,2026-07,
+airlines,CLX,fleet_size,26,https://en.wikipedia.org/wiki/Cargolux,Y,2026-07,
+airlines,CLX,fleet_by_type,"{""B744"":12,""B748"":14}",https://en.wikipedia.org/wiki/Cargolux,Y,2026-07,B744 = 6 747-400ERF + 6 747-400F
+airlines,ABR,iata,5H,https://en.wikipedia.org/wiki/ASL_Airlines_Ireland,Y,2025-01,
+airlines,ABR,business_model,cargo,https://en.wikipedia.org/wiki/ASL_Airlines_Ireland,Y,2025-01,
+airlines,ABR,parent_group,ASL Aviation Holdings,https://en.wikipedia.org/wiki/ASL_Airlines_Ireland,Y,2025-01,
+airlines,ABR,hubs,DUB; EMA; CDG; SNN,https://en.wikipedia.org/wiki/ASL_Airlines_Ireland,Y,2025-01,
+airlines,ABR,operates_for,Amazon Air; FedEx; DHL; wet-lease for scheduled airlines,https://en.wikipedia.org/wiki/ASL_Airlines_Ireland,Y,2025-01,
+airlines,ABR,fleet_size,36,https://en.wikipedia.org/wiki/ASL_Airlines_Ireland,Y,2025-01,fleet table total as of 2025-01 (infobox 40); three unlabelled rows so fleet_by_type blank
+airlines,SXS,radio_callsign,SUNEXPRESS,https://en.wikipedia.org/wiki/SunExpress,Y,2025-07,existing cell blank (FAA 7340.2E 2015 had no telephony)
+airlines,SXS,iata,XQ,https://en.wikipedia.org/wiki/SunExpress,Y,2025-07,
+airlines,SXS,business_model,leisure,https://en.wikipedia.org/wiki/SunExpress,Y,2025-07,"scheduled and charter, international tourism focus"
+airlines,SXS,parent_group,Turkish Airlines (50%); Lufthansa Group (50%),https://en.wikipedia.org/wiki/SunExpress,Y,2025-07,
+airlines,SXS,bases,AYT; ADB; ESB,https://en.wikipedia.org/wiki/SunExpress,Y,2025-07,infobox operating bases mapped to IATA by helper
+airlines,SXS,long_haul,N,https://en.wikipedia.org/wiki/SunExpress,Y,2025-07,
+airlines,SXS,fleet_size,82,https://en.wikipedia.org/wiki/SunExpress,Y,2025-07,fleet table total as of 2025-07 (infobox 86)
+airlines,SXS,fleet_by_type,"{""B738"":60,""B38M"":22}",https://en.wikipedia.org/wiki/SunExpress,Y,2025-07,
+airlines,CFE,iata,CJ,https://en.wikipedia.org/wiki/BA_CityFlyer,Y,2025-08,
+airlines,CFE,business_model,regional,https://en.wikipedia.org/wiki/BA_CityFlyer,Y,2025-08,
+airlines,CFE,parent_group,British Airways (IAG),https://en.wikipedia.org/wiki/BA_CityFlyer,Y,2025-08,
+airlines,CFE,bases,LCY; STN,https://en.wikipedia.org/wiki/BA_CityFlyer,Y,2025-08,infobox also lists EDI but article says the Edinburgh crew base closed 2020-10
+airlines,CFE,operates_for,British Airways,https://en.wikipedia.org/wiki/BA_CityFlyer,Y,2025-08,
+airlines,CFE,long_haul,N,https://en.wikipedia.org/wiki/BA_CityFlyer,Y,2025-08,
+airlines,CFE,fleet_size,20,https://en.wikipedia.org/wiki/BA_CityFlyer,Y,2025-08,
+airlines,CFE,fleet_by_type,"{""E190"":20}",https://en.wikipedia.org/wiki/BA_CityFlyer,Y,2025-08,
+airlines,MNB,iata,MB,https://en.wikipedia.org/wiki/MNG_Airlines,Y,2025-08,
+airlines,MNB,business_model,cargo,https://en.wikipedia.org/wiki/MNG_Airlines,Y,2025-08,cargo-only since 2006
+airlines,MNB,hubs,IST,https://en.wikipedia.org/wiki/MNG_Airlines,Y,2025-08,
+airlines,MNB,fleet_size,9,https://en.wikipedia.org/wiki/MNG_Airlines,Y,2025-08,
+airlines,MNB,fleet_by_type,"{""A306"":1,""A321"":2,""A332"":2,""A333"":4}",https://en.wikipedia.org/wiki/MNG_Airlines,Y,2025-08,A321 = A321-200/P2F; A332 = A330-200F; A333 = A330-300/P2F
+airlines,DTR,iata,DX,https://en.wikipedia.org/wiki/DAT_(airline),Y,2025-01,
+airlines,DTR,business_model,regional,https://en.wikipedia.org/wiki/DAT_(airline),Y,2025-01,scheduled and charter passenger incl. PSO routes (classification by helper)
+airlines,DTR,hubs,CPH,https://en.wikipedia.org/wiki/DAT_(airline),Y,2025-01,
+airlines,DTR,focus_cities,RNN,https://en.wikipedia.org/wiki/DAT_(airline),Y,2025-01,
+airlines,DTR,bases,RNN; SCN; AOI; PMO; OSL,https://en.wikipedia.org/wiki/DAT_(airline),Y,2025-01,"bases marked in destinations table, mapped to IATA by helper"
+airlines,DTR,fleet_size,23,https://en.wikipedia.org/wiki/DAT_(airline),Y,2025-01,
+airlines,DTR,fleet_by_type,"{""A320"":5,""A321"":1,""AT43"":4,""AT45"":5,""AT72"":4,""AT76"":4}",https://en.wikipedia.org/wiki/DAT_(airline),Y,2025-01,ATR 42-300 mapped to AT43
+airlines,NOZ,name,Norwegian Air Shuttle AOC AS,https://en.wikipedia.org/wiki/Norwegian_Air_Shuttle,Y,2026-12,new row; code missing from the existing table; AOC name and callsign from the subsidiaries section
+airlines,NOZ,country,Norway,https://en.wikipedia.org/wiki/Norwegian_Air_Shuttle,Y,2026-12,
+airlines,NOZ,radio_callsign,NORDIC,https://en.wikipedia.org/wiki/Norwegian_Air_Shuttle,Y,2026-12,
+airlines,NOZ,iata,DY,https://en.wikipedia.org/wiki/Norwegian_Air_Shuttle,Y,2026-12,
+airlines,NOZ,business_model,low-cost,https://en.wikipedia.org/wiki/Norwegian_Air_Shuttle,Y,2026-12,
+airlines,NOZ,parent_group,Norwegian Air Shuttle ASA,https://en.wikipedia.org/wiki/Norwegian_Air_Shuttle,Y,2026-12,
+airlines,NOZ,long_haul,N,https://en.wikipedia.org/wiki/Norwegian_Air_Shuttle,Y,2026-12,all long-haul ended 2021-01
+airlines,NOZ,fleet_size,43,https://en.wikipedia.org/wiki/Norwegian_Air_Shuttle,Y,2025-10,derived by helper: group fleet table (stated total 96) lists rows by operator with repeated seat-configuration rows; Norwegian Air Shuttle rows 37 B738 + 6 B38M and Norwegian Air Sweden rows 24 B738 + 29 B38M sum to exactly 96 when each configuration pair is counted once
+airlines,NOZ,fleet_by_type,"{""B738"":37,""B38M"":6}",https://en.wikipedia.org/wiki/Norwegian_Air_Shuttle,Y,2025-10,derived by helper: group fleet table (stated total 96) lists rows by operator with repeated seat-configuration rows; Norwegian Air Shuttle rows 37 B738 + 6 B38M and Norwegian Air Sweden rows 24 B738 + 29 B38M sum to exactly 96 when each configuration pair is counted once
+airlines,NOZ,bases,ALC; BCN; BGO; CPH; HEL; LPA; AGP; OSL; PMI; RIX; ARN,https://en.wikipedia.org/wiki/Norwegian_Air_Shuttle,Y,2026-12,"Norwegian group bases from infobox (shared with Norwegian Air Sweden NSZ), mapped to IATA by helper; BCN and PMI seasonal"
+airlines,ICE,iata,FI,https://en.wikipedia.org/wiki/Icelandair,Y,2025-11,
+airlines,ICE,business_model,full-service,https://en.wikipedia.org/wiki/Icelandair,Y,2025-11,
+airlines,ICE,parent_group,Icelandair Group,https://en.wikipedia.org/wiki/Icelandair,Y,2025-11,
+airlines,ICE,hubs,KEF; RKV,https://en.wikipedia.org/wiki/Icelandair,Y,2025-11,KEF main; RKV domestic only
+airlines,ICE,long_haul,Y,https://en.wikipedia.org/wiki/Icelandair,Y,2025-11,transatlantic network via Keflavik
+airlines,ICE,fleet_size,42,https://en.wikipedia.org/wiki/Icelandair,Y,2025-11,fleet table total as of 2025-11 (infobox 47)
+airlines,ICE,fleet_by_type,"{""A320"":1,""A21N"":6,""B38M"":17,""B39M"":4,""B752"":6,""B763"":2,""DH8B"":3,""DH8D"":3}",https://en.wikipedia.org/wiki/Icelandair,Y,2025-11,
+airlines,TVS,name,"Smartwings, a.s.",https://en.wikipedia.org/wiki/Smartwings,Y,2026-07,"existing name 'TRAVEL SERVIS' is from FAA 7340.2E (2015); company renamed from Travel Service, a.s. to Smartwings, a.s."
+airlines,TVS,iata,QS,https://en.wikipedia.org/wiki/Smartwings,Y,2026-07,
+airlines,TVS,business_model,leisure,https://en.wikipedia.org/wiki/Smartwings,Y,2026-07,scheduled and charter flights mainly to leisure destinations; also ACMI
+airlines,TVS,parent_group,Czech Airlines,https://en.wikipedia.org/wiki/Smartwings,Y,2026-07,
+airlines,TVS,hubs,PRG,https://en.wikipedia.org/wiki/Smartwings,Y,2026-07,
+airlines,TVS,fleet_size,41,https://en.wikipedia.org/wiki/Smartwings,Y,2026-07,
+airlines,TVS,fleet_by_type,"{""BCS3"":4,""A320"":2,""B738"":19,""B739"":2,""B38M"":14}",https://en.wikipedia.org/wiki/Smartwings,Y,2026-07,
+airlines,VKG,name,Sunclass Airlines A/S,https://en.wikipedia.org/wiki/Sunclass_Airlines,Y,2025-08,existing name 'THOMAS COOK AIRLINES SCANDINAVIA' is from FAA 7340.2E (2015); renamed Sunclass Airlines 2019-12
+airlines,VKG,iata,DK,https://en.wikipedia.org/wiki/Sunclass_Airlines,Y,2025-08,
+airlines,VKG,business_model,charter,https://en.wikipedia.org/wiki/Sunclass_Airlines,Y,2025-08,
+airlines,VKG,parent_group,Nordic Leisure Travel Group,https://en.wikipedia.org/wiki/Sunclass_Airlines,Y,2025-08,
+airlines,VKG,bases,BLL; CPH; GOT; HEL; MMX; OSL; ARN,https://en.wikipedia.org/wiki/Sunclass_Airlines,Y,2025-08,infobox operating bases mapped to IATA by helper
+airlines,VKG,long_haul,Y,https://en.wikipedia.org/wiki/Sunclass_Airlines,Y,2025-08,A330 charter flights to Southeast Asia and Africa
+airlines,VKG,fleet_size,12,https://en.wikipedia.org/wiki/Sunclass_Airlines,Y,2025-08,"stated table total as of 2025-08; rows (A321 6, A21N 3, A333 1, A339 3) sum to 13 so fleet_by_type blank"
+airlines,KNE,name,Flynas (National Air Services),https://en.wikipedia.org/wiki/Flynas,Y,2026-12,new row; code missing from the existing table; FAA section for K not readable
+airlines,KNE,country,Saudi Arabia,https://en.wikipedia.org/wiki/Flynas,Y,2026-12,
+airlines,KNE,radio_callsign,FLYNAS,https://en.wikipedia.org/wiki/Flynas,Y,2026-12,
+airlines,KNE,iata,XY,https://en.wikipedia.org/wiki/Flynas,Y,2026-12,
+airlines,KNE,business_model,low-cost,https://en.wikipedia.org/wiki/Flynas,Y,2026-12,
+airlines,KNE,parent_group,National Air Services,https://en.wikipedia.org/wiki/Flynas,Y,2026-12,
+airlines,KNE,bases,RUH; JED; DMM; MED; AHB,https://en.wikipedia.org/wiki/Flynas,Y,2026-12,"infobox bases (body omits Abha), mapped to IATA by helper"
+airlines,KNE,long_haul,N,https://en.wikipedia.org/wiki/Flynas,Y,2026-12,long-haul cancelled 2014-10; none described now
+airlines,KNE,fleet_size,65,https://en.wikipedia.org/wiki/Flynas,Y,2025-08,"stated table total as of 2025-08; rows sum to 69 (A320 4, A20N 57, A333 4+4 configurations) so fleet_by_type blank"
+airlines,OMS,name,SalamAir,https://en.wikipedia.org/wiki/SalamAir,Y,2026-12,new row; code missing from the existing table; FAA section for O not readable
+airlines,OMS,country,Oman,https://en.wikipedia.org/wiki/SalamAir,Y,2026-12,
+airlines,OMS,radio_callsign,MAZOON,https://en.wikipedia.org/wiki/SalamAir,Y,2026-12,
+airlines,OMS,iata,OV,https://en.wikipedia.org/wiki/SalamAir,Y,2026-12,
+airlines,OMS,business_model,low-cost,https://en.wikipedia.org/wiki/SalamAir,Y,2026-12,
+airlines,OMS,parent_group,"Government of Oman (90%, from 2026-03-26)",https://en.wikipedia.org/wiki/SalamAir,Y,2026-12,
+airlines,OMS,hubs,MCT,https://en.wikipedia.org/wiki/SalamAir,Y,2026-12,
+airlines,OMS,long_haul,N,https://en.wikipedia.org/wiki/SalamAir,Y,2026-12,
+airlines,OMS,fleet_size,16,https://en.wikipedia.org/wiki/SalamAir,Y,2025-08,
+airlines,OMS,fleet_by_type,"{""A20N"":6,""A21N"":9,""A321"":1}",https://en.wikipedia.org/wiki/SalamAir,Y,2025-08,A321 = A321-200P2F of SalamAir Cargo (inactive)
+airlines,UZB,name,JSC Uzbekistan Airways,https://en.wikipedia.org/wiki/Uzbekistan_Airways,Y,2026-12,new row; code missing from the existing table; FAA section for U not readable
+airlines,UZB,country,Uzbekistan,https://en.wikipedia.org/wiki/Uzbekistan_Airways,Y,2026-12,
+airlines,UZB,radio_callsign,UZBEK,https://en.wikipedia.org/wiki/Uzbekistan_Airways,Y,2026-12,
+airlines,UZB,iata,HY,https://en.wikipedia.org/wiki/Uzbekistan_Airways,Y,2026-12,
+airlines,UZB,alliance,none,https://en.wikipedia.org/wiki/Uzbekistan_Airways,Y,2026-12,
+airlines,UZB,business_model,full-service,https://en.wikipedia.org/wiki/Uzbekistan_Airways,Y,2026-12,
+airlines,UZB,parent_group,Government of Uzbekistan,https://en.wikipedia.org/wiki/Uzbekistan_Airways,Y,2026-12,
+airlines,UZB,hubs,TAS,https://en.wikipedia.org/wiki/Uzbekistan_Airways,Y,2026-12,
+airlines,UZB,long_haul,Y,https://en.wikipedia.org/wiki/Uzbekistan_Airways,Y,2026-12,787-8 flagship route to New York JFK; services to Europe and North America
+airlines,UZB,fleet_size,44,https://en.wikipedia.org/wiki/Uzbekistan_Airways,Y,2025-02,
+airlines,UZB,fleet_by_type,"{""A320"":9,""A20N"":10,""A21N"":5,""B763"":7,""B788"":7,""L410"":4,""IL76"":2}",https://en.wikipedia.org/wiki/Uzbekistan_Airways,Y,2025-02,B763 = 5 767-300ER + 2 767-300BCF; IL76 = Il-76TD; configuration sub-rows not counted
+airlines,RXI,name,Riyadh Air,https://en.wikipedia.org/wiki/Riyadh_Air,Y,2026-12,new row (commercial operations since 2025-10-26); FAA section for R not readable
+airlines,RXI,country,Saudi Arabia,https://en.wikipedia.org/wiki/Riyadh_Air,Y,2026-12,
+airlines,RXI,radio_callsign,RIYADH,https://en.wikipedia.org/wiki/Riyadh_Air,Y,2026-12,
+airlines,RXI,iata,RX,https://en.wikipedia.org/wiki/Riyadh_Air,Y,2026-12,
+airlines,RXI,business_model,full-service,https://en.wikipedia.org/wiki/Riyadh_Air,Y,2026-12,page gives no model; widebody scheduled carrier (classification by helper)
+airlines,RXI,parent_group,Public Investment Fund,https://en.wikipedia.org/wiki/Riyadh_Air,Y,2026-12,
+airlines,RXI,hubs,RUH,https://en.wikipedia.org/wiki/Riyadh_Air,Y,2026-12,
+airlines,RXI,fleet_size,7,https://en.wikipedia.org/wiki/Riyadh_Air,Y,2026-06,6 own B789 + 1 B789 leased from Oman Air (spare/training)
+airlines,RXI,fleet_by_type,"{""B789"":7}",https://en.wikipedia.org/wiki/Riyadh_Air,Y,2026-06,6 own B789 + 1 B789 leased from Oman Air (spare/training)
+airlines,FDB,iata,FZ,https://en.wikipedia.org/wiki/Flydubai,Y,2026-07,
+airlines,FDB,business_model,low-cost,https://en.wikipedia.org/wiki/Flydubai,Y,2026-07,page gives no model section; classification by helper
+airlines,FDB,parent_group,Investment Corporation of Dubai,https://en.wikipedia.org/wiki/Flydubai,Y,2026-07,
+airlines,FDB,hubs,DXB,https://en.wikipedia.org/wiki/Flydubai,Y,2026-07,
+airlines,FDB,long_haul,N,https://en.wikipedia.org/wiki/Flydubai,Y,2026-07,no widebodies yet (787-9 deliveries from 2026-11)
+airlines,FDB,fleet_size,98,https://en.wikipedia.org/wiki/Flydubai,Y,2026-07,sum of fleet table rows as of 2026-07 (no total row; infobox 88)
+airlines,FDB,fleet_by_type,"{""B738"":26,""B38M"":69,""B39M"":3}",https://en.wikipedia.org/wiki/Flydubai,Y,2026-07,
+airlines,ABY,iata,G9,https://en.wikipedia.org/wiki/Air_Arabia,Y,2026-12,
+airlines,ABY,business_model,low-cost,https://en.wikipedia.org/wiki/Air_Arabia,Y,2026-12,
+airlines,ABY,parent_group,Air Arabia PJSC,https://en.wikipedia.org/wiki/Air_Arabia,Y,2026-12,
+airlines,ABY,bases,AUH; RKT; SHJ,https://en.wikipedia.org/wiki/Air_Arabia,Y,2026-12,infobox operating bases (AUH is the Air Arabia Abu Dhabi AOC)
+airlines,ABY,long_haul,N,https://en.wikipedia.org/wiki/Air_Arabia,Y,2026-12,A320-family-only fleet
+airlines,KQA,iata,KQ,https://en.wikipedia.org/wiki/Kenya_Airways,Y,2026-07,
+airlines,KQA,business_model,full-service,https://en.wikipedia.org/wiki/Kenya_Airways,Y,2026-07,
+airlines,KQA,parent_group,"Government of Kenya (48.9%, public-private partnership)",https://en.wikipedia.org/wiki/Kenya_Airways,Y,2026-07,
+airlines,KQA,hubs,NBO,https://en.wikipedia.org/wiki/Kenya_Airways,Y,2026-07,
+airlines,KQA,long_haul,Y,https://en.wikipedia.org/wiki/Kenya_Airways,Y,2026-07,787 on Nairobi-Paris; Europe and Asia routes
+airlines,KQA,fleet_size,39,https://en.wikipedia.org/wiki/Kenya_Airways,Y,2026-07,fleet table total as of 2026-07 incl. 5 freighters (infobox 37)
+airlines,KQA,fleet_by_type,"{""B738"":11,""B788"":9,""B77W"":1,""E190"":15,""B733"":2,""B763"":1}",https://en.wikipedia.org/wiki/Kenya_Airways,Y,2026-07,B738 = 9 737-800 + 2 737-800SF; B733 = 737-300SF; B763 = 767-300BCF
+airlines,MSR,iata,MS,https://en.wikipedia.org/wiki/EgyptAir,Y,2026-05,
+airlines,MSR,business_model,full-service,https://en.wikipedia.org/wiki/EgyptAir,Y,2026-05,
+airlines,MSR,parent_group,Egyptair Holding Company (Government of Egypt),https://en.wikipedia.org/wiki/EgyptAir,Y,2026-05,
+airlines,MSR,hubs,CAI,https://en.wikipedia.org/wiki/EgyptAir,Y,2026-05,
+airlines,MSR,long_haul,Y,https://en.wikipedia.org/wiki/EgyptAir,Y,2026-05,
+airlines,MSR,fleet_size,71,https://en.wikipedia.org/wiki/EgyptAir,Y,2026-05,
+airlines,MSR,fleet_by_type,"{""A20N"":8,""A21N"":7,""A332"":3,""A333"":4,""A359"":3,""B738"":30,""B38M"":3,""B77W"":5,""B789"":8}",https://en.wikipedia.org/wiki/EgyptAir,Y,2026-05,
+airlines,AXM,iata,AK,https://en.wikipedia.org/wiki/AirAsia,Y,2026-07,
+airlines,AXM,business_model,low-cost,https://en.wikipedia.org/wiki/AirAsia,Y,2026-07,
+airlines,AXM,parent_group,Tune Group (AirAsia group),https://en.wikipedia.org/wiki/AirAsia,Y,2026-07,
+airlines,AXM,hubs,KUL; PEN; BKI; KCH; JHB,https://en.wikipedia.org/wiki/AirAsia,Y,2026-07,"KUL primary; PEN, BKI, KCH, JHB secondary"
+airlines,AXM,long_haul,N,https://en.wikipedia.org/wiki/AirAsia,Y,2026-07,long-haul is flown by AirAsia X (XAX)
+airlines,AXM,fleet_size,111,https://en.wikipedia.org/wiki/AirAsia,Y,2026-07,
+airlines,AXM,fleet_by_type,"{""A320"":70,""A20N"":29,""A21N"":9,""A321"":3}",https://en.wikipedia.org/wiki/AirAsia,Y,2026-07,"A320 listed on two seat-configuration rows of 70 each, counted once; A21N = 8 A321neo + 1 A321LR; A321 = 3 Teleport A321P2F; with that the sum equals the stated total 111"
+airlines,CEB,iata,5J,https://en.wikipedia.org/wiki/Cebu_Pacific,Y,2026-09,
+airlines,CEB,business_model,low-cost,https://en.wikipedia.org/wiki/Cebu_Pacific,Y,2026-09,
+airlines,CEB,parent_group,JG Summit Holdings,https://en.wikipedia.org/wiki/Cebu_Pacific,Y,2026-09,
+airlines,CEB,bases,CEB; CRK; DVO; ILO; MNL,https://en.wikipedia.org/wiki/Cebu_Pacific,Y,2026-09,infobox operating bases
+airlines,CEB,fleet_size,83,https://en.wikipedia.org/wiki/Cebu_Pacific,Y,2026-09,
+airlines,CEB,fleet_by_type,"{""A320"":11,""A20N"":26,""A321"":7,""A21N"":25,""A339"":14}",https://en.wikipedia.org/wiki/Cebu_Pacific,Y,2026-09,
+airlines,VJC,iata,VJ,https://en.wikipedia.org/wiki/VietJet_Air,Y,2026-07,
+airlines,VJC,business_model,low-cost,https://en.wikipedia.org/wiki/VietJet_Air,Y,2026-07,
+airlines,VJC,parent_group,Sovico Holdings; HDBank,https://en.wikipedia.org/wiki/VietJet_Air,Y,2026-07,
+airlines,VJC,bases,DAD; HAN; HPH; SGN; CXR,https://en.wikipedia.org/wiki/VietJet_Air,Y,2026-07,infobox operating bases mapped to IATA by helper
+airlines,VJC,fleet_size,104,https://en.wikipedia.org/wiki/VietJet_Air,Y,2026-07,stated table total as of 2026-07; readable type rows sum to 41 so fleet_by_type blank
+airlines,JST,iata,JQ,https://en.wikipedia.org/wiki/Jetstar,Y,2026-05,
+airlines,JST,business_model,low-cost,https://en.wikipedia.org/wiki/Jetstar,Y,2026-05,
+airlines,JST,parent_group,Qantas,https://en.wikipedia.org/wiki/Jetstar,Y,2026-05,
+airlines,JST,bases,ADL; AKL; BNE; CNS; CHC; DPS; OOL; MEL; PER; SYD,https://en.wikipedia.org/wiki/Jetstar,Y,2026-05,infobox operating bases mapped to IATA by helper
+airlines,JST,fleet_size,100,https://en.wikipedia.org/wiki/Jetstar,Y,2026-05,fleet table total as of 2026-05 (infobox 103)
+airlines,JST,fleet_by_type,"{""A320"":52,""A20N"":6,""A321"":6,""A21N"":25,""B788"":11}",https://en.wikipedia.org/wiki/Jetstar,Y,2026-05,
+airlines,ANZ,iata,NZ,https://en.wikipedia.org/wiki/Air_New_Zealand,Y,2025-09,
+airlines,ANZ,business_model,full-service,https://en.wikipedia.org/wiki/Air_New_Zealand,Y,2025-09,
+airlines,ANZ,hubs,AKL; CHC; WLG,https://en.wikipedia.org/wiki/Air_New_Zealand,Y,2025-09,
+airlines,ANZ,long_haul,Y,https://en.wikipedia.org/wiki/Air_New_Zealand,Y,2025-09,
+airlines,ANZ,fleet_size,115,https://en.wikipedia.org/wiki/Air_New_Zealand,Y,2025-09,"group fleet table incl. regional ATR 72-600 and Dash 8-300 (flown by regional subsidiaries, not stated on page)"
+airlines,ANZ,fleet_by_type,"{""A320"":17,""A21N"":14,""A20N"":6,""AT76"":31,""DH8C"":23,""B77W"":10,""B789"":14}",https://en.wikipedia.org/wiki/Air_New_Zealand,Y,2025-09,
+airlines,VOZ,iata,VA,https://en.wikipedia.org/wiki/Virgin_Australia,Y,2026-10,
+airlines,VOZ,business_model,hybrid,https://en.wikipedia.org/wiki/Virgin_Australia,Y,2026-10,
+airlines,VOZ,parent_group,"Virgin Australia Holdings (Bain Capital 40%, Qatar Airways 23%)",https://en.wikipedia.org/wiki/Virgin_Australia,Y,2026-10,
+airlines,VOZ,hubs,BNE; MEL; SYD; ADL; PER,https://en.wikipedia.org/wiki/Virgin_Australia,Y,2026-10,"BNE, MEL, SYD hubs; ADL, PER secondary"
+airlines,VOZ,focus_cities,DPS; OOL,https://en.wikipedia.org/wiki/Virgin_Australia,Y,2026-10,
+airlines,VOZ,long_haul,N,https://en.wikipedia.org/wiki/Virgin_Australia,Y,2026-10,no current long-haul; long-haul via Qatar Airways wet-lease sold by Qatar
+airlines,VOZ,fleet_size,109,https://en.wikipedia.org/wiki/Virgin_Australia,Y,2026-10,
+airlines,VOZ,fleet_by_type,"{""B737"":9,""B738"":74,""B38M"":26}",https://en.wikipedia.org/wiki/Virgin_Australia,Y,2026-10,
+airlines,SAA,iata,SA,https://en.wikipedia.org/wiki/South_African_Airways,Y,2026-04,
+airlines,SAA,business_model,full-service,https://en.wikipedia.org/wiki/South_African_Airways,Y,2026-04,
+airlines,SAA,parent_group,Government of South Africa,https://en.wikipedia.org/wiki/South_African_Airways,Y,2026-04,
+airlines,SAA,hubs,JNB; CPT,https://en.wikipedia.org/wiki/South_African_Airways,Y,2026-04,"JNB primary, CPT secondary"
+airlines,SAA,long_haul,Y,https://en.wikipedia.org/wiki/South_African_Airways,Y,2026-04,intercontinental to Perth and Sao Paulo
+airlines,SAA,fleet_size,19,https://en.wikipedia.org/wiki/South_African_Airways,Y,2026-04,
+airlines,SAA,fleet_by_type,"{""A320"":15,""A333"":2,""A343"":2}",https://en.wikipedia.org/wiki/South_African_Airways,Y,2026-04,
+airlines,DAH,iata,AH,https://en.wikipedia.org/wiki/Air_Alg%C3%A9rie,Y,2026-10,
+airlines,DAH,business_model,full-service,https://en.wikipedia.org/wiki/Air_Alg%C3%A9rie,Y,2026-10,
+airlines,DAH,parent_group,Government of Algeria,https://en.wikipedia.org/wiki/Air_Alg%C3%A9rie,Y,2026-10,
+airlines,DAH,hubs,ALG,https://en.wikipedia.org/wiki/Air_Alg%C3%A9rie,Y,2026-10,
+airlines,DAH,fleet_size,62,https://en.wikipedia.org/wiki/Air_Alg%C3%A9rie,Y,2026-10,"fleet table total as of 2026-10 (infobox 56); rows: A332 8, A339 5, AT75 12, AT76 3, B736 5, B737 2 (737-700C), B738 25 + 1 737-800BCF, Lockheed L-100-30 1; fleet_by_type blank because the L-100 designator was not checked"
+airlines,CAL,iata,CI,https://en.wikipedia.org/wiki/China_Airlines,Y,2026-08,
+airlines,CAL,business_model,full-service,https://en.wikipedia.org/wiki/China_Airlines,Y,2026-08,
+airlines,CAL,parent_group,China Airlines Group,https://en.wikipedia.org/wiki/China_Airlines,Y,2026-08,
+airlines,CAL,hubs,TPE,https://en.wikipedia.org/wiki/China_Airlines,Y,2026-08,
+airlines,CAL,focus_cities,KHH; TSA,https://en.wikipedia.org/wiki/China_Airlines,Y,2026-08,
+airlines,CAL,long_haul,Y,https://en.wikipedia.org/wiki/China_Airlines,Y,2026-08,
+airlines,CAL,fleet_size,85,https://en.wikipedia.org/wiki/China_Airlines,Y,2026-08,"passenger 67 + cargo 18 (747-400F, 777F)"
+airlines,CAL,fleet_by_type,"{""A21N"":22,""A333"":12,""A359"":17,""B738"":6,""B77W"":10,""B744"":8,""B77L"":10}",https://en.wikipedia.org/wiki/China_Airlines,Y,2026-08,
+airlines,KAC,iata,KU,https://en.wikipedia.org/wiki/Kuwait_Airways,Y,2025-04,
+airlines,KAC,business_model,full-service,https://en.wikipedia.org/wiki/Kuwait_Airways,Y,2025-04,
+airlines,KAC,parent_group,Government of Kuwait (Kuwait Airways Corporation),https://en.wikipedia.org/wiki/Kuwait_Airways,Y,2025-04,
+airlines,KAC,hubs,KWI,https://en.wikipedia.org/wiki/Kuwait_Airways,Y,2025-04,
+airlines,KAC,long_haul,Y,https://en.wikipedia.org/wiki/Kuwait_Airways,Y,2025-04,scheduled services to Europe and North America
+airlines,KAC,fleet_size,32,https://en.wikipedia.org/wiki/Kuwait_Airways,Y,2025-04,"stated table total as of 2025-04; rows A320 4, A20N 9, A21N 1, A332 1, A338 4, A339 2, A340-500/600 1 (variant unclear), B77W 10; fleet_by_type blank because the A340 variant is not stated"
+airlines,AAR,iata,OZ,https://en.wikipedia.org/wiki/Asiana_Airlines,Y,2026-07,
+airlines,AAR,business_model,full-service,https://en.wikipedia.org/wiki/Asiana_Airlines,Y,2026-07,
+airlines,AAR,parent_group,Korean Air (63.9%),https://en.wikipedia.org/wiki/Asiana_Airlines,Y,2026-07,
+airlines,AAR,hubs,ICN; GMP,https://en.wikipedia.org/wiki/Asiana_Airlines,Y,2026-07,
+airlines,AAR,long_haul,Y,https://en.wikipedia.org/wiki/Asiana_Airlines,Y,2026-07,
+airlines,AAR,fleet_size,67,https://en.wikipedia.org/wiki/Asiana_Airlines,Y,2026-07,
+airlines,AAR,fleet_by_type,"{""A321"":11,""A21N"":13,""A333"":14,""A359"":15,""A388"":6,""B772"":8}",https://en.wikipedia.org/wiki/Asiana_Airlines,Y,2026-07,table repeats the count on each seat-configuration row (sum 110); counting each type once gives the stated total 67
+airlines,TAR,iata,TU,https://en.wikipedia.org/wiki/Tunisair,Y,2025-05,
+airlines,TAR,business_model,full-service,https://en.wikipedia.org/wiki/Tunisair,Y,2025-05,
+airlines,TAR,parent_group,Tunisian State (64.86%),https://en.wikipedia.org/wiki/Tunisair,Y,2025-05,
+airlines,TAR,hubs,TUN,https://en.wikipedia.org/wiki/Tunisair,Y,2025-05,
+airlines,TAR,long_haul,Y,https://en.wikipedia.org/wiki/Tunisair,Y,2025-05,Tunis-Montreal since 2016
+airlines,TAR,fleet_size,20,https://en.wikipedia.org/wiki/Tunisair,Y,2025-05,fleet table total as of 2025-05 (infobox 30)
+airlines,TAR,fleet_by_type,"{""A319"":2,""A320"":11,""A20N"":5,""A332"":2}",https://en.wikipedia.org/wiki/Tunisair,Y,2025-05,
+airlines,CSZ,iata,ZH,https://en.wikipedia.org/wiki/Shenzhen_Airlines,Y,2026-06,
+airlines,CSZ,parent_group,Air China (51%); Shenzhen International Holdings (28.1%); Kunhang Investment (20.9%),https://en.wikipedia.org/wiki/Shenzhen_Airlines,Y,2026-06,
+airlines,CSZ,hubs,SZX,https://en.wikipedia.org/wiki/Shenzhen_Airlines,Y,2026-06,
+airlines,CSZ,fleet_size,205,https://en.wikipedia.org/wiki/Shenzhen_Airlines,Y,2026-06,fleet table total as of 2026-06 (infobox 202)
+airlines,CSZ,fleet_by_type,"{""A320"":76,""A20N"":30,""A21N"":6,""A333"":6,""A359"":1,""B738"":71,""B38M"":15}",https://en.wikipedia.org/wiki/Shenzhen_Airlines,Y,2026-06,
+airlines,CSC,iata,3U,https://en.wikipedia.org/wiki/Sichuan_Airlines,Y,2025-10,
+airlines,CSC,parent_group,Sichuan Airlines Group (40%); China Southern (39%); China Eastern (10%); Air China (10%),https://en.wikipedia.org/wiki/Sichuan_Airlines,Y,2025-10,
+airlines,CSC,hubs,CTU; TFU; CKG; KMG,https://en.wikipedia.org/wiki/Sichuan_Airlines,Y,2025-10,
+airlines,CSC,long_haul,Y,https://en.wikipedia.org/wiki/Sichuan_Airlines,Y,2025-10,"Chengdu-Vancouver (2012), Melbourne (2013), Los Angeles (2016)"
+airlines,CSC,fleet_size,213,https://en.wikipedia.org/wiki/Sichuan_Airlines,Y,2025-10,
+airlines,CSC,fleet_by_type,"{""A319"":18,""A320"":55,""A20N"":38,""A321"":50,""A21N"":27,""A332"":7,""A333"":9,""A359"":9}",https://en.wikipedia.org/wiki/Sichuan_Airlines,Y,2025-10,incl. freighters: A321 = 46 + 4 A321P2F; A21N = 21 A321neo + 6 A321LR; A332 = 4 + 3 A330-200F; A333 = 7 + 2 A330-300P2F
+airlines,CXA,iata,MF,https://en.wikipedia.org/wiki/Xiamen_Airlines,Y,2026-07,
+airlines,CXA,parent_group,China Southern Airlines (51%),https://en.wikipedia.org/wiki/Xiamen_Airlines,Y,2026-07,infobox 51%; body text 55%
+airlines,CXA,hubs,FOC; XMN; PKX; HGH,https://en.wikipedia.org/wiki/Xiamen_Airlines,Y,2026-07,"FOC, XMN hubs; PKX, HGH secondary"
+airlines,CXA,focus_cities,CSX; CKG; JJN; SHA; TSN; INC,https://en.wikipedia.org/wiki/Xiamen_Airlines,Y,2026-07,
+airlines,CXA,long_haul,Y,https://en.wikipedia.org/wiki/Xiamen_Airlines,Y,2026-07,
+airlines,CXA,fleet_size,172,https://en.wikipedia.org/wiki/Xiamen_Airlines,Y,2026-07,"stated total as of 2026-07; rows (A20N 5, A21N 17, B737 4, B738 110+1 BCF, B38M 28, B788 6, B789 6) sum to 177 so fleet_by_type blank"
+airlines,CSH,iata,FM,https://en.wikipedia.org/wiki/Shanghai_Airlines,Y,2025-08,
+airlines,CSH,parent_group,China Eastern Airlines,https://en.wikipedia.org/wiki/Shanghai_Airlines,Y,2025-08,
+airlines,CSH,hubs,SHA; PVG,https://en.wikipedia.org/wiki/Shanghai_Airlines,Y,2025-08,
+airlines,CSH,fleet_size,88,https://en.wikipedia.org/wiki/Shanghai_Airlines,Y,2025-08,fleet table total as of 2025-08 (infobox 87)
+airlines,CSH,fleet_by_type,"{""B737"":4,""B738"":57,""B38M"":17,""B789"":10}",https://en.wikipedia.org/wiki/Shanghai_Airlines,Y,2025-08,
+airlines,TUI,iata,X3,https://en.wikipedia.org/wiki/TUI_fly_Deutschland,Y,2026-07,
+airlines,TUI,business_model,leisure,https://en.wikipedia.org/wiki/TUI_fly_Deutschland,Y,2026-07,charter and scheduled leisure flights
+airlines,TUI,parent_group,TUI Group,https://en.wikipedia.org/wiki/TUI_fly_Deutschland,Y,2026-07,
+airlines,TUI,bases,DUS; FRA; HAJ; MUC; STR,https://en.wikipedia.org/wiki/TUI_fly_Deutschland,Y,2026-07,infobox bases mapped to IATA by helper
+airlines,TUI,long_haul,N,https://en.wikipedia.org/wiki/TUI_fly_Deutschland,Y,2026-07,
+airlines,TUI,fleet_size,23,https://en.wikipedia.org/wiki/TUI_fly_Deutschland,Y,2026-07,
+airlines,TUI,fleet_by_type,"{""B738"":14,""B38M"":9}",https://en.wikipedia.org/wiki/TUI_fly_Deutschland,Y,2026-07,
+airlines,TFL,radio_callsign,ORANGE,https://en.wikipedia.org/wiki/TUI_fly_Netherlands,Y,2025-08,existing ARKEFLY is from FAA 7340.2E (2015); airline renamed from ArkeFly to TUI 2015-10-01 and the infobox now gives callsign ORANGE (secondary; check current FAA/ICAO 8585)
+airlines,TFL,iata,OR,https://en.wikipedia.org/wiki/TUI_fly_Netherlands,Y,2025-08,
+airlines,TFL,business_model,leisure,https://en.wikipedia.org/wiki/TUI_fly_Netherlands,Y,2025-08,
+airlines,TFL,parent_group,TUI Group,https://en.wikipedia.org/wiki/TUI_fly_Netherlands,Y,2025-08,
+airlines,TFL,bases,AMS; EIN; RTM,https://en.wikipedia.org/wiki/TUI_fly_Netherlands,Y,2025-08,
+airlines,TFL,long_haul,Y,https://en.wikipedia.org/wiki/TUI_fly_Netherlands,Y,2025-08,"787-8 to Caribbean, Orlando, Miami, Cancun"
+airlines,TFL,fleet_size,10,https://en.wikipedia.org/wiki/TUI_fly_Netherlands,Y,2025-08,
+airlines,TFL,fleet_by_type,"{""B38M"":6,""B788"":4}",https://en.wikipedia.org/wiki/TUI_fly_Netherlands,Y,2025-08,
+airlines,SBI,name,JSC Siberia Airlines (S7 Airlines),https://en.wikipedia.org/wiki/S7_Airlines,Y,2025-08,FAA 2015 name kept with current brand added (rebranded S7 Airlines 2005; legal name JSC Siberia Airlines)
+airlines,SBI,iata,S7,https://en.wikipedia.org/wiki/S7_Airlines,Y,2025-08,
+airlines,SBI,alliance,oneworld (suspended),https://en.wikipedia.org/wiki/S7_Airlines,Y,2025-08,oneworld membership suspended 2022-04-19 (oneworld members page)
+airlines,SBI,parent_group,S7 AirSpace Corporation,https://en.wikipedia.org/wiki/S7_Airlines,Y,2025-08,
+airlines,SBI,hubs,DME; OVB,https://en.wikipedia.org/wiki/S7_Airlines,Y,2025-08,
+airlines,SBI,focus_cities,IKT; VVO,https://en.wikipedia.org/wiki/S7_Airlines,Y,2025-08,
+airlines,SBI,fleet_size,104,https://en.wikipedia.org/wiki/S7_Airlines,Y,2025-08,
+airlines,SBI,fleet_by_type,"{""A319"":2,""A320"":16,""A20N"":31,""A321"":11,""A21N"":8,""B738"":19,""E170"":17}",https://en.wikipedia.org/wiki/S7_Airlines,Y,2025-08,B738 = 17 + 2 737-800BCF
+airlines,IBS,iata,I2,https://en.wikipedia.org/wiki/Iberia_Express,Y,2025-10,
+airlines,IBS,business_model,low-cost,https://en.wikipedia.org/wiki/Iberia_Express,Y,2025-10,
+airlines,IBS,parent_group,Iberia (IAG),https://en.wikipedia.org/wiki/Iberia_Express,Y,2025-10,
+airlines,IBS,hubs,MAD,https://en.wikipedia.org/wiki/Iberia_Express,Y,2025-10,
+airlines,IBS,operates_for,Iberia (feeder for long-haul network),https://en.wikipedia.org/wiki/Iberia_Express,Y,2025-10,
+airlines,IBS,long_haul,N,https://en.wikipedia.org/wiki/Iberia_Express,Y,2025-10,
+airlines,IBS,fleet_size,25,https://en.wikipedia.org/wiki/Iberia_Express,Y,2025-10,
+airlines,IBS,fleet_by_type,"{""A320"":13,""A21N"":12}",https://en.wikipedia.org/wiki/Iberia_Express,Y,2025-10,
+airlines,JJA,iata,7C,https://en.wikipedia.org/wiki/Jeju_Air,Y,2025-10,
+airlines,JJA,business_model,low-cost,https://en.wikipedia.org/wiki/Jeju_Air,Y,2025-10,
+airlines,JJA,parent_group,Aekyung Group,https://en.wikipedia.org/wiki/Jeju_Air,Y,2025-10,
+airlines,JJA,hubs,PUS; CJU; GMP; ICN,https://en.wikipedia.org/wiki/Jeju_Air,Y,2025-10,"infobox operating bases Busan, Jeju, Seoul-Gimpo, Seoul-Incheon mapped to IATA by helper"
+airlines,JJA,long_haul,N,https://en.wikipedia.org/wiki/Jeju_Air,Y,2025-10,all-737 narrowbody fleet
+airlines,JJA,fleet_size,45,https://en.wikipedia.org/wiki/Jeju_Air,Y,2025-10,
+airlines,JJA,fleet_by_type,"{""B738"":37,""B38M"":8}",https://en.wikipedia.org/wiki/Jeju_Air,Y,2025-10,"table lists two 737-800 seating rows each shown as 35 and a 737-800BCF row of 2; read as one count of 35 pax + 2 BCF = 37, consistent with stated total 45"
+airlines,SEJ,iata,SG,https://en.wikipedia.org/wiki/SpiceJet,Y,2025-08,
+airlines,SEJ,business_model,low-cost,https://en.wikipedia.org/wiki/SpiceJet,Y,2025-08,
+airlines,SEJ,hubs,DEL; HYD,https://en.wikipedia.org/wiki/SpiceJet,Y,2025-08,
+airlines,SEJ,long_haul,N,https://en.wikipedia.org/wiki/SpiceJet,Y,2025-08,narrowbody/turboprop fleet only
+airlines,SEJ,fleet_size,54,https://en.wikipedia.org/wiki/SpiceJet,Y,2025-08,
+airlines,SEJ,fleet_by_type,"{""B737"":8,""B738"":12,""B739"":3,""B38M"":7,""DH8D"":24}",https://en.wikipedia.org/wiki/SpiceJet,Y,2025-08,"B737 = 737-700 (2) + unlabelled 149-seat row (3, read as second 737-700 configuration) + 737-700BDSF freighters of SpiceXpress (3); sums to table total 54"
+airlines,AKJ,iata,QP,https://en.wikipedia.org/wiki/Akasa_Air,Y,2026-01,
+airlines,AKJ,business_model,low-cost,https://en.wikipedia.org/wiki/Akasa_Air,Y,2026-01,
+airlines,AKJ,parent_group,SNV Aviation,https://en.wikipedia.org/wiki/Akasa_Air,Y,2026-01,
+airlines,AKJ,bases,BLR; BOM,https://en.wikipedia.org/wiki/Akasa_Air,Y,2026-01,
+airlines,AKJ,long_haul,N,https://en.wikipedia.org/wiki/Akasa_Air,Y,2026-01,
+airlines,AKJ,fleet_size,42,https://en.wikipedia.org/wiki/Akasa_Air,Y,2026-01,"fleet table total 42 in service; infobox says 40 (conflict, table used)"
+airlines,AKJ,fleet_by_type,"{""B38M"":42}",https://en.wikipedia.org/wiki/Akasa_Air,Y,2026-01,"737 MAX 8 rows (19+2+2, the 186/185-seat rows read as MAX 8 configurations) plus 737-8-200 (19), all ICAO B38M"
+airlines,JZR,iata,J9,https://en.wikipedia.org/wiki/Jazeera_Airways,Y,2025-08,
+airlines,JZR,business_model,low-cost,https://en.wikipedia.org/wiki/Jazeera_Airways,Y,2025-08,
+airlines,JZR,parent_group,Boodai Group,https://en.wikipedia.org/wiki/Jazeera_Airways,Y,2025-08,
+airlines,JZR,hubs,KWI,https://en.wikipedia.org/wiki/Jazeera_Airways,Y,2025-08,
+airlines,JZR,long_haul,N,https://en.wikipedia.org/wiki/Jazeera_Airways,Y,2025-08,
+airlines,JZR,fleet_size,24,https://en.wikipedia.org/wiki/Jazeera_Airways,Y,2025-08,
+airlines,JZR,fleet_by_type,"{""A320"":13,""A20N"":11}",https://en.wikipedia.org/wiki/Jazeera_Airways,Y,2025-08,
+airlines,KZR,iata,KC,https://en.wikipedia.org/wiki/Air_Astana,Y,2026-10,"fleet table internally inconsistent (rows sum 44, total 36, infobox 64), fleet left blank"
+airlines,KZR,parent_group,Air Astana JSC (group incl. FlyArystan),https://en.wikipedia.org/wiki/Air_Astana,Y,2026-10,infobox parent Air Astana JSC; subsidiary FlyArystan
+airlines,KZR,hubs,ALA; NQZ,https://en.wikipedia.org/wiki/Air_Astana,Y,2026-10,"Almaty primary hub, Astana secondary hub (mapped to IATA by helper)"
+airlines,NOS,iata,NO,https://en.wikipedia.org/wiki/Neos_(airline),Y,2025-08,
+airlines,NOS,business_model,leisure,https://en.wikipedia.org/wiki/Neos_(airline),Y,2025-08,leisure/charter airline of a tour operator group
+airlines,NOS,parent_group,Alpitour S.p.A.,https://en.wikipedia.org/wiki/Neos_(airline),Y,2025-08,
+airlines,NOS,bases,BGY; BLQ; MXP; FCO; VRN,https://en.wikipedia.org/wiki/Neos_(airline),Y,2025-08,
+airlines,NOS,long_haul,Y,https://en.wikipedia.org/wiki/Neos_(airline),Y,2025-08,"787-9 fleet serving intercontinental destinations in Asia, Africa and North America"
+airlines,NOS,fleet_size,18,https://en.wikipedia.org/wiki/Neos_(airline),Y,2025-08,
+airlines,NOS,fleet_by_type,"{""B738"":4,""B38M"":8,""B789"":6}",https://en.wikipedia.org/wiki/Neos_(airline),Y,2025-08,
+airlines,OAL,iata,OA,https://en.wikipedia.org/wiki/Olympic_Air,Y,2026-07,
+airlines,OAL,business_model,regional,https://en.wikipedia.org/wiki/Olympic_Air,Y,2026-07,
+airlines,OAL,parent_group,Aegean Airlines,https://en.wikipedia.org/wiki/Olympic_Air,Y,2026-07,
+airlines,OAL,hubs,ATH; RHO; SKG,https://en.wikipedia.org/wiki/Olympic_Air,Y,2026-07,
+airlines,OAL,long_haul,N,https://en.wikipedia.org/wiki/Olympic_Air,Y,2026-07,
+airlines,OAL,fleet_size,18,https://en.wikipedia.org/wiki/Olympic_Air,Y,2026-07,
+airlines,OAL,fleet_by_type,"{""AT46"":3,""AT76"":13,""DH8A"":2}",https://en.wikipedia.org/wiki/Olympic_Air,Y,2026-07,"ATR 42-600 mapped to AT46, ATR 72-600 to AT76, Dash 8-100 to DH8A"
+airlines,LZB,iata,FB,https://en.wikipedia.org/wiki/Bulgaria_Air,Y,2025-08,
+airlines,LZB,parent_group,Chimimport AD,https://en.wikipedia.org/wiki/Bulgaria_Air,Y,2025-08,
+airlines,LZB,hubs,SOF,https://en.wikipedia.org/wiki/Bulgaria_Air,Y,2025-08,
+airlines,LZB,focus_cities,BOJ; VAR,https://en.wikipedia.org/wiki/Bulgaria_Air,Y,2025-08,
+airlines,LZB,long_haul,N,https://en.wikipedia.org/wiki/Bulgaria_Air,Y,2025-08,
+airlines,LZB,fleet_size,17,https://en.wikipedia.org/wiki/Bulgaria_Air,Y,2025-08,
+airlines,LZB,fleet_by_type,"{""BCS1"":2,""BCS3"":5,""A319"":1,""A320"":5,""E190"":4}",https://en.wikipedia.org/wiki/Bulgaria_Air,Y,2025-08,"table has three A320-200 seating rows each showing 5; counted once, consistent with stated total 17"
+airlines,EDW,iata,WK,https://en.wikipedia.org/wiki/Edelweiss_Air,Y,2026-04,"existing fleet_size 23 (2026-05-31) kept; Wikipedia table April 2026 shows 22 (A320 15, A20N 1, A343 3, A359 4)"
+airlines,EDW,business_model,leisure,https://en.wikipedia.org/wiki/Edelweiss_Air,Y,2026-04,"existing fleet_size 23 (2026-05-31) kept; Wikipedia table April 2026 shows 22 (A320 15, A20N 1, A343 3, A359 4)"
+airlines,EDW,parent_group,Swiss International Air Lines (Lufthansa Group),https://en.wikipedia.org/wiki/Edelweiss_Air,Y,2026-04,"existing fleet_size 23 (2026-05-31) kept; Wikipedia table April 2026 shows 22 (A320 15, A20N 1, A343 3, A359 4)"
+airlines,EDW,hubs,ZRH,https://en.wikipedia.org/wiki/Edelweiss_Air,Y,2026-04,"existing fleet_size 23 (2026-05-31) kept; Wikipedia table April 2026 shows 22 (A320 15, A20N 1, A343 3, A359 4)"
+airlines,EDW,long_haul,Y,https://en.wikipedia.org/wiki/Edelweiss_Air,Y,2026-04,A340-300 and A350-900 on intercontinental routes
+airlines,MPH,iata,MP,https://en.wikipedia.org/wiki/Martinair,Y,2026-04,
+airlines,MPH,business_model,cargo,https://en.wikipedia.org/wiki/Martinair,Y,2026-04,cargo-only since passenger service ended 2011-10-31
+airlines,MPH,parent_group,KLM (Air France-KLM),https://en.wikipedia.org/wiki/Martinair,Y,2026-04,
+airlines,MPH,hubs,AMS,https://en.wikipedia.org/wiki/Martinair,Y,2026-04,
+airlines,MPH,fleet_size,4,https://en.wikipedia.org/wiki/Martinair,Y,2026-04,
+airlines,MPH,fleet_by_type,"{""B744"":4}",https://en.wikipedia.org/wiki/Martinair,Y,2026-04,747-400BCF 1 + 747-400ERF 3
+airlines,SNJ,name,SOLASEED AIR INC.,https://en.wikipedia.org/wiki/Solaseed_Air,Y,2026-07,"replaces FAA 2015 name SKYNET ASIA AIRWAYS CO., LTD (former name of the same company, now Solaseed Air); callsign NEWSKY unchanged"
+airlines,SNJ,iata,6J,https://en.wikipedia.org/wiki/Solaseed_Air,Y,2026-07,
+airlines,SNJ,parent_group,RegionalPlus Wings Corp.,https://en.wikipedia.org/wiki/Solaseed_Air,Y,2026-07,
+airlines,SNJ,bases,OKA; KMI; HND,https://en.wikipedia.org/wiki/Solaseed_Air,Y,2026-07,
+airlines,SNJ,long_haul,N,https://en.wikipedia.org/wiki/Solaseed_Air,Y,2026-07,
+airlines,SNJ,fleet_size,14,https://en.wikipedia.org/wiki/Solaseed_Air,Y,2026-07,
+airlines,SNJ,fleet_by_type,"{""B738"":14}",https://en.wikipedia.org/wiki/Solaseed_Air,Y,2026-07,737-800 13 + 1 unlabelled row in the 737-800 group (leased from ANA); total 14
+airlines,TFL,name,TUI AIRLINES NETHERLANDS (TUI fly Netherlands),https://en.wikipedia.org/wiki/TUI_fly_Netherlands,Y,2025-08,"replaces FAA 7340.2E (2015) name ARKEFLY; renamed 2015-10-01, legal name TUI Airlines Netherlands"
+airlines,AXB,iata,IX,https://en.wikipedia.org/wiki/Air_India_Express,Y,2026-06,
+airlines,AXB,business_model,low-cost,https://en.wikipedia.org/wiki/Air_India_Express,Y,2026-06,
+airlines,AXB,parent_group,Air India Limited,https://en.wikipedia.org/wiki/Air_India_Express,Y,2026-06,
+airlines,AXB,hubs,BLR; DEL; BOM,https://en.wikipedia.org/wiki/Air_India_Express,Y,2026-06,
+airlines,AXB,long_haul,N,https://en.wikipedia.org/wiki/Air_India_Express,Y,2026-06,narrowbody fleet; international flights mainly Middle East and Southeast Asia
+airlines,AXB,fleet_size,106,https://en.wikipedia.org/wiki/Air_India_Express,Y,2026-06,"fleet table total 106 (June 2026); infobox says 110 (conflict, table used)"
+airlines,AXB,fleet_by_type,"{""A320"":11,""A20N"":12,""A21N"":4,""B738"":26,""B38M"":53}",https://en.wikipedia.org/wiki/Air_India_Express,Y,2026-06,
+airlines,CDG,iata,SC,https://en.wikipedia.org/wiki/Shandong_Airlines,Y,2026-05,
+airlines,CDG,parent_group,Air China (51%),https://en.wikipedia.org/wiki/Shandong_Airlines,Y,2026-05,
+airlines,CDG,hubs,TNA; TAO,https://en.wikipedia.org/wiki/Shandong_Airlines,Y,2026-05,
+airlines,CDG,long_haul,N,https://en.wikipedia.org/wiki/Shandong_Airlines,Y,2026-05,all-737 fleet
+airlines,CDG,fleet_size,140,https://en.wikipedia.org/wiki/Shandong_Airlines,Y,2026-05,
+airlines,CDG,fleet_by_type,"{""B737"":2,""B738"":123,""B38M"":15}",https://en.wikipedia.org/wiki/Shandong_Airlines,Y,2026-05,B738 = 118 737-800 + 5 737-800BCF (SDA Cargo)
+airlines,CQH,iata,9C,https://en.wikipedia.org/wiki/Spring_Airlines,Y,2026-05,
+airlines,CQH,business_model,low-cost,https://en.wikipedia.org/wiki/Spring_Airlines,Y,2026-05,
+airlines,CQH,parent_group,Spring Airlines Ltd.,https://en.wikipedia.org/wiki/Spring_Airlines,Y,2026-05,
+airlines,CQH,bases,LHW; SHA; PVG; SJW,https://en.wikipedia.org/wiki/Spring_Airlines,Y,2026-05,
+airlines,CQH,long_haul,N,https://en.wikipedia.org/wiki/Spring_Airlines,Y,2026-05,A320-family fleet only
+airlines,CQH,fleet_size,139,https://en.wikipedia.org/wiki/Spring_Airlines,Y,2026-05,
+airlines,CQH,fleet_by_type,"{""A320"":72,""A20N"":55,""A21N"":12}",https://en.wikipedia.org/wiki/Spring_Airlines,Y,2026-05,"table repeats an A320-200 row three times with 72; counted once, consistent with stated total 139"
+airlines,DKH,iata,HO,https://en.wikipedia.org/wiki/Juneyao_Air,Y,2025-08,
+airlines,DKH,alliance,Star Alliance (connecting partner),https://en.wikipedia.org/wiki/Juneyao_Air,Y,2025-08,
+airlines,DKH,parent_group,Juneyao Group,https://en.wikipedia.org/wiki/Juneyao_Air,Y,2025-08,
+airlines,DKH,hubs,SHA; PVG,https://en.wikipedia.org/wiki/Juneyao_Air,Y,2025-08,
+airlines,DKH,focus_cities,PKX; NKG,https://en.wikipedia.org/wiki/Juneyao_Air,Y,2025-08,infobox secondary hubs Beijing-Daxing and Nanjing
+airlines,DKH,long_haul,Y,https://en.wikipedia.org/wiki/Juneyao_Air,Y,2025-08,787-9; Shanghai-Helsinki intercontinental route
+airlines,DKH,fleet_size,103,https://en.wikipedia.org/wiki/Juneyao_Air,Y,2025-08,table total Aug 2025; infobox gives 105 as of Oct 2026
+airlines,DKH,fleet_by_type,"{""A320"":30,""A20N"":22,""A321"":27,""A21N"":14,""B789"":10}",https://en.wikipedia.org/wiki/Juneyao_Air,Y,2025-08,
+airlines,CBJ,iata,JD,https://en.wikipedia.org/wiki/Beijing_Capital_Airlines,Y,2025-08,
+airlines,CBJ,parent_group,HNA Aviation (70%),https://en.wikipedia.org/wiki/Beijing_Capital_Airlines,Y,2025-08,infobox HNA Aviation 70%; body text says subsidiary of Hainan Airlines
+airlines,CBJ,hubs,PKX,https://en.wikipedia.org/wiki/Beijing_Capital_Airlines,Y,2025-08,
+airlines,CBJ,fleet_size,82,https://en.wikipedia.org/wiki/Beijing_Capital_Airlines,Y,2025-08,
+airlines,CBJ,fleet_by_type,"{""A319"":10,""A320"":34,""A20N"":7,""A321"":15,""A21N"":3,""A332"":7,""A333"":6}",https://en.wikipedia.org/wiki/Beijing_Capital_Airlines,Y,2025-08,A332 = 6 A330-200 + 1 A330-200P2F; A333 = 5 A330-300 + 1 A330-300P2F
+airlines,GCR,iata,GS,https://en.wikipedia.org/wiki/Tianjin_Airlines,Y,2025-08,
+airlines,GCR,parent_group,HNA Aviation,https://en.wikipedia.org/wiki/Tianjin_Airlines,Y,2025-08,
+airlines,GCR,hubs,TSN,https://en.wikipedia.org/wiki/Tianjin_Airlines,Y,2025-08,
+airlines,GCR,focus_cities,HAK; HET; URC; XIY,https://en.wikipedia.org/wiki/Tianjin_Airlines,Y,2025-08,"infobox secondary hubs Haikou, Hohhot, Urumqi, Xi'an"
+airlines,GCR,fleet_size,103,https://en.wikipedia.org/wiki/Tianjin_Airlines,Y,2025-08,
+airlines,GCR,fleet_by_type,"{""A320"":27,""A20N"":15,""A321"":2,""A332"":4,""E190"":38,""E195"":17}",https://en.wikipedia.org/wiki/Tianjin_Airlines,Y,2025-08,
+airlines,CSS,iata,O3,https://en.wikipedia.org/wiki/SF_Airlines,Y,2025-08,
+airlines,CSS,business_model,cargo,https://en.wikipedia.org/wiki/SF_Airlines,Y,2025-08,
+airlines,CSS,parent_group,SF Express (Group) Co.,https://en.wikipedia.org/wiki/SF_Airlines,Y,2025-08,
+airlines,CSS,hubs,EHU,https://en.wikipedia.org/wiki/SF_Airlines,Y,2025-08,main hub Ezhou (Huahu airport) mapped to EHU by helper
+airlines,CSS,focus_cities,PEK; TFU; HGH; SZX,https://en.wikipedia.org/wiki/SF_Airlines,Y,2025-08,infobox secondary hubs
+airlines,CSS,fleet_size,90,https://en.wikipedia.org/wiki/SF_Airlines,Y,2025-08,
+airlines,CSS,fleet_by_type,"{""B733"":14,""B734"":3,""B738"":2,""B744"":5,""B752"":43,""B763"":23}",https://en.wikipedia.org/wiki/SF_Airlines,Y,2025-08,"all freighters (737-300SF/400SF/800BCF, 747-400ERF/F, 757-200PCF, 767-300ER/BCF)"
+airlines,CRK,iata,HX,https://en.wikipedia.org/wiki/Hong_Kong_Airlines,Y,2026-07,
+airlines,CRK,parent_group,HNA Aviation,https://en.wikipedia.org/wiki/Hong_Kong_Airlines,Y,2026-07,
+airlines,CRK,hubs,HKG,https://en.wikipedia.org/wiki/Hong_Kong_Airlines,Y,2026-07,
+airlines,CRK,long_haul,Y,https://en.wikipedia.org/wiki/Hong_Kong_Airlines,Y,2026-07,"A330 services to Vancouver, Gold Coast and Melbourne"
+airlines,CRK,fleet_size,33,https://en.wikipedia.org/wiki/Hong_Kong_Airlines,Y,2026-07,
+airlines,CRK,fleet_by_type,"{""A320"":17,""A321"":3,""A333"":7,""A332"":6}",https://en.wikipedia.org/wiki/Hong_Kong_Airlines,Y,2026-07,A332 = A330-200F freighters
+airlines,AHK,iata,LD,https://en.wikipedia.org/wiki/Air_Hong_Kong,Y,2025-08,
+airlines,AHK,business_model,cargo,https://en.wikipedia.org/wiki/Air_Hong_Kong,Y,2025-08,
+airlines,AHK,parent_group,Cathay Pacific,https://en.wikipedia.org/wiki/Air_Hong_Kong,Y,2025-08,
+airlines,AHK,hubs,HKG,https://en.wikipedia.org/wiki/Air_Hong_Kong,Y,2025-08,
+airlines,AHK,fleet_size,14,https://en.wikipedia.org/wiki/Air_Hong_Kong,Y,2025-08,
+airlines,AHK,fleet_by_type,"{""A332"":4,""A333"":10}",https://en.wikipedia.org/wiki/Air_Hong_Kong,Y,2025-08,A330-200F and A330-300P2F freighters
+airlines,JNA,iata,LJ,https://en.wikipedia.org/wiki/Jin_Air,Y,2026-08,
+airlines,JNA,business_model,low-cost,https://en.wikipedia.org/wiki/Jin_Air,Y,2026-08,
+airlines,JNA,parent_group,Korean Air,https://en.wikipedia.org/wiki/Jin_Air,Y,2026-08,
+airlines,JNA,hubs,GMP; ICN,https://en.wikipedia.org/wiki/Jin_Air,Y,2026-08,
+airlines,JNA,fleet_size,31,https://en.wikipedia.org/wiki/Jin_Air,Y,2026-08,
+airlines,JNA,fleet_by_type,"{""A321"":1,""B738"":19,""B739"":3,""B38M"":5,""B772"":3}",https://en.wikipedia.org/wiki/Jin_Air,Y,2026-08,"table has two 737-800 seating rows each showing 19; counted once, consistent with stated total 31; 777-200ER mapped to B772"
+airlines,TWB,iata,TW,https://en.wikipedia.org/wiki/T%27way_Air,Y,2026-07,
+airlines,TWB,business_model,low-cost,https://en.wikipedia.org/wiki/T%27way_Air,Y,2026-07,
+airlines,TWB,parent_group,Sono Trinity Group,https://en.wikipedia.org/wiki/T%27way_Air,Y,2026-07,
+airlines,TWB,hubs,TAE; GMP; ICN,https://en.wikipedia.org/wiki/T%27way_Air,Y,2026-07,
+airlines,TWB,long_haul,Y,https://en.wikipedia.org/wiki/T%27way_Air,Y,2026-07,"A330/777 services to Sydney, Vancouver, Paris, Rome, Barcelona, Zagreb"
+airlines,TWB,fleet_size,48,https://en.wikipedia.org/wiki/T%27way_Air,Y,2026-07,"infobox fleet size; table rows inconsistent (sum 61, or 50 with config rows counted once), so no fleet_by_type"
+airlines,ABL,iata,BX,https://en.wikipedia.org/wiki/Air_Busan,Y,2026-07,
+airlines,ABL,business_model,low-cost,https://en.wikipedia.org/wiki/Air_Busan,Y,2026-07,
+airlines,ABL,parent_group,Asiana Airlines,https://en.wikipedia.org/wiki/Air_Busan,Y,2026-07,
+airlines,ABL,hubs,PUS,https://en.wikipedia.org/wiki/Air_Busan,Y,2026-07,
+airlines,ABL,long_haul,N,https://en.wikipedia.org/wiki/Air_Busan,Y,2026-07,A320-family fleet only
+airlines,ABL,fleet_size,21,https://en.wikipedia.org/wiki/Air_Busan,Y,2026-07,
+airlines,ABL,fleet_by_type,"{""A320"":5,""A321"":8,""A21N"":8}",https://en.wikipedia.org/wiki/Air_Busan,Y,2026-07,"table has two A321-200 seating rows each showing 8; counted once, consistent with stated total 21; A21N = 5 A321neo + 3 A321LR"
+airlines,APJ,iata,MM,https://en.wikipedia.org/wiki/Peach_Aviation,Y,2025-10,
+airlines,APJ,business_model,low-cost,https://en.wikipedia.org/wiki/Peach_Aviation,Y,2025-10,
+airlines,APJ,parent_group,All Nippon Airways (ANA Holdings),https://en.wikipedia.org/wiki/Peach_Aviation,Y,2025-10,
+airlines,APJ,bases,OKA; KIX; SDJ; NRT,https://en.wikipedia.org/wiki/Peach_Aviation,Y,2025-10,
+airlines,APJ,long_haul,N,https://en.wikipedia.org/wiki/Peach_Aviation,Y,2025-10,A320-family fleet only
+airlines,APJ,fleet_size,35,https://en.wikipedia.org/wiki/Peach_Aviation,Y,2025-10,
+airlines,APJ,fleet_by_type,"{""A320"":14,""A20N"":18,""A21N"":3}",https://en.wikipedia.org/wiki/Peach_Aviation,Y,2025-10,A21N = A321LR
+airlines,SKY,iata,BC,https://en.wikipedia.org/wiki/Skymark_Airlines,Y,2026-07,
+airlines,SKY,business_model,low-cost,https://en.wikipedia.org/wiki/Skymark_Airlines,Y,2026-07,
+airlines,SKY,bases,FUK; UKB; KOJ; OKA; CTS; HND,https://en.wikipedia.org/wiki/Skymark_Airlines,Y,2026-07,
+airlines,SKY,long_haul,N,https://en.wikipedia.org/wiki/Skymark_Airlines,Y,2026-07,domestic scheduled 737 operator
+airlines,SKY,fleet_size,31,https://en.wikipedia.org/wiki/Skymark_Airlines,Y,2026-07,
+airlines,SKY,fleet_by_type,"{""B738"":29,""B38M"":2}",https://en.wikipedia.org/wiki/Skymark_Airlines,Y,2026-07,
+airlines,FAD,iata,F3,https://en.wikipedia.org/wiki/Flyadeal,Y,2025-09,
+airlines,FAD,business_model,low-cost,https://en.wikipedia.org/wiki/Flyadeal,Y,2025-09,
+airlines,FAD,parent_group,Saudia,https://en.wikipedia.org/wiki/Flyadeal,Y,2025-09,
+airlines,FAD,bases,DMM; JED; RUH,https://en.wikipedia.org/wiki/Flyadeal,Y,2025-09,
+airlines,FAD,long_haul,N,https://en.wikipedia.org/wiki/Flyadeal,Y,2025-09,A320-family fleet only (A330-900 on order)
+airlines,FAD,fleet_size,41,https://en.wikipedia.org/wiki/Flyadeal,Y,2025-09,
+airlines,FAD,fleet_by_type,"{""A320"":11,""A20N"":30}",https://en.wikipedia.org/wiki/Flyadeal,Y,2025-09,
+airlines,AIQ,iata,FD,https://en.wikipedia.org/wiki/Thai_AirAsia,Y,2025-08,
+airlines,AIQ,business_model,low-cost,https://en.wikipedia.org/wiki/Thai_AirAsia,Y,2025-08,
+airlines,AIQ,parent_group,"Asia Aviation PCL (55%), AirAsia Group (45%)",https://en.wikipedia.org/wiki/Thai_AirAsia,Y,2025-08,
+airlines,AIQ,bases,DMK; BKK; CNX; CEI; HDY; KBV; HKT,https://en.wikipedia.org/wiki/Thai_AirAsia,Y,2025-08,
+airlines,AIQ,long_haul,N,https://en.wikipedia.org/wiki/Thai_AirAsia,Y,2025-08,A320-family fleet only
+airlines,AIQ,fleet_size,62,https://en.wikipedia.org/wiki/Thai_AirAsia,Y,2025-08,
+airlines,AIQ,fleet_by_type,"{""A320"":44,""A20N"":11,""A21N"":7}",https://en.wikipedia.org/wiki/Thai_AirAsia,Y,2025-08,
+airlines,BTK,iata,ID,https://en.wikipedia.org/wiki/Batik_Air,Y,2026-02,
+airlines,BTK,business_model,full-service,https://en.wikipedia.org/wiki/Batik_Air,Y,2026-02,two-class full service per article
+airlines,BTK,parent_group,Lion Air Group,https://en.wikipedia.org/wiki/Batik_Air,Y,2026-02,
+airlines,BTK,hubs,CGK; UPG,https://en.wikipedia.org/wiki/Batik_Air,Y,2026-02,
+airlines,BTK,focus_cities,HLP; DPS; SUB,https://en.wikipedia.org/wiki/Batik_Air,Y,2026-02,infobox secondary hubs
+airlines,BTK,fleet_size,62,https://en.wikipedia.org/wiki/Batik_Air,Y,2026-02,
+airlines,BTK,fleet_by_type,"{""A320"":47,""A20N"":1,""A333"":1,""B738"":13}",https://en.wikipedia.org/wiki/Batik_Air,Y,2026-02,
+airlines,CTV,iata,QG,https://en.wikipedia.org/wiki/Citilink,Y,2025-08,
+airlines,CTV,business_model,low-cost,https://en.wikipedia.org/wiki/Citilink,Y,2025-08,
+airlines,CTV,parent_group,Garuda Indonesia,https://en.wikipedia.org/wiki/Citilink,Y,2025-08,
+airlines,CTV,hubs,BTH; HLP; CGK; UPG; KNO; SUB,https://en.wikipedia.org/wiki/Citilink,Y,2025-08,"airports marked Hub in the route table, mapped to IATA by helper"
+airlines,CTV,long_haul,N,https://en.wikipedia.org/wiki/Citilink,Y,2025-08,
+airlines,CTV,fleet_size,59,https://en.wikipedia.org/wiki/Citilink,Y,2025-08,"stated total 59; type rows sum to 58 (A320 39, A20N 10, AT76 8, B735 1), so no fleet_by_type"
+airlines,TLM,iata,SL,https://en.wikipedia.org/wiki/Thai_Lion_Air,Y,2025-08,
+airlines,TLM,business_model,low-cost,https://en.wikipedia.org/wiki/Thai_Lion_Air,Y,2025-08,
+airlines,TLM,parent_group,Lion Air Group,https://en.wikipedia.org/wiki/Thai_Lion_Air,Y,2025-08,
+airlines,TLM,bases,DMK; TPE,https://en.wikipedia.org/wiki/Thai_Lion_Air,Y,2025-08,
+airlines,TLM,long_haul,N,https://en.wikipedia.org/wiki/Thai_Lion_Air,Y,2025-08,
+airlines,TLM,fleet_size,28,https://en.wikipedia.org/wiki/Thai_Lion_Air,Y,2025-08,
+airlines,TLM,fleet_by_type,"{""B738"":20,""B739"":8}",https://en.wikipedia.org/wiki/Thai_Lion_Air,Y,2025-08,
+airlines,BKP,iata,PG,https://en.wikipedia.org/wiki/Bangkok_Airways,Y,2025-08,
+airlines,BKP,business_model,regional,https://en.wikipedia.org/wiki/Bangkok_Airways,Y,2025-08,article describes it as a regional airline
+airlines,BKP,parent_group,Prasarttong-Osoth Co,https://en.wikipedia.org/wiki/Bangkok_Airways,Y,2025-08,
+airlines,BKP,hubs,BKK; USM,https://en.wikipedia.org/wiki/Bangkok_Airways,Y,2025-08,
+airlines,BKP,long_haul,N,https://en.wikipedia.org/wiki/Bangkok_Airways,Y,2025-08,
+airlines,BKP,fleet_size,23,https://en.wikipedia.org/wiki/Bangkok_Airways,Y,2025-08,
+airlines,BKP,fleet_by_type,"{""A319"":11,""A320"":2,""AT76"":10}",https://en.wikipedia.org/wiki/Bangkok_Airways,Y,2025-08,
+airlines,XAX,iata,D7,https://en.wikipedia.org/wiki/AirAsia_X,Y,2026-07,
+airlines,XAX,business_model,low-cost,https://en.wikipedia.org/wiki/AirAsia_X,Y,2026-07,long-haul low-cost airline
+airlines,XAX,parent_group,AirAsia,https://en.wikipedia.org/wiki/AirAsia_X,Y,2026-07,
+airlines,XAX,hubs,KUL,https://en.wikipedia.org/wiki/AirAsia_X,Y,2026-07,
+airlines,XAX,long_haul,Y,https://en.wikipedia.org/wiki/AirAsia_X,Y,2026-07,
+airlines,XAX,fleet_size,20,https://en.wikipedia.org/wiki/AirAsia_X,Y,2026-07,
+airlines,XAX,fleet_by_type,"{""A21N"":1,""A333"":19}",https://en.wikipedia.org/wiki/AirAsia_X,Y,2026-07,A21N = A321XLR
+airlines,ASL,iata,JU,https://en.wikipedia.org/wiki/Air_Serbia,Y,2026-10,
+airlines,ASL,alliance,none,https://en.wikipedia.org/wiki/Air_Serbia,Y,2026-10,article names no alliance
+airlines,ASL,parent_group,Government of Serbia,https://en.wikipedia.org/wiki/Air_Serbia,Y,2026-10,
+airlines,ASL,hubs,BEG,https://en.wikipedia.org/wiki/Air_Serbia,Y,2026-10,
+airlines,ASL,focus_cities,INI; KVO,https://en.wikipedia.org/wiki/Air_Serbia,Y,2026-10,
+airlines,ASL,long_haul,Y,https://en.wikipedia.org/wiki/Air_Serbia,Y,2026-10,"A330-200 to New York JFK, Chicago, Toronto, Guangzhou, Shanghai"
+airlines,ASL,fleet_size,31,https://en.wikipedia.org/wiki/Air_Serbia,Y,2026-10,fleet table total 31 in service; infobox says 32
+airlines,ASL,fleet_by_type,"{""A319"":7,""A320"":6,""A332"":4,""AT76"":10,""E195"":4}",https://en.wikipedia.org/wiki/Air_Serbia,Y,2026-10,
+airlines,TRA,iata,HV,https://en.wikipedia.org/wiki/Transavia,Y,2026-10,
+airlines,TRA,business_model,low-cost,https://en.wikipedia.org/wiki/Transavia,Y,2026-10,
+airlines,TRA,parent_group,KLM (Air France-KLM),https://en.wikipedia.org/wiki/Transavia,Y,2026-10,
+airlines,TRA,bases,AMS; BRU; EIN; RTM,https://en.wikipedia.org/wiki/Transavia,Y,2026-10,
+airlines,TRA,long_haul,N,https://en.wikipedia.org/wiki/Transavia,Y,2026-10,narrowbody fleet only
+airlines,TRA,fleet_size,52,https://en.wikipedia.org/wiki/Transavia,Y,2026-10,fleet table total Oct 2026; infobox gives 47 (2024)
+airlines,TRA,fleet_by_type,"{""A21N"":19,""B738"":33}",https://en.wikipedia.org/wiki/Transavia,Y,2026-10,
+airlines,AHY,iata,J2,https://en.wikipedia.org/wiki/Azerbaijan_Airlines,Y,2025-10,"fleet table inconsistent (rows sum 40, stated total 49), fleet left blank"
+airlines,AHY,parent_group,Government of Azerbaijan (AZCON Holding),https://en.wikipedia.org/wiki/Azerbaijan_Airlines,Y,2025-10,"fleet table inconsistent (rows sum 40, stated total 49), fleet left blank"
+airlines,AHY,hubs,GYD,https://en.wikipedia.org/wiki/Azerbaijan_Airlines,Y,2025-10,"fleet table inconsistent (rows sum 40, stated total 49), fleet left blank"
+airlines,BBC,iata,BG,https://en.wikipedia.org/wiki/Biman_Bangladesh_Airlines,Y,2026-04,
+airlines,BBC,hubs,DAC,https://en.wikipedia.org/wiki/Biman_Bangladesh_Airlines,Y,2026-04,
+airlines,BBC,focus_cities,CGP; ZYL,https://en.wikipedia.org/wiki/Biman_Bangladesh_Airlines,Y,2026-04,infobox secondary hubs Chittagong and Sylhet
+airlines,BBC,long_haul,Y,https://en.wikipedia.org/wiki/Biman_Bangladesh_Airlines,Y,2026-04,"777/787 to London, Manchester, Toronto"
+airlines,BBC,fleet_size,19,https://en.wikipedia.org/wiki/Biman_Bangladesh_Airlines,Y,2026-04,
+airlines,BBC,fleet_by_type,"{""B738"":4,""B77W"":4,""B788"":4,""B789"":2,""DH8D"":5}",https://en.wikipedia.org/wiki/Biman_Bangladesh_Airlines,Y,2026-04,
+airlines,CSA,iata,OK,https://en.wikipedia.org/wiki/Czech_Airlines,Y,2026-10,Czech Airlines ceased its own air operations 2024-10-26; OK-coded flights now operated by Smartwings
+airlines,CSA,parent_group,Smartwings Group (Pegasus Europe B.V.),https://en.wikipedia.org/wiki/Czech_Airlines,Y,2026-10,Pegasus Europe B.V. completed acquisition of Czech Airlines and Smartwings Group on 2026-10-01
+airlines,CLH,iata,CL,https://en.wikipedia.org/wiki/Lufthansa_CityLine,Y,2026-04,Lufthansa CityLine ceased operations 2026-04-18 (all 27 CRJ900 withdrawn); row is defunct
+airlines,CLH,parent_group,Lufthansa Group,https://en.wikipedia.org/wiki/Lufthansa_CityLine,Y,2026-04,Lufthansa CityLine ceased operations 2026-04-18 (all 27 CRJ900 withdrawn); row is defunct
+airlines,CLH,hubs,FRA; MUC,https://en.wikipedia.org/wiki/Lufthansa_CityLine,Y,2026-04,Lufthansa CityLine ceased operations 2026-04-18 (all 27 CRJ900 withdrawn); row is defunct
+airlines,SDM,iata,FV,https://en.wikipedia.org/wiki/Rossiya_Airlines,Y,2025-08,
+airlines,SDM,parent_group,Aeroflot,https://en.wikipedia.org/wiki/Rossiya_Airlines,Y,2025-08,
+airlines,SDM,hubs,SVO; LED; KJA; AER,https://en.wikipedia.org/wiki/Rossiya_Airlines,Y,2025-08,
+airlines,SDM,fleet_size,129,https://en.wikipedia.org/wiki/Rossiya_Airlines,Y,2025-08,fleet table total Aug 2025; infobox gives 136 as of July 2026 (no type split)
+airlines,SDM,fleet_by_type,"{""A319"":18,""A320"":8,""B738"":12,""B739"":2,""B744"":5,""B773"":4,""B77W"":5,""SU95"":75}",https://en.wikipedia.org/wiki/Rossiya_Airlines,Y,2025-08,
+airlines,SVR,iata,U6,https://en.wikipedia.org/wiki/Ural_Airlines,Y,2025-08,
+airlines,SVR,hubs,DME; SVX,https://en.wikipedia.org/wiki/Ural_Airlines,Y,2025-08,
+airlines,SVR,focus_cities,ZIA; LED,https://en.wikipedia.org/wiki/Ural_Airlines,Y,2025-08,infobox secondary hubs Moscow-Zhukovsky and Saint Petersburg
+airlines,SVR,long_haul,N,https://en.wikipedia.org/wiki/Ural_Airlines,Y,2025-08,A320-family fleet only
+airlines,SVR,fleet_size,51,https://en.wikipedia.org/wiki/Ural_Airlines,Y,2025-08,
+airlines,SVR,fleet_by_type,"{""A319"":4,""A320"":22,""A20N"":3,""A321"":14,""A21N"":8}",https://en.wikipedia.org/wiki/Ural_Airlines,Y,2025-08,
+airlines,MAU,iata,MK,https://en.wikipedia.org/wiki/Air_Mauritius,Y,2025-08,
+airlines,MAU,alliance,Vanilla Alliance,https://en.wikipedia.org/wiki/Air_Mauritius,Y,2025-08,"regional Indian Ocean Vanilla Alliance, not a global alliance"
+airlines,MAU,parent_group,Air Mauritius Holdings Ltd. (51%),https://en.wikipedia.org/wiki/Air_Mauritius,Y,2025-08,
+airlines,MAU,hubs,MRU,https://en.wikipedia.org/wiki/Air_Mauritius,Y,2025-08,
+airlines,MAU,fleet_size,12,https://en.wikipedia.org/wiki/Air_Mauritius,Y,2025-08,
+airlines,MAU,fleet_by_type,"{""A332"":2,""A339"":2,""A359"":4,""AT75"":2,""AT76"":2}",https://en.wikipedia.org/wiki/Air_Mauritius,Y,2025-08,
+airlines,DTA,iata,DT,https://en.wikipedia.org/wiki/TAAG_Angola_Airlines,Y,2025-12,
+airlines,DTA,alliance,none,https://en.wikipedia.org/wiki/TAAG_Angola_Airlines,Y,2025-12,article names no alliance
+airlines,DTA,parent_group,Government of Angola (100%),https://en.wikipedia.org/wiki/TAAG_Angola_Airlines,Y,2025-12,
+airlines,DTA,hubs,NBJ,https://en.wikipedia.org/wiki/TAAG_Angola_Airlines,Y,2025-12,Dr. Antonio Agostinho Neto International Airport (new Luanda airport) mapped to NBJ by helper
+airlines,DTA,long_haul,Y,https://en.wikipedia.org/wiki/TAAG_Angola_Airlines,Y,2025-12,"long-haul services to Brazil, Cuba and Portugal"
+airlines,DTA,fleet_size,31,https://en.wikipedia.org/wiki/TAAG_Angola_Airlines,Y,2025-12,fleet table total 31 in service; infobox says 28
+airlines,DTA,fleet_by_type,"{""BCS3"":4,""B737"":8,""B738"":1,""B772"":3,""B77W"":5,""B789"":2,""B78X"":2,""DH8D"":6}",https://en.wikipedia.org/wiki/TAAG_Angola_Airlines,Y,2025-12,B737 = 7 737-700 + 1 737-700QC; B738 = 737-800BCF
+airlines,APK,iata,P4,https://en.wikipedia.org/wiki/Air_Peace,Y,2025-06,
+airlines,APK,hubs,LOS; ABV,https://en.wikipedia.org/wiki/Air_Peace,Y,2025-06,
+airlines,APK,long_haul,Y,https://en.wikipedia.org/wiki/Air_Peace,Y,2025-06,777 services to London Gatwick/Heathrow and Caribbean
+airlines,APK,fleet_size,29,https://en.wikipedia.org/wiki/Air_Peace,Y,2025-06,"infobox and table total 29; rows sum 36 (configuration rows unclear), so no fleet_by_type"
+airlines,MXD,iata,OD,https://en.wikipedia.org/wiki/Batik_Air_Malaysia,Y,2026-10,
+airlines,MXD,business_model,full-service,https://en.wikipedia.org/wiki/Batik_Air_Malaysia,Y,2026-10,article: full-service since 2019 (previously hybrid)
+airlines,MXD,parent_group,Lion Air Group (with Sky One Investors Sdn Bhd),https://en.wikipedia.org/wiki/Batik_Air_Malaysia,Y,2026-10,
+airlines,MXD,hubs,KUL; SZB,https://en.wikipedia.org/wiki/Batik_Air_Malaysia,Y,2026-10,
+airlines,MXD,fleet_size,49,https://en.wikipedia.org/wiki/Batik_Air_Malaysia,Y,2026-10,
+airlines,MXD,fleet_by_type,"{""A333"":6,""B738"":26,""B38M"":17}",https://en.wikipedia.org/wiki/Batik_Air_Malaysia,Y,2026-10,B38M = two 737 MAX 8 rows (3 + 14)
+airlines,UBG,iata,BS,https://en.wikipedia.org/wiki/US-Bangla_Airlines,Y,2025-08,
+airlines,UBG,parent_group,US-Bangla Group,https://en.wikipedia.org/wiki/US-Bangla_Airlines,Y,2025-08,
+airlines,UBG,hubs,DAC,https://en.wikipedia.org/wiki/US-Bangla_Airlines,Y,2025-08,
+airlines,UBG,fleet_size,16,https://en.wikipedia.org/wiki/US-Bangla_Airlines,Y,2025-08,
+airlines,UBG,fleet_by_type,"{""A333"":3,""AT76"":9,""B738"":4}",https://en.wikipedia.org/wiki/US-Bangla_Airlines,Y,2025-08,
+airlines,AWQ,iata,QZ,https://en.wikipedia.org/wiki/Indonesia_AirAsia,Y,2026-07,
+airlines,AWQ,business_model,low-cost,https://en.wikipedia.org/wiki/Indonesia_AirAsia,Y,2026-07,
+airlines,AWQ,parent_group,PT AirAsia Indonesia Tbk (AirAsia),https://en.wikipedia.org/wiki/Indonesia_AirAsia,Y,2026-07,
+airlines,AWQ,bases,DPS; KNO; CGK; SUB,https://en.wikipedia.org/wiki/Indonesia_AirAsia,Y,2026-07,
+airlines,AWQ,long_haul,N,https://en.wikipedia.org/wiki/Indonesia_AirAsia,Y,2026-07,A320 fleet only
+airlines,AWQ,fleet_size,27,https://en.wikipedia.org/wiki/Indonesia_AirAsia,Y,2026-07,
+airlines,AWQ,fleet_by_type,"{""A320"":27}",https://en.wikipedia.org/wiki/Indonesia_AirAsia,Y,2026-07,
+airlines,MDA,iata,AE,https://en.wikipedia.org/wiki/Mandarin_Airlines,Y,2026-11,
+airlines,MDA,alliance,SkyTeam (affiliate),https://en.wikipedia.org/wiki/Mandarin_Airlines,Y,2026-11,
+airlines,MDA,parent_group,China Airlines Group,https://en.wikipedia.org/wiki/Mandarin_Airlines,Y,2026-11,
+airlines,MDA,hubs,TSA,https://en.wikipedia.org/wiki/Mandarin_Airlines,Y,2026-11,
+airlines,MDA,long_haul,N,https://en.wikipedia.org/wiki/Mandarin_Airlines,Y,2026-11,
+airlines,MDA,fleet_size,14,https://en.wikipedia.org/wiki/Mandarin_Airlines,Y,2026-11,table total 14 in service; infobox says 13
+airlines,MDA,fleet_by_type,"{""AT76"":13,""B738"":1}",https://en.wikipedia.org/wiki/Mandarin_Airlines,Y,2026-11,
+airlines,CUA,iata,KN,https://en.wikipedia.org/wiki/China_United_Airlines,Y,2025-08,
+airlines,CUA,business_model,low-cost,https://en.wikipedia.org/wiki/China_United_Airlines,Y,2025-08,
+airlines,CUA,parent_group,China Eastern Airlines,https://en.wikipedia.org/wiki/China_United_Airlines,Y,2025-08,
+airlines,CUA,hubs,PKX,https://en.wikipedia.org/wiki/China_United_Airlines,Y,2025-08,
+airlines,CUA,bases,PKX; FUO; SJW; WNZ,https://en.wikipedia.org/wiki/China_United_Airlines,Y,2025-08,
+airlines,CUA,long_haul,N,https://en.wikipedia.org/wiki/China_United_Airlines,Y,2025-08,737 fleet only
+airlines,CUA,fleet_size,60,https://en.wikipedia.org/wiki/China_United_Airlines,Y,2025-08,
+airlines,CUA,fleet_by_type,"{""B737"":5,""B738"":55}",https://en.wikipedia.org/wiki/China_United_Airlines,Y,2025-08,
+airlines,CHB,iata,PN,https://en.wikipedia.org/wiki/West_Air_(China),Y,2026-02,
+airlines,CHB,business_model,low-cost,https://en.wikipedia.org/wiki/West_Air_(China),Y,2026-02,
+airlines,CHB,parent_group,HNA Aviation / Chongqing Yufu Assets Management Group,https://en.wikipedia.org/wiki/West_Air_(China),Y,2026-02,
+airlines,CHB,hubs,CKG; CGO,https://en.wikipedia.org/wiki/West_Air_(China),Y,2026-02,
+airlines,CHB,long_haul,N,https://en.wikipedia.org/wiki/West_Air_(China),Y,2026-02,A320-family fleet only
+airlines,CHB,fleet_size,50,https://en.wikipedia.org/wiki/West_Air_(China),Y,2026-02,
+airlines,CHB,fleet_by_type,"{""A319"":4,""A19N"":2,""A320"":26,""A20N"":10,""A321"":4,""A21N"":4}",https://en.wikipedia.org/wiki/West_Air_(China),Y,2026-02,
+airlines,UEA,iata,EU,https://en.wikipedia.org/wiki/Chengdu_Airlines,Y,2025-08,
+airlines,UEA,parent_group,Sichuan Airlines,https://en.wikipedia.org/wiki/Chengdu_Airlines,Y,2025-08,
+airlines,UEA,hubs,CTU; TFU,https://en.wikipedia.org/wiki/Chengdu_Airlines,Y,2025-08,
+airlines,UEA,long_haul,N,https://en.wikipedia.org/wiki/Chengdu_Airlines,Y,2025-08,narrowbody/regional fleet only
+airlines,UEA,fleet_size,81,https://en.wikipedia.org/wiki/Chengdu_Airlines,Y,2025-08,fleet table total 81; infobox says 82
+airlines,UEA,fleet_by_type,"{""A319"":4,""A320"":30,""A20N"":12,""A21N"":5,""AJ27"":30}",https://en.wikipedia.org/wiki/Chengdu_Airlines,Y,2025-08,Comac C909 mapped to AJ27
+airlines,HXA,iata,G5,https://en.wikipedia.org/wiki/China_Express_Airlines,Y,2025-09,
+airlines,HXA,business_model,regional,https://en.wikipedia.org/wiki/China_Express_Airlines,Y,2025-09,
+airlines,HXA,hubs,CKG,https://en.wikipedia.org/wiki/China_Express_Airlines,Y,2025-09,
+airlines,HXA,long_haul,N,https://en.wikipedia.org/wiki/China_Express_Airlines,Y,2025-09,narrowbody/regional fleet only
+airlines,HXA,fleet_size,77,https://en.wikipedia.org/wiki/China_Express_Airlines,Y,2025-09,
+airlines,HXA,fleet_by_type,"{""A320"":11,""A20N"":20,""CRJ9"":33,""AJ27"":13}",https://en.wikipedia.org/wiki/China_Express_Airlines,Y,2025-09,Comac C909 mapped to AJ27
+airlines,CDC,iata,GJ,https://en.wikipedia.org/wiki/Loong_Air,Y,2025-11,"fleet figures inconsistent (infobox 73, table total 74, rows as read 63), fleet left blank"
+airlines,CDC,bases,HGH,https://en.wikipedia.org/wiki/Loong_Air,Y,2025-11,"fleet figures inconsistent (infobox 73, table total 74, rows as read 63), fleet left blank"
+airlines,EPA,iata,DZ,https://en.wikipedia.org/wiki/Donghai_Airlines,Y,2025-08,
+airlines,EPA,parent_group,Sichuan Airlines; Shenzhen Donggang Trade; Donghai United Group; Yonggang,https://en.wikipedia.org/wiki/Donghai_Airlines,Y,2025-08,
+airlines,EPA,hubs,SZX,https://en.wikipedia.org/wiki/Donghai_Airlines,Y,2025-08,
+airlines,EPA,fleet_size,21,https://en.wikipedia.org/wiki/Donghai_Airlines,Y,2025-08,
+airlines,EPA,fleet_by_type,"{""B738"":19,""B38M"":2}",https://en.wikipedia.org/wiki/Donghai_Airlines,Y,2025-08,
+airlines,APZ,iata,YP,https://en.wikipedia.org/wiki/Air_Premia,Y,2026-07,
+airlines,APZ,business_model,hybrid,https://en.wikipedia.org/wiki/Air_Premia,Y,2026-07,airline describes itself as a hybrid airline
+airlines,APZ,hubs,ICN,https://en.wikipedia.org/wiki/Air_Premia,Y,2026-07,
+airlines,APZ,long_haul,Y,https://en.wikipedia.org/wiki/Air_Premia,Y,2026-07,"787-9 to Los Angeles, Newark, San Francisco, Washington Dulles and European charters"
+airlines,APZ,fleet_size,9,https://en.wikipedia.org/wiki/Air_Premia,Y,2026-07,
+airlines,APZ,fleet_by_type,"{""B789"":9}",https://en.wikipedia.org/wiki/Air_Premia,Y,2026-07,
+airlines,JJP,iata,GK,https://en.wikipedia.org/wiki/Jetstar_Japan,Y,2026-02,
+airlines,JJP,business_model,low-cost,https://en.wikipedia.org/wiki/Jetstar_Japan,Y,2026-02,
+airlines,JJP,parent_group,"Japan Airlines (50%), Qantas (33.3%), Tokyo Century (16.7%)",https://en.wikipedia.org/wiki/Jetstar_Japan,Y,2026-02,
+airlines,JJP,bases,NRT; KIX; NGO,https://en.wikipedia.org/wiki/Jetstar_Japan,Y,2026-02,
+airlines,JJP,long_haul,N,https://en.wikipedia.org/wiki/Jetstar_Japan,Y,2026-02,A320-family fleet only
+airlines,JJP,fleet_size,22,https://en.wikipedia.org/wiki/Jetstar_Japan,Y,2026-02,
+airlines,JJP,fleet_by_type,"{""A320"":19,""A21N"":3}",https://en.wikipedia.org/wiki/Jetstar_Japan,Y,2026-02,A21N = A321LR
+airlines,ESR,iata,ZE,https://en.wikipedia.org/wiki/Eastar_Jet,Y,2025-12,
+airlines,ESR,business_model,low-cost,https://en.wikipedia.org/wiki/Eastar_Jet,Y,2025-12,
+airlines,ESR,parent_group,VIG Partners,https://en.wikipedia.org/wiki/Eastar_Jet,Y,2025-12,
+airlines,ESR,bases,PUS; CJJ; CJU; GMP; ICN,https://en.wikipedia.org/wiki/Eastar_Jet,Y,2025-12,
+airlines,ESR,long_haul,N,https://en.wikipedia.org/wiki/Eastar_Jet,Y,2025-12,737 fleet only
+airlines,ESR,fleet_size,20,https://en.wikipedia.org/wiki/Eastar_Jet,Y,2025-12,fleet table total 20 (Dec 2025); undated infobox says 17
+airlines,ESR,fleet_by_type,"{""B738"":10,""B38M"":10}",https://en.wikipedia.org/wiki/Eastar_Jet,Y,2025-12,
+airlines,ASV,iata,RS,https://en.wikipedia.org/wiki/Air_Seoul,Y,2026-07,
+airlines,ASV,business_model,low-cost,https://en.wikipedia.org/wiki/Air_Seoul,Y,2026-07,
+airlines,ASV,parent_group,Asiana Airlines,https://en.wikipedia.org/wiki/Air_Seoul,Y,2026-07,
+airlines,ASV,hubs,ICN,https://en.wikipedia.org/wiki/Air_Seoul,Y,2026-07,
+airlines,ASV,long_haul,N,https://en.wikipedia.org/wiki/Air_Seoul,Y,2026-07,A321 fleet only
+airlines,ASV,fleet_size,6,https://en.wikipedia.org/wiki/Air_Seoul,Y,2026-07,
+airlines,ASV,fleet_by_type,"{""A321"":6}",https://en.wikipedia.org/wiki/Air_Seoul,Y,2026-07,"table has two A321-200 seating rows each showing 6; total row, infobox and text all give 6"
+airlines,ADY,iata,3L,https://en.wikipedia.org/wiki/Air_Arabia_Abu_Dhabi,Y,2025-08,
+airlines,ADY,business_model,low-cost,https://en.wikipedia.org/wiki/Air_Arabia_Abu_Dhabi,Y,2025-08,
+airlines,ADY,parent_group,"Etihad Airways (51%), Air Arabia (49%)",https://en.wikipedia.org/wiki/Air_Arabia_Abu_Dhabi,Y,2025-08,
+airlines,ADY,bases,AUH,https://en.wikipedia.org/wiki/Air_Arabia_Abu_Dhabi,Y,2025-08,
+airlines,ADY,long_haul,N,https://en.wikipedia.org/wiki/Air_Arabia_Abu_Dhabi,Y,2025-08,A320 fleet only
+airlines,ADY,fleet_size,12,https://en.wikipedia.org/wiki/Air_Arabia_Abu_Dhabi,Y,2025-08,
+airlines,ADY,fleet_by_type,"{""A320"":12}",https://en.wikipedia.org/wiki/Air_Arabia_Abu_Dhabi,Y,2025-08,
+airlines,IRM,iata,W5,https://en.wikipedia.org/wiki/Mahan_Air,Y,2026-07,
+airlines,IRM,parent_group,Mol-Al-Movahedin Institute,https://en.wikipedia.org/wiki/Mahan_Air,Y,2026-07,
+airlines,IRM,hubs,THR; IKA,https://en.wikipedia.org/wiki/Mahan_Air,Y,2026-07,
+airlines,IRM,fleet_size,41,https://en.wikipedia.org/wiki/Mahan_Air,Y,2026-07,"table and infobox total 41; no fleet_by_type because the BAe 146 variant (17 aircraft) is not given, so it cannot be mapped to one ICAO designator"

@@ -1,0 +1,142 @@
+{
+ "aircraft_patch": {
+  "fill": 838,
+  "replace": 9,
+  "same": 4
+ },
+ "aircraft": {
+  "rows": 188,
+  "cells": 3702,
+  "fill": {
+   "icao_type": 188,
+   "manufacturer": 185,
+   "model": 185,
+   "variant_notes": 144,
+   "engines": 180,
+   "engine_type": 185,
+   "wake_category": 176,
+   "mtow_kg": 173,
+   "mlw_kg": 91,
+   "mzfw_kg": 83,
+   "oew_kg": 128,
+   "max_fuel_l": 113,
+   "max_payload_kg": 107,
+   "pax_max_cert": 127,
+   "typical_seats_2class": 60,
+   "typical_seats_1class": 56,
+   "range_published_km": 176,
+   "range_payload_basis": 92,
+   "cruise_mach": 83,
+   "cruise_ktas": 101,
+   "max_ceiling_ft": 155,
+   "typical_cruise_fl_band": 0,
+   "wingspan_m": 171,
+   "length_m": 174,
+   "takeoff_field_length_m": 123,
+   "landing_field_length_m": 48,
+   "approach_speed_kt": 10,
+   "icao_aerodrome_ref_code": 41,
+   "faa_adg": 143,
+   "faa_aac": 6,
+   "freighter_variant": 67,
+   "first_flight_year": 152,
+   "in_production": 167,
+   "source_urls": 188,
+   "secondary_cols": 167,
+   "as_of": 123
+  }
+ },
+ "airlines_patch": {
+  "fill": 1313,
+  "conflict": 5,
+  "replace": 2
+ },
+ "airlines": {
+  "rows": 487,
+  "cells": 3550,
+  "fill": {
+   "icao": 487,
+   "iata": 319,
+   "name": 487,
+   "radio_callsign": 482,
+   "country": 486,
+   "alliance": 93,
+   "business_model": 307,
+   "parent_group": 232,
+   "fleet_size": 258,
+   "fleet_by_type": 194,
+   "hubs": 287,
+   "focus_cities": 47,
+   "bases": 68,
+   "operates_for": 54,
+   "flight_number_ranges": 9,
+   "long_haul": 227,
+   "source_urls": 487,
+   "secondary_cols": 345,
+   "as_of": 441
+  }
+ },
+ "airports_patch": {
+  "fill": 3625,
+  "replace": 74,
+  "same": 74
+ },
+ "airports": {
+  "rows": 2016,
+  "cells": 26756,
+  "fill": {
+   "iata": 2010,
+   "icao": 2016,
+   "name": 2005,
+   "city": 2005,
+   "metro_area": 0,
+   "country": 2005,
+   "timezone": 2002,
+   "elevation_ft": 1999,
+   "pax_annual": 702,
+   "pax_year": 702,
+   "movements_annual": 524,
+   "movements_year": 524,
+   "cargo_tonnes_annual": 410,
+   "cargo_year": 410,
+   "n_runways": 2005,
+   "runway_list": 2005,
+   "longest_runway_ft": 2005,
+   "curfew": 25,
+   "slot_coordinated": 128,
+   "main_airlines": 0,
+   "is_hub_for": 282,
+   "is_cargo_hub_for": 60,
+   "international": 0,
+   "customs": 0,
+   "typical_runway_config": 0,
+   "lat": 2005,
+   "lon": 2005,
+   "row_reason": 2016,
+   "us_enplanements": 444,
+   "us_enplanements_year": 444,
+   "world_pax_rank": 50,
+   "ils_by_runway": 0,
+   "source_urls": 2016,
+   "secondary_cols": 2013,
+   "as_of": 2016
+  }
+ },
+ "arrivals": {
+  "airports": 200,
+  "with_stars": 22,
+  "with_holds": 6,
+  "holds_with_coords": 9,
+  "with_corridors": 19,
+  "with_systems": 13,
+  "with_altitudes": 152
+ },
+ "airport_live": {
+  "airports": 45,
+  "entries": 68,
+  "by_type": {
+   "video": 63,
+   "link": 5
+  }
+ }
+}
