@@ -21,7 +21,7 @@ export const tests=[
   const {m,log}=setup({UAL916:cruise('a0916a','UAL916',{iata:'UA916'})});const a=await openApp(m);const {page}=a;
   try{
     const norm=await page.evaluate(()=>['UA 916','ua916','UAL916','ual 916','UA-916','BA117','XX'].map(q=>window.__ft.planNorm(q)));
-    assert.deepEqual(norm,[{fn:'UA916',cs:'UAL916'},{fn:'UA916',cs:'UAL916'},{fn:'UA916',cs:'UAL916'},{fn:'UA916',cs:'UAL916'},{fn:'UA916',cs:'UAL916'},{fn:'BA117',cs:'BAW117'},null]);
+    assert.deepEqual(norm,[{fn:'UA916',cs:'UAL916'},{fn:'UA916',cs:'UAL916'},{fn:'UA916',cs:'UAL916',via:'cs'},{fn:'UA916',cs:'UAL916',via:'cs'},{fn:'UA916',cs:'UAL916'},{fn:'BA117',cs:'BAW117'},null]);
     const st=await add(page,'UA 916');
     assert.equal(st.s,'air');assert.equal(st.hex,'a0916a');assert.equal(st.cs,'UAL916');assert.equal(st.route,'ORD>SFO');assert.ok(st.eta>Date.now(),'an arrival estimate');
     assert.ok(csOf(log).length>=1&&csOf(log).every(c=>c==='UAL916'),`asked for ${csOf(log).join(', ')}`);

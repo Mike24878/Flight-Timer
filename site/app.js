@@ -1230,7 +1230,7 @@ const planStore=()=>{store.set('planned',S.planned);if(store.get('push',false)==
 // ---------- push alerts (push.js, loaded with the Saved view or while push alerts are on): the server watches planned flights with the app closed ----------
 let pushReq=null,pushT=0;function loadPush(){if(window.PUSH)return Promise.resolve();if(!pushReq)pushReq=new Promise((ok,no)=>{const s=document.createElement('script');s.src='push.js';s.onload=ok;s.onerror=()=>{pushReq=null;no()};document.head.appendChild(s)});return pushReq}
 // what the server needs per planned flight: its callsigns and the window planActive() uses (local midnight to 06:00 the next day)
-const pushList=()=>S.planned.map(x=>{const y=+x.date.slice(0,4),m=+x.date.slice(5,7)-1,d=+x.date.slice(8);return {id:x.id,fn:x.fn,cs:x.via==='cs'||x.via==='db'||x.cs&&x.cs===CSF.exact(x.fn)?x.cs:'',alts:CSF.cands(x.fn,true).filter(c=>!c.confirm).map(c=>c.cs),label:x.label,a:new Date(y,m,d).getTime(),b:new Date(y,m,d+1,6).getTime(),up:x.up?1:0,ld:x.ld?1:0}});
+const pushList=()=>S.planned.map(x=>{const y=+x.date.slice(0,4),m=+x.date.slice(5,7)-1,d=+x.date.slice(8);return {id:x.id,fn:x.fn,cs:x.via==='cs'||x.via==='db'||x.cs&&x.cs===CSF.exact(x.fn)?x.cs:'',alts:CSF.cands(x.fn,true).filter(c=>!c.confirm&&c.cs!==CSF.exact(x.fn)).map(c=>c.cs),label:x.label,a:new Date(y,m,d).getTime(),b:new Date(y,m,d+1,6).getTime(),up:x.up?1:0,ld:x.ld?1:0}});
 function pushSoon(){clearTimeout(pushT);pushT=setTimeout(()=>loadPush().then(()=>PUSH.sync(pushList())).catch(()=>{}),2500)}
 // takeoffs and landings a push already announced: mark them so the open app doesn't announce them again
 async function pushAbsorb(){try{await loadPush();const m=await PUSH.seen();let ch=0;
