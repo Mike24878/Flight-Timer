@@ -118,6 +118,17 @@ Join: `airline` (dataset) -> `icao`. 1,000 airlines (787 seen in our recordings;
 - New columns: `alliance`, `business_model` (low-cost, full-service, ...), `parent_group`, `fleet_size` (real fleet, not `fleet_seen`), `fleet_by_type` (JSON text), `focus_cities`, `bases`, `operates_for`, `flight_number_ranges`, `long_haul`, `research_as_of`, `sources`. `fleet_size` covers 89.5% of rows, `alliance` or `business_model` 90.9%.
 - **Leakage note (unchanged):** the old hubs use only published route lookups, never our landings or labels, but for an airline with few routes a hub can be one flight's destination; use `n_routes`, and compute `fleet_seen` from train only. The research columns do not use our recordings.
 
+### `conditions.csv.gz` - airport weather and FAA delays over time (experimental)
+Built by `wip/model/make_conditions.mjs` from polls of the app's `/api/conditions`. One row per poll of one airport: the 80 most common destinations, each polled about every 15 minutes during the sweeps5 recording (115 minutes on 2026-12-14, US morning). 632 rows; 587 have a METAR.
+
+Columns: `t` (ms, poll time), `code` (IATA), `icao`, `metar_age_min`, `cat` (VFR / MVFR / IFR / LIFR), `ceil_ft`, `vis_sm`, `wind_dir`, `wind_kt`, `gust_kt`, `temp_c`, `wx`; FAA programs for US airports (empty elsewhere): `gs` (ground stop), `gdp` (ground delay program) with `gdp_avg_min` / `gdp_max_min`, `dep_delay` with `dep_min` / `dep_max`, `arr_delay_avg_min`, `closed`, `n_programs`; `err` (what failed in that poll).
+
+Join: by airport code and time. For a row at time T, use the latest poll with `t <= T`, and ignore polls more than about 1 hour older. Only sweeps5 rows fall inside the recorded window, so treat every conditions column as "missing" for the other recordings.
+
+**Leakage warning.** Never look up the conditions of the row's `label`: that column would only be filled for the true answer, and the model would learn to read it. Give conditions to every candidate airport the same way (for example, in the candidate-scoring setup of course lesson 05, as features of each candidate), so the true destination is not special.
+
+Small for now: it is a start for the "does bad weather or a ground stop change where planes go?" question, not enough to train on alone. Recording longer means running `scratchpad`-style polling (`cond_rec.mjs` in this session) alongside a sweep recording.
+
 ## Suggested first steps
 1. **Look first.** Plot lat/lon of the rows coloured by label for 5 big airports; plot `t_to_land_min` vs `alt_ft`. Check which columns are empty.
 2. **Dumbest baseline.** Always predict the most common destination. Then: "the biggest airport roughly ahead" - take the airports from `airports_in_labels.csv`, keep those within about 20 degrees of `track_avg5` from the plane, pick the nearest big one. Score it by top-1 and top-5 accuracy on val. Any neural network has to beat these.
