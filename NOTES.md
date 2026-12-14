@@ -6,7 +6,7 @@
 - `site/airport_live.json`: the cameras per destination (IATA), built from the research file
   `wip/research/airport_live.json` on the `research` branch (notes: `wip/research/_notes/feeds.md`); its `_meta` key names the
   source. Regenerate with `node scripts/make-airport-live.cjs [path/to/research/airport_live.json]`
-  (default path: a `research` worktree next to this one). 17 airports, 27 entries today.
+  (default path: a `research` worktree next to this one). 35 airports, 53 entries today (rebuilt from the final research file).
   - Embeds use the example **video ID** (`k:'yt'`). `embed/live_stream?channel=` (`k:'ch'`) is used only for a channel listed
     under one airport whose entry says 24/7 and doesn't say it rotates; none qualifies today. Everything else is a link.
   - A video listed under two airports stays an embed only where its notes say it was filmed ("Example video is ATL…"):
@@ -67,7 +67,7 @@ https://www.youtube.com` and `connect-src 'self'` for /api/live.
 None. No API key. The worker makes up to 6 oEmbed requests per airport per 10 minutes, only when someone opens the panel.
 
 ### Known limits
-- Data covers 17 airports; streams that aren't 24/7 often show a replay or "stream ended" (labelled "May be offline").
+- Data covers 35 airports; streams that aren't 24/7 often show a replay or "stream ended" (labelled "May be offline").
   24/7 video IDs change when a stream restarts: rerun the research and the script.
 - No LiveATC links (the research could not reach liveatc.net) and no audio (no source allows embedding).
 - The Logbook switch shows only once the logbook has a flight (like "Show my routes on the map"); the panel's own
