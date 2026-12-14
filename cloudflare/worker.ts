@@ -8,6 +8,7 @@ import traffic from "../netlify/functions/traffic.mts"
 import world from "../netlify/functions/world.mts"
 import GRID from "../site/grid.json"
 import routeset from "../netlify/functions/routeset.mts"
+import conditions from "../netlify/functions/conditions.mts"
 
 interface Env {
   ASSETS: { fetch: (req: Request) => Promise<Response> }
@@ -78,6 +79,9 @@ export default {
         return cached(req, ctx, () => traffic(req))
       case "/api/world":
         return cached(req, ctx, () => world(req))
+      case "/api/conditions":
+        // destination airport status (FAA NAS) and METAR; cached 5 min at the edge, see netlify/functions/conditions.mts
+        return cached(req, ctx, () => conditions(req))
       case "/api/routeset":
         return req.method === "POST" ? routeset(req) : json({ error: "POST only" }, "no-store", 405)
       case "/api/config":

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AIRPORT_STATUS_INFORMATION>
+  <Update_Time>Sun Dec 13 14:02:10 2026 GMT</Update_Time>
+  <Dtd_File>http://www.fly.faa.gov/AirportStatus.dtd</Dtd_File>
+  <Delay_type>
+    <Name>General Arrival/Departure Delay Info</Name>
+    <Arrival_Departure_Delay_List>
+      <Delay>
+        <ARPT>EWR</ARPT>
+        <Reason>VOL:Volume &amp; WX</Reason>
+        <Arrival_Departure Type="Arrival"><Min>16 minutes</Min><Max>30 minutes</Max><Trend>Increasing</Trend></Arrival_Departure>
+        <Arrival_Departure Type="Departure"><Min>31 minutes</Min><Max>45 minutes</Max><Trend>Decreasing</Trend></Arrival_Departure>
+      </Delay>
+    </Arrival_Departure_Delay_List>
+  </Delay_type>
+  <Delay_type>
+    <Name>Ground Delay Programs</Name>
+    <Ground_Delay_List>
+      <Ground_Delay><ARPT>JFK</ARPT><Reason>low ceilings</Reason><Avg>1 hour and 4 minutes</Avg><Max>2 hours and 15 minutes</Max></Ground_Delay>
+      <Ground_Delay><ARPT>ANC</ARPT><Reason>snow/ice</Reason><Avg>22 minutes</Avg><Max>48 minutes</Max></Ground_Delay>
+    </Ground_Delay_List>
+  </Delay_type>
+  <Delay_type>
+    <Name>Ground Stop Programs</Name>
+    <Ground_Stop_List>
+      <Program><ARPT>JFK</ARPT><Reason>equipment / outage</Reason><End_Time>9:45 am EST</End_Time></Program>
+    </Ground_Stop_List>
+  </Delay_type>
+  <Delay_type>
+    <Name>Deicing</Name>
+    <Deicing_List><Deicing><ARPT>ORD</ARPT></Deicing></Deicing_List>
+  </Delay_type>
+  <Delay_type>
+    <Name>Airport Closures</Name>
+    <Airport_Closure_List>
+      <Airport><ARPT>BOS</ARPT><Reason>!BOS 12/010 BOS AD AP CLSD 2612131200-2612131800</Reason><Start>Dec 13 at 12:00 UTC.</Start><Reopen>Dec 13 at 18:00 UTC.</Reopen></Airport>
+      <Airport><ARPT>PVD</ARPT><Reason>!PVD 12/011 PVD AD AP CLSD 2701021200-2701031200</Reason><Start>Jan 02 at 12:00 UTC.</Start><Reopen>Jan 03 at 12:00 UTC.</Reopen></Airport>
+    </Airport_Closure_List>
+  </Delay_type>
+</AIRPORT_STATUS_INFORMATION>
