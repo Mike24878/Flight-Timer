@@ -1,5 +1,6 @@
 import type { Config } from "@netlify/functions"
 import { parseNas, nasFor, nasId, parseMetar } from "../lib/conditions.mjs"
+import { ICAO } from "../lib/icao.mjs"
 
 // Destination airport conditions for the end of a tracked flight.
 //   /api/conditions?icao=KJFK            (faa=ANC for Alaska, Hawaii and territories, whose FAA id isn't the ICAO code minus K)
@@ -74,7 +75,7 @@ const reply = (body: unknown, status: number, cache: number) =>
 export default async (req: Request) => {
   const q = new URL(req.url).searchParams
   const icao = (q.get("icao") || "").toUpperCase(), faa = (q.get("faa") || "").toUpperCase()
-  if (!/^[A-Z][A-Z0-9]{3}$/.test(icao)) return reply({ error: "Give icao, e.g. icao=KJFK." }, 400, 0)
+  if (!/^[A-Z][A-Z0-9]{3}$/.test(icao) || !ICAO.has(icao)) return reply({ error: "Give icao, e.g. icao=KJFK." }, 400, 0)
   const now = Date.now(), err: string[] = [], lid = nasId(icao, faa)
   const [doc, metar] = await Promise.all([lid ? loadNas(now, err) : Promise.resolve(null), loadMetar(icao, now, err)])
   const body = { icao, at: now, nas: lid && doc ? nasFor(doc, lid, now) : null, metar, err }

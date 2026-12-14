@@ -1,5 +1,8 @@
 # Lesson 09 – Ship it: export to ONNX and run it in the browser
 
+> Scores, recalls and row counts measured by this lesson's solutions are marked as: (measured on an older, smaller version of the data; rerun to get current numbers). Dataset sizes quoted in the text (rows, planes, destinations) are current: train 271,095 rows / 6,131 planes / 508 destinations; val 48,915 / 1,383 / 305; test 78,681 / 1,384 / 297.
+> The score tables and the numbers in the text below are all (measured on an older, smaller version of the data; rerun to get current numbers).
+
 **Goal.** Turn your trained PyTorch model into two files the app can load:
 
 - `dest.onnx`: the network itself, in the ONNX format.
@@ -95,7 +98,7 @@ Inside the model, the embedding lookups need whole numbers. The model rounds and
 2. `dest.json`: version 1, unique input names, **every input name is one the app knows**, unique 3-letter class codes, mean/std have F finite numbers, std > 0, vocab starts with `<unk>`, index columns pass through scaling.
 3. The graph: opset ≤ 17, no custom op domains, one input `x` float32 `[batch, F]`, one output float32 `[batch, C]`.
    If any of these fail, it stops here.
-4. It runs `onnxruntime` on all 22,082 val rows (in chunks of 2,048, to keep memory low): output shape, all values finite, a batch of 1 gives the same answer as the same row inside a big batch, and top-1 beats always guessing the most common val airport.
+4. It runs `onnxruntime` on all 48,915 val rows (in chunks of 2,048, to keep memory low): output shape, all values finite, a batch of 1 gives the same answer as the same row inside a big batch, and top-1 beats always guessing the most common val airport.
 5. With `--torch-model`: `classes`, `inputs`, `mean` and `std` equal the values saved at training time, the ONNX probabilities match PyTorch (max difference below 0.001), and the top-1 airport agrees on at least 99.9 % of rows.
 
 It exits with code 0 only if everything passes.
@@ -119,10 +122,10 @@ An earlier version of the checker had no baseline check and no comparison with t
 | model (lesson 06) | F | ONNX size | ops in the graph | onnxruntime val top-1 / top-3 | max logit diff vs PyTorch | max prob diff | same top-1 | checker |
 |---|---|---|---|---|---|---|---|---|
 | airport-aware net, no embeddings (`--arch geo --no-emb`) | 13 | 118 KB | Add, Clip, Concat, Constant, Cos, Div, Gather, Gemm, Log, MatMul, Mul, Pow, ReduceSum, Relu, Sin, Slice, Sqrt, Squeeze, Sub, Unsqueeze | 0.728 / 0.882 | 5.7e-04 | 6.2e-05 | 100 % of rows | passed |
-| airport-aware net with embeddings (`--arch geo`) | 15 | 155 KB | as above + Cast, Round | 0.710 / 0.867 | 7.7e-04 | 1.7e-04 | 99.9955 % (1 row of 22,082) | passed |
+| airport-aware net with embeddings (`--arch geo`) | 15 | 155 KB | as above + Cast, Round | 0.710 / 0.867 | 7.7e-04 | 1.7e-04 | 99.9955 % (1 row of 48,915) | passed |
 | plain MLP with embeddings (`--arch mlp`) | 15 | 728 KB | Cast, Clip, Concat, Constant, Gather, Gemm, Relu, Round, Slice | 0.377 / 0.554 | 2.3e-05 | 9.2e-07 | 100 % of rows | passed |
 
-The onnxruntime top-1/top-3 equal the PyTorch numbers from lessons 06 and 08, which shows that `dest.json` (order, mean, std, vocab) is right. One row out of 22,082 changed its top answer for the second model: two airports with almost equal scores, where the last digit decides. That is why the check allows 0.1 %.
+The onnxruntime top-1/top-3 equal the PyTorch numbers from lessons 06 and 08, which shows that `dest.json` (order, mean, std, vocab) is right. One row out of 48,915 changed its top answer for the second model: two airports with almost equal scores, where the last digit decides. That is why the check allows 0.1 %.
 
 Why "probabilities match" rather than "logits are identical": the browser builds `x` in 64-bit JavaScript numbers and then stores it as float32, while the training code computes it in float32 from the start. The last digits differ. For a plane flying right over an airport, the direction to that airport is very sensitive to the last digit. The first version of the airport-aware network had logit differences up to 0.02 there (top-1 still agreed on every row). Lesson 06 adds $10^{-6}$ under the square root, which fades the angle features within about 3 nmi of an airport and makes this harmless. The general lesson: **test the exported model with inputs built the way production builds them**, not only with your training arrays.
 

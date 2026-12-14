@@ -1,5 +1,7 @@
 # Lesson 02 - Exercises
 
+> The expected numbers in these exercises are (measured on an older, smaller version of the data; rerun to get current numbers).
+
 Solutions: `solutions/lesson02_baselines.py` (about 1-1.5 minutes). Score everything on **val**. Do not open test.
 
 **1. Scoring function.** Write `topk_accuracy(y_true, ranked, k)` where `ranked` is a 2-D array of guesses (rows x k), best first. Test it on a toy example by hand: `y = ["A","B"]`, `ranked = [["A","C","D"],["C","D","B"]]` gives top-1 = 0.5, top-3 = 1.0.
@@ -14,7 +16,7 @@ Solutions: `solutions/lesson02_baselines.py` (about 1-1.5 minutes). Score everyt
 *Hint:* convert to radians first; `np.arctan2(x, y)` with x = east part, y = north part gives the bearing from north.
 
 **5. Nearest airport ahead.** For each val row, compute distance and bearing to all candidate airports at once (broadcasting: rows as a column vector `[:, None]`, airports as a row vector `[None, :]`). Keep airports within +-20 deg of the heading; rank by distance. Rows with fewer than 3 airports in the cone: fill with the nearest airports in any direction.
-Run it with three candidate lists: the 450 in `airports_in_labels.csv`, the 416 that are train destinations, and all 3,245 in `airports.csv`. Explain why the 450-list is slightly unfair.
+Run it with three candidate lists: the 555 in `airports_in_labels.csv`, the 508 that are train destinations, and all 3,245 in `airports.csv`. Explain why the 555-list is slightly unfair.
 *Hint:* add a huge number (1e6) to the distance of airports outside the cone instead of removing them; then one `argsort` does everything. Work in chunks of ~4,000 rows.
 
 **6. Tune the cone and the size weight.** Sweep the half-angle (5, 10, 20, 30, 45, 90 deg). Then rank by $d / (n+1)^a$ with $n$ = train planes per airport, for $a \in \{0.25, 0.5, 1\}$. Expected best: about 42% top-1 with $a = 0.5$.

@@ -83,11 +83,18 @@ export const tests=[
   const v=await vapidKeys(),u=await uaKeys(),kv=new FakeKV(),env={PUSH:kv,VAPID_PUBLIC_KEY:v.pub,VAPID_PRIVATE_KEY:v.priv},now=Date.now();
   const k=await P.handlePush(new Request('https://x/api/push/key'),env);assert.equal(k.status,200);assert.equal((await k.json()).key,v.pub);
   const sub={endpoint:'https://fcm.googleapis.com/fcm/send/abc',keys:{p256dh:u.p256dh,auth:u.auth}};
-  const post=b=>P.handlePush(new Request('https://x/api/push/sub',{method:'POST',body:JSON.stringify(b)}),env,now);
+  const post=b=>P.handlePush(new Request('https://x/api/push/sub',{method:'POST',headers:{origin:'https://x'},body:JSON.stringify(b)}),env,now);
   assert.equal((await post({sub:{...sub,endpoint:'https://evil.example/a'},flights:[]})).status,400);
   const r=await post({sub,flights:[flight({a:now-HR,b:now+29*HR}),{id:'nope'}]});assert.equal(r.status,200);assert.deepEqual(await r.json(),{ok:true,flights:1});
   const key='s:'+await P.subKey(sub.endpoint),rec=kv.m.get(key);assert.ok(rec);assert.equal(JSON.parse(rec.value).flights[0].fn,'UA916');
   assert.deepEqual(rec.metadata.w,[[Math.floor((now-HR)/1000),Math.ceil((now+29*HR)/1000)]]);assert.ok(rec.exp>=(now+7*DAY)/1000-1);
+  const raw=(h,b)=>P.handlePush(new Request('https://x/api/push/sub',{method:'POST',headers:h,body:JSON.stringify(b)}),env,now);
+  assert.equal((await raw({},{sub,flights:[flight({a:now-HR,b:now+29*HR})]})).status,403,'no Origin');
+  assert.equal((await raw({origin:'https://evil.example'},{sub,flights:[flight({a:now-HR,b:now+29*HR})]})).status,403,'foreign Origin');
+  assert.equal((await raw({origin:'https://x','content-length':'99999'},{sub,flights:[]})).status,413,'content-length checked first');
+  const sub2={...sub,endpoint:'https://fcm.googleapis.com/fcm/send/zero'};
+  assert.equal((await post({sub:sub2,flights:[{id:'nope'}]})).status,400,'zero valid flights, new record');
+  assert.equal(kv.m.has('s:'+await P.subKey(sub2.endpoint)),false);
   const d=await P.handlePush(new Request('https://x/api/push/sub',{method:'DELETE',body:JSON.stringify({endpoint:sub.endpoint})}),env);assert.equal(d.status,200);assert.equal(kv.m.size,0);
   assert.equal((await P.handlePush(new Request('https://x/api/push/sub',{method:'GET'}),env)).status,405)}},
 {name:'flight check: waiting, takeoff alert once, landing on a ground report once',fn:async()=>{
@@ -123,7 +130,7 @@ export const tests=[
 {name:'cron: checks flights in their window, sends, prunes past flights and gone subscriptions',fn:async()=>{
   const v=await vapidKeys(),u=await uaKeys(),kv=new FakeKV(),env={PUSH:kv,VAPID_PUBLIC_KEY:v.pub,VAPID_PRIVATE_KEY:v.priv},now=Date.now();
   const sub=ep=>({endpoint:ep,keys:{p256dh:u.p256dh,auth:u.auth}});
-  const post=(s,fl)=>P.handlePush(new Request('https://x/api/push/sub',{method:'POST',body:JSON.stringify({sub:s,flights:fl})}),env,now-HR);
+  const post=(s,fl)=>P.handlePush(new Request('https://x/api/push/sub',{method:'POST',headers:{origin:'https://x'},body:JSON.stringify({sub:s,flights:fl})}),env,now-HR);
   await post(sub('https://fcm.googleapis.com/fcm/send/A'),[flight({id:'today1'}),flight({id:'later1',a:now+3*DAY,b:now+4*DAY+6*HR}),flight({id:'past01',a:now-3.2*DAY,b:now-2.1*DAY})]);
   await post(sub('https://fcm.googleapis.com/fcm/send/B'),[flight({id:'today2'})]);
   await post(sub('https://fcm.googleapis.com/fcm/send/C'),[flight({id:'later2',a:now+DAY,b:now+2*DAY+6*HR})]);
@@ -138,6 +145,12 @@ export const tests=[
   // next run: same plane, nothing new to say, and no write when the state did not change
   sent.length=0;await P.runCron(env,I,now+3*MIN,async(e,s,m)=>{sent.push(m);return 201});assert.deepEqual(sent,[]);
   const w=kv.writes;await P.runCron(env,io(()=>null),now+6*MIN,async()=>201);assert.equal(kv.writes,w,'feed gap: no KV write');
+  // a KV write failure before sending means nothing is sent (no repeated alerts)
+  const kv2=new FakeKV(),env2={...env,PUSH:kv2};kv2.put=async()=>{throw new Error('quota')};
+  kv2.m.set('s:zz',{value:JSON.stringify({sub:sub('https://fcm.googleapis.com/fcm/send/Z'),flights:[flight({id:'zzz11'})],at:now}),exp:0,metadata:{w:[[0,9e9]]}});
+  const sent2=[];await P.runCron(env2,io(()=>[air()]),now,async(e,s,m)=>{sent2.push(m);return 201});assert.deepEqual(sent2,[],'state not saved -> not sent');
+  // the subrequest budget stops the run
+  const b=P.budget(40);assert.equal(b.take(4),true);assert.equal(b.left(),36);assert.equal(b.take(40),false);assert.equal(b.left(),0);
   // not configured: nothing happens
   assert.deepEqual(await P.runCron({},I,now),{checked:0,sent:0,gone:0,pruned:0})}},
 ];

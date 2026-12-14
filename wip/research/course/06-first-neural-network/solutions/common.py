@@ -217,7 +217,7 @@ def class_weights(y, n_classes, power=0.5, cap=10.0):
 
 @torch.no_grad()
 def predict_logits(model, X, batch=2048):
-    """Logits in chunks: the airport-aware net builds a [batch, 416, 64] tensor, so all 22k rows
+    """Logits in chunks: the airport-aware net builds a [batch, 508, 64] tensor, so all 22k rows
     at once would need several GB of memory."""
     model.eval()
     return torch.cat([model(torch.from_numpy(X[i:i + batch])) for i in range(0, len(X), batch)]).numpy()

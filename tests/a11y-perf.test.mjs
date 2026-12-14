@@ -83,8 +83,9 @@ function swCheck(assert){const sw=fs.readFileSync(path.join(SITE,'sw.js'),'utf8'
   const pre=[...sw.slice(sw.indexOf('PRECACHE = ['),sw.indexOf('];',sw.indexOf('PRECACHE = ['))).matchAll(/'(\/[^']*)'/g)].map(m=>m[1]);
   for(const f of pre)if(f!=='/')assert.ok(fs.existsSync(path.join(SITE,f)),'precached file exists: '+f);
   const all=(t,re)=>[...t.matchAll(re)].map(m=>m[1]);
-  const used=new Set([...all(html,/<script src="([a-z]+\.js)"/g),...all(app,/s\.src='([a-z]+\.js)'/g),...all(app,/fetch\('\/([a-z]+\.json)'\)/g)]);
-  assert.ok(used.size>=6,'found the files the app loads: '+[...used]);for(const f of used)assert.ok(pre.includes('/'+f),'precached: '+f)}
+  // only files loaded at start (script tags) must be precached; lazy and opt-in modules are cached when first fetched
+  const used=new Set(all(html,/<script src="([a-z]+\.js)"/g));
+  assert.ok(used.size>=1,'found the files the app loads at start: '+[...used]);for(const f of used)assert.ok(pre.includes('/'+f),'precached: '+f)}
 const COLS=['phase','minutes','timers','raf','renders','eases','setData','paints','requests','scriptMs','taskMs','layouts','styles','realS'];
 // mocks for a restored session with the plane in cruise (screenshots and the dialog checks)
 export function sessionOpts(minLeft=40){const t0=Date.now()-20*MIN,fl=20+minLeft,now=()=>Date.now();

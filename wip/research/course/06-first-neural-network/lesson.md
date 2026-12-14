@@ -1,9 +1,12 @@
 # Lesson 06 – Your first neural network (PyTorch)
 
+> Scores, recalls and row counts measured by this lesson's solutions are marked as: (measured on an older, smaller version of the data; rerun to get current numbers). Dataset sizes quoted in the text (rows, planes, destinations) are current: train 271,095 rows / 6,131 planes / 508 destinations; val 48,915 / 1,383 / 305; test 78,681 / 1,384 / 297.
+> The score tables and the numbers in the text below are all (measured on an older, smaller version of the data; rerun to get current numbers).
+
 **Goal.** Train a neural network that reads one snapshot of a plane (one row) and gives a probability for every destination airport. You will build it in two steps:
 
 1. A plain **MLP** (multi-layer perceptron) on the snapshot numbers. It works, but it is weak, and you will see exactly why.
-2. An **airport-aware network** that knows where the 416 airports are. It is a small change to the code, and it uses the same inputs, but on your validation set it goes from about 50 % to about 70 % top-1.
+2. An **airport-aware network** that knows where the 508 airports are. It is a small change to the code, and it uses the same inputs, but on your validation set it goes from about 50 % to about 70 % top-1.
 
 Both models only use inputs that the browser app can compute. That matters in lesson 09, when you ship the model.
 
@@ -85,10 +88,10 @@ where the weights $W$ and bias $b$ are learned. Our MLP:
 x (15) -> [13 numbers | airline embedding (16) | type embedding (8)]  = 37 numbers
        -> Linear 37->256, ReLU, Dropout
        -> Linear 256->256, ReLU, Dropout
-       -> Linear 256->416   = one score ("logit") z_c per destination c
+       -> Linear 256->508   = one score ("logit") z_c per destination c
 ```
 
-**Softmax** turns the 416 scores into probabilities that add up to 1:
+**Softmax** turns the 508 scores into probabilities that add up to 1:
 
 $$
 p_c = \frac{e^{z_c}}{\sum_{k=1}^{C} e^{z_k}}
@@ -119,7 +122,7 @@ Rows whose destination never appears in train (2.1 % of val rows) cannot be pred
 
 ## 5. Class weights for the long tail
 
-CDG has 7,810 rows and 79 airports have 20 rows or fewer. With plain cross-entropy the model learns that "probably a big airport" is a safe bet. Class weights make mistakes on rare airports cost more:
+CDG has 7,810 rows and 79 airports have 20 rows or fewer (measured on an older, smaller version of the data; rerun to get current numbers). With plain cross-entropy the model learns that "probably a big airport" is a safe bet. Class weights make mistakes on rare airports cost more:
 
 $$
 L = -w_y \log p_y, \qquad w_c = \min\left(\left(\frac{n_{\max}}{n_c}\right)^{q},\ 10\right)
@@ -131,7 +134,7 @@ Try it, but **measure** it. On this data it did not help (section 6).
 
 ## 6. What happened on your data
 
-All numbers below were measured on the **val** split (22,082 rows, 801 planes) with the commands shown. Each was run on a shared, busy 4-core CPU (2 threads per run), so your times will differ. "Mean of 3 seeds" means the same command with `--seed 0`, `1`, `2`.
+All numbers below were measured on the **val** split (48,915 rows, 1,383 planes) with the commands shown. Each was run on a shared, busy 4-core CPU (2 threads per run), so your times will differ. "Mean of 3 seeds" means the same command with `--seed 0`, `1`, `2`.
 
 **Plain MLP** (`--arch mlp`, default learning rate 0.002, dropout 0.1):
 
@@ -146,15 +149,15 @@ The "always CDG" baseline gets 0.044 on val. Compare with your lesson 02–03 ba
 
 Three surprises worth understanding:
 
-1. **Embeddings made it worse.** With embeddings, the best val loss came after the *first* epoch and then train loss kept falling while val loss rose: classic **overfitting**. Airline + aircraft type + position is almost a fingerprint of one flight, and with only 3,449 planes in train the network memorised flights instead of learning geography. Smaller embeddings did not fix it.
+1. **Embeddings made it worse.** With embeddings, the best val loss came after the *first* epoch and then train loss kept falling while val loss rose: classic **overfitting**. Airline + aircraft type + position is almost a fingerprint of one flight, and with only 6,131 planes in train the network memorised flights instead of learning geography. Smaller embeddings did not fix it.
 2. **Class weights cost top-1 and bought nothing.** Without weights top-1 rose from about 0.42 to about 0.50, and the average recall per airport stayed the same (about 0.31 in both). So weighting just moved mistakes around.
-3. **Seeds matter.** The same command moves by up to 3 points between seeds. Val has 801 planes, not 22,082 independent rows. Lesson 08 turns this into an error bar.
+3. **Seeds matter.** The same command moves by up to 3 points between seeds. Val has 1,383 planes, not 48,915 independent rows. Lesson 08 turns this into an error bar.
 
 ### Why the plain MLP is weak
 
 Lesson 08 slices accuracy by minutes to landing. For the best plain MLP: 0.63 top-1 at 2–10 minutes before landing, 0.34 at 60–90 minutes. A plane 5 minutes out, low and descending, should be easy. Why only 63 %?
 
-The MLP only sees `lat` and `lon` as two numbers. To answer "LHR", it has to learn from data that a small patch of the map plus a heading means LHR, separately for each of 416 airports, from about 3,000 planes. Its most common mistakes are neighbours: MXP vs BGY, ORY vs CDG, OAK vs SFO, LGW vs LHR. It knows the region but not the airport.
+The MLP only sees `lat` and `lon` as two numbers. To answer "LHR", it has to learn from data that a small patch of the map plus a heading means LHR, separately for each of 508 airports, from about 6,000 planes. Its most common mistakes are neighbours: MXP vs BGY, ORY vs CDG, OAK vs SFO, LGW vs LHR. It knows the region but not the airport.
 
 ## 7. Part 2 – a network that knows where the airports are
 

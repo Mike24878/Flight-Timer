@@ -5,7 +5,7 @@ import type { Config } from "@netlify/functions"
 //   https://vrs-standing-data.adsb.lol/routes/<first 2 letters>/<CALLSIGN>.json
 // Going through our own origin avoids browser cross-site limits and lets us log how often it helps.
 // If the mirror fails, the same data is read from vradarserver/standing-data on GitHub (see vrsOne).
-// Body: {planes:[{callsign, lat, lng}]}, at most 40. Reply: [{callsign, airline_code, number, _airports:[{iata, icao, name, location, lat, lon}]}]
+// Body: {planes:[{callsign, lat, lng}]}, at most 20 callsigns, 8 KB, 40 outgoing fetches. Reply: [{callsign, airline_code, number, _airports:[{iata, icao, name, location, lat, lon}]}]
 type Ap = { iata: string; icao: string; name: string; location: string; lat: number; lon: number }
 
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "")
@@ -77,9 +77,19 @@ export async function vrsOne(cs: string) {
   if (aps.length < 2) return null
   return { callsign: cs, airline_code: str(row[3] || k.code), number: str(row[2] || k.num), _airports: aps }
 }
-async function one(cs: string) {
-  if (Date.now() < mirrorOff) return vrsOne(cs)
-  try { return await mirror(cs) } catch (e) { mirrorOff = Date.now() + 5 * 60e3; return vrsOne(cs) }
+// Per request: at most BUDGET outgoing fetches in all, and the (multi-file) VRS CSV fallback for at most MAX_VRS callsigns.
+const BUDGET = 40, MAX_VRS = 3
+type Lim = { left: number; vrs: number }
+async function vrsLimited(cs: string, lim: Lim) {
+  if (lim.vrs <= 0 || lim.left < 4) return null // a CSV lookup is up to 2 route files and 2 airport files
+  lim.vrs--; lim.left -= 4
+  return vrsOne(cs)
+}
+async function one(cs: string, lim: Lim) {
+  if (Date.now() < mirrorOff) return vrsLimited(cs, lim)
+  if (lim.left < 1) return null
+  lim.left--
+  try { return await mirror(cs) } catch (e) { mirrorOff = Date.now() + 5 * 60e3; return vrsLimited(cs, lim) }
 }
 async function mirror(cs: string) {
   const r = await fetch(`https://vrs-standing-data.adsb.lol/routes/${cs.slice(0, 2)}/${cs}.json`, { headers: { accept: "application/json", "user-agent": "flight-timer" }, signal: AbortSignal.timeout(5000) })
@@ -96,12 +106,15 @@ export default async (req: Request) => {
   const t0 = Date.now()
   let list: string[] = []
   try {
-    const b = await req.json()
-    list = [...new Set<string>((Array.isArray(b?.planes) ? b.planes : []).map((p: any) => str(p?.callsign).toUpperCase()).filter((c: string) => /^[A-Z0-9]{3,8}$/.test(c)))].slice(0, 40)
+    if (Number(req.headers.get("content-length")) > 8192) return Response.json({ error: "Too large" }, { status: 413 })
+    const t = await req.text()
+    if (t.length > 8192) return Response.json({ error: "Too large" }, { status: 413 })
+    const b = JSON.parse(t)
+    list = [...new Set<string>((Array.isArray(b?.planes) ? b.planes : []).slice(0, 100).map((p: any) => str(p?.callsign).toUpperCase()).filter((c: string) => /^[A-Z0-9]{3,8}$/.test(c)))].slice(0, 20)
   } catch {}
   if (!list.length) return Response.json([])
-  const out: unknown[] = []; let i = 0, fails = 0, last = ""
-  const work = async () => { while (i < list.length) { const cs = list[i++]; try { const r = await one(cs); if (r) out.push(r) } catch (e) { fails++; last = (e as Error).message } } }
+  const out: unknown[] = [], lim: Lim = { left: BUDGET, vrs: MAX_VRS }; let i = 0, fails = 0, last = ""
+  const work = async () => { while (i < list.length) { const cs = list[i++]; try { const r = await one(cs, lim); if (r) out.push(r) } catch (e) { fails++; last = (e as Error).message } } }
   await Promise.all(Array.from({ length: 8 }, work))
   console.log(JSON.stringify({ routeset: list.length, withRoute: out.length, fails, last, ms: Date.now() - t0 }))
   return Response.json(out, { headers: { "cache-control": "no-store" } })

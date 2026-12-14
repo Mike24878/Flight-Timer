@@ -19,10 +19,11 @@
   function src(x) {
     var q = 'autoplay=1&mute=1&playsinline=1&rel=0';
     // the channel form shows whatever that channel streams now; it is only used for single-airport 24/7 channels
-    return x.k === 'yt' ? 'https://www.youtube-nocookie.com/embed/' + x.v + '?' + q : 'https://www.youtube.com/embed/live_stream?channel=' + x.c + '&' + q;
+    return x.k === 'yt' ? 'https://www.youtube-nocookie.com/embed/' + x.v + '?' + q : 'https://www.youtube-nocookie.com/embed/live_stream?channel=' + x.c + '&' + q;
   }
   function status(st, x) {
     if (!x) return ['', ''];
+    if (x.k === 'ch') return ['', 'Live channel'];// a channel's current live stream has no video id to check: neutral, not "May be offline"
     var s = st.live && x.k === 'yt' ? st.live[x.v] : null;
     if (st.live === null) return ['', 'Checking…'];
     if (s === 'gone') return ['warn', 'Not available'];
@@ -42,23 +43,30 @@
       // other cameras that can't be played here (or were checked and are gone): plain links
       if (x.k === 'link' || x.k === 'audio' || vids.indexOf(x) < 0) links.push('<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(x.n || x.t || 'Live camera') + ARR + '</a>');
     });
+    var chip = cur ? '<span class="camst ' + stt[0] + '" aria-live="polite"><i></i>' + esc(stt[1]) + '</span>' : '<span></span>';
+    var seg = vids.length > 1 ? '<div class="seg" role="group" aria-label="Camera">' + vids.map(function (x, i) {
+      return '<button data-ci="' + i + '" aria-pressed="' + (x === cur) + '" title="' + esc(x.n || x.t) + '">' + esc(x.n || 'Camera ' + (i + 1)) + '</button>'; }).join('') + '</div>' : '';
+    var ln = links.length ? '<div class="caml">' + links.join('') + '</div>' : '';
+    // the panel is built once per camera; a status or list change only rewrites the chip, the camera buttons and the links, so the playing frame is never detached (that restarts it)
+    var shell = box.querySelector('.camp');
+    if (shell && cur && st.drawn === cur && !swapped && st.frameBox && st.frameBox.isConnected) {
+      var c = shell.querySelector('.camst'), sw = shell.querySelector('.camsegw'), lw = shell.querySelector('.camlw');
+      if (c) c.outerHTML = chip;
+      if (sw) sw.innerHTML = seg;
+      if (lw) lw.innerHTML = ln;
+      return;
+    }
     var h = '<div class="card camp" role="region" aria-label="Live cameras at ' + esc(o.city) + '">' +
-      '<div class="hd"><h3>' + esc(o.city) + ' live <span class="num" style="font-weight:600;color:var(--ink2)">' + esc(o.code) + '</span></h3>' +
-      (cur ? '<span class="camst ' + stt[0] + '" aria-live="polite"><i></i>' + esc(stt[1]) + '</span>' : '<span></span>') +
-      '<button class="ib camx" aria-label="Close live cameras">' + X + '</button></div>';
-    if (vids.length > 1) h += '<div class="seg" role="group" aria-label="Camera">' + vids.map(function (x, i) {
-      return '<button data-ci="' + i + '" aria-pressed="' + (x === cur) + '" title="' + esc(x.n || x.t) + '">' + esc(x.n || 'Camera ' + (i + 1)) + '</button>'; }).join('') + '</div>';
+      '<div class="hd"><h3>' + esc(o.city) + ' live <span class="num" style="font-weight:600;color:var(--ink2)">' + esc(o.code) + '</span></h3>' + chip +
+      '<button class="ib camx" aria-label="Close live cameras">' + X + '</button></div><div class="camsegw" style="display:contents">' + seg + '</div>';
     if (cur) {
       h += '<div class="camv"></div><div class="camt">' + esc(cur.t || cur.n) + (cur.w ? '<span>' + esc(cur.w) + '</span>' : '') + '</div>' +
         '<p class="note">Plays muted; tap the video for sound. Streamed by ' + esc(cur.n || 'an independent channel') + ' on YouTube' + (cur.s === '24/7' ? '' : ', at the times they choose') + '.</p>';
     } else h += '<p class="note" style="margin-top:6px">No live video can be shown here' + (st.live === null ? ' yet' : '') + '. ' + (links.length ? 'These open in a new tab:' : '') + '</p>';
-    if (links.length) h += '<div class="caml">' + links.join('') + '</div>';
-    h += '<button class="lnk camoff">Turn off airport cameras</button></div>';
-    // keep the playing frame when only the status or the list changes
-    var keep = cur && st.frame && st.frame.dataset.key === key(cur) && !swapped ? st.frame : null;
-    box.innerHTML = h;
-    var v = box.querySelector('.camv');
-    if (v) { if (keep) v.appendChild(keep); else play(v, st, cur); }
+    h += '<div class="camlw" style="display:contents">' + ln + '</div><button class="lnk camoff">Turn off airport cameras</button></div>';
+    box.innerHTML = h;st.drawn = cur;
+    var v = box.querySelector('.camv');st.frameBox = v;
+    if (v) play(v, st, cur);
   }
   function key(x) { return x.k + ':' + (x.v || x.c); }
   function play(v, st, x) {

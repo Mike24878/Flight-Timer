@@ -13,7 +13,7 @@ const store={get(k,d){try{const v=localStorage.getItem('ft2.'+k);return v==null?
 const FQ_RE=/^(?:https:\/\/foqos\.app\/profile\/)?([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\/?$/i;
 function fqNorm(s){const m=typeof s==='string'&&FQ_RE.exec(s.trim());return m?'https://foqos.app/profile/'+m[1].toLowerCase():''}
 function fqOpen(u){u=fqNorm(u);if(!u)return false;try{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener noreferrer';a.style.display='none';document.body.appendChild(a);a.click();a.remove();return true}catch(e){return false}}
-const KEEP=['log','saved','goal','theme','units','chime','deck','noiseVol','showLog','fFam','sp','spCid','csv','hello','decks','studylog','study','plan','scratch','planned','foqos','foqosOn','cond','arrPaths','apLive','model','push',
+const KEEP=['log','saved','goal','theme','units','chime','deck','noiseVol','showLog','fFam','sp','spCid','csv','hello','decks','studylog','study','plan','scratch','planned','foqos','foqosOn','cond','arrPaths','holdEta','apLive','model','push',
   // in-flight study tools (cabin.js)
   'descentQuiz','descentQuizN','descentQuizDeck','descentQuizMix','breaks','breakEvery','breakLen','intent','debrief','cabinCount','preflight','intentLast'];
 function backupData(){const d={};for(const k of KEEP){const v=localStorage.getItem('ft2.'+k);if(v!=null)try{d[k]=JSON.parse(v)}catch(e){}}return {app:'flight-timer',v:1,at:Date.now(),data:d}}
@@ -42,7 +42,7 @@ function cleanPlanned(x){if(!x||typeof x!=='object')return null;const fn=str(x.f
 const SETTING_OK={goal:v=>isN(v)&&v>=15&&v<=600,theme:v=>v===null||v==='light'||v==='dark',units:v=>v===0||v===1||v===2,
   chime:v=>typeof v==='boolean',deck:v=>typeof v==='boolean',cond:v=>typeof v==='boolean',showLog:v=>typeof v==='boolean',noiseVol:v=>isN(v)&&v>=0&&v<=100,
   fFam:v=>Array.isArray(v)&&v.length<=40&&v.every(x=>typeof x==='string'&&x.length<=24),sp:v=>typeof v==='string'&&/^(playlist|album|artist|show|episode|track)\/[A-Za-z0-9]{10,40}$/.test(v),
-  spCid:v=>typeof v==='string'&&/^[0-9a-f]{32}$/i.test(v),csv:v=>v===null||typeof v==='string'&&v.length<1e6,hello:v=>v===1||v===true||v==='1',foqos:v=>v===''||typeof v==='string'&&fqNorm(v)===v,foqosOn:v=>typeof v==='boolean',arrPaths:v=>typeof v==='boolean',apLive:v=>typeof v==='boolean',model:v=>typeof v==='boolean',push:v=>typeof v==='boolean',
+  spCid:v=>typeof v==='string'&&/^[0-9a-f]{32}$/i.test(v),csv:v=>v===null||typeof v==='string'&&v.length<1e6,hello:v=>v===1||v===true||v==='1',foqos:v=>v===''||typeof v==='string'&&fqNorm(v)===v,foqosOn:v=>typeof v==='boolean',arrPaths:v=>typeof v==='boolean',holdEta:v=>typeof v==='boolean',apLive:v=>typeof v==='boolean',model:v=>typeof v==='boolean',push:v=>typeof v==='boolean',
   descentQuiz:v=>typeof v==='boolean',descentQuizN:v=>v===3||v===5||v===10,descentQuizDeck:v=>v==='cur'||v==='all'||Array.isArray(v)&&v.length<=50&&v.every(x=>typeof x==='string'&&x.length>0&&x.length<64),descentQuizMix:v=>typeof v==='boolean',
   breaks:v=>v==='off'||v==='phase'||v==='fixed',breakEvery:v=>v===25||v===50||v===90,breakLen:v=>v==='auto'||v===3||v===5||v===10,intent:v=>typeof v==='boolean',debrief:v=>typeof v==='boolean',cabinCount:v=>typeof v==='boolean',
   preflight:v=>Array.isArray(v)&&v.length<=4&&v.every(x=>['foc','ntf','wat','mat'].includes(x)),intentLast:v=>typeof v==='string'&&v.length<=80};
@@ -144,7 +144,7 @@ const alName=p=>AIRLINES[alOf(p)]||'';
 const S={planes:new Map(),sel:null,route:null,ac:null,trail:[],alts:[],maxAlt:0,follow:false,focus:store.get('focus',null),fq:fqNorm(store.get('foqos','')),fqOn:store.get('foqosOn',true)!==false,apLive:store.get('apLive',true)!==false,dur:0,
   feed:{n:0},theme:store.get('theme',null),chime:store.get('chime',false),cond:store.get('cond',true)!==false,pip:null,wake:null,lastSelFix:0,
   units:store.get('units',0),tab:store.get('tab','near'),sim:null,custom:store.get('csv',null),sched:[],view:'home',sheet:'half',
-  log:store.get('log',[]),showLog:store.get('showLog',false),arrPaths:store.get('arrPaths',true),hold:null,mdl:store.get('model',false)===true,noise:false,noiseVol:store.get('noiseVol',40),saved:store.get('saved',[]),planned:(v=>Array.isArray(v)?v.map(cleanPlanned).filter(Boolean).slice(0,50):[])(store.get('planned',[])),goal:store.get('goal',60),
+  log:store.get('log',[]),showLog:store.get('showLog',false),arrPaths:store.get('arrPaths',true),holdEta:store.get('holdEta',false)===true,hold:null,mdl:store.get('model',false)===true,noise:false,noiseVol:store.get('noiseVol',40),saved:store.get('saved',[]),planned:(v=>Array.isArray(v)?v.map(cleanPlanned).filter(Boolean).slice(0,50):[])(store.get('planned',[])),goal:store.get('goal',60),
   f:{fam:new Set((v=>Array.isArray(v)?v:[])(store.get('fFam',[]))),ph:new Set(),al:new Set(),haul:'all',airliners:store.get('airliners2',false)},token:0,bad:0,warned:0};
 const SC=window.SCHED;
 const UNITS=[{lab:'NM',d:1,dl:'nm',s:1,sl:'kt',a:1,al:'ft'},{lab:'MI',d:1.15078,dl:'mi',s:1.15078,sl:'mph',a:1,al:'ft'},{lab:'KM',d:1.852,dl:'km',s:1.852,sl:'km/h',a:.3048,al:'m'}];
@@ -291,6 +291,8 @@ function anchors(p,ts){return {dep:ts?nearAp(ts.ll,12):departAp(p),arr:guessDest
 function routeCands(list,p,ts,an){const base=new Map();
   for(const r of list){if(!r||!r.o||!r.d||!r.o.ll||!r.d.ll||r.o.code===r.d.code)continue;const src=r.src||'adsbdb',k=rkey(r),b=base.get(k);
     if(b){if(!b.srcs.includes(src))b.srcs.push(src)}else base.set(k,{...r,srcs:[src]})}
+  // an observed-only leg that is the exact reverse of a listed (non-observed) route is only an inferred reverse: same heading gate, penalty and threshold
+  for(const [k,r] of base)if(r.srcs.every(x=>x==='observed')){const v=base.get(r.d.code+'>'+r.o.code);if(v&&v.srcs.some(x=>x!=='observed'))base.set(k,{...r,inferred:'reverse'})}
   const out=new Map(base);
   for(const r of base.values()){const k=r.d.code+'>'+r.o.code;if(!out.has(k))out.set(k,{...r,o:r.d,d:r.o,inferred:'reverse'})}
   an=an||anchors(p,ts);if(!an.dep&&!an.arr)return [...out.values()];
@@ -497,13 +499,13 @@ function gridPump(){gridDirect();gridServer()}
 let selPolled=0;
 async function pollSel(){
   const hex=S.sel;if(!hex||hex==='sim'||(document.hidden&&!S.focus))return;
-  if(document.hidden&&Date.now()-selPolled<29e3)return;selPolled=Date.now();
+  if(document.hidden&&Date.now()-selPolled<29e3)return;
   // browser-direct first (free, own rate limit); the server only when the direct feed is failing
   let ac=null,now=Date.now();
   if(Date.now()>=dir.off)try{const r=await fetch(`https://api.airplanes.live/v2/hex/${hex}`,{signal:AbortSignal.timeout(6000)});if(!r.ok)throw new Error(r.status);
     const j=await r.json();ac=(j.ac||[]).filter(a=>a&&typeof a.lat==='number').map(packAc);now=j.now||now;srcNote('airplanes.live',true,'your flight')}catch(e){ac=null}
   if(!ac||!ac.length)try{const j=await api('hex='+hex);ac=j.ac;now=j.now}catch(e){}
-  if(!ac)return;ingest(ac,now);feedState(true);const p=S.planes.get(hex);if(p&&S.sel===hex&&p.t>S.lastSelFix){S.lastSelFix=p.t;onFix(p)}
+  if(!ac)return;selPolled=Date.now();ingest(ac,now);feedState(true);const p=S.planes.get(hex);if(p&&S.sel===hex&&p.t>S.lastSelFix){S.lastSelFix=p.t;onFix(p)}
 }
 setInterval(pollSel,8000);
 setInterval(()=>{const now=Date.now();for(const[h,p]of S.planes)if(h!==S.sel&&h!=='sim'&&now-p.t>(p.alt>8000&&p.gs>150?PROJ_CRUISE+5*MIN:PROJ_LOW+3*MIN))S.planes.delete(h);
@@ -861,7 +863,7 @@ async function lolFor(p){if(!p.cs||p.hex==='sim')return [];lolQueue(p);
 // that airline needs a route, then kept for the session. Flight numbers are not taken from it (callsign numbers often differ).
 const obsF=new Map();let obsIx=null,obsOff=0;
 const obsGet=u=>fetch(u,{signal:AbortSignal.timeout(8000)}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
-function obsIndex(){if(!obsIx&&Date.now()>=obsOff)obsIx=obsGet('/routes/obs/index.json').then(j=>new Set(j&&j.airlines||[])).catch(()=>{obsIx=null;obsOff=Date.now()+300e3;return null});return obsIx||Promise.resolve(null)}
+function obsIndex(){if(!obsIx&&Date.now()>=obsOff)obsIx=obsGet('/routes/obs/index.json').then(j=>{const t=j&&Date.parse(j.to);if(t&&Date.now()-t>35*864e5)return new Set();return new Set(j&&j.airlines||[])}).catch(()=>{obsIx=null;obsOff=Date.now()+300e3;return null});return obsIx||Promise.resolve(null)}
 function obsLoad(al){const f=obsF.get(al);if(f)return f.p;const x={v:null,m:new Map(),p:null};obsF.set(al,x);
   x.p=obsIndex().then(ix=>{if(!ix)throw 0;return ix.has(al)?obsGet('/routes/obs/'+al+'.json'):{r:{}}}).then(j=>x.v=j&&j.r?j:{r:{}}).catch(()=>{x.v={r:{}};x.until=Date.now()+300e3;return null});return x.p}
 function obsLegs(s,cs){const x=s.r[cs.slice(3)],al=cs.slice(0,3),out=[];if(!Array.isArray(x))return out;
@@ -960,7 +962,7 @@ function holdCheck(p,r,now){if(!S.arrPaths||p.hex==='sim'||p.stub||!r){S.hold=nu
 function holdOn(p){return !!(S.hold&&p&&p.hex===S.sel&&!S.landedAt&&Date.now()-S.hold.at<3*MIN)}
 function holdTxt(){return S.hold&&S.hold.fix?'Holding at '+S.hold.fix:'Holding'}
 function holdLine(p){if(!holdOn(p))return '';const h=S.hold,m=Math.max(1,Math.round(h.mins)),x=h.extra>=.5?Math.max(1,Math.round(h.extra)):0;
-  return `<div class="wnd hold" style="grid-column:1/-1"><span>${esc(holdTxt())} for ${m} min${x>=1?` · about ${x} min added for the rest of the circle`:''}</span></div>`}
+  return `<div class="wnd hold" style="grid-column:1/-1"><span>${esc(holdTxt())} for ${m} min${x>=1&&S.holdEta?` · about ${x} min added for the rest of the circle`:''}</span></div>`}
 
 // ---------- arrival estimate ----------
 // has the selected plane flown this session (so a ground report far from the destination is a diversion, not the gate before departure)?
@@ -992,14 +994,14 @@ function onFix(p){mdlFix(p);
   // flying again: it had not landed after all (go-around or a coverage gap)
   if(S.landedAt&&Date.now()-(S.landSeen||S.landedAt)<10*MIN&&p.alt>2500&&p.hex!=='sim'&&gcd([p.lon,p.lat],r.d.ll)>3){S.landedAt=null;S.landSeen=0;S.diverted=null;const f=S.focus;
     if(f){f.landedAt=null;f.diverted=null;f.chimed=false;if(f.logged){f.logged=false;S.log=S.log.filter(x=>x.id!==f.start);store.set('log',S.log);S.lastLog=null;setLogLayer()}store.set('focus',f)}}// a go-around, not the next leg
-  const e=rawEta(p,r,now),hx=e.landed||e.ground?(S.hold=null,0):holdCheck(p,r,now);if(hx)e.eta+=hx*MIN;
+  const e=rawEta(p,r,now),hx=e.landed||e.ground?(S.hold=null,0):holdCheck(p,r,now);if(hx&&S.holdEta)e.eta+=hx*MIN;
   if(p.alt>0){S.alts.push([fracAt(r,[p.lon,p.lat]),p.alt]);if(S.alts.length>1500)S.alts.shift();S.maxAlt=Math.max(S.maxAlt,p.alt)}
   if(p.alt!==-1&&p.alt!=null)S.airT=p.t;
   // touchdown time: a ground report that follows live airborne fixes is genuine; one first seen after a gap (restored tab, coverage hole) is not, so fall back to the last estimate
   if(e.landed){if(!S.landedAt)if(S.focus&&S.focus.eta&&S.focus.eta<e.eta&&!(S.airT&&e.eta-S.airT<4*MIN)){S.landedAt=Math.max(S.focus.start,S.focus.eta);S.focus.landGuess=true}else S.landedAt=e.eta;S.eta=S.landedAt;
     if(e.diverted&&!S.diverted){const a=nearestAp([p.lon,p.lat]);S.diverted={code:a?a.code:'',city:a?a.city:''}}}
   else S.eta=S.eta&&!e.ground?S.eta+.35*(e.eta-S.eta):e.eta;
-  if(!e.landed&&!e.ground){const b=now+(etaBase(p,gcd(selPos(now),r.d.ll))+hx)*MIN;if(isN(b))S.etaB=S.etaB?S.etaB+.35*(b-S.etaB):b}else S.etaB=null;// same smoothing for the no-wind estimate, so the scorecard compares like with like
+  if(!e.landed&&!e.ground){const b=now+(etaBase(p,gcd(selPos(now),r.d.ll))+(S.holdEta?hx:0))*MIN;if(isN(b))S.etaB=S.etaB?S.etaB+.35*(b-S.etaB):b}else S.etaB=null;// same smoothing for the no-wind estimate, so the scorecard compares like with like
   loadWind(p);saveFocus();
 }
 function saveFocus(){if(S.focus&&S.focus.hex===S.sel){S.focus.eta=S.eta;S.focus.landedAt=S.landedAt||null;S.focus.diverted=S.diverted||null;S.focus.maxAlt=S.maxAlt;S.focus.seen=Date.now();S.focus.trail=S.trail.slice(-600);S.focus.alts=S.alts.slice(-400);store.set('focus',S.focus)}}
@@ -1228,7 +1230,7 @@ const planStore=()=>{store.set('planned',S.planned);if(store.get('push',false)==
 // ---------- push alerts (push.js, loaded with the Saved view or while push alerts are on): the server watches planned flights with the app closed ----------
 let pushReq=null,pushT=0;function loadPush(){if(window.PUSH)return Promise.resolve();if(!pushReq)pushReq=new Promise((ok,no)=>{const s=document.createElement('script');s.src='push.js';s.onload=ok;s.onerror=()=>{pushReq=null;no()};document.head.appendChild(s)});return pushReq}
 // what the server needs per planned flight: its callsigns and the window planActive() uses (local midnight to 06:00 the next day)
-const pushList=()=>S.planned.map(x=>{const y=+x.date.slice(0,4),m=+x.date.slice(5,7)-1,d=+x.date.slice(8);return {id:x.id,fn:x.fn,cs:x.cs,alts:regCs(x.fn),label:x.label,a:new Date(y,m,d).getTime(),b:new Date(y,m,d+1,6).getTime(),up:x.up?1:0,ld:x.ld?1:0}});
+const pushList=()=>S.planned.map(x=>{const y=+x.date.slice(0,4),m=+x.date.slice(5,7)-1,d=+x.date.slice(8);return {id:x.id,fn:x.fn,cs:x.via==='cs'||x.via==='db'||x.cs&&x.cs===CSF.exact(x.fn)?x.cs:'',alts:CSF.cands(x.fn,true).filter(c=>!c.confirm).map(c=>c.cs),label:x.label,a:new Date(y,m,d).getTime(),b:new Date(y,m,d+1,6).getTime(),up:x.up?1:0,ld:x.ld?1:0}});
 function pushSoon(){clearTimeout(pushT);pushT=setTimeout(()=>loadPush().then(()=>PUSH.sync(pushList())).catch(()=>{}),2500)}
 // takeoffs and landings a push already announced: mark them so the open app doesn't announce them again
 async function pushAbsorb(){try{await loadPush();const m=await PUSH.seen();let ch=0;
@@ -1258,11 +1260,11 @@ async function planCheck(x){
   if(!x.cs){st.s=x.ld?'landed':'wait';return st}
   // callsigns to try, most certain first (exact, route database, zero-padded, regional), so a less certain one never wins
   const RK={'':0,cs:0,db:.2,pad:.3,reg:.5},rk=c=>c.confirm?.2:RK[c.why]??.4;
-  const own=x.via?{why:x.via,confirm:0}:CSF.cands(x.fn,false).find(c=>c.cs===x.cs)||{why:'',confirm:0};// older entries have no via
+  const own=x.via?{why:x.via,confirm:CSF.hides(x.fn)&&(x.via==='db'||x.via==='pad'||x.via==='reg')?1:0}:CSF.cands(x.fn,false).find(c=>c.cs===x.cs)||{why:'',confirm:0};// older entries have no via
   const L=[{cs:x.cs,why:own.why,confirm:own.confirm},...CSF.cands(x.fn,true)].sort((a,b)=>rk(a)-rk(b));
   let ac=[];try{const seen=new Set();for(const c of L){if(!c.cs||seen.has(c.cs))continue;seen.add(c.cs);
       const j=await api('cs='+encodeURIComponent(c.cs));ingest(j.ac,j.now);if(!(j.ac||[]).length)continue;
-      if(c.confirm){const r=await routeFor(c.cs).catch(()=>null);if(!r||!CSF.same(r.iata,x.fn))continue}
+      if(c.confirm){const r=await routeFor(c.cs).catch(()=>null);if(!(r&&CSF.same(r.iata,x.fn))){const f=await routeFor(x.fn).catch(()=>null);if(!(f&&f.icao===c.cs&&CSF.same(f.iata,x.fn)))continue}}
       ac=j.ac;const via=c.confirm?'db':c.why;
       if(/^[A-Z]{3}\d/.test(c.cs)&&c.cs!==x.fn&&(c.cs!==x.cs||via!==(x.via||''))){x.cs=c.cs;if(via)x.via=via;else delete x.via;planStore()}
       break}}catch(e){return st}
@@ -1335,7 +1337,7 @@ function startFocus(noFq){
   // first flight: turn landing alerts on (the Board tap allows the notification prompt); Alerts turns them off
   if(store.get('chime',null)===null){S.chime=true;store.set('chime',true);if('Notification' in window&&Notification.permission==='default')Notification.requestPermission().catch(()=>{});setTimeout(()=>toast('Landing alerts are on. Tap Alerts to turn them off.'),1200)}if(mobile())snap('half');renderFocus();ensureAudio();chime([523,784]);
 }
-function endFocus(){S.badge=0;$('xSr').textContent='';deckShown=-1;try{navigator.clearAppBadge?.()?.catch(()=>{})}catch(e){}const f=S.focus;if(f&&!f.logged)logSession(S.landedAt?S.diverted?'Diverted':'Landed':'Ended early');if(f&&S.shortNote)toast('Sessions under a minute aren’t logged.');fqEnded(f);S.focus=null;S.lastLog=null;store.set('focus',null);fqBar();releaseWake();closePip();noiseSet(false);S.follow=false;delete $('xDone').dataset.on;show('flight');renderFlight()}
+function endFocus(){window.CABIN?.end?.();S.badge=0;$('xSr').textContent='';deckShown=-1;try{navigator.clearAppBadge?.()?.catch(()=>{})}catch(e){}const f=S.focus;if(f&&!f.logged)logSession(S.landedAt?S.diverted?'Diverted':'Landed':'Ended early');if(f&&S.shortNote)toast('Sessions under a minute aren’t logged.');fqEnded(f);S.focus=null;S.lastLog=null;store.set('focus',null);fqBar();releaseWake();closePip();noiseSet(false);S.follow=false;delete $('xDone').dataset.on;show('flight');renderFlight()}
 function announce(p,r){
   if(S.landedAt){const l=localAt(r.d.code,Date.now());return `Welcome to ${r.d.city}.${l?` Local time is ${tsplit(l).t}.`:''}`}
   if(!p)return 'Reconnecting to the aircraft…';
@@ -1550,7 +1552,7 @@ function tasksHTML(){const since=Date.now()-30*864e5,m=new Map();for(const x of 
 function renderLog(){
   const el=$('logbook'),nav=$('nav');el.innerHTML='';el.append(nav);
   const L=S.log,st=logStats();
-  if(!L.length){el.insertAdjacentHTML('beforeend',`<div class="lgempty"><div class="ico"><svg viewBox="-15 -15 30 30"><use href="#pl"/></svg></div><b>Your logbook is empty</b>Board a flight and every study session lands here, with hours, miles and airports.<div style="margin-top:18px"><button class="btn pri" data-act="again">Find my first flight</button></div><div style="margin-top:10px"><label class="btn plain" for="restore" tabindex="0">Restore from a backup</label></div></div>${fqCard()}<div class="group"><label class="sw">Arrival paths and holding<input type="checkbox" class="tog" id="arrPaths" ${S.arrPaths?'checked':''}></label></div><div class="group">${mdlTog()}</div><div id="cabSet"></div>`);cabSettings();return}
+  if(!L.length){el.insertAdjacentHTML('beforeend',`<div class="lgempty"><div class="ico"><svg viewBox="-15 -15 30 30"><use href="#pl"/></svg></div><b>Your logbook is empty</b>Board a flight and every study session lands here, with hours, miles and airports.<div style="margin-top:18px"><button class="btn pri" data-act="again">Find my first flight</button></div><div style="margin-top:10px"><label class="btn plain" for="restore" tabindex="0">Restore from a backup</label></div></div>${fqCard()}<div class="group"><label class="sw">Arrival paths and holding<input type="checkbox" class="tog" id="arrPaths" ${S.arrPaths?'checked':''}></label><label class="sw">Add holding time to the estimate (experimental)<input type="checkbox" class="tog" id="holdEta" ${S.holdEta?'checked':''}></label></div><div class="group">${mdlTog()}</div><div id="cabSet"></div>`);cabSettings();return}
   const mx=Math.max(30,...st.week.map(w=>w.m)),earth=st.dist/21639;
   el.insertAdjacentHTML('beforeend',`<div class="pass" style="margin-top:14px"><div class="k">Flight Timer passport</div><h2>Your time in the air</h2><div class="g">
     <div><span>Focus time</span><b class="num">${durS(st.mins*MIN)}</b><small>${st.n} session${st.n===1?'':'s'} · longest ${durS(st.longest*MIN)}</small></div>
@@ -1561,7 +1563,7 @@ function renderLog(){
   <div class="card"><div class="hd"><h3>This week</h3><span class="num">${durS(st.week.reduce((a,w)=>a+w.m,0)*MIN)}</span></div>
     <div class="week">${st.week.map((w,i)=>`<div class="${i===6?'td':''}"><span class="v">${w.m?durS(w.m*MIN):''}</span><i class="${w.m?'':'z'}" style="height:${w.m?Math.max(4,Math.round(w.m/mx*78))+'%':'2px'}"></i>${w.d.toLocaleDateString([],{weekday:'narrow'})}</div>`).join('')}</div></div>
   ${heatHTML()}${tasksHTML()}${accHTML()}
-  ${fqCard()}<div id="cabSet"></div><div class="group"><label class="sw">Show my routes on the map<input type="checkbox" class="tog" id="showLog" ${S.showLog?'checked':''}></label>${mdlTog()}<label class="sw">Arrival paths and holding<input type="checkbox" class="tog" id="arrPaths" ${S.arrPaths?'checked':''}></label><label class="sw">Live airport cameras near landing<input type="checkbox" class="tog" id="apLive" ${S.apLive?'checked':''}></label></div>
+  ${fqCard()}<div id="cabSet"></div><div class="group"><label class="sw">Show my routes on the map<input type="checkbox" class="tog" id="showLog" ${S.showLog?'checked':''}></label>${mdlTog()}<label class="sw">Arrival paths and holding<input type="checkbox" class="tog" id="arrPaths" ${S.arrPaths?'checked':''}></label><label class="sw">Add holding time to the estimate (experimental)<input type="checkbox" class="tog" id="holdEta" ${S.holdEta?'checked':''}></label><label class="sw">Live airport cameras near landing<input type="checkbox" class="tog" id="apLive" ${S.apLive?'checked':''}></label></div>
   <div class="ghead"><h3>${S.logTask?`Flights · ${esc(S.logTask)}`:'Flights'}</h3>${S.logTask?'<button class="btn link" data-act="logAll">Show all</button>':'<span>Tap to share</span>'}</div>
   <div class="group">${L.map((x,i)=>[x,i]).filter(([x])=>!S.logTask||(x.task||'').toLowerCase()===S.logTask.toLowerCase()).slice(0,100).map(([x,i])=>{const [v,u]=bigNum(x.minutes*MIN);return `<button class="fl" data-share="${i}"><span class="big"><b class="num">${v}</b><small>${u}</small></span><span class="m"><small>${esc(x.flight)} · ${new Date(x.start).toLocaleDateString([],{month:'short',day:'numeric'})}</small><b>${esc(x.fromCity)} to ${esc(x.toCity)}</b>${(t=>t?`<span class="lgtask">${t}</span>`:'')([x.task&&esc(x.task),x.cards&&`${x.cards} card${x.cards===1?'':'s'}`,x.focus&&`Focus ${x.focus}/5`,x.dq&&`Descent review: ${x.dq[0]}/${x.dq[1]}`,x.brk&&x.brk[0]&&plu(x.brk[0],'break')].filter(Boolean).join(' · '))}${x.learned?`<span class="lgtask lglearn">“${esc(x.learned)}”</span>`:''}</span><span class="rt">${x.sim?'<span class="tag neu">Simulated</span> ':''}<span class="tag ${x.status==='Landed'?'ok':x.status==='Ended early'?'neu':'warn'}">${esc(x.status)}</span></span></button>`}).join('')}</div>
   <div class="lgtools"><button class="btn plain" data-act="backup">Back up</button><label class="btn plain" for="restore" tabindex="0">Restore</label></div><div class="lgclear"><button class="btn plain danger" id="lClear">Clear logbook</button></div>`);cabSettings();
@@ -1576,7 +1578,7 @@ let camD=null,camReq=null,camWait=0,liveReq=null;
 function camData(){if(!camReq&&Date.now()>camWait)camReq=fetch('/airport_live.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>camD=d&&typeof d==='object'?d:{},()=>{camReq=null;camWait=Date.now()+5*MIN;return null});return camReq||Promise.resolve(null)}
 const camList=code=>camD&&typeof code==='string'&&/^[A-Z]{3}$/.test(code)&&Object.prototype.hasOwnProperty.call(camD,code)&&Array.isArray(camD[code])?camD[code]:[];
 // true / false, or null while the list loads (the view redraws once it's in)
-function camHas(code){if(!S.apLive||!code)return false;if(!camD){camData().then(d=>{if(!d)return;if(S.focus)renderFocus();else if(S.sel&&S.view==='flight')renderFlight()});return null}return camList(code).length>0}
+let camPend=0;function camHas(code){if(!S.apLive||!code)return false;if(!camD){if(!camPend){camPend=1;camData().then(d=>{camPend=0;if(!d)return;if(S.focus)renderFocus();else if(S.sel&&S.view==='flight')renderFlight()})}return null}return camList(code).length>0}
 function camNear(p,r,now,eta){if(!S.apLive||!r||!p||S.landedAt||p.alt===-1||p.hex==='sim')return false;return gcd(selPos(now),r.d.ll)<=150||!!eta&&eta>now-5*MIN&&eta-now<=30*MIN}
 function camChip(el,box,r,mode){const code=r&&r.d&&r.d.code,on=!!mode&&camHas(code)===true,k=on?mode+'|'+code:'';
   if(box.dataset.code&&(box.dataset.code!==code||!S.apLive))window.LIVE?.close(box);if(el.dataset.k===k)return;el.dataset.k=k;el.hidden=!on;
@@ -1633,10 +1635,13 @@ let passReq=null;function loadPass(){if(window.PASS||passReq)return passReq;pass
 // and the flight view shows a plane. One run per new fix of the selected plane, none while the page is hidden.
 let mdlReq=null;function loadMdl(){if(window.MODEL)return Promise.resolve();if(!mdlReq)mdlReq=new Promise((ok,no)=>{const s=document.createElement('script');s.src='model.js';s.onload=ok;s.onerror=()=>{mdlReq=null;s.remove();no()};document.head.appendChild(s)});return mdlReq}
 const mdlTog=()=>`<label class="sw"><span>Model (beta)<small class="swsub">Show where your own trained model thinks the plane lands</small></span><input type="checkbox" class="tog" id="mdlOn" ${S.mdl?'checked':''}></label>`;
+// has_origin as in the training set (wip/model/make_dataset.mjs origAt): a fix with climb > 500 ft/min, alt < 10000 ft, within 25 nm of an airport it points away from and is not too high for
+const mdlDeps=new Set();
+function mdlOrig(p){if(!(p.rate>500&&p.alt>0&&p.alt<10000))return false;const t=trkOf(p);if(t==null)return false;for(const [d,a] of apNear([p.lon,p.lat],25)){const bg=a.big!==false,off=d<3?0:angDiff(t,bearing(a.ll,[p.lon,p.lat]));if(off<=60&&p.alt<=d*(bg?700:400)+(bg?3000:1500))return true}return false}
 function mdlFix(p){if(!S.mdl||!p||p.stub||p.hex==='sim'||p.hex!==S.sel||S.view!=='flight'||document.hidden)return;if(S.mdlAt&&S.mdlAt[0]===p.hex&&S.mdlAt[1]===p.t)return;S.mdlAt=[p.hex,p.t];
-  if(departAp(p))S.mdlDep=p.hex;// it was seen climbing out of an airport, like the dataset's origin
+  if(mdlOrig(p))mdlDeps.add(p.hex);// it was seen climbing out of an airport, like the dataset's origin
   const fx=(p.h||[]).filter(x=>x[3]<p.t).map(x=>({t:x[3],lat:x[1],lon:x[0],trk:x[2]})).concat([{t:p.t,lat:p.lat,lon:p.lon,alt:p.alt,gs:p.gs,trk:p.trk,rate:p.rate}]),hex=p.hex;
-  const info={cs:p.cs,type:p.type,hasOrigin:!!takeoffAp()||S.mdlDep===hex};
+  const info={cs:p.cs,type:p.type,hasOrigin:mdlDeps.has(hex)};
   loadMdl().then(()=>{if(S.mdl)return MODEL.fix(fx,info,res=>{if(!S.mdl||S.sel!==hex)return;S.mdlRes={hex,...res};if(S.view==='flight')renderMdl()})}).catch(()=>{})}
 function mdlSet(on){if(S.mdl===on)return;S.mdl=on;store.set('model',on);S.mdlRes=null;S.mdlAt=null;if(!on)window.MODEL?.stop();else{const p=S.sel&&S.planes.get(S.sel);if(p)mdlFix(p)}if(S.sel&&S.view==='flight')renderMdl()}
 // the card: the model's three likeliest airports beside the app's own rule-based answer
@@ -1645,7 +1650,7 @@ function renderMdl(){const el=$('fMdl');if(!el)return;const m=S.mdlRes,p=S.plane
   const r=S.route,rule=r?`<b>${esc(r.d.code)}</b> (the listed route)`:S.guess?`<b>${esc(S.guess.code)}</b> (from its descent and heading)`:'none yet';
   const body=m.state==='ok'?`<div class="mdl">${m.top.map(t=>{const a=KNOWN.get(t.code),pc=Math.round(t.p*100);return `<div class="mr"><b class="mc">${esc(t.code)}</b><span class="mn">${esc(a?a.city:'')}</span><span class="tb"><i style="width:${Math.max(2,pc)}%"></i></span><b class="num mp">${pc<1&&t.p>0?'<1':pc}%</b></div>`}).join('')}</div>`
     :`<p>${m.state==='skip'?(m.why==='airline'?'It only knows airline flights.':'It waits until the plane is in the air with a heading.'):m.state==='bad'?'The model files don’t match what the app expects. The browser console says why.':'The model couldn’t run here.'}</p>`;
-  el.hidden=false;el.innerHTML=`<div class="card"><div class="hd"><h3>Model (beta)</h3><span>Where it lands</span></div>${body}<p class="mrule">Rule-based guess: ${rule}</p></div>`}
+  el.hidden=false;el.innerHTML=`<div class="card"><div class="hd"><h3>Model (beta)</h3><span>Where it lands</span></div><p class="mrule">Experimental: your own model. The app’s estimate above is unchanged.</p>${body}<p class="mrule">Rule-based guess: ${rule}</p></div>`}
 async function sharePass(x){if(!x)return;if(!window.PASS){loadPass();toast('Sharing is still loading. Try again in a second.');return}
   try{const res=await PASS.share({from:x.from,fromCity:x.fromCity,to:x.to,toCity:x.toCity,flight:x.flight,airline:x.airline,start:x.start,end:x.end,minutes:x.minutes,distanceNm:x.distanceNm,status:x.status,plan:x.intent||''});
     if(res==='downloaded')toast('Boarding pass saved to Downloads')}catch(e){toast('Couldn’t make the boarding pass.')}}
@@ -1969,7 +1974,7 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('[data-act]');if(a){if(a.dataset.act==='planDone'){const ok=window.PLAN?.complete(a.dataset.id);a.remove();toast(ok?'Nice work. Marked done.':'Already done');fillTasks()}else if(a.dataset.act==='scratchPlan'){const n=window.PLAN&&S.focus?PLAN.scratchToTasks(String(S.focus.start)):0;a.remove();toast(n?`Added ${n} to your planner`:'Nothing to add');fillTasks()}else if(a.dataset.act==='again'){if(S.focus)endFocus();deselect();show('home');surprise()}else if(a.dataset.act==='log'){if(S.focus)endFocus();deselect();show('logbook')}else if(a.dataset.act==='backup')downloadBackup();else if(a.dataset.act==='fitHits')fitHits();else if(a.dataset.act==='explore')show('home');else if(a.dataset.act==='connect')connectFrom(a.dataset.ap,a.dataset.ll.split(',').map(Number));else if(a.dataset.act==='layover')startLayover(+a.dataset.m);else if(a.dataset.act==='logTask'){S.logTask=S.logTask&&S.logTask.toLowerCase()===a.dataset.t.toLowerCase()?null:a.dataset.t;renderLog()}else if(a.dataset.act==='logAll'){S.logTask=null;renderLog()}else if(a.dataset.act==='layEnd')endLayover();else if(a.dataset.act==='layConn'){const l=S.lay;endLayover();if(l)connectFrom(l.code,l.ll)}return}
   if(e.target.id==='lClear'){if(e.target.dataset.arm){S.log=[];store.set('log',S.log);setLogLayer();renderLog();toast('Logbook cleared')}else{e.target.dataset.arm='1';e.target.textContent=`Tap again to delete ${S.log.length} flight${S.log.length===1?'':'s'}`;setTimeout(()=>{if(e.target.isConnected){delete e.target.dataset.arm;e.target.textContent='Clear logbook'}},4000)}}
 });
-document.addEventListener('change',e=>{if(e.target.id==='arrPaths'){S.arrPaths=e.target.checked;store.set('arrPaths',S.arrPaths);if(!S.arrPaths)S.hold=null;setArr();return}if(e.target.id==='mdlOn'){mdlSet(e.target.checked);return}if(e.target.id==='showLog'){S.showLog=e.target.checked;store.set('showLog',S.showLog);setLogLayer();if(S.showLog&&S.log.length){const b=new maplibregl.LngLatBounds();for(const x of S.log)if(x.fromLL&&x.toLL){b.extend(x.fromLL);b.extend(x.toLL)}const pd=camPad();map.fitBounds(b,{padding:{left:pd.left+60,right:pd.right+70,top:pd.top+60,bottom:pd.bottom+60},maxZoom:5,duration:1000})}}});
+document.addEventListener('change',e=>{if(e.target.id==='holdEta'){S.holdEta=e.target.checked;store.set('holdEta',S.holdEta);return}if(e.target.id==='arrPaths'){S.arrPaths=e.target.checked;store.set('arrPaths',S.arrPaths);if(!S.arrPaths)S.hold=null;setArr();return}if(e.target.id==='mdlOn'){mdlSet(e.target.checked);return}if(e.target.id==='showLog'){S.showLog=e.target.checked;store.set('showLog',S.showLog);setLogLayer();if(S.showLog&&S.log.length){const b=new maplibregl.LngLatBounds();for(const x of S.log)if(x.fromLL&&x.toLL){b.extend(x.fromLL);b.extend(x.toLL)}const pd=camPad();map.fitBounds(b,{padding:{left:pd.left+60,right:pd.right+70,top:pd.top+60,bottom:pd.bottom+60},maxZoom:5,duration:1000})}}});
 $('keysBtn').addEventListener('click',()=>$('keys').showModal());$('keysOk').addEventListener('click',()=>$('keys').close());
 document.addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return;const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);if(typing||document.querySelector('dialog[open]'))return;

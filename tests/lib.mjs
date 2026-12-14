@@ -6,6 +6,8 @@ import {chromium} from 'playwright';
 const HERE=path.dirname(fileURLToPath(import.meta.url));
 export const ROOT=path.resolve(HERE,'..','site');
 export const OUT=path.resolve(HERE,'out');
+// Offline runs: set FT_LOCAL_LIBS to a node_modules folder that holds maplibre-gl and onnxruntime-web at the pinned versions; CDN requests are then served from it.
+const LOCAL_LIBS=process.env.FT_LOCAL_LIBS||'';
 const TYPES={'.html':'text/html; charset=utf-8','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.webmanifest':'application/manifest+json','.onnx':'application/octet-stream','.wasm':'application/wasm'};
 export function serve(root=ROOT){return new Promise(res=>{const s=http.createServer((req,rsp)=>{let p=decodeURIComponent(new URL(req.url,'http://x').pathname);if(p.endsWith('/'))p+='index.html';const f=path.join(root,p);if(!f.startsWith(root)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){rsp.writeHead(404);return rsp.end()}rsp.writeHead(200,{'content-type':TYPES[path.extname(f)]||'application/octet-stream','cache-control':'no-store'});fs.createReadStream(f).pipe(rsp)});s.listen(0,'127.0.0.1',()=>res({server:s,url:`http://127.0.0.1:${s.address().port}`}))})}
 export const BLANK_STYLE={version:8,glyphs:'https://glyphs.test/{fontstack}/{range}.pbf',sources:{},layers:[{id:'bg',type:'background',paint:{'background-color':'#c9d6e3'}}]};
@@ -23,6 +25,7 @@ export async function openApp(browser,base,opts={}){
   await ctx.route('**/*',async route=>{const u=new URL(route.request().url());
     if(u.host===B.host){if(u.pathname.startsWith('/api/')){const h=api[u.pathname];if(h===undefined){unmocked.push(u.href);return route.fulfill({status:200,contentType:'application/json',body:'{}'})}return reply(route,h)}return route.continue()}
     for(const e of ext){if(typeof e.match==='string'?u.href.includes(e.match):e.match.test(u.href)){if(e.fn)return reply(route,e.fn);return route.fulfill({status:e.status||200,contentType:e.type||(e.json!==undefined?'application/json':'text/plain'),body:e.json!==undefined?JSON.stringify(e.json):String(e.body??'')})}}
+    if(LOCAL_LIBS&&(u.host==='unpkg.com'||u.host==='cdn.jsdelivr.net')){const m=u.pathname.match(/^\/(?:npm\/)?((?:@[^/]+\/)?[^@/]+)@[^/]+\/(.+)$/);const f=m&&path.join(LOCAL_LIBS,m[1],m[2]);if(f&&fs.existsSync(f))return route.fulfill({status:200,contentType:TYPES[path.extname(f)]||(f.endsWith('.wasm')?'application/wasm':'application/octet-stream'),headers:{'access-control-allow-origin':'*'},body:fs.readFileSync(f)})}
     if(u.host==='unpkg.com'||u.host==='cdn.jsdelivr.net')return route.continue();// real library code (MapLibre, ONNX Runtime Web)
     if(u.host.endsWith('openfreemap.org'))return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(BLANK_STYLE)});
     if(u.host==='fonts.googleapis.com')return route.fulfill({status:200,contentType:'text/css',body:''});

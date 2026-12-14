@@ -1,15 +1,18 @@
 # Lesson 03 - Logistic regression and gradient-boosted trees
 
+> Scores, recalls and row counts measured by this lesson's solutions are marked as: (measured on an older, smaller version of the data; rerun to get current numbers). Dataset sizes quoted in the text (rows, planes, destinations) are current: train 271,095 rows / 6,131 planes / 508 destinations; val 48,915 / 1,383 / 305; test 78,681 / 1,384 / 297.
+> The score tables and the numbers in the text below are all (measured on an older, smaller version of the data; rerun to get current numbers).
+
 **Time:** 2 evenings. **Goal:** let scikit-learn learn the rules. Meet the two workhorse models, learn how to feed them angles and categories, and see what class imbalance does.
 
 Numbers come from `solutions/lesson03_models.py` (5-15 minutes; `--full` adds one run on all train rows).
 
 **Setup used everywhere in this lesson** (copy it, or your numbers will not compare):
 
-- Train is **thinned** to every 4th row of each plane: 31,727 of 121,656 rows. Rows of one plane 75 s apart are near-copies; thinning makes the fits about 4x faster. Exercise 7 checks what it costs.
-- Target = the **100 most common train destinations + "OTHER"**. Logistic regression on all 416 classes and full train took about 5 minutes per fit, and trees grow one tree per class per round, so fewer classes = much faster. 78.7% of val rows have a label in the top 100: that is the best top-1 any model in this lesson can reach.
+- Train is **thinned** to every 4th row of each plane: about 68,000 of the 271,095 rows. Rows of one plane 75 s apart are near-copies; thinning makes the fits about 4x faster. Exercise 7 checks what it costs.
+- Target = the **100 most common train destinations + "OTHER"**. Logistic regression on all 508 classes and full train took about 5 minutes per fit, and trees grow one tree per class per round, so fewer classes = much faster. 78.7% of val rows have a label in the top 100: that is the best top-1 any model in this lesson can reach.
 - "OTHER" is not an airport, so when ranking guesses we **skip it** and take the best 3 real airports.
-- Scored on all 22,082 val rows.
+- Scored on all 48,915 val rows.
 
 ---
 
@@ -55,7 +58,7 @@ The airline is a strong hint for a linear model (it carries the "airline favouri
 
 ## 4. Class imbalance
 
-CDG has 4,851 train rows; 124 destinations have one plane. A model that wants high accuracy learns to say the big ones. Two ways to see and change that:
+CDG has 4,851 train rows; 124 destinations have one plane (measured on an older, smaller version of the data; rerun to get current numbers). A model that wants high accuracy learns to say the big ones. Two ways to see and change that:
 
 - **Balanced accuracy** = mean of the per-class recall, so every destination counts equally, big or small. It shows how the model treats the tail.
 - **`class_weight="balanced"`** weights each training row by $\frac{N}{C \cdot N_c}$ ($N$ rows, $C$ classes, $N_c$ rows of its class), so every class has the same total weight.
@@ -93,7 +96,7 @@ Native categories (pandas `category` columns + `categorical_features="from_dtype
 | airline, aircraft type | 55.2% | 66.8% |
 | airline, aircraft type, origin | 54.0% | 66.7% |
 
-Every category made the trees **worse**, the opposite of logistic regression. Why? A tree split on a high-cardinality category can pick any subset of 150 airlines. With 31,727 rows from only 3,449 planes, a split like "airline in {these 7} and lon > 12" can single out a handful of training flights and memorise their destinations. That is **overfitting**: better on train, worse on new planes. Origin is the worst offender: origin + airline almost names the route.
+Every category made the trees **worse**, the opposite of logistic regression. Why? A tree split on a high-cardinality category can pick any subset of 150 airlines. With about 68,000 rows from only 6,131 planes, a split like "airline in {these 7} and lon > 12" can single out a handful of training flights and memorise their destinations. That is **overfitting**: better on train, worse on new planes. Origin is the worst offender: origin + airline almost names the route.
 
 Lessons to keep: (1) always check that a feature helps *on val*; (2) for trees, describe an airline by numbers that generalise (its hubs, how often it flies to each candidate) instead of its name. Lesson 04 does that.
 
@@ -112,12 +115,12 @@ Each boosting round sets a leaf's value to about $-\eta \frac{\sum g}{\sum h + \
 
 ## 6. More data, and where it still fails
 
-Exercise 7: the numbers-only tree model on **all** 121,656 train rows instead of every 4th row:
+Exercise 7: the numbers-only tree model on **all** 271,095 train rows instead of every 4th row:
 
 | trees, numbers only | train rows | top-1 | top-3 | fit |
 |---|---|---|---|---|
 | thinned | 31,727 | 59.4% | 70.5% | ~1 min |
-| all rows | 121,656 | 59.7% | 70.3% | ~3 min |
+| all rows | 271,095 | 59.7% | 70.3% | ~3 min |
 
 Four times the rows, +0.3 points. The extra rows are near-copies of the rows we kept; what would help is more **planes**, not more rows of the same planes. Keep thinning while you experiment.
 

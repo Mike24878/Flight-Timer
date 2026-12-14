@@ -1,9 +1,12 @@
 # Lesson 01 - Python, pandas and plots on your own flight data
 
+> Scores, recalls and row counts measured by this lesson's solutions are marked as: (measured on an older, smaller version of the data; rerun to get current numbers). Dataset sizes quoted in the text (rows, planes, destinations) are current: train 271,095 rows / 6,131 planes / 508 destinations; val 48,915 / 1,383 / 305; test 78,681 / 1,384 / 297.
+> The score tables and the numbers in the text below are all (measured on an older, smaller version of the data; rerun to get current numbers).
+
 **Time:** 2 evenings. **You need:** Python 3, pandas, numpy, matplotlib, scikit-learn (see the course README).
 **Goal:** know the data set well enough that no number in later lessons surprises you.
 
-All numbers below come from running `solutions/lesson01_explore.py` on the data in `wip/model/data/` (the version with 121,656 train rows).
+All numbers below come from running `solutions/lesson01_explore.py` on the data in `wip/model/data/` (the version with 271,095 train rows).
 
 ---
 
@@ -53,9 +56,9 @@ The helper `common/fdata.py` does both for you: `fdata.load_split("train")`, `fd
 
 | split | rows | planes | destinations |
 |---|---|---|---|
-| train | 121,656 | 3,449 | 416 |
-| val | 22,082 | 801 | 196 |
-| test | 44,050 | 802 | 189 |
+| train | 271,095 | 6,131 | 508 |
+| val | 48,915 | 1,383 | 305 |
+| test | 78,681 | 1,384 | 297 |
 
 Empty cells in train:
 
@@ -99,8 +102,8 @@ How much of train the top destinations cover:
 | 50 | 64.4% |
 | 100 | 81.5% |
 
-- 98 of the 416 train destinations have 20 rows or fewer.
-- 124 destinations have exactly **one** plane in train. A model cannot learn much from one example.
+- 98 of the 508 train destinations have 20 rows or fewer.
+- 124 destinations have exactly **one** plane in train (count from the older, smaller data; rerun to get the current number). A model cannot learn much from one example.
 - 2.1% of val rows have a destination that never appears in train. No classifier can get those right.
 
 Plot rows per destination on a log scale (`01_long_tail.png`). The steep drop is the "long tail". Lesson 03 handles it; lesson 05 side-steps it.
@@ -144,7 +147,7 @@ The split is also in time blocks: train planes landed first, then val, then test
 
 ## 8. Summary
 
-- 121,656 train rows, 416 destinations, a steep long tail.
+- 271,095 train rows, 508 destinations, a steep long tail.
 - Heading matters as much as position.
 - Never feed `t_to_land_min`, `hex` or `split` to a model.
 - Rows of one plane are near-copies; always split and evaluate by plane.

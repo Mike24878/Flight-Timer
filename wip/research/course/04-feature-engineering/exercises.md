@@ -1,5 +1,7 @@
 # Lesson 04 - Exercises
 
+> The expected numbers in these exercises are (measured on an older, smaller version of the data; rerun to get current numbers).
+
 Solutions: `solutions/lesson04_features.py` (10-20 minutes) and `common/pairs.py`. Score on val with the lesson-03 setup (thinned train, top 100 + OTHER).
 
 **1. Along and cross track.** For every val row and its **true** destination, compute distance, angle off the heading, along-track and cross-track distance. Plot cross-track distance against minutes to landing (analysis only). At what point do planes stop pointing at their airport?

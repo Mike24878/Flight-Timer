@@ -10,11 +10,11 @@ A self-paced winter-break course, about 3 weeks of evenings. You build and train
 
 | # | folder | what you do | evenings |
 |---|---|---|---|
-| 01 | `01-python-pandas/` | Load the gz CSVs with pandas, explore columns, class balance, a map of positions, the long tail of 450 destinations. Why `t_to_land_min` must never be a feature; why splits are by plane. | 2 |
+| 01 | `01-python-pandas/` | Load the gz CSVs with pandas, explore columns, class balance, a map of positions, the long tail of 555 destinations. Why `t_to_land_min` must never be a feature; why splits are by plane. | 2 |
 | 02 | `02-baselines/` | Hand-made rules: "nearest airport ahead along the track" and "the airline's favourite destination". Top-1 and top-3 accuracy on val. | 2 |
 | 03 | `03-linear-and-trees/` | Logistic regression and gradient-boosted trees (`HistGradientBoostingClassifier`). Angles as sin/cos, categories, class imbalance. | 2 |
 | 04 | `04-feature-engineering/` | Flight physics as features: bearing and distance to airports, descent geometry, aircraft range, airline hubs. | 2 |
-| 05 | `05-candidate-scoring/` | Score each nearby airport and take a softmax over the candidates, instead of one 450-way classifier. Candidate-set recall. | 2 |
+| 05 | `05-candidate-scoring/` | Score each nearby airport and take a softmax over the candidates, instead of one 555-way classifier. Candidate-set recall. | 2 |
 | 06 | `06-first-neural-network/` | Your first neural network in PyTorch. | 2 |
 | 07 | `07-sequence-models/` | Sequence models on the track history. | 2 |
 | 08 | `08-evaluation/` | Evaluation: top-1/top-3, accuracy by minutes-to-landing, calibration, leakage. The one and only look at test. | 1-2 |
@@ -64,7 +64,7 @@ Or open a notebook (`jupyter notebook`) and work the exercises cell by cell.
 
 Colab (colab.research.google.com) gives you a free Python notebook in the browser with pandas, numpy, matplotlib and scikit-learn ready to import. Check PyTorch with `import torch`; if any import fails, run `!pip install <name>` in a cell.
 
-**Getting the data into Colab.** The files are small (train 2.7 MB, val 0.5 MB, test 0.9 MB, the lookup tables under 0.4 MB each).
+**Getting the data into Colab.** The files are small (train 6.0 MB, val 1.1 MB, test 1.7 MB, the lookup tables 0.2 to 2.4 MB each).
 
 1. On your computer, make one zip with the data and the course helpers:
    ```bash
@@ -106,15 +106,15 @@ If tree training is suddenly 10x slower, another heavy program (for example a Py
 4. **Compute counts from train only** (airport popularity, the airline's favourite airports). Lesson 05 goes one step further and computes them out-of-fold for train rows.
 5. **Write down every number with how you got it** (which split, which rows, which subsample). The tables in the lessons do exactly that.
 
-## Scoreboard so far (val, 22,082 rows, 801 planes)
+## Scoreboard so far (val, 48,915 rows, 1,383 planes)
 
-All measured by the solution files in this course on the current data. Use it to check your own runs.
+All scores below were (measured on an older, smaller version of the data: train 121,656 rows, val 22,082 rows, 801 planes; rerun to get current numbers). Use the table to see the order of the models, not as exact targets for your own runs.
 
 | lesson | model | top-1 | top-3 |
 |---|---|---|---|
 | 02 | always the most common destination | 4.4% | 13.7% |
 | 02 | the airline's favourite destination | 25.8% | 37.6% |
-| 02 | nearest airport ahead (+-20 deg, 416 train destinations) | 34.3% | 55.2% |
+| 02 | nearest airport ahead (+-20 deg, 508 train destinations) | 34.3% | 55.2% |
 | 02 | big airport ahead (+-20 deg, all 3,245 airports) | 42.0% | 59.2% |
 | 02 | big + airline airport ahead (+-60 deg) | 53.3% | 74.1% |
 | 03 | logistic regression + airline/type/origin one-hot | 36.4% | 50.9% |
@@ -129,6 +129,6 @@ Lessons 06-09 continue this table with neural networks.
 
 ## Known limits of the data (read DATA.md)
 
-- Short recordings: about 17 minutes on 2026-12-10 and about 2 hours each on 2026-12-11 and 2026-12-12, mostly US night and European morning. Val and test are later time blocks of the same few days, so scores on them are optimistic compared with "any plane, any day".
+- Short recordings (see DATA.md for the current list of recordings): about 17 minutes on 2026-12-10 and about 2 hours each on 2026-12-11 and 2026-12-12, mostly US night and European morning. Val and test are later time blocks of the same few days, so scores on them are optimistic compared with "any plane, any day". The test block is mostly the last recording, so test scores are a bit optimistic.
 - Labels are the airport we saw the plane land at; close neighbours (CVG/LUK, London, New York, LA airports) get mixed up sometimes. 100% is not possible.
 - Only planes we saw landing are in the data; long over-sea flights are rare.

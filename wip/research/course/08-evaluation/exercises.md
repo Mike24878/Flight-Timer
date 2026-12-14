@@ -1,5 +1,7 @@
 # Lesson 08 – Exercises
 
+> The expected numbers in these exercises are (measured on an older, smaller version of the data; rerun to get current numbers).
+
 Solutions are in `solutions/`. Use **val** for everything except the very last exercise.
 
 1. **Top-k by hand.** Given a probability matrix `P` (rows × classes) and true indices `y` (−1 = airport not in train), write `topk_acc(P, y, k)` without looking at `common.py`. Test it on a 3 × 4 example you can check on paper.

@@ -1,0 +1,291 @@
+{
+ "N": 398691,
+ "cr": [
+  {
+   "t": "aircraft",
+   "label": "type present in table",
+   "before": 372164,
+   "after": 388469
+  },
+  {
+   "t": "aircraft",
+   "label": "has mtow_kg",
+   "before": 360278,
+   "after": 380375
+  },
+  {
+   "t": "aircraft",
+   "label": "has range_published_km",
+   "before": 141477,
+   "after": 376652
+  },
+  {
+   "t": "aircraft",
+   "label": "has wake_category",
+   "before": 0,
+   "after": 382579
+  },
+  {
+   "t": "aircraft",
+   "label": "exact numbers (not copied from a base type)",
+   "before": 357352,
+   "after": 388469
+  },
+  {
+   "t": "airports",
+   "label": "label airport present in table",
+   "before": 398691,
+   "after": 398691
+  },
+  {
+   "t": "airports",
+   "label": "has longest_runway_ft",
+   "before": 398691,
+   "after": 398691
+  },
+  {
+   "t": "airports",
+   "label": "has timezone",
+   "before": 0,
+   "after": 398432
+  },
+  {
+   "t": "airports",
+   "label": "has pax_annual",
+   "before": 0,
+   "after": 350331
+  },
+  {
+   "t": "airports",
+   "label": "has movements_annual",
+   "before": 0,
+   "after": 306665
+  },
+  {
+   "t": "airlines",
+   "label": "airline present in table",
+   "before": 398691,
+   "after": 398691
+  },
+  {
+   "t": "airlines",
+   "label": "has name",
+   "before": 351166,
+   "after": 386760
+  },
+  {
+   "t": "airlines",
+   "label": "has hub1 (route-derived)",
+   "before": 379366,
+   "after": 379366
+  },
+  {
+   "t": "airlines",
+   "label": "has official_hubs",
+   "before": 0,
+   "after": 284188
+  },
+  {
+   "t": "airlines",
+   "label": "has fleet_size",
+   "before": 0,
+   "after": 356916
+  },
+  {
+   "t": "airlines",
+   "label": "has alliance or business_model",
+   "before": 0,
+   "after": 362332
+  }
+ ],
+ "top": [
+  {
+   "table": "aircraft",
+   "key": "A306",
+   "field": "range_published_km",
+   "old": "4850",
+   "new": "7500",
+   "rel": 0.5463917525773195,
+   "unit": "num",
+   "src": "https://en.wikipedia.org/wiki/Airbus_A300",
+   "alias": ""
+  },
+  {
+   "table": "aircraft",
+   "key": "C550",
+   "field": "max_fuel_l",
+   "old": "2204",
+   "new": "3263",
+   "rel": 0.4804900181488203,
+   "unit": "num",
+   "src": "https://en.wikipedia.org/wiki/Cessna_Citation_II",
+   "alias": ""
+  },
+  {
+   "table": "aircraft",
+   "key": "B762",
+   "field": "max_fuel_l",
+   "old": "63200",
+   "new": "91379",
+   "rel": 0.445870253164557,
+   "unit": "num",
+   "src": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf",
+   "alias": "B763"
+  },
+  {
+   "table": "aircraft",
+   "key": "B763",
+   "field": "max_fuel_l",
+   "old": "63200",
+   "new": "91379",
+   "rel": 0.445870253164557,
+   "unit": "num",
+   "src": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf",
+   "alias": ""
+  },
+  {
+   "table": "aircraft",
+   "key": "B764",
+   "field": "max_fuel_l",
+   "old": "63200",
+   "new": "91379",
+   "rel": 0.445870253164557,
+   "unit": "num",
+   "src": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf",
+   "alias": "B763"
+  },
+  {
+   "table": "aircraft",
+   "key": "A333",
+   "field": "max_fuel_l",
+   "old": "139000",
+   "new": "97530",
+   "rel": 0.2983453237410072,
+   "unit": "num",
+   "src": "https://aircraft.airbus.com/sites/g/files/jlcbta126/files/2023-08/ac_a330_jul2023_0.pdf",
+   "alias": ""
+  },
+  {
+   "table": "aircraft",
+   "key": "B764",
+   "field": "mtow_kg",
+   "old": "158700",
+   "new": "204116",
+   "rel": 0.28617517328292374,
+   "unit": "num",
+   "src": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf",
+   "alias": "B763"
+  },
+  {
+   "table": "aircraft",
+   "key": "A21N",
+   "field": "max_fuel_l",
+   "old": "33000",
+   "new": "39748",
+   "rel": 0.2044848484848485,
+   "unit": "num",
+   "src": "https://aircraft.airbus.com/sites/g/files/jlcbta126/files/2024-06/AC_A321_0624.pdf",
+   "alias": ""
+  },
+  {
+   "table": "aircraft",
+   "key": "A19N",
+   "field": "max_fuel_l",
+   "old": "29700",
+   "new": "23740",
+   "rel": 0.20067340067340067,
+   "unit": "num",
+   "src": "https://aircraft.airbus.com/sites/g/files/jlcbta126/files/2023-12/ac_a319_1223.pdf",
+   "alias": ""
+  },
+  {
+   "table": "aircraft",
+   "key": "A20N",
+   "field": "max_fuel_l",
+   "old": "29700",
+   "new": "23740",
+   "rel": 0.20067340067340067,
+   "unit": "num",
+   "src": "https://aircraft.airbus.com/sites/g/files/jlcbta126/files/2024-06/AC_A320_0624.pdf",
+   "alias": ""
+  },
+  {
+   "table": "aircraft",
+   "key": "A321",
+   "field": "max_fuel_l",
+   "old": "30030",
+   "new": "24050",
+   "rel": 0.19913419913419914,
+   "unit": "num",
+   "src": "https://aircraft.airbus.com/sites/g/files/jlcbta126/files/2024-06/AC_A321_0624.pdf",
+   "alias": ""
+  },
+  {
+   "table": "aircraft",
+   "key": "A319",
+   "field": "max_fuel_l",
+   "old": "30190",
+   "new": "24209",
+   "rel": 0.19811195760185493,
+   "unit": "num",
+   "src": "https://aircraft.airbus.com/sites/g/files/jlcbta126/files/2023-12/ac_a319_1223.pdf",
+   "alias": ""
+  },
+  {
+   "table": "aircraft",
+   "key": "A35K",
+   "field": "max_fuel_l",
+   "old": "140795",
+   "new": "168300",
+   "rel": 0.19535494868425726,
+   "unit": "num",
+   "src": "https://www.aircraft.airbus.com/en/aircraft/a350/a350-1000",
+   "alias": "A359"
+  },
+  {
+   "table": "aircraft",
+   "key": "B734",
+   "field": "max_fuel_l",
+   "old": "20000",
+   "new": "23827",
+   "rel": 0.19135,
+   "unit": "num",
+   "src": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf",
+   "alias": ""
+  },
+  {
+   "table": "aircraft",
+   "key": "A359",
+   "field": "max_fuel_l",
+   "old": "140795",
+   "new": "166488",
+   "rel": 0.18248517347917184,
+   "unit": "num",
+   "src": "https://aircraft.airbus.com/en/aircraft/a350/a350-900",
+   "alias": ""
+  }
+ ],
+ "counts": {
+  "aircraft": {
+   "before": 70,
+   "after": 188,
+   "added": 118,
+   "gained": 70,
+   "newCols": 33
+  },
+  "airports": {
+   "before": 3245,
+   "after": 3245,
+   "added": 0,
+   "gained": 2010,
+   "newCols": 26
+  },
+  "airlines": {
+   "before": 639,
+   "after": 866,
+   "added": 227,
+   "gained": 260,
+   "newCols": 17
+  }
+ }
+}

@@ -144,9 +144,18 @@
       if (dqL.length) { A.chime([587, 740]); A.render(); }   // the app's chime only sounds when Alerts are on
     }).catch(() => {});
   }
+  let sess = null;   // start time of the flight the per-session state below belongs to
+  function reset(keepBoard) {   // forget everything that belongs to one flight: round cards, open panels, the typed boarding plan, the debrief target
+    clearTimeout(dqDone); clearTimeout(debT); dqL = null; dqShown = false; debId = null;
+    const q = $('cabDq'); if (q) { q.hidden = true; q.innerHTML = ''; }
+    closeBrk();
+    if (boardEl && !keepBoard) { boardEl.innerHTML = ''; delete boardEl.dataset.on; }
+  }
+  function end() { sess = null; reset(); }
   function tick(now) {
     const S = A.S, f = S.focus, el = $('xCab');
     if (!f) { closeBrk(); return; }
+    if (f.start !== sess) { if (sess != null) reset(true); sess = f.start; }
     const done = !!S.landedAt, c = cfg(), k = cab(f), b = k.b || (k.b = {}), eta = S.eta || f.eta;
     if (!done && !f.logged && c.breaks !== 'off' && !b.on) {
       if (b.off && now - b.off > T.BRK_OFFER_MIN * MIN) { b.s = (b.s || 0) + 1; b.last = b.at || b.off; b.off = 0; A.save(); }   // unanswered: skipped
@@ -279,8 +288,10 @@
   // ---------- boarding plan ----------
   function syncChips() { const inp = $('fIntent'), v = inp ? inp.value.trim() : ''; document.querySelectorAll('[data-int]').forEach(b => b.setAttribute('aria-pressed', String(PRE[+b.dataset.int] === v))); }
   function pfSet() { try { const v = A.store.get('preflight', []); return new Set(Array.isArray(v) ? v.filter(x => PF.some(p => p[0] === x)) : []); } catch (e) { return new Set(); } }
+  let boardEl = null;
   function board(el) {
     if (!el || !A) return;
+    boardEl = el;
     const c = cfg();
     if (!c.intent) { el.hidden = true; el.innerHTML = ''; delete el.dataset.on; return; }
     el.hidden = false;
@@ -288,8 +299,8 @@
     el.dataset.on = '1';
     const e = A.esc, last = (v => typeof v === 'string' ? v.slice(0, 80) : '')(A.store.get('intentLast', '')), pf = pfSet(), S = A.S;
     const fq = S.fq ? (S.fqOn ? ' <small>(Foqos starts when you board)</small>' : ` <a href="${e(S.fq)}" target="_blank" rel="noopener noreferrer">Start Foqos</a>`) : '';
-    el.innerHTML = `<label class="task cab-int" for="fIntent"><span>If I want to check my phone, then I will…</span><input id="fIntent" type="text" maxlength="80" placeholder="Optional: pick one or type your own" autocomplete="off" enterkeyhint="go" value="${e(last)}"></label>
-      <div class="cab-pre" role="group" aria-label="Plan suggestions">${PRE.map((t, i) => `<button type="button" class="chip" data-int="${i}" aria-pressed="${t === last}">${e(t)}</button>`).join('')}</div>
+    el.innerHTML = `<label class="task cab-int" for="fIntent"><span>If I want to check my phone, then I will…</span><input id="fIntent" type="text" maxlength="80" placeholder="${e(last ? 'Last time: ' + last : 'Optional: pick one or type your own')}" autocomplete="off" enterkeyhint="go" value=""></label>
+      <div class="cab-pre" role="group" aria-label="Plan suggestions">${PRE.map((t, i) => `<button type="button" class="chip" data-int="${i}" aria-pressed="false">${e(t)}</button>`).join('')}</div>
       <details class="cab-pf"><summary>Pre-flight checklist <small class="num" id="cabPfN">${pf.size} of ${PF.length}</small></summary><div class="cab-pfl">${PF.map(([k, l]) => `<label><input type="checkbox" data-pf="${k}" ${pf.has(k) ? 'checked' : ''}> <span>${e(l)}${k === 'foc' ? fq : ''}</span></label>`).join('')}</div></details>`;
   }
   document.addEventListener('input', e => { if (e.target && e.target.id === 'fIntent') syncChips(); else if (e.target && e.target.id === 'debL') { clearTimeout(debT); debT = setTimeout(() => debSave({ learned: e.target.value }), 500); } });
@@ -412,6 +423,6 @@
   }
 
   function init(api) { A = api; cache = null; css(); window.addEventListener('storage', e => { if (e.key && e.key.startsWith('ft2.')) cache = null; }); }
-  window.CABIN = { init, cfg, reload: () => { cache = null; }, onFix, tick, board, boarding, debrief, settings, T, DEF,
+  window.CABIN = { init, cfg, reload: () => { cache = null; }, onFix, tick, end, board, boarding, debrief, settings, T, DEF,
     _dqStep: dqStep, _tocStep: tocStep, _brkNext: brkNext, _brkLen: brkLen };
 })();

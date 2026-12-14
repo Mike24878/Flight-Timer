@@ -39,6 +39,8 @@ export const tests=[
     const conv=a=>a.map(([t,lon,lat,alt,gs,trk])=>({t,lon,lat,alt,gs,trk}));
     for(const k of ['BAW212','RYR445']){const F=conv(X[k].fx);let hit=0;for(let i=0;i<F.length;i++)if(H.at(F,i,X[k].dest))hit++;assert.ok(hit>0,k+' hold not found')}
     const k=Object.keys(X).find(x=>x.startsWith('APPROACH_')),F=conv(X[k].fx);for(let i=0;i<F.length;i++)assert.equal(H.at(F,i,X[k].dest),null,k+' flagged at '+i)}},
+  {name:'a hold that ended (straight and level for the last 2 minutes) is not reported, so no extra time',fn:async({assert})=>{
+    for(const dt of [75,8]){const F=fly(at(.4,.25),90,230,9000,[[120,0,0],...lap(3),[150,0,0]],dt);assert.equal(holdLast(F),null,'rolled-out hold still reported at dt='+dt)}}},
   {name:'extra time while holding is the rest of the current circle (0 to one lap)',fn:async({assert})=>{
     assert.equal(H.extraMin(null),0);assert.equal(H.extraMin({lap:4,turn:360}),4);
     assert.ok(Math.abs(H.extraMin({lap:4,turn:540})-2)<1e-9);assert.ok(Math.abs(H.extraMin({lap:null,turn:-450})-4.5*.75)<1e-9)}},

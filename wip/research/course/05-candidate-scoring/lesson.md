@@ -1,13 +1,16 @@
 # Lesson 05 - Candidate scoring: rate each nearby airport, then softmax
 
-**Time:** 2 evenings. **Goal:** turn "pick 1 of 450 classes" into "rate each of 30 nearby airports", and see why that is a much better fit for this problem.
+> Scores, recalls and row counts measured by this lesson's solutions are marked as: (measured on an older, smaller version of the data; rerun to get current numbers). Dataset sizes quoted in the text (rows, planes, destinations) are current: train 271,095 rows / 6,131 planes / 508 destinations; val 48,915 / 1,383 / 305; test 78,681 / 1,384 / 297.
+> The score tables and the numbers in the text below are all (measured on an older, smaller version of the data; rerun to get current numbers).
+
+**Time:** 2 evenings. **Goal:** turn "pick 1 of 555 classes" into "rate each of 30 nearby airports", and see why that is a much better fit for this problem.
 
 Numbers come from `solutions/lesson05_candidates.py` (about 3-6 minutes; `--extra` adds exercises 2 and 7, another 4-8 minutes). Helpers: `common/pairs.py`.
-Setup: 30 candidates per row; train thinned to every 4th row per plane (31,727 rows, 951,810 pairs); scored on all 22,082 val rows.
+Setup: 30 candidates per row; train thinned to every 4th row per plane (about 68,000 rows); scored on all 48,915 val rows.
 
 ---
 
-## 1. The problem with a 450-way classifier
+## 1. The problem with a 555-way classifier
 
 Lessons 03-04 trained one output per destination. That has three weaknesses:
 
@@ -173,7 +176,7 @@ JBU572 is the "neighbouring airports" problem from DATA.md: New York has three b
 
 ## 9. What to take into lessons 06-09
 
-- Candidate scoring is a **structure**, not a model type. Lesson 06 starts with the 450-way style; an "airport-aware" network that knows where the airports are uses the same idea.
+- Candidate scoring is a **structure**, not a model type. Lesson 06 starts with the 555-way style; an "airport-aware" network that knows where the airports are uses the same idea.
 - Always report **recall** of your candidate set next to accuracy.
 - Anything counted from labels must be out-of-fold for train rows.
-- For the browser (lesson 09), a candidate model needs the airport table and the counts shipped with it, plus code to compute pair features in JavaScript. That is more work than shipping one network that takes a row and outputs 416 numbers. Weigh accuracy against that work.
+- For the browser (lesson 09), a candidate model needs the airport table and the counts shipped with it, plus code to compute pair features in JavaScript. That is more work than shipping one network that takes a row and outputs 508 numbers. Weigh accuracy against that work.

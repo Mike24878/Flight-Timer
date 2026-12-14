@@ -1,0 +1,73 @@
+table,key,field,old,new,src
+airlines,ABR,iata,AG,5H,https://en.wikipedia.org/wiki/ASL_Airlines_Ireland
+airlines,AEZ,radio_callsign,AERIAL TRANZ,AEROITALIA,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
+airlines,AEZ,country,United States,Italy,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
+airlines,AFL,country,Russia,Russian Federation,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
+airlines,AIE,radio_callsign,AIR INUIT,INUIT,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
+airlines,AKT,iata,V2,5T,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada
+airlines,AKT,radio_callsign,AVIAKARAT,ARCTIC,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_1.html
+airlines,AKT,country,Russia,Canada,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada
+airlines,ANE,radio_callsign,AIR NOSTRUM,NOSTRU AIR,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
+airlines,ARE,radio_callsign, Aerovias de Integracion Regional,LAN COLOMBIA,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
+airlines,ARE,country, S.A.,Colombia,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
+airlines,ASA,radio_callsign, Inc.,ALASKA,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
+airlines,ASA,country,ALASKA,United States,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States
+airlines,AVA,radio_callsign, S.A.,AVIANCA,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
+airlines,AVA,country,AVIANCA,Colombia,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
+airlines,AWI,radio_callsign,AIR WISCONSIN,WISCONSIN,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
+airlines,AYN,radio_callsign, S.A.,ARYSTAN,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_2.html
+airlines,AYN,country,ATLANTIC NICARAGUA,KAZAKHSTAN,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_2.html
+airlines,BCS,radio_callsign,EUROTRANS,POSTMAN,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
+airlines,BCS,country,Belgium,Germany,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
+airlines,BOX,radio_callsign,BOX,GERMAN CARGO,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
+airlines,BOX,country,United Kingdom,Germany,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
+airlines,CAL,radio_callsign,DYNASTY,CHINA DYNASTY,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
+airlines,CAL,country,Taiwan,CHINA,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
+airlines,CAY,country,Cayman Islands,Cayman Islands (UK),https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
+airlines,CPA,country,Hong Kong SAR of China,CHINA,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
+airlines,DKH,radio_callsign,JUNEYAO AIRLINES,AIR JUNEYAO,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
+airlines,DLA,radio_callsign,DOLOMOTI,DOLOMITI,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
+airlines,EAI,radio_callsign,ELAIR,GEMSTONE,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
+airlines,EAI,country,Togo,Ireland,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
+airlines,EAL,iata,EA,2D,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States
+airlines,EAL,radio_callsign,STAR WING,EASTERN,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States
+airlines,EAL,country,Germany,United States,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States
+airlines,ENT,radio_callsign,DATENT,ENTERAIR,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
+airlines,ENT,country,United Kingdom,Poland,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
+airlines,EVA,country,Taiwan,CHINA,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
+airlines,EVE,radio_callsign,SUNBEAM,EVELOP,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
+airlines,EVE,country,Germany,Spain,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
+airlines,FJI,radio_callsign,PACIFIC,FIJI,https://en.wikipedia.org/wiki/Fiji_Airways
+airlines,FLI,country,Faroe Islands,Denmark,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
+airlines,GFA,country,Oman,BAHRAIN,https://www.faa.gov/documentLibrary/media/Order/7340.2N_Basic_dtd_5_16_24.pdf
+airlines,GJS,radio_callsign,GATEWAY,LINDBERGH,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
+airlines,GLG,radio_callsign,AEROGAL,GALAPAGOS,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
+airlines,GXA,radio_callsign,GRIXONA,GEMINI,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
+airlines,GXA,country,Moldova,United States,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States
+airlines,JUS,iata,U7,UJ,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States
+airlines,KNE,radio_callsign,NAS EXPRESS,FLYNAS,https://en.wikipedia.org/wiki/Flynas
+airlines,MAC,radio_callsign,MALTA CHARTER,ARABIA MAROC,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_1.html
+airlines,MAC,country,Malta,MOROCCO,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_1.html
+airlines,MXA,iata,MX,XN,https://en.wikipedia.org/wiki/List_of_airlines_of_Mexico
+airlines,NWS,country,Russia,Russian Federation,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-N.htm
+airlines,PDT,iata,PI,PT,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States
+airlines,PVL,radio_callsign,VOLARE,PROVINCIAL,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada
+airlines,PVL,country,Italy,Canada,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada
+airlines,RAM,radio_callsign,ROYALAIR MAROC,ROYAL AIR MAROC,https://en.wikipedia.org/wiki/Royal_Air_Maroc
+airlines,ROU,radio_callsign,ROBINSON CRUSOE,ROUGE,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_1.html
+airlines,ROU,country,Chile,Canada,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada
+airlines,RPA,iata,RW,YX,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States
+airlines,SEH,iata,G3,GQ,https://en.wikipedia.org/wiki/Sky_Express_(Greece)
+airlines,THY,radio_callsign,TURKAIR,TURKISH,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-T.htm
+airlines,TSC,radio_callsign,TRANSAT,AIR TRANSAT,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_2.html
+airlines,TUI,iata,UG,X3,https://en.wikipedia.org/wiki/TUI_fly_Deutschland
+airlines,TUI,country,Tunisia,Germany,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-T.htm
+airlines,TVF,radio_callsign,FRENCH SUN,FRANCE SOLEIL,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-T.htm
+airlines,UTA,country,Russia,Russian Federation,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-U.htm
+airlines,VRE,radio_callsign,UKRAINE VOLARE,COTE D'IVOIRE,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_1.html
+airlines,VRE,country,Ukraine,COTE D'IVOIRE,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_1.html
+airlines,VXP,radio_callsign,AVION EXPRESS,AVELO,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_2.html
+airlines,VXP,country,Mali,United States,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States
+airlines,WAL,iata,WA,WL,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States
+airlines,WAL,radio_callsign,WESTERN,DORAL,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_1.html
+airlines,WZZ,radio_callsign,WIZZ AIR,WIZZAIR,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-W.htm

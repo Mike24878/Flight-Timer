@@ -6,7 +6,7 @@ Run: python lesson05_candidates.py          (about 5-10 minutes on a laptop / Co
 Setup (said out loud, because it changes the numbers):
   * Candidates: 30 per row from airports.csv (3,245 airports), picked by the
     lesson-02 rule "big + airline airport, nearest first", any direction.
-  * Train rows thinned to every 4th row per plane (31,727 rows -> ~950k pairs).
+  * Train rows thinned to every 4th row per plane (about 68,000 rows -> about 2 million pairs).
   * Label counts (popularity, airline-at-airport) are out-of-fold for train
     rows (see common/pairs.py). Scored on all val rows.
 

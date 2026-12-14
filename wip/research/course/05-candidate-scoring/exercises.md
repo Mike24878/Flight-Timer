@@ -1,5 +1,7 @@
 # Lesson 05 - Exercises
 
+> The expected numbers in these exercises are (measured on an older, smaller version of the data; rerun to get current numbers).
+
 Solutions: `solutions/lesson05_candidates.py` (3-6 minutes; `--extra` adds exercises 2 and 7) and `common/pairs.py`. Score on val.
 
 **1. Candidate recall.** Write `candidates(df, airports, k, half_angle)` that returns, per row, the indices of the k best airports by the lesson-02 rule (distance divided by the popularity weights, airports outside the cone pushed to the back). Measure the share of val rows whose label is among the first k, for k = 1, 3, 10, 20, 30, 50 and cones of 60, 90 and 180 deg. Expected at k = 30, 180 deg: 94.8%.

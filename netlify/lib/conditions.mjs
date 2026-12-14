@@ -11,8 +11,9 @@ export function durMin(s) {
 }
 
 const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" }
+const cp = (n, all) => Number.isInteger(n) && n > 0 && n <= 0x10ffff && !(n >= 0xd800 && n <= 0xdfff) ? String.fromCodePoint(n) : all
 const unent = s => String(s).replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (all, e) =>
-  e[0] === "#" ? String.fromCodePoint(e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : Number(e.slice(1))) : ENT[e.toLowerCase()] ?? all)
+  e[0] === "#" ? cp(e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : Number(e.slice(1)), all) : ENT[e.toLowerCase()] ?? all)
 // all <tag ...>...</tag> blocks (non-nested use only; the feed never nests a tag inside itself)
 function blocks(xml, tag) {
   const out = [], re = new RegExp(`<${tag}(\\s[^>]*)?>([\\s\\S]*?)</${tag}>`, "g")

@@ -85,7 +85,8 @@ export async function sendPush(env: PushEnv, sub: Sub, msg: unknown, opts: { ttl
   const body = await encrypt(te.encode(JSON.stringify(msg)), b64d(sub.keys.p256dh), b64d(sub.keys.auth))
   const auth = await vapidHeader(sub.endpoint, env.VAPID_PUBLIC_KEY!, env.VAPID_PRIVATE_KEY!, env.VAPID_SUBJECT || "mailto:owner@example.com")
   const f = opts.fetch || fetch
-  const r = await f(sub.endpoint, { method: "POST", headers: { authorization: auth, "content-encoding": "aes128gcm", "content-type": "application/octet-stream", ttl: String(opts.ttl ?? 3600), urgency: "high" }, body })
+  // no redirects (a push service answers 201/404/410 itself) and a timeout, so one slow endpoint cannot stall the cron
+  const r = await f(sub.endpoint, { method: "POST", headers: { authorization: auth, "content-encoding": "aes128gcm", "content-type": "application/octet-stream", ttl: String(opts.ttl ?? 3600), urgency: "high" }, body, redirect: "manual", signal: AbortSignal.timeout(5000) })
   return r.status
 }
 
@@ -108,12 +109,12 @@ const FN = /^[A-Z0-9]{2,3}\d{1,4}[A-Z]?$/, CS = /^[A-Z0-9]{3,10}$/
 export function cleanFlight(x: any, now = Date.now()): Flight | null {
   if (!x || typeof x !== "object") return null
   const fn = String(x.fn || "").toUpperCase(), a = Number(x.a), b = Number(x.b)
-  if (!/^[a-z0-9]{4,24}$/i.test(x.id || "") || !FN.test(fn) || !isFinite(a) || !isFinite(b)) return null
+  if (!/^[a-z0-9]{4,24}$/i.test(String(x.id ?? "")) || !FN.test(fn) || !isFinite(a) || !isFinite(b)) return null
   // the page's window: local midnight on the flight's date until 06:00 the next day (planActive in site/app.js)
   if (b - a < 20 * HR || b - a > 40 * HR || b < now - 3 * DAY || a > now + 370 * DAY) return null
   const cs = String(x.cs || "").toUpperCase()
   const alts = (Array.isArray(x.alts) ? x.alts : []).map((c: unknown) => String(c).toUpperCase()).filter((c: string) => CS.test(c)).slice(0, 6)
-  const f: Flight = { id: x.id, fn, cs: CS.test(cs) ? cs : "", alts, label: String(x.label || "").replace(/\s+/g, " ").trim().slice(0, 40), a, b }
+  const f: Flight = { id: String(x.id), fn, cs: CS.test(cs) ? cs : "", alts, label: String(x.label || "").replace(/\s+/g, " ").trim().slice(0, 40), a, b }
   if (x.up) f.up = 1; if (x.ld) f.ld = 1
   return f
 }
@@ -127,6 +128,7 @@ export function windows(flights: Flight[], now = Date.now()): number[][] {
 
 const json = (body: unknown, status = 200, cache = "no-store") =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": cache } })
+const MAX_SUBS = 100 // stored devices; new ones are refused beyond this
 const NOT_SET = "Push alerts are not set up on this server."
 
 export async function handlePush(req: Request, env: PushEnv, now = Date.now()): Promise<Response> {
@@ -135,6 +137,14 @@ export async function handlePush(req: Request, env: PushEnv, now = Date.now()): 
   if (path === "/api/push/key") return req.method === "GET" ? json({ key: env.VAPID_PUBLIC_KEY!.trim() }, 200, "public, max-age=300") : json({ error: "GET only" }, 405)
   if (path !== "/api/push/sub") return json({ error: "Not found" }, 404)
   if (req.method !== "POST" && req.method !== "DELETE") return json({ error: "POST or DELETE" }, 405)
+  const len = Number(req.headers.get("content-length"))
+  if (len > 32768) return json({ error: "Too large" }, 413)
+  if (req.method === "POST") {
+    // only the page itself may register: the Origin header must name this very host (browsers always send it on a POST)
+    const o = req.headers.get("origin")
+    let oh = ""; try { oh = o ? new URL(o).host : "" } catch (e) {}
+    if (!oh || oh !== new URL(req.url).host) return json({ error: "Forbidden" }, 403)
+  }
   const txt = await req.text()
   if (txt.length > 32768) return json({ error: "Too large" }, 413)
   let body: any; try { body = JSON.parse(txt) } catch (e) { return json({ error: "Bad JSON" }, 400) }
@@ -150,6 +160,14 @@ export async function handlePush(req: Request, env: PushEnv, now = Date.now()): 
   if (!sub) return json({ error: "Not a push subscription this server accepts." }, 400)
   const flights = (Array.isArray(body.flights) ? body.flights : []).slice(0, 50).map((x: unknown) => cleanFlight(x, now)).filter(Boolean) as Flight[]
   const k = await subKey(sub.endpoint)
+  const exists = await kv.get("s:" + k, "json")
+  if (!flights.length) {
+    // nothing to watch: an existing record is dropped (the page cleared its list); a new one is not stored
+    if (!exists) return json({ error: "No valid flights." }, 400)
+    await Promise.all([kv.delete("s:" + k), kv.delete("t:" + k)])
+    return json({ ok: true, flights: 0 })
+  }
+  if (!exists) { const l = await kv.list({ prefix: "s:", limit: MAX_SUBS + 1 }); if (l.keys.length >= MAX_SUBS) return json({ error: "Full" }, 503) }
   // keep the record a while after its last flight; the page re-sends it at least daily while it is used
   const last = flights.reduce((m, f) => Math.max(m, f.b), 0)
   const expiration = Math.ceil(Math.max(now + 7 * DAY, last + 3 * DAY) / 1000)
@@ -168,7 +186,10 @@ export interface State {
   rt?: { cs: string; at: number; r: Route | null }
 }
 export interface Route { o: { code: string; city: string; ll: number[] }; d: { code: string; city: string; ll: number[] }; icao?: string }
-export interface IO { lookup(cs: string): Promise<{ now?: number; ac?: unknown[][] } | null>; route(cs: string): Promise<Route | null> }
+// Subrequests left in one cron run (Workers' free plan allows 50): lookups and route calls take from it, and the run stops at the limit.
+export interface Budget { take(n?: number): boolean; left(): number }
+export const budget = (limit = 40): Budget => { let n = limit; return { take: (c = 1) => { if (n < c) { n = 0; return false } n -= c; return true }, left: () => n } }
+export interface IO { lookup(cs: string, budget?: Budget): Promise<{ now?: number; ac?: unknown[][] } | null>; route(cs: string, budget?: Budget): Promise<Route | null> }
 export type Ev = { ev: "up" | "air" | "ld"; route: Route | null; eta: number | null }
 
 const NM = 3440.065, rad = (d: number) => d * Math.PI / 180, deg = (r: number) => r * 180 / Math.PI
@@ -246,7 +267,9 @@ const MAX_CHECKS = 8 // flights checked per run (Workers' free plan allows 50 ou
 export async function runCron(env: PushEnv, io: IO, now = Date.now(), send = sendPush): Promise<{ checked: number; sent: number; gone: number; pruned: number }> {
   const out = { checked: 0, sent: 0, gone: 0, pruned: 0 }
   if (!configured(env)) return out
-  const kv = env.PUSH!, s = now / 1000
+  const kv = env.PUSH!, s = now / 1000, bud = budget(40)
+  // every outgoing request of this run draws on the same budget (a lookup can try several feeds, so it costs 4)
+  const bio: IO = { lookup: cs => io.lookup(cs, bud), route: cs => io.route(cs, bud) }
   const keys: { name: string; metadata?: any }[] = []
   let cursor: string | undefined
   do { const l = await kv.list({ prefix: "s:", cursor }); keys.push(...l.keys); cursor = l.list_complete ? undefined : l.cursor } while (cursor)
@@ -266,9 +289,15 @@ export async function runCron(env: PushEnv, io: IO, now = Date.now(), send = sen
   const gone = new Set<string>()
   for (const j of jobs.slice(off).concat(jobs.slice(0, off)).slice(0, MAX_CHECKS)) {
     if (gone.has(j.key)) continue
+    if (bud.left() < 8) break // keep room for the lookups and sends of one more flight
     const st = j.st[j.f.id] || (j.st[j.f.id] = {})
     out.checked++
-    const evs = await checkFlight(j.f, st, now, io).catch(() => [] as Ev[])
+    const evs = await checkFlight(j.f, st, now, bio).catch(() => [] as Ev[])
+    // save the state (nUp / nLd) BEFORE sending: if the write fails nothing is sent, so a KV error can never repeat an alert
+    if (evs.length) {
+      const rc = recs.find(r => r.key === j.key)!, st1 = JSON.stringify(j.st)
+      try { await kv.put("t:" + j.key, st1, { expirationTtl: 10 * 86400 }); rc.st0 = st1 } catch (err) { continue }
+    }
     for (const e of evs) {
       let code = 0
       try { code = await send(env, j.rec.sub, message(j.f, e)) } catch (err) { code = 0 }
@@ -284,10 +313,10 @@ export async function runCron(env: PushEnv, io: IO, now = Date.now(), send = sen
     if (live.length !== r.rec.flights.length) {
       out.pruned += r.rec.flights.length - live.length
       const last = live.reduce((m, f) => Math.max(m, f.b), 0)
-      await kv.put("s:" + r.key, JSON.stringify({ ...r.rec, flights: live }), { expiration: Math.ceil(Math.max(now + 7 * DAY, last + 3 * DAY) / 1000), metadata: { w: windows(live, now) } })
+      try { await kv.put("s:" + r.key, JSON.stringify({ ...r.rec, flights: live }), { expiration: Math.ceil(Math.max(now + 7 * DAY, last + 3 * DAY) / 1000), metadata: { w: windows(live, now) } }) } catch (e) {}
     }
     const st1 = JSON.stringify(r.st)
-    if (st1 !== r.st0) { if (st1 === "{}") await kv.delete("t:" + r.key); else await kv.put("t:" + r.key, st1, { expirationTtl: 10 * 86400 }) }
+    if (st1 !== r.st0) { try { if (st1 === "{}") await kv.delete("t:" + r.key); else await kv.put("t:" + r.key, st1, { expirationTtl: 10 * 86400 }) } catch (e) {} }
   }
   return out
 }

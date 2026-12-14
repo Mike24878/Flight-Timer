@@ -1,8 +1,11 @@
 # Lesson 02 - Baselines: simple rules every model must beat
 
+> Scores, recalls and row counts measured by this lesson's solutions are marked as: (measured on an older, smaller version of the data; rerun to get current numbers). Dataset sizes quoted in the text (rows, planes, destinations) are current: train 271,095 rows / 6,131 planes / 508 destinations; val 48,915 / 1,383 / 305; test 78,681 / 1,384 / 297.
+> The score tables and the numbers in the text below are all (measured on an older, smaller version of the data; rerun to get current numbers).
+
 **Time:** 2 evenings. **Goal:** build three hand-made predictors, score them with top-1 and top-3 accuracy on val, and learn where each one fails.
 
-All numbers come from `solutions/lesson02_baselines.py` (runs in about a minute). Scores are on the full val split (22,082 rows, 801 planes).
+All numbers come from `solutions/lesson02_baselines.py` (runs in about a minute). Scores are on the full val split (48,915 rows, 1,383 planes).
 
 ---
 
@@ -65,17 +68,17 @@ This choice matters more than you would think:
 
 | candidate list | top-1 | top-3 |
 |---|---|---|
-| the 450 airports in `airports_in_labels.csv` | 33.4% | 55.5% |
-| only the 416 that are a destination in **train** | 34.3% | 55.2% |
+| the 555 airports in `airports_in_labels.csv` | 33.4% | 55.5% |
+| only the 508 that are a destination in **train** | 34.3% | 55.2% |
 | all 3,245 airports in `airports.csv` | 24.9% | 45.0% |
 
-The 450-list is built from all splits, so it quietly includes airports that only appear as val/test destinations. That is a small leak: it tells the model "these are the airports that planes really landed at". The honest choices are the 416 train destinations or the full airport table. Use the train list when you want a fair number; it happens to score about the same here.
+The 555-list is built from all splits, so it quietly includes airports that only appear as val/test destinations. That is a small leak: it tells the model "these are the airports that planes really landed at". The honest choices are the 508 train destinations or the full airport table. Use the train list when you want a fair number; it happens to score about the same here.
 
 With all 3,245 airports the rule gets worse, because small airports right in front of the plane win.
 
 ### How wide is the cone?
 
-With the 450 label airports:
+With the 555 label airports:
 
 | half-angle $\alpha$ | top-1 | top-3 |
 |---|---|---|
@@ -155,7 +158,7 @@ Top-1 by minutes before landing (`t_to_land_min`, analysis only):
 | most common destination | 4.4% | 13.7% |
 | airline favourite (planes counted) | 25.8% | 37.6% |
 | airline favourite (rows counted) | 27.8% | 39.2% |
-| nearest ahead +-20 deg, 416 train airports | 34.3% | 55.2% |
+| nearest ahead +-20 deg, 508 train airports | 34.3% | 55.2% |
 | nearest ahead +-20 deg, all 3,245 airports | 24.9% | 45.0% |
 | big airport ahead +-20 deg, $a=0.5$, all airports | 42.0% | 59.2% |
 | big + airline ahead +-20 deg, $a=b=0.5$ (exercise 8) | 46.6% | 61.0% |

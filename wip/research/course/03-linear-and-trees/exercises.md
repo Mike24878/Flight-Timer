@@ -1,5 +1,7 @@
 # Lesson 03 - Exercises
 
+> The expected numbers in these exercises are (measured on an older, smaller version of the data; rerun to get current numbers).
+
 Solutions: `solutions/lesson03_models.py` (5-15 minutes; `--full` adds the all-rows run). Score on val.
 Use the same setup as the solution so your numbers compare: train thinned to every 4th row per plane, target = top 100 train destinations + `OTHER`, and `OTHER` skipped when ranking guesses.
 
@@ -19,7 +21,7 @@ Use the same setup as the solution so your numbers compare: train thinned to eve
 **6. When boosting blows up.** Train the numbers-only tree model with `l2_regularization=0.0, min_samples_leaf=20`. Compare with exercise 5. If a model of yours ever scores near 0%, suspect this before anything else.
 *Hint:* each boosting step adds a leaf value of roughly $-\frac{\sum g}{\sum h + \lambda}$ (gradient sum over hessian sum plus the L2 term). With 100 classes, many leaves hold few rows of a class, $\sum h$ is tiny, and without $\lambda$ the step can be huge.
 
-**7. More data.** Fit the best tree model on **all** 121,656 train rows (not thinned). Does 4x more data (mostly near-copies) help?
+**7. More data.** Fit the best tree model on **all** 271,095 train rows (not thinned). Does 4x more data (mostly near-copies) help?
 
 **8. Slice it.** For the best tree model: top-1 by minutes to landing (bins 0-10, 10-20, 20-30, 30-45, 45-60, 60-90), and for rows with vs without `origin`.
 

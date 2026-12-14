@@ -3,14 +3,15 @@
  * - cache-first:   MapLibre from unpkg.com, Google Fonts CSS + font files, ONNX Runtime Web (pinned version) from cdn.jsdelivr.net
  * - pass-through:  /api/*, and every other cross-origin request (tiles, adsbdb, spotify, ...)
  */
-var CACHE = 'ft-v42';
+var CACHE = 'ft-v43';
 var PUSH_CACHE = 'ft-push'; // takeoff/landing alerts already shown by push, read by push.js (never cleared on update)
-// MapLibre must match the version in index.html. Precaching it (and the airport table that every flight lookup reads)
+// MapLibre must match the version in index.html. Precaching it
 // makes the app start offline after the first visit; the runtime cache alone only filled on the second visit, because
 // the first page load runs before the worker controls the page.
 var MAPLIBRE = 'https://unpkg.com/maplibre-gl@5.23.0/dist/maplibre-gl';
+// Lazy / opt-in files (airports.json, live.js, cabin.js, model.js, push.js, cond.js, holding.js, arrivals.json, airport_live.json) are not precached; the network-first handler below caches them the first time they are fetched.
 var PRECACHE = [
-  '/', '/index.html', '/app.js', '/quotes.js', '/sched.js', '/pass.js', '/study.js', '/planner.js', '/callsigns.js', '/live.js', '/airport_live.json', '/model.js', '/push.js', '/cabin.js', '/grid.json', '/airports.json', '/manifest.webmanifest', '/cond.js', '/holding.js', '/arrivals.json',
+  '/', '/index.html', '/app.js', '/quotes.js', '/sched.js', '/pass.js', '/study.js', '/planner.js', '/callsigns.js', '/grid.json', '/manifest.webmanifest',
   '/icons/icon.svg', '/icons/icon-192.png', '/icons/icon-512.png',
   '/icons/icon-maskable-512.png', '/icons/apple-touch-icon.png',
   MAPLIBRE + '.js', MAPLIBRE + '.css'
@@ -75,6 +76,7 @@ self.addEventListener('fetch', function (e) {
 
   if (url.origin === self.location.origin) {
     if (url.pathname.indexOf('/api/') === 0 || url.pathname === '/api') return; // never cache
+    if (url.pathname.indexOf('/routes/obs/') === 0) return; // 2 MB observed-route tables: the browser's HTTP cache handles them, not this cache
     if (req.mode === 'navigate') { e.respondWith(networkFirst(req, '/index.html')); return; }
     if (STATIC_RE.test(url.pathname)) { e.respondWith(networkFirst(req)); return; }
     return;

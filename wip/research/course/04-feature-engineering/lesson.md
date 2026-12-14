@@ -1,11 +1,14 @@
 # Lesson 04 - Feature engineering: give the model some flight physics
 
+> Scores, recalls and row counts measured by this lesson's solutions are marked as: (measured on an older, smaller version of the data; rerun to get current numbers). Dataset sizes quoted in the text (rows, planes, destinations) are current: train 271,095 rows / 6,131 planes / 508 destinations; val 48,915 / 1,383 / 305; test 78,681 / 1,384 / 297.
+> The score tables and the numbers in the text below are all (measured on an older, smaller version of the data; rerun to get current numbers).
+
 **Time:** 2 evenings. **Goal:** turn what a pilot knows (where the airports are, how a descent works, how far a type can fly, where an airline is based) into numbers a model can use.
 
 Numbers come from `solutions/lesson04_features.py` (10-20 minutes; it fits 6 tree models). Helpers: `common/fdata.py` (geometry) and `common/pairs.py` (descent and pair features).
 
 Two parts:
-- **Part A** adds new **row** features to the lesson-03 tree model. Same setup as lesson 03: train thinned to every 4th row per plane (31,727 rows), target = top 100 train destinations + OTHER, scored on all val rows.
+- **Part A** adds new **row** features to the lesson-03 tree model. Same setup as lesson 03: train thinned to every 4th row per plane (about 68,000 rows), target = top 100 train destinations + OTHER, scored on all val rows.
 - **Part B** builds **pair** features, one line per (row, candidate airport), and checks how well each one finds the right airport alone. Lesson 05 trains on them.
 
 ---

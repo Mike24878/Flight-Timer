@@ -11,7 +11,7 @@ const brg=(a,b)=>{const y=Math.sin(R(b[0]-a[0]))*Math.cos(R(b[1])),x=Math.cos(R(
 const sdiff=(a,b)=>((b-a+540)%360)-180;// signed shortest turn a->b, + = right
 // Tuned on the owner's recorded tracks (see NOTES.md, "arrival paths"): window, net turn, altitude band, distance to the destination,
 // circle size, and how close the circle must be to a sourced fix to name it.
-const CFG={win:12*6e4,minTurn:360,minChord:270,altSpan:4000,maxFpm:600,minAlt:3000,maxDest:80,minDest:5,maxRad:12,fixNm:5,minSpan:4*6e4,maxGap:150e3,minGs:140,maxDisp:.4};
+const CFG={win:12*6e4,minTurn:360,minChord:270,altSpan:4000,maxFpm:600,minAlt:3000,maxDest:80,minDest:5,maxRad:12,fixNm:5,minSpan:4*6e4,maxGap:150e3,minGs:140,maxDisp:.4,recent:90e3,recentTurn:30};
 // fixes: [{t(ms),lon,lat,alt(ft),trk(deg)}] oldest first. Signed turn from fix a to fix b (degrees).
 function stepTurn(a,b){if(!isN(a.trk)||!isN(b.trk))return 0;const p=[a.lon,a.lat],q=[b.lon,b.lat];if(gcd(p,q)<.3)return sdiff(a.trk,b.trk);const c=brg(p,q);return sdiff(a.trk,c)+sdiff(c,b.trk)}
 // Is the plane holding at fix i (using only fixes up to i)? Returns null or {t0,t1,turn,alt,c:[lon,lat],rad,dir}.
@@ -33,7 +33,9 @@ function at(F,i,dest,cfg){cfg=cfg||CFG;const f=F[i];if(!f||!isN(f.alt)||f.alt<cf
   return {t0:F[j].t,t1:f.t,turn,alt:Math.round((lo+hi)/2),c,rad,dir:turn>0?'R':'L'}}
 // Hold state at the newest fix. Once a hold is found it is extended back over the earlier fixes that stay in the same area at the same
 // height and keep turning the same way, so `since` is when the circling began. fixes: optional [{id,lat,lon}] with sourced coordinates.
-function state(F,dest,fixes,cfg){cfg=cfg||CFG;const i=F.length-1,h=at(F,i,dest,cfg);if(!h)return null;let k=F.findIndex(x=>x.t===h.t0);
+function state(F,dest,fixes,cfg){cfg=cfg||CFG;const i=F.length-1,h=at(F,i,dest,cfg);if(!h)return null;
+  // the window above is 12 min, so it still sees the hold for a while after the plane rolled out: report it only while it is still turning (net turn over the last ~90 s)
+  let r=i;while(r>0&&F[i].t-F[r-1].t<=cfg.recent)r--;if(r===i&&i>0)r--;let rt=0;for(let m=r;m<i;m++)rt+=stepTurn(F[m],F[m+1]);if(Math.abs(rt)<cfg.recentTurn)return null;let k=F.findIndex(x=>x.t===h.t0);
   while(k>0){const a=F[k-1];if(F[k].t-a.t>cfg.maxGap||!isN(a.alt)||Math.abs(a.alt-h.alt)>cfg.altSpan||gcd([a.lon,a.lat],h.c)>h.rad+3)break;const s=stepTurn(a,F[k]);if(Math.sign(s)!==Math.sign(h.turn)&&Math.abs(s)>45)break;k--}
   const since=F[k].t,mins=(F[i].t-since)/6e4;let turnAll=0;for(let m=k;m<i;m++)turnAll+=stepTurn(F[m],F[m+1]);
   const lap=Math.abs(turnAll)>=300?mins/(Math.abs(turnAll)/360):null;// minutes per full circle, when at least most of one was seen

@@ -4,11 +4,11 @@ Run: python lesson03_models.py            (about 5-8 minutes on a laptop / Colab
      python lesson03_models.py --full     (also fits the best tree model on ALL train rows; +2-5 min)
 
 Speed choices (said out loud, because they change the numbers):
-  * Train is THINNED to every 4th row of each plane (31,727 of 121,656 rows).
+  * Train is THINNED to every 4th row of each plane (about 68,000 of the 271,095 rows).
     Rows of one plane 75 s apart are near-copies, so we lose little.
   * Target = the 100 most common train destinations + "OTHER".
     "OTHER" is never a useful answer, so when we rank guesses we skip it.
-  * Val is used in full (22,082 rows).
+  * Val is used in full (48,915 rows).
 
 If the trees run very slowly while another heavy program runs on the same
 machine, set OMP_NUM_THREADS=2 before starting Python.

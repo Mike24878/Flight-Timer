@@ -1,5 +1,8 @@
 # Lesson 07 – Sequence models: using the last minutes of the track
 
+> Scores, recalls and row counts measured by this lesson's solutions are marked as: (measured on an older, smaller version of the data; rerun to get current numbers). Dataset sizes quoted in the text (rows, planes, destinations) are current: train 271,095 rows / 6,131 planes / 508 destinations; val 48,915 / 1,383 / 305; test 78,681 / 1,384 / 297.
+> The score tables and the numbers in the text below are all (measured on an older, smaller version of the data; rerun to get current numbers).
+
 **Question.** Each row only has a short summary of the past (`track_avg5`, `turn_rate`). Would the network do better if it saw the actual last few fixes: the path the plane drew, how its altitude and speed changed? You will rebuild short sequences from the rows, feed them to a small **GRU** (a recurrent network) or a **1-D convolution**, and compare with lesson 06 using the same script and the same settings.
 
 Code: `solutions/sequences.py` (building sequences, leakage checks) and `solutions/train_seq.py` (training and comparison).
@@ -17,7 +20,7 @@ python3 train_seq.py --seq conv
 The data has one row per plane per fix, about 75 seconds apart. Rows of the same plane, sorted by `time_utc`, are its track. To get "the last N fixes before this row":
 
 1. Sort by `hex`, then `time_utc` (`common.load` does this).
-2. Cut the rows into **flight segments**. A new segment starts when `hex` changes, when `callsign` changes, or when there is a gap of more than 10 minutes. One `hex` is one airframe, and an airframe can fly two legs in the recording (527 train planes have more than one destination). Train has 3,449 planes but 4,250 segments.
+2. Cut the rows into **flight segments**. A new segment starts when `hex` changes, when `callsign` changes, or when there is a gap of more than 10 minutes. One `hex` is one airframe, and an airframe can fly two legs in the recording (527 train planes have more than one destination). Train has 6,131 planes but 4,250 segments.
 3. For the row at position $i$ in its segment, take rows $i - N + 1, \dots, i$ of the **same segment**. If the segment is shorter, pad on the left with zeros and a `valid = 0` flag.
 
 Each step of the sequence gets the 13 normalised snapshot numbers of that fix, plus:

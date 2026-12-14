@@ -11,7 +11,7 @@ import routeset from "../netlify/functions/routeset.mts"
 import conditions from "../netlify/functions/conditions.mts"
 import live from "../netlify/functions/live.mts"
 import { handlePush, runCron, adsbdbRoute } from "./push.ts"
-import type { PushEnv } from "./push.ts"
+import type { PushEnv, Budget } from "./push.ts"
 
 interface Env extends PushEnv {
   ASSETS: { fetch: (req: Request) => Promise<Response> }
@@ -37,7 +37,7 @@ function edgeTtl(res: Response): number {
 // Small per-isolate memory cache. caches.default does nothing on *.workers.dev addresses, so this is what
 // dedupes repeat requests there; on a custom domain the edge cache below shares responses across visitors too.
 const mem = new Map<string, { exp: number; body: ArrayBuffer; status: number; headers: [string, string][] }>()
-const MEM_MAX = 200
+const MEM_MAX = 500
 
 async function cached(req: Request, ctx: Ctx, run: () => Promise<Response>): Promise<Response> {
   if (req.method !== "GET") return run()
@@ -62,7 +62,8 @@ async function cached(req: Request, ctx: Ctx, run: () => Promise<Response>): Pro
   if (ttl > 0) {
     const body = await res.clone().arrayBuffer()
     const headers = [...res.headers].filter(([k]) => k !== "netlify-cdn-cache-control") as [string, string][]
-    if (mem.size >= MEM_MAX) for (const [k, v] of mem) if (v.exp <= Date.now() || mem.size >= MEM_MAX) mem.delete(k)
+    if (mem.size >= MEM_MAX) { for (const [k, v] of mem) if (v.exp <= Date.now()) mem.delete(k) }
+    while (mem.size >= MEM_MAX) mem.delete(mem.keys().next().value as string) // evict the oldest
     mem.set(url, { exp: Date.now() + ttl * 1000, body, status: res.status, headers })
     if (cache) {
       const copy = new Response(body, { status: res.status, headers })
@@ -77,6 +78,7 @@ async function cached(req: Request, ctx: Ctx, run: () => Promise<Response>): Pro
 export default {
   async fetch(req: Request, env: Env, ctx: Ctx): Promise<Response> {
     const url = new URL(req.url)
+    try {
     switch (url.pathname) {
       case "/api/traffic":
         return cached(req, ctx, () => traffic(req))
@@ -103,6 +105,10 @@ export default {
     if (url.pathname.startsWith("/api/push/")) return handlePush(req, env)
     if (url.pathname.startsWith("/api/")) return json({ error: "Not found" }, "no-store", 404)
     return env.ASSETS.fetch(req)
+    } catch (e) {
+      console.error("worker", url.pathname, e)
+      return json({ error: "server" }, "no-store", 502)
+    }
   },
   // Cron Trigger (wrangler.toml [triggers]): checks planned flights for devices with push alerts on
   async scheduled(_ev: unknown, env: Env, ctx: Ctx): Promise<void> {
@@ -111,10 +117,12 @@ export default {
 }
 
 // Live data for the cron: the same /api/traffic handler the page uses, and adsbdb for the route.
+// `budget` is the cron's shared subrequest counter (see runCron); lookups stop when it is used up.
 const pushIO = {
-  async lookup(cs: string) {
+  async lookup(cs: string, budget?: Budget) {
+    if (budget && !budget.take(4)) return null // traffic() may try up to four feeds
     const r = await traffic(new Request("https://flight-timer.internal/api/traffic?cs=" + encodeURIComponent(cs)))
     return r.ok ? ((await r.json()) as { now?: number; ac?: unknown[][] }) : null // a failed feed keeps the previous state
   },
-  route: (cs: string) => adsbdbRoute(cs),
+  route: (cs: string, budget?: Budget) => { if (budget && !budget.take()) throw new Error("subrequest budget"); return adsbdbRoute(cs) },
 }

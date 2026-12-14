@@ -1,8 +1,10 @@
 # Lesson 01 - Exercises
 
+> The expected numbers in these exercises are (measured on an older, smaller version of the data; rerun to get current numbers).
+
 Work in a Jupyter/Colab notebook. Solutions: `solutions/lesson01_explore.py` (run it with `python lesson01_explore.py`; plots go to `solutions/out/`).
 
-**1. Load the data.** Write a function `load_split(name)` that reads `train`, `val` or `test` and returns a DataFrame. Print rows, planes (`hex.nunique()`) and destinations (`label.nunique()`) for each split. You should get 121,656 / 3,449 / 416 for train.
+**1. Load the data.** Write a function `load_split(name)` that reads `train`, `val` or `test` and returns a DataFrame. Print rows, planes (`hex.nunique()`) and destinations (`label.nunique()`) for each split. You should get 271,095 / 6,131 / 508 for train.
 *Hint:* `pd.read_csv(path, dtype={"flight_no": str, "hex": str}, keep_default_na=False, na_values=[""])`. Without `keep_default_na=False`, read `airports.csv` and count how many `iso_country` values are missing. Which country is it?
 
 **2. Empty cells.** Print the share of empty cells per column. Why are `track_avg5` and `turn_rate` empty in exactly the same rows?

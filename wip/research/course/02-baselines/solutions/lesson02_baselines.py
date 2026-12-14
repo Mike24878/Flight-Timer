@@ -81,7 +81,7 @@ labels_list = fdata.load_table("airports_in_labels")
 all_airports = fdata.load_table("airports")
 
 pred = nearest_ahead(val, labels_list, 20)
-results.append(fdata.report("nearest ahead (+-20 deg), 450 label airports", y_val, pred))
+results.append(fdata.report("nearest ahead (+-20 deg), 555 label airports", y_val, pred))
 # Honest version of the label list: only airports that are a destination in TRAIN.
 train_dest = labels_list[labels_list.code.isin(train.label.unique())]
 pred_tr = nearest_ahead(val, train_dest, 20)
@@ -89,7 +89,7 @@ results.append(fdata.report(f"nearest ahead (+-20 deg), {len(train_dest)} train-
 pred_all = nearest_ahead(val, all_airports, 20)
 results.append(fdata.report("nearest ahead (+-20 deg), all 3245 airports", y_val, pred_all))
 
-print("\ncone width sweep (450 label airports):")
+print("\ncone width sweep (555 label airports):")
 for ha in [5, 10, 20, 30, 45, 90]:
     p = nearest_ahead(val, labels_list, ha)
     fdata.report(f"   half-angle {ha:2d} deg", y_val, p)

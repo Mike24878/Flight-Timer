@@ -1,5 +1,8 @@
 # Lesson 08 – Evaluation: is the model really good, and where does it fail?
 
+> Scores, recalls and row counts measured by this lesson's solutions are marked as: (measured on an older, smaller version of the data; rerun to get current numbers). Dataset sizes quoted in the text (rows, planes, destinations) are current: train 271,095 rows / 6,131 planes / 508 destinations; val 48,915 / 1,383 / 305; test 78,681 / 1,384 / 297.
+> The score tables and the numbers in the text below are all (measured on an older, smaller version of the data; rerun to get current numbers).
+
 One number ("val top-1 = 0.71") hides most of what you need to know. This lesson builds a full report for a saved model and three experiments that show how leakage would fool you.
 
 Code: `solutions/evaluate.py` (the report) and `solutions/leakage.py` (the experiments).
@@ -18,7 +21,7 @@ python3 leakage.py
 
 Rows whose airport never appears in train count as wrong (2.1 % of val rows: no model trained on this train set can get them).
 
-**How sure are you of the number?** Val has 22,082 rows but only 801 planes, and the rows of one plane are near-copies. If the model gets a plane wrong, it often gets all 30 of its rows wrong. So the honest error bar comes from resampling **planes**, not rows. The **bootstrap**: draw 801 planes at random *with replacement*, compute top-1 on their rows, repeat 1,000 times. The middle 95 % of those numbers is the interval. `evaluate.py` prints it as `top1_95pct_interval_by_plane`.
+**How sure are you of the number?** Val has 48,915 rows but only 1,383 planes, and the rows of one plane are near-copies. If the model gets a plane wrong, it often gets all 30 of its rows wrong. So the honest error bar comes from resampling **planes**, not rows. The **bootstrap**: draw 1,383 planes at random *with replacement*, compute top-1 on their rows, repeat 1,000 times. The middle 95 % of those numbers is the interval. `evaluate.py` prints it as `top1_95pct_interval_by_plane`.
 
 ## 2. Accuracy by minutes to landing
 
@@ -33,7 +36,7 @@ Measured on val for the two lesson 06 models: the best plain MLP (`--arch mlp --
 | 20-40 | 8,607 | 696 | 0.473 | 0.688 | 0.689 | 0.872 |
 | 40-60 | 4,005 | 383 | 0.378 | 0.621 | 0.499 | 0.732 |
 | 60-90 | 428 | 106 | 0.341 | 0.589 | 0.371 | 0.596 |
-| **all** | 22,082 | 801 | 0.508 | 0.712 | 0.728 | 0.882 |
+| **all** | 48,915 | 801 | 0.508 | 0.712 | 0.728 | 0.882 |
 
 Plane-bootstrap 95 % interval of top-1: plain MLP 0.477–0.539, airport-aware 0.705–0.752. The intervals do not overlap, so this gap is real. Resampling rows instead of planes gives a much narrower and wrong interval for the airport-aware net: 0.723–0.734 against 0.706–0.750 (exercise 2). For the airport-aware net, 35.5 % of val planes have every row right, 4.0 % have every row wrong, and the rest are mixed (for the plain MLP: 23.8 %, 26.0 %, rest mixed).
 

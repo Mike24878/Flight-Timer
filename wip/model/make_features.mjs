@@ -14,6 +14,7 @@ import os from 'os'
 import zlib from 'zlib'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import { mergeResearch } from './merge_research.mjs'
 const HERE = path.dirname(fileURLToPath(import.meta.url)), D = HERE + '/data/'
 const CACHE = process.env.FEAT_CACHE || path.join(os.tmpdir(), 'ft-feat-cache')
 fs.mkdirSync(CACHE, { recursive: true })
@@ -189,3 +190,6 @@ writeCSV(D + 'airlines.csv', ['icao', 'name', 'iata', 'radio_callsign', 'country
   const share = s => (100 * rows.filter(r => s.has(al3(r.callsign))).length / rows.length).toFixed(1)
   console.log(`airlines.csv: ${alRows.length} airlines; named ${named.size}; with hub ${hubd.size} (${alRows.filter(r => r.hubs_source === 'openflights_2014').length} from OpenFlights 2014 routes)`)
   console.log(`rows: airline in table ${(100 * rows.filter(r => al3(r.callsign)).length / rows.length).toFixed(1)}%, named ${share(named)}%, has >=1 hub ${share(hubd)}%, hub from recorded dbs only ${share(new Set(alRows.filter(r => r.hubs_source === 'recorded_route_dbs').map(r => r.icao)))}%`) }
+
+// Last step: merge the sourced research tables (../research/*_sourced.csv) into the three tables just written.
+mergeResearch()
