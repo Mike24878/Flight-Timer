@@ -4,8 +4,9 @@
  * - pass-through:  /api/*, and every other cross-origin request (tiles, adsbdb, spotify, ...)
  */
 var CACHE = 'ft-v42';
+var PUSH_CACHE = 'ft-push'; // takeoff/landing alerts already shown by push, read by push.js (never cleared on update)
 var PRECACHE = [
-  '/', '/index.html', '/app.js', '/quotes.js', '/sched.js', '/pass.js', '/study.js', '/planner.js', '/callsigns.js', '/live.js', '/airport_live.json', '/model.js', '/grid.json', '/manifest.webmanifest', '/cond.js', '/holding.js', '/arrivals.json',
+  '/', '/index.html', '/app.js', '/quotes.js', '/sched.js', '/pass.js', '/study.js', '/planner.js', '/callsigns.js', '/live.js', '/airport_live.json', '/model.js', '/push.js', '/grid.json', '/manifest.webmanifest', '/cond.js', '/holding.js', '/arrivals.json',
   '/icons/icon.svg', '/icons/icon-192.png', '/icons/icon-512.png',
   '/icons/icon-maskable-512.png', '/icons/apple-touch-icon.png'
 ];
@@ -26,7 +27,7 @@ self.addEventListener('install', function (e) {
 self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== CACHE; })
+      return Promise.all(keys.filter(function (k) { return k !== CACHE && k !== PUSH_CACHE; })
         .map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
   );
@@ -90,4 +91,35 @@ self.addEventListener('notificationclick', function (e) {
     for (var i = 0; i < list.length; i++) if ('focus' in list[i]) return list[i].focus();
     return self.clients.openWindow('/');
   }));
+});
+
+// ---------- Web Push: takeoff and landing alerts for planned flights (sent by the Worker's cron, cloudflare/push.ts) ----------
+// payload: {v:1, id, ev:'up'|'air'|'ld', fn:'UA 916', label, eta (ms or null), o, d (city names or '')}
+function pushText(d) {
+  var fn = d.fn || 'Your flight', lb = d.label || '';
+  if (d.ev === 'ld') return [fn + ' has landed' + (d.d ? ' in ' + d.d : ''), lb ? lb + ' is on the ground.' : 'It’s on the ground.'];
+  var t = '';
+  try { if (d.eta) t = ' Lands about ' + new Date(d.eta).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + '.'; } catch (e) {}
+  return [fn + (d.ev === 'up' ? ' just took off' : ' is in the air') + (d.d ? ' to ' + d.d : ''), (lb ? lb + ': study' : 'Study') + ' until it lands?' + t];
+}
+// remember what was shown, so the open app doesn't announce the same takeoff again
+function pushSeen(d) {
+  if (!d.id || !/^[a-z0-9]{4,24}$/i.test(d.id)) return Promise.resolve();
+  return caches.open(PUSH_CACHE).then(function (c) {
+    return c.match('/push-seen').then(function (r) { return r ? r.json() : {}; }).catch(function () { return {}; }).then(function (m) {
+      var now = Date.now(), k = d.ev === 'ld' ? 'ld' : 'up';
+      for (var id in m) if (!m[id] || now - (m[id].t || 0) > 4 * 864e5) delete m[id];
+      m[d.id] = m[d.id] || {}; m[d.id][k] = 1; m[d.id].t = now;
+      return c.put('/push-seen', new Response(JSON.stringify(m), { headers: { 'content-type': 'application/json' } }));
+    });
+  }).catch(function () {});
+}
+self.addEventListener('push', function (e) {
+  var d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (x) { d = {}; }
+  var t = d && d.v === 1 ? pushText(d) : ['Flight Timer', 'A planned flight has an update.'];
+  e.waitUntil(Promise.all([
+    self.registration.showNotification(t[0], { body: t[1], icon: '/icons/icon-192.png', badge: '/icons/icon-192.png', tag: 'plan-' + (d.id || 'x') + '-' + (d.ev === 'ld' ? 'ld' : 'up'), data: { url: '/' } }),
+    pushSeen(d)
+  ]));
 });

@@ -13,3 +13,15 @@ run_worker_first = ["/api/*"]
 
 [observability]
 enabled = true
+
+# Web Push for planned flights (cloudflare/push.ts). See NOTES.md before deploying:
+# the id below is a placeholder, and a deploy with it fails. Create the namespace with
+#   npx wrangler kv namespace create PUSH
+# and paste the id it prints here. Then set the secrets VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY and VAPID_SUBJECT.
+[[kv_namespaces]]
+binding = "PUSH"
+id = "REPLACE_WITH_PUSH_KV_NAMESPACE_ID"
+
+# The cron checks planned flights for devices with push alerts on (every 3 minutes).
+[triggers]
+crons = ["*/3 * * * *"]
