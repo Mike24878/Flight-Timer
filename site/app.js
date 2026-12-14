@@ -33,7 +33,7 @@ const okYmd=v=>typeof v==='string'&&/^\d{4}-\d\d-\d\d$/.test(v)&&ymd(new Date(+v
 const planKey=x=>x.fn+'|'+x.date+'|'+x.label.toLowerCase();
 function cleanPlanned(x){if(!x||typeof x!=='object')return null;const fn=str(x.fn,12).toUpperCase();if(!/^[A-Z0-9]{2,3}\d{1,4}[A-Z]?$/.test(fn)||!okYmd(x.date))return null;
   const e={id:/^[a-z0-9]{4,24}$/i.test(x.id||'')?x.id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),fn,cs:/^[A-Z0-9]{3,10}$/.test(x.cs||'')?x.cs:'',date:x.date,label:str(x.label,40).replace(/\s+/g,' ').trim(),at:isN(x.at)?x.at:Date.now()};
-  if(x.up)e.up=1;if(x.ld)e.ld=1;return e}
+  if(x.up)e.up=1;if(x.ld)e.ld=1;if(e.cs&&/^(cs|db|pad|reg)$/.test(x.via||''))e.via=x.via;return e}
 const SETTING_OK={goal:v=>isN(v)&&v>=15&&v<=600,theme:v=>v===null||v==='light'||v==='dark',units:v=>v===0||v===1||v===2,
   chime:v=>typeof v==='boolean',deck:v=>typeof v==='boolean',showLog:v=>typeof v==='boolean',noiseVol:v=>isN(v)&&v>=0&&v<=100,
   fFam:v=>Array.isArray(v)&&v.length<=40&&v.every(x=>typeof x==='string'&&x.length<=24),sp:v=>typeof v==='string'&&/^(playlist|album|artist|show|episode|track)\/[A-Za-z0-9]{10,40}$/.test(v),
@@ -126,9 +126,9 @@ const IATA2ICAO={'UA':'UAL','AA':'AAL','DL':'DAL','WN':'SWA','B6':'JBU','AS':'AS
 const ICAO2IATA=Object.fromEntries(Object.entries(IATA2ICAO).map(([a,b])=>[b,a]));
 // 'UA916', 'UA 916' or 'UAL916' all become the radio callsign UAL916
 const toCallsign=q=>{const m=/^([A-Z0-9]{2})(\d{1,4}[A-Z]?)$/.exec(q);if(m&&!/^[A-Z]{3}/.test(q)&&IATA2ICAO[m[1]])return IATA2ICAO[m[1]]+String(+m[2].replace(/[A-Z]$/,''))+(m[2].match(/[A-Z]$/)||[''])[0];return q};
-// Regional partners sell under a mainline code but broadcast their own ICAO callsign (UA 5432 flies as SKW5432); US only (regional numbers are 2000+, so lower ones never try them), same number required
-const REGIONAL={UA:['SKW','RPA','ASH','GJS'],DL:['SKW','EDV','RPA'],AA:['ENY','PDT','JIA','SKW','RPA'],AS:['QXE','SKW']};
-const regCs=q=>{const m=/^([A-Z0-9]{2})(\d{1,4}[A-Z]?)$/.exec(q);return m&&REGIONAL[m[1]]&&parseInt(m[2])>=2000?REGIONAL[m[1]].map(p=>p+String(+m[2].replace(/[A-Z]$/,''))+(m[2].match(/[A-Z]$/)||[''])[0]):[]};
+// Flight number -> callsign rules (exact, zero-padded, US regional partners, route-database-confirmed for airlines that
+// broadcast letters instead of the flight number) live in callsigns.js, generated from the research table.
+CSF.use(IATA2ICAO);
 const alOf=p=>AIRLINE_CS.test(p.cs||'')?p.cs.slice(0,3):'';
 const alName=p=>AIRLINES[alOf(p)]||'';
 
@@ -567,14 +567,14 @@ function minsLeft(p,r,now){return etaMin(p,gcd(pos(p,now),r.d.ll),p.hex===S.sel&
 function bigNum(ms){const m=Math.max(0,Math.round(ms/MIN));return m<60?[m,'MIN']:m<600?[`${Math.floor(m/60)}:${pad(m%60)}`,'HRS']:[Math.round(m/60),'HRS']}
 const planeBadge='<span class="pl"><svg viewBox="-15 -15 30 30"><use href="#pl"/></svg></span>';
 const lt=(code,ms)=>esc(tsplit(localAt(code,ms)||clock(ms)).t);
-function rowHTML(p,now){
-  const r=liveRoute(p),al=alName(p)||(r&&r.airline)||'',name=fnOf(r,p);
+function rowHTML(p,now,why){
+  const r=liveRoute(p),al=alName(p)||(r&&r.airline)||'',name=fnOf(r,p),wl=why?`<span class="why">${esc(why)}</span>`:'';
   if(r&&p.alt!==-1){needTz(r.o);needTz(r.d);
     const m=minsLeft(p,r,now),[v,u]=bigNum(m*MIN),eta=now+m*MIN,tko=takeoffEstFor(p,r,now);
-    return `<button class="fl" data-hex="${esc(p.hex)}"><span class="big"><b class="num">${v}</b><small>${u}</small></span><span class="m"><small>${esc(name)}${al?' · '+esc(al):''}</small><b>${esc(r.o.city)} to ${esc(r.d.city)}</b><span class="tm num"><span><i>${esc(r.o.code)}</i> ${lt(r.o.code,tko)}</span><span><i>${esc(r.d.code)}</i> ${lt(r.d.code,eta)}</span></span></span><span class="rt"><b class="st-ok">${esc(phaseOf(p))}</b>${esc(p.type||'')}</span></button>`;
+    return `<button class="fl" data-hex="${esc(p.hex)}"><span class="big"><b class="num">${v}</b><small>${u}</small></span><span class="m"><small>${esc(name)}${al?' · '+esc(al):''}</small><b>${esc(r.o.city)} to ${esc(r.d.city)}</b><span class="tm num"><span><i>${esc(r.o.code)}</i> ${lt(r.o.code,tko)}</span><span><i>${esc(r.d.code)}</i> ${lt(r.d.code,eta)}</span></span>${wl}</span><span class="rt"><b class="st-ok">${esc(phaseOf(p))}</b>${esc(p.type||'')}</span></button>`;
   }
   const sub=[al,typeName(p)].filter(Boolean).join(' · ')||'Aircraft';
-  return `<button class="fl" data-hex="${esc(p.hex)}"><span class="big">${planeBadge}</span><span class="m"><small>${esc(sub)}</small><b>${esc(name)}</b></span><span class="rt num"><b>${p.alt===-1?'Ground':p.alt!=null?fA(p.alt):'—'}</b>${p.gs?fS(p.gs):''}</span></button>`;
+  return `<button class="fl" data-hex="${esc(p.hex)}"><span class="big">${planeBadge}</span><span class="m"><small>${esc(sub)}</small><b>${esc(name)}</b>${wl}</span><span class="rt num"><b>${p.alt===-1?'Ground':p.alt!=null?fA(p.alt):'—'}</b>${p.gs?fS(p.gs):''}</span></button>`;
 }
 function fracAt(r,q){const a=gcd(r.o.ll,q),b=gcd(q,r.d.ll);return Math.min(1,Math.max(0,a/(a+b||1)))}
 function inBounds(b,q){return b.contains(q)||b.contains([q[0]+360,q[1]])||b.contains([q[0]-360,q[1]])}
@@ -758,28 +758,34 @@ function search(){
     const sub=[rq.o&&rq.d?`${codes(rq.o)} → ${codes(rq.d)}`:codes(rq.d||rq.o),hits.length?n0(hits.length)+' in the air':'',pending?'checking nearby planes…':''].filter(Boolean).join(' · ');
     const head=`<div class="rqh"><div><b>${title}</b><span class="num">${sub}</span></div>${hits.length?'<button class="lnk" data-act="fitHits">Show on map</button>':''}</div>`;
     setHTML($('res'),head+(hits.slice(0,20).map(p=>rowHTML(p,Date.now())).join('')||(pending?SKEL:`<div class="empty">No flights ${what} in the air right now that we can see.</div>`)));return}
-  const hits=[],rcs=regCs(q);for(const p of S.planes.values()){if(p.hex==='sim')continue;const r=liveRoute(p),pc=p.cs||'';
-    // flight number in either form: callsign UAL916 or marketing UA916
-    const iata=r&&r.iata||(ICAO2IATA[pc.slice(0,3)]&&/^[A-Z]{3}\d/.test(pc)?ICAO2IATA[pc.slice(0,3)]+pc.slice(3):'');
+  // airlines that broadcast letters (BAW29G for BA 238) get no callsign built from the number: only the route database can match them
+  const hits=[],fnq=!!CSF.parse(q),ecs=CSF.hides(q)?'':cs;for(const p of S.planes.values()){if(p.hex==='sim')continue;const r=liveRoute(p),pc=p.cs||'';
+    // flight number in either form: callsign UAL916 or marketing UA916 (not spelled out for airlines whose callsigns hide the number)
+    const iata=r&&r.iata||(ICAO2IATA[pc.slice(0,3)]&&/^[A-Z]{3}\d/.test(pc)&&!/[am]/.test(CSF.tier(pc.slice(0,3)))?ICAO2IATA[pc.slice(0,3)]+pc.slice(3):'');
     const keys=[pc,iata,p.reg,p.hex.toUpperCase()].filter(Boolean);
-    let rank=keys.some(k=>k===q||k===cs)?0:rcs.includes(pc)?.5:keys.some(k=>k.startsWith(q)||k.startsWith(cs))?1:-1;
+    // the route database's flight numbers for this callsign: adsbdb's, and adsb.lol's when it isn't just the callsign re-spelled
+    const db=rinfo.get(pc),lol=r&&r.src==='adsb.lol'&&r.iata&&!CSF.same(r.iata,pc)?r.iata:'',m=fnq&&pc?CSF.rank(q,pc,[db&&db.r&&db.r.iata,lol]):null;
+    let rank=q===pc||q===p.reg||q===p.hex.toUpperCase()||ecs&&pc===ecs?0:m?m.rank:keys.some(k=>k.startsWith(q)||ecs&&k.startsWith(ecs))?1:-1,why=rank>0&&rank<1&&m?CSF.whyText(m.why,pc):'';
     if(rank<0&&q.length>=3){const hay=[p.type,alName(p),r&&r.airline,r&&r.o.code,r&&r.d.code,r&&r.o.city,r&&r.d.city].filter(Boolean).join('|').toUpperCase();if(hay.includes(qw)||hay.replace(/\s/g,'').includes(q))rank=2}
-    if(rank>=0)hits.push([rank,p]);if(hits.length>600)break}
-  hits.sort((a,b)=>a[0]-b[0]);S.hits=hits.slice(0,8).map(x=>x[1].hex);
-  let h=hits.slice(0,8).map(x=>rowHTML(x[1],Date.now())).join('');
+    if(rank>=0)hits.push([rank,p,why]);if(hits.length>600)break}
+  hits.sort((a,b)=>a[0]-b[0]);S.hits=hits.slice(0,8).map(x=>x[1].hex);// stable sort: equal ranks keep map order
+  let h=hits.slice(0,8).map(x=>rowHTML(x[1],Date.now(),x[2])).join('');
   if(/^[A-Z0-9]{2,3}\d{1,4}[A-Z]?$/.test(q)&&!hits.some(x=>x[0]===0))h+=`<button class="fl" data-find="${esc(q)}"><span class="big"><span class="pl" style="background:var(--blue)"><svg viewBox="0 0 24 24" style="fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span></span><span class="m"><small>Search every plane in the air</small><b>Find ${esc(fmtFn(q))} anywhere</b></span><span class="rt"></span></button>`;
   if(/^[A-Z0-9]{2,3}\d{1,4}[A-Z]?$/.test(q)&&planNorm(q))h+=`<button class="fl" data-plan="${esc(q)}"><span class="big"><span class="pl"><svg viewBox="0 0 24 24" style="fill:none;stroke:var(--blue);stroke-width:2.4;stroke-linecap:round"><path d="M12 5v14M5 12h14"/></svg></span></span><span class="m"><small>Follow it on a date</small><b>Save ${esc(fmtFn(q))} for later</b></span><span class="rt"></span></button>`;
   $('res').innerHTML=apChips+(h||(apChips?'':`<div class="empty">No match on the loaded map. Try a flight number like UA 916, a registration, an airline, or a route like “to JFK”, “from Chicago” or “ORD to LAX”.</div>`));
 }
 async function findAnywhere(q){
-  toast(`Looking for ${fmtFn(q)}…`);let cs=toCallsign(q);
-  // unknown airline code: ask the route database for its callsign
-  if(cs===q&&/^[A-Z0-9]{2}\d/.test(q)&&!/^[A-Z]{3}\d/.test(q)){try{const r=await routeFor(q);if(r&&r.icao)cs=r.icao}catch(e){}}
-  try{let j=await api('cs='+encodeURIComponent(cs));ingest(j.ac,j.now);
-    if(!j.ac[0])for(const c of regCs(q)){j=await api('cs='+encodeURIComponent(c));ingest(j.ac,j.now);if(j.ac[0])break}
-    const a=j.ac[0];
-    if(!a){toast(`${fmtFn(q)} isn't in the air or broadcasting right now.`);return}
-    $('q').value='';search();$('q').blur();select(a[0],true)}catch(e){toast('Search failed. Try again.')}
+  toast(`Looking for ${fmtFn(q)}…`);const cs=toCallsign(q),hide=CSF.hides(q),L=[];
+  // unknown airline code, or an airline whose callsigns hide the flight number: ask the route database for the callsign
+  // (for the latter it has to confirm the flight number)
+  if((cs===q||hide)&&/^[A-Z0-9]{2}\d/.test(q)&&!/^[A-Z]{3}\d/.test(q)){try{const r=await routeFor(q);if(r&&r.icao&&(!hide||CSF.same(r.iata,q)))L.push({cs:r.icao,why:'db',confirm:0})}catch(e){}}
+  // then exact, zero-padded and regional callsigns, best first; guesses for hiding airlines only count once the database confirms them
+  L.push(...(CSF.cands(q,true).length?CSF.cands(q,true):L.length?[]:[{cs,why:'',confirm:0}]));
+  try{const seen=new Set();for(const c of L){if(seen.has(c.cs))continue;seen.add(c.cs);
+      const j=await api('cs='+encodeURIComponent(c.cs));ingest(j.ac,j.now);if(!j.ac[0])continue;
+      if(c.confirm){const r=await routeFor(c.cs).catch(()=>null);if(!r||!CSF.same(r.iata,q))continue}
+      $('q').value='';search();$('q').blur();select(j.ac[0][0],true);if(c.why||c.confirm)toast(`${fmtFn(q)}: ${CSF.whyText(c.confirm?'db':c.why,c.cs)}`);return}
+    toast(`${fmtFn(q)} isn't in the air or broadcasting right now.`)}catch(e){toast('Search failed. Try again.')}
 }
 
 // ---------- routes, aircraft, weather ----------
@@ -1144,12 +1150,12 @@ function renderSaved(){
 const pst=new Map();let planLast=0,planBusy=false,planFormOpen=false,planHTML='';
 const planStore=()=>store.set('planned',S.planned);
 function planNorm(raw){const q=String(raw||'').toUpperCase().replace(/[\s-]+/g,'');if(!/^[A-Z0-9]{2,3}\d{1,4}[A-Z]?$/.test(q))return null;
-  if(/^[A-Z]{3}\d/.test(q)){const ia=ICAO2IATA[q.slice(0,3)];return {fn:ia?ia+q.slice(3):q,cs:q}}
+  if(/^[A-Z]{3}\d/.test(q)){const ia=ICAO2IATA[q.slice(0,3)];return {fn:ia?ia+q.slice(3):q,cs:q,via:'cs'}}// a typed callsign is used as typed
   const cs=toCallsign(q);return {fn:q,cs:cs!==q?cs:''}}
 function planAdd(rawFn,date,label){const n=planNorm(rawFn);if(!n)return 'Enter a flight number like UA 916 or BA117.';
   const t=new Date(),y=new Date(t.getFullYear(),t.getMonth(),t.getDate()-1);
   if(!okYmd(date))return 'Pick a valid date.';if(date<ymd(y))return 'That date has already passed.';if(date>ymd(new Date(t.getFullYear()+1,t.getMonth(),t.getDate())))return 'That date is too far ahead.';
-  const e=cleanPlanned({fn:n.fn,cs:n.cs,date,label:String(label||'').replace(/\s+/g,' ').trim().slice(0,40),at:Date.now()});if(!e)return 'Enter a flight number like UA 916 or BA117.';
+  const e=cleanPlanned({fn:n.fn,cs:n.cs,via:n.via,date,label:String(label||'').replace(/\s+/g,' ').trim().slice(0,40),at:Date.now()});if(!e)return 'Enter a flight number like UA 916 or BA117.';
   if(S.planned.some(x=>planKey(x)===planKey(e)))return 'You already saved that flight.';
   if(S.planned.length>=50)return 'You can keep up to 50 planned flights. Remove one first.';
   S.planned.unshift(e);planStore();toast(`Saved ${fmtFn(e.fn)}. We’ll watch for it.`);planTick(true);return ''}
@@ -1159,9 +1165,22 @@ function planPrune(){const t=new Date(),lim=ymd(new Date(t.getFullYear(),t.getMo
 function planActive(x){const t=new Date(),td=ymd(t);return x.date===td||(x.date===ymd(new Date(t.getFullYear(),t.getMonth(),t.getDate()-1))&&t.getHours()<6)}
 async function planCheck(x){
   const st=pst.get(x.id)||{};pst.set(x.id,st);
-  if(!x.cs){const c=st.cs;if(c)x.cs=c;else{try{const r=await routeFor(x.fn);if(r&&/^[A-Z]{3}\d[A-Z0-9]{0,6}$/.test(r.icao||'')&&r.icao!==x.fn){x.cs=r.icao;planStore()}}catch(e){}}}
+  // x.via says how x.cs was found: cs typed by the user, db route database, pad zero-padded, reg regional partner, none exact.
+  // Airlines whose callsigns hide the flight number (BA 238 flies as BAW29G): only a callsign the route database ties to
+  // this flight number counts, so ask it for the callsign (also for unknown airline codes, as before).
+  const hide=CSF.hides(x.fn)&&x.via!=='cs';
+  if(!x.via&&(!x.cs||hide)){const c=st.cs;if(c&&!hide)x.cs=c;else{try{const r=await routeFor(x.fn);if(r&&/^[A-Z]{3}\d[A-Z0-9]{0,6}$/.test(r.icao||'')&&r.icao!==x.fn&&(!hide||CSF.same(r.iata,x.fn))){x.cs=r.icao;x.via='db';planStore()}}catch(e){}}}
   if(!x.cs){st.s=x.ld?'landed':'wait';return st}
-  let ac=[];try{for(const c of [x.cs,...regCs(x.fn)].filter((c,i,l)=>l.indexOf(c)===i)){const j=await api('cs='+encodeURIComponent(c));ingest(j.ac,j.now);ac=j.ac||[];if(ac.length){if(c!==x.cs&&/^[A-Z]{3}\d/.test(c)&&c!==x.fn){x.cs=c;planStore()}break}}}catch(e){return st}
+  // callsigns to try, most certain first (exact, route database, zero-padded, regional), so a less certain one never wins
+  const RK={'':0,cs:0,db:.2,pad:.3,reg:.5},rk=c=>c.confirm?.2:RK[c.why]??.4;
+  const own=x.via?{why:x.via,confirm:0}:CSF.cands(x.fn,false).find(c=>c.cs===x.cs)||{why:'',confirm:0};// older entries have no via
+  const L=[{cs:x.cs,why:own.why,confirm:own.confirm},...CSF.cands(x.fn,true)].sort((a,b)=>rk(a)-rk(b));
+  let ac=[];try{const seen=new Set();for(const c of L){if(!c.cs||seen.has(c.cs))continue;seen.add(c.cs);
+      const j=await api('cs='+encodeURIComponent(c.cs));ingest(j.ac,j.now);if(!(j.ac||[]).length)continue;
+      if(c.confirm){const r=await routeFor(c.cs).catch(()=>null);if(!r||!CSF.same(r.iata,x.fn))continue}
+      ac=j.ac;const via=c.confirm?'db':c.why;
+      if(/^[A-Z]{3}\d/.test(c.cs)&&c.cs!==x.fn&&(c.cs!==x.cs||via!==(x.via||''))){x.cs=c.cs;if(via)x.via=via;else delete x.via;planStore()}
+      break}}catch(e){return st}
   const cand=ac.map(a=>S.planes.get(a[0])).filter(p=>p&&p.hex!=='sim').sort((a,b)=>(a.alt===-1)-(b.alt===-1));
   let p=cand[0];if(p&&p.alt===-1&&cand.length>1)p=cand[0];
   const now=Date.now(),land=()=>{st.s='landed';st.air=false;st.hex=p&&p.hex||null;st.eta=null;if(!x.ld){x.ld=1;planStore()}return st};
@@ -1184,7 +1203,7 @@ function planRow(x){const st=pst.get(x.id)||{},act=planActive(x),fn=fmtFn(x.fn);
   else if(st.s==='air'){cls='st-ok';stat=st.eta?`Airborne, lands ~${clock(st.eta)}`:'Airborne'}
   else if(st.s==='landed'||x.ld)stat='Landed';else stat=st.s==='wait'?'Not in the air yet':'Checking…';
   const route=st.route?` · ${esc(st.route.o.city)} to ${esc(st.route.d.city)}`:'';
-  return `<div class="fl pf"><span class="big"><span class="pl"><svg viewBox="0 0 24 24" style="transform:rotate(45deg)"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span></span><span class="m"><small>${esc(planDay(x.date))}${route}</small><b>${esc(x.label||fn)}${x.label?` <span class="st-mute" style="font-weight:500">· ${esc(fn)}</span>`:''}</b><span class="pst ${cls}">${esc(stat)}</span></span><span class="rt">${act?`<button class="btn pri pgo" data-pgo="${esc(x.id)}">Study until it lands</button>`:''}<button class="pdel" data-pdel="${esc(x.id)}" aria-label="Remove ${esc(fn)} on ${esc(planDay(x.date))}">&times;</button></span></div>`}
+  return `<div class="fl pf"><span class="big"><span class="pl"><svg viewBox="0 0 24 24" style="transform:rotate(45deg)"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span></span><span class="m"><small>${esc(planDay(x.date))}${route}</small><b>${esc(x.label||fn)}${x.label?` <span class="st-mute" style="font-weight:500">· ${esc(fn)}</span>`:''}</b><span class="pst ${cls}">${esc(stat)}</span>${act&&(st.s==='air'||st.s==='landed')&&/^(db|pad|reg)$/.test(x.via||'')?`<span class="why">${esc(CSF.whyText(x.via,x.cs))}</span>`:''}</span><span class="rt">${act?`<button class="btn pri pgo" data-pgo="${esc(x.id)}">Study until it lands</button>`:''}<button class="pdel" data-pdel="${esc(x.id)}" aria-label="Remove ${esc(fn)} on ${esc(planDay(x.date))}">&times;</button></span></div>`}
 function planFormHTML(v={}){const t=new Date(),y=ymd(new Date(t.getFullYear(),t.getMonth(),t.getDate()-1));
   return planFormOpen?`<form class="pform" id="pForm" novalidate><label>Flight number<input id="pFn" type="text" maxlength="12" placeholder="UA 916" autocomplete="off" autocapitalize="characters" value="${esc(v.fn||'')}"></label><label>Date<input id="pDate" type="date" min="${y}" value="${esc(v.date||ymd(t))}"></label><label>Label (optional)<input id="pLb" type="text" maxlength="40" placeholder="Sam, or My flight to Denver" autocomplete="off"></label><div class="perr" id="pErr" role="alert"></div><div class="xrow"><button type="button" class="btn" data-pcancel>Cancel</button><button type="submit" class="btn pri">Save flight</button></div></form>`
     :`<button class="fl padd" data-padd><span class="big"><span class="pl"><svg viewBox="0 0 24 24" style="fill:none;stroke:var(--blue);stroke-width:2.4;stroke-linecap:round"><path d="M12 5v14M5 12h14"/></svg></span></span><span class="m"><b style="color:var(--blue)">Add a flight</b><small>By flight number and date</small></span><span class="rt"></span></button>`}
