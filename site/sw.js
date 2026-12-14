@@ -5,10 +5,15 @@
  */
 var CACHE = 'ft-v42';
 var PUSH_CACHE = 'ft-push'; // takeoff/landing alerts already shown by push, read by push.js (never cleared on update)
+// MapLibre must match the version in index.html. Precaching it (and the airport table that every flight lookup reads)
+// makes the app start offline after the first visit; the runtime cache alone only filled on the second visit, because
+// the first page load runs before the worker controls the page.
+var MAPLIBRE = 'https://unpkg.com/maplibre-gl@5.23.0/dist/maplibre-gl';
 var PRECACHE = [
-  '/', '/index.html', '/app.js', '/quotes.js', '/sched.js', '/pass.js', '/study.js', '/planner.js', '/callsigns.js', '/live.js', '/airport_live.json', '/model.js', '/push.js', '/cabin.js', '/grid.json', '/manifest.webmanifest', '/cond.js', '/holding.js', '/arrivals.json',
+  '/', '/index.html', '/app.js', '/quotes.js', '/sched.js', '/pass.js', '/study.js', '/planner.js', '/callsigns.js', '/live.js', '/airport_live.json', '/model.js', '/push.js', '/cabin.js', '/grid.json', '/airports.json', '/manifest.webmanifest', '/cond.js', '/holding.js', '/arrivals.json',
   '/icons/icon.svg', '/icons/icon-192.png', '/icons/icon-512.png',
-  '/icons/icon-maskable-512.png', '/icons/apple-touch-icon.png'
+  '/icons/icon-maskable-512.png', '/icons/apple-touch-icon.png',
+  MAPLIBRE + '.js', MAPLIBRE + '.css'
 ];
 var STATIC_RE = /\.(?:html|js|css|webmanifest|json|png|svg|ico|jpg|jpeg|webp|woff2?|onnx)$/i; // .onnx: the optional model in /model/
 var CDN_HOSTS = ['unpkg.com', 'fonts.googleapis.com', 'fonts.gstatic.com', 'cdnjs.cloudflare.com', 'cdn.jsdelivr.net'];
