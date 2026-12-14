@@ -127,7 +127,7 @@ Join: by airport code and time. For a row at time T, use the latest poll with `t
 
 **Leakage warning.** Never look up the conditions of the row's `label`: that column would only be filled for the true answer, and the model would learn to read it. Give conditions to every candidate airport the same way (for example, in the candidate-scoring setup of course lesson 05, as features of each candidate), so the true destination is not special.
 
-Small for now: it is a start for the "does bad weather or a ground stop change where planes go?" question, not enough to train on alone. Recording longer means running `scratchpad`-style polling (`cond_rec.mjs` in this session) alongside a sweep recording.
+Small for now: it is a start for the "does bad weather or a ground stop change where planes go?" question, not enough to train on alone. To record more, run `node wip/model/record_conditions.mjs <out.jsonl> <minutes>` alongside a sweep recording, then rebuild with `make_conditions.mjs`.
 
 ## Suggested first steps
 1. **Look first.** Plot lat/lon of the rows coloured by label for 5 big airports; plot `t_to_land_min` vs `alt_ft`. Check which columns are empty.
