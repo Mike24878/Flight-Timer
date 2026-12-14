@@ -83,8 +83,8 @@ export const tests=[
     await page.click('#xCam .chip');await page.waitForSelector('#xCamBox .camoff');await page.click('#xCamBox .camoff');
     await until(page,()=>document.getElementById('xCam').hidden);assert.equal(await page.evaluate(()=>localStorage.getItem('ft2.apLive')),'false');assert.equal(await page.$('#xCamBox iframe'),null);
     await page.evaluate(()=>{window.__ft.S.apLive=true;localStorage.setItem('ft2.apLive','true')});
-    // landing: the landed card offers "See the airport now", and its panel opens inside the card
-    await page.evaluate(()=>{const S=window.__ft.S;S.landedAt=Date.now();S.eta=S.landedAt;window.__ft.renderFocus()});
+    // landing (the plane is put on the ground at LAX first: a fix high up and far away would be read as a go-around): the landed card offers "See the airport now", and its panel opens inside the card
+    state.row=row(1,{alt:0,gs:0});await page.evaluate(()=>{const S=window.__ft.S;S.landedAt=Date.now();S.eta=S.landedAt;window.__ft.renderFocus()});
     await page.waitForSelector('#xDone [data-cam]');assert.equal((await page.textContent('#xDone [data-cam]')).trim(),'See the airport now');
     assert.equal(await chip(page,'xCam'),'','near-landing chip gives way to the landed card');
     await page.click('#xDone [data-cam]');await page.waitForSelector('#xDoneCam iframe');assert.equal(await page.$$eval('iframe[src*="youtube"]',x=>x.length),1);
@@ -100,9 +100,9 @@ export const tests=[
 
 {name:'screenshots: chip and open panel, phone and desktop, light and dark',timeout:240000,fn:async({shots4,assert})=>{
   const state={row:row(.55),live:[],yt:[]},opts={api:mocks(state),ext:ext(state)};
-  const prep=async page=>{const a={page};await fly(a,state);await board(page);await until(page,()=>!document.getElementById('xCam').hidden);await page.evaluate(()=>document.getElementById('xCam').scrollIntoView({block:'center'}));await page.waitForTimeout(500)};
+  const prep=async page=>{const a={page};state.row=row(.55);await fly(a,state);await board(page);await until(page,()=>!document.getElementById('xCam').hidden);await page.evaluate(()=>document.getElementById('xCam').scrollIntoView({block:'center'}));await page.waitForTimeout(500)};
   await shots4('airport-live-chip',opts,prep);
   await shots4('airport-live-panel',opts,async page=>{await prep(page);await page.click('#xCam .chip');await page.waitForSelector('#xCamBox iframe');await until(page,()=>!/Checking/.test(document.querySelector('#xCamBox .camst')?.textContent||''));await page.evaluate(()=>document.querySelector('#xCamBox .camp').scrollIntoView({block:'start'}));await page.waitForTimeout(700)});
-  await shots4('airport-live-landed',opts,async page=>{await prep(page);await page.evaluate(()=>{const S=window.__ft.S;S.landedAt=Date.now();S.eta=S.landedAt;window.__ft.renderFocus()});await page.waitForSelector('#xDone [data-cam]');await page.click('#xDone [data-cam]');await page.waitForSelector('#xDoneCam iframe');await page.evaluate(()=>document.querySelector('#xDone [data-cam]').scrollIntoView({block:'start'}));await page.waitForTimeout(700)});
+  await shots4('airport-live-landed',opts,async page=>{await prep(page);state.row=row(1,{alt:0,gs:0});await page.evaluate(()=>{const S=window.__ft.S;S.landedAt=Date.now();S.eta=S.landedAt;window.__ft.renderFocus()});await page.waitForSelector('#xDone [data-cam]');await page.click('#xDone [data-cam]');await page.waitForSelector('#xDoneCam iframe');await page.evaluate(()=>document.querySelector('#xDone [data-cam]').scrollIntoView({block:'start'}));await page.waitForTimeout(700)});
   assert.ok(true)}},
 ];
