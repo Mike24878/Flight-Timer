@@ -9,6 +9,7 @@ import world from "../netlify/functions/world.mts"
 import GRID from "../site/grid.json"
 import routeset from "../netlify/functions/routeset.mts"
 import conditions from "../netlify/functions/conditions.mts"
+import live from "../netlify/functions/live.mts"
 
 interface Env {
   ASSETS: { fetch: (req: Request) => Promise<Response> }
@@ -82,6 +83,9 @@ export default {
       case "/api/conditions":
         // destination airport status (FAA NAS) and METAR; cached 5 min at the edge, see netlify/functions/conditions.mts
         return cached(req, ctx, () => conditions(req))
+      case "/api/live":
+        // which live airport cameras still exist (YouTube oEmbed, no key); cached 10 minutes like the handler says
+        return cached(req, ctx, () => live(req))
       case "/api/routeset":
         return req.method === "POST" ? routeset(req) : json({ error: "POST only" }, "no-store", 405)
       case "/api/config":
