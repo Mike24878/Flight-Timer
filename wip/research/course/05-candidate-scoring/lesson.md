@@ -1,6 +1,6 @@
 # Lesson 05 - Candidate scoring: rate each nearby airport, then softmax
 
-> Scores, recalls and row counts measured by this lesson's solutions are marked as: (measured on an older, smaller version of the data; rerun to get current numbers). Dataset sizes quoted in the text (rows, planes, destinations) are current: train 271,095 rows / 6,131 planes / 508 destinations; val 48,915 / 1,383 / 305; test 78,681 / 1,384 / 297.
+> Scores, recalls and row counts measured by this lesson's solutions are marked as: (measured on an older, smaller version of the data; rerun to get current numbers). Dataset sizes quoted in the text (rows, planes, destinations) are current: train 412,118 rows / 7,633 planes / 567 destinations; val 96,952 / 1,627 / 359; test 68,096 / 1,688 / 329.
 > The score tables and the numbers in the text below are all (measured on an older, smaller version of the data; rerun to get current numbers).
 
 **Time:** 2 evenings. **Goal:** turn "pick 1 of 555 classes" into "rate each of 30 nearby airports", and see why that is a much better fit for this problem.

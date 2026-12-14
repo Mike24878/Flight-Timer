@@ -4,7 +4,7 @@ Run: python lesson03_models.py            (about 5-8 minutes on a laptop / Colab
      python lesson03_models.py --full     (also fits the best tree model on ALL train rows; +2-5 min)
 
 Speed choices (said out loud, because they change the numbers):
-  * Train is THINNED to every 4th row of each plane (about 68,000 of the 271,095 rows).
+  * Train is THINNED to every 4th row of each plane (about 103,000 of the 412,118 rows).
     Rows of one plane 75 s apart are near-copies, so we lose little.
   * Target = the 100 most common train destinations + "OTHER".
     "OTHER" is never a useful answer, so when we rank guesses we skip it.

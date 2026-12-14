@@ -32,16 +32,16 @@ Every row is a snapshot of a plane in the air. The **label** is the airport wher
 Angles are degrees; headings wrap around (359 is next to 0), so think about how to feed them (e.g. sin/cos). Features only use fixes from the row's moment and the 5 minutes before it, never later ones. Rows closer than 2 minutes to landing are dropped (they would make the answer too obvious). Fixes arrive every ~75 s, so one plane gives many similar rows.
 
 ## Size
-(Everything is kept; no subsampling. train.csv.gz is 6 MB, val 1.1 MB, test 1.7 MB.)
+(Everything is kept; no subsampling. train.csv.gz is 9.2 MB, val 2.1 MB, test 1.5 MB.)
 
 | split | rows | planes | distinct destinations |
 |---|---|---|---|
-| train | 271,095 | 6,131 | 508 |
-| val | 48,915 | 1,383 | 305 |
-| test | 78,681 | 1,384 | 297 |
-| all | 398,691 | 8,898 | 555 |
+| train | 412,118 | 7,633 | 567 |
+| val | 96,952 | 1,627 | 359 |
+| test | 68,096 | 1,688 | 329 |
+| all | 577,166 | 10,948 | 597 |
 
-(12,158 flights with an observed landing; some had no row left after dropping the last 2 minutes.) `t_to_land_min` has median 31, 90th percentile 72, max 114 minutes.
+(17,245 flights with an observed landing; some had no row left after dropping the last 2 minutes.) `t_to_land_min` has median 31.5, 90th percentile 72, max 114 minutes.
 
 ## Class balance
 Top 20 destinations (all splits, rows / planes):
