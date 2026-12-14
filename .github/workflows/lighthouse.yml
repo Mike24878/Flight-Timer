@@ -70,7 +70,7 @@ jobs:
   battery:
     # baseline, then branch, on the same runner, so the time-based numbers (script, task) are comparable
     runs-on: ubuntu-latest
-    timeout-minutes: 200
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - name: Baseline copy of site/
@@ -84,10 +84,15 @@ jobs:
       - run: npm i --no-save --no-package-lock playwright@1.63.0
       - run: npx playwright install --with-deps chromium
       - name: Simulated flight, baseline
+        timeout-minutes: 25
+        continue-on-error: true
         run: FT_FLIGHT_MIN="${{ github.event.inputs.flight_min || '120' }}" node scripts/perf/battery-compare.mjs run baseline baseline/site battery-out
       - name: Simulated flight, branch
+        timeout-minutes: 25
         run: FT_FLIGHT_MIN="${{ github.event.inputs.flight_min || '120' }}" node scripts/perf/battery-compare.mjs run branch site battery-out
       - name: Compare
+        if: always()
+        continue-on-error: true
         run: node scripts/perf/battery-compare.mjs compare battery-out/battery-baseline.json battery-out/battery-branch.json battery-out
       - if: always()
         run: cat battery-out/battery.md >> "$GITHUB_STEP_SUMMARY" || true

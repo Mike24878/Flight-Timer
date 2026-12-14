@@ -57,7 +57,7 @@ Measurement tooling
 
 ### Before / after
 
-Lighthouse 13.8.0 medians of 3 (run 49180060403, GitHub runner, software GPU). External hosts are live (map tiles,
+Lighthouse 13.8.0 medians of 3 (run 49181976916, GitHub runner, software GPU). External hosts are live (map tiles,
 unpkg, fonts, flight feeds, Spotify), so performance numbers move by several points between runs. Compare
 baseline and branch within one run.
 
@@ -66,24 +66,24 @@ baseline and branch within one run.
 | mobile | performance | 34 | 36 |
 | mobile | accessibility | 100 | 100 |
 | mobile | best practices | 73 | 96 |
-| mobile | FCP / LCP ms | 5173 | 4888 |
-| mobile | total blocking time ms | 11044 | 9656 |
-| mobile | speed index ms | 8330 | 6999 |
-| mobile | CLS | 0.012 | 0.036 |
-| mobile | transfer KB | 8156 | 7333 |
-| mobile | requests | 173 | 63 |
-| desktop | performance | 55 | 56 |
+| mobile | FCP / LCP ms | 5071 | 5028 |
+| mobile | total blocking time ms | 12554 | 6907 |
+| mobile | speed index ms | 8160 | 6566 |
+| mobile | CLS | 0.019 | 0.018 |
+| mobile | transfer KB | 8157 | 7349 |
+| mobile | requests | 177 | 142 |
+| desktop | performance | 56 | 55 |
 | desktop | accessibility | 92 | 100 |
 | desktop | best practices | 73 | 73 |
-| desktop | FCP / LCP ms | 1317 | 1187 |
-| desktop | total blocking time ms | 5315 | 3648 |
-| desktop | speed index ms | 3875 | 3333 |
+| desktop | FCP / LCP ms | 1218 | 1297 |
+| desktop | total blocking time ms | 5370 | 3616 |
+| desktop | speed index ms | 3621 | 3250 |
 | desktop | CLS | 0.03 | 0.028 |
 | desktop | transfer KB | 8073 | 8046 |
-| desktop | requests | 100 | 98 |
+| desktop | requests | 99 | 96 |
 
-Mobile CLS rises a little (still well under 0.1) because the font and MapLibre CSS now arrive after the first paint.
-Earlier runs gave the same picture: mobile performance +2 to +6, desktop +1 to +4, desktop accessibility 92 → 96, then 100
+Request counts swing with the live flight feeds: in the run before this one, mobile was 173 → 63 and CLS 0.012 → 0.036.
+Across five full runs: mobile performance +2 to +6, desktop -1 to +4, mobile speed index lower in every run (total blocking time lower in four of five), desktop accessibility 92 → 96, then 100
 after the map-button fix, and mobile best practices 73 → 96 (no Spotify cookies at start-up).
 
 axe-core 4.14.1, failing elements summed over 34 views (8 screens × phone/desktop × light/dark, plus home at 1350×940):
