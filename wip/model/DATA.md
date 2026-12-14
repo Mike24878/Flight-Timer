@@ -110,7 +110,7 @@ Join: candidate code -> `code` (IATA). Still 3,245 airports (no row added). Old 
 - Coverage of label rows: `timezone` 99.9%, `pax_annual` 87.9%, `movements_annual` 76.9% (all 0% before). Small airports are mostly empty on traffic columns. Empty means unknown, not zero.
 
 ### `airlines.csv` - one row per airline (first 3 letters of `callsign`)
-Join: `airline` (dataset) -> `icao`. 866 airlines (639 before; 227 added from research, most are not in our recordings). Every dataset row's airline is in the table (100%).
+Join: `airline` (dataset) -> `icao`. 1,000 airlines (787 seen in our recordings; 213 added from research, most are not in our recordings). Every dataset row's airline is in the table (100%).
 - Old columns as before: `name`, `iata`, `radio_callsign`, `country`, `active`, `n_routes`, `hubs_source`, `hub1..hub3` with `_share`, `fleet_seen`, `fleet_seen_types`. **Our route-based hubs are kept unchanged.** `hub1` is filled for 95.2% of rows.
 - `name` is filled from the research where it was empty: rows with a name went from 88.1% to 97.0%. A name that was already there is kept. `name_legal` is the research name (often the legal/FAA style, e.g. "DEUTSCHE LUFTHANSA, AG, KOELN").
 - `iata`, `radio_callsign`, `country` take the sourced research value when it differs; the old one is in `iata_prev` etc. (72 differences in total, listed in the merge report).
