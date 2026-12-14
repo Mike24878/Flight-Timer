@@ -1,0 +1,898 @@
+{
+ "ENGM": {
+  "name": "Oslo Gardermoen",
+  "as_of": "2026-07",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [
+   {
+    "type": "point_merge",
+    "name": "Oslo Gardermoen Point Merge",
+    "year": 2011,
+    "note": "Symmetrical east/west twin Point Merge System (PMS) with two parallel legs, feeding either parallel runway in both orientations (EUROCONTROL catalogue). EUROCONTROL concept page: first implementation, Oslo 2011.",
+    "source": "https://www.eurocontrol.int/sites/default/files/2026-10/eurocontrol-point-merge-catalogue-july-2026.pdf | https://www.eurocontrol.int/concept/point-merge",
+    "as_of": "2026-07"
+   }
+  ],
+  "sources": [
+   "https://www.eurocontrol.int/sites/default/files/2026-10/eurocontrol-point-merge-catalogue-july-2026.pdf",
+   "https://www.eurocontrol.int/concept/point-merge"
+  ],
+  "secondary_fields": [],
+  "airport_ref": {
+   "lat": 60.193901,
+   "lon": 11.1004,
+   "source": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv"
+  }
+ },
+ "ENBR": {
+  "name": "Bergen Flesland",
+  "as_of": "2026-07",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [
+   {
+    "type": "point_merge",
+    "name": "Bergen Flesland Point Merge",
+    "year": 2014,
+    "note": "For each runway orientation a symmetrical north/south twin PMS with single/dissociated legs joining a common point (EUROCONTROL catalogue).",
+    "source": "https://www.eurocontrol.int/sites/default/files/2026-10/eurocontrol-point-merge-catalogue-july-2026.pdf",
+    "as_of": "2026-07"
+   }
+  ],
+  "sources": [
+   "https://www.eurocontrol.int/sites/default/files/2026-10/eurocontrol-point-merge-catalogue-july-2026.pdf"
+  ],
+  "secondary_fields": [],
+  "airport_ref": {
+   "lat": 60.2934,
+   "lon": 5.21814,
+   "source": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv"
+  }
+ },
+ "EIDW": {
+  "name": "Dublin",
+  "as_of": "2026-07",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [
+   {
+    "type": "point_merge",
+    "name": "Dublin Point Merge",
+    "year": 2012,
+    "note": "RWY 28L/R: single PMS with two parallel legs and two merge points; RWY 10L/R: two single-leg PMSs joining a common point (EUROCONTROL catalogue). Concept page: Dublin 2012.",
+    "source": "https://www.eurocontrol.int/sites/default/files/2026-10/eurocontrol-point-merge-catalogue-july-2026.pdf | https://www.eurocontrol.int/concept/point-merge",
+    "as_of": "2026-07"
+   }
+  ],
+  "sources": [
+   "https://www.eurocontrol.int/sites/default/files/2026-10/eurocontrol-point-merge-catalogue-july-2026.pdf",
+   "https://www.eurocontrol.int/concept/point-merge"
+  ],
+  "secondary_fields": [],
+  "airport_ref": {
+   "lat": 53.428713,
+   "lon": -6.262121,
+   "source": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv"
+  }
+ },
+ "LFPG": {
+  "name": "Paris Charles de Gaulle",
+  "as_of": "2026-07",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [
+   {
+    "type": "point_merge",
+    "name": "Paris CDG Point Merge (MOPAR / KOLIV)",
+    "year": 2013,
+    "note": "Single PMS with two parallel legs feeding the north-western approach entry point MOPAR; merge point KOLIV; pre-sequencing in the ACC; catalogue notes low adherence.",
+    "fixes": [
+     "MOPAR",
+     "KOLIV"
+    ],
+    "source": "https://www.eurocontrol.int/sites/default/files/2026-10/eurocontrol-point-merge-catalogue-july-2026.pdf",
+    "as_of": "2026-07"
+   }
+  ],
+  "sources": [
+   "https://www.eurocontrol.int/sites/default/files/2026-10/eurocontrol-point-merge-catalogue-july-2026.pdf"
+  ],
+  "secondary_fields": [],
+  "airport_ref": {
+   "lat": 49.00896,
+   "lon": 2.554117,
+   "source": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv"
+  }
+ },
+ "GCRR": {
+  "name": "Lanzarote",
+  "as_of": "2026-07",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [
+   {
+    "type": "point_merge",
+    "name": "Lanzarote Point Merge",
+    "year": 2014,
+    "note": "One single-leg PMS per runway orientation for northern and eastern flows; RWY 21 leg doubled (EUROCONTROL catalogue).",
+    "source": "https://www.eurocontrol.int/sites/default/files/2026-10/eurocontrol-point-merge-catalogue-july-2026.pdf",
+    "as_of": "2026-07"
+   }
+  ],
+  "sources": [
+   "https://www.eurocontrol.int/sites/default/files/2026-10/eurocontrol-point-merge-catalogue-july-2026.pdf"
+  ],
+  "secondary_fields": [],
+  "airport_ref": {
+   "lat": 28.945499,
+   "lon": -13.6052,
+   "source": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv"
+  }
+ },
+ "GCFV": {
+  "name": "Fuerteventura",
+  "as_of": "2026-07",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [
+   {
+    "type": "point_merge",
+    "name": "Fuerteventura Point Merge",
+    "year": 2014,
+    "note": "One single-leg PMS per runway orientation for northern and eastern flows (EUROCONTROL catalogue).",
+    "source": "https://www.eurocontrol.int/sites/default/files/2026-10/eurocontrol-point-merge-catalogue-july-2026.pdf",
+    "as_of": "2026-07"
+   }
+  ],
+  "sources": [
+   "https://www.eurocontrol.int/sites/default/files/2026-10/eurocontrol-point-merge-catalogue-july-2026.pdf"
+  ],
+  "secondary_fields": [],
+  "airport_ref": {
+   "lat": 28.4527,
+   "lon": -13.8638,
+   "source": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv"
+  }
+ },
+ "LTFM": {
+  "name": "Istanbul Airport",
+  "as_of": "2026-07",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [
+   {
+    "type": "point_merge",
+    "name": "Istanbul Airport Point Merge",
+    "year": 2018,
+    "note": "Twin symmetrical east/west PMS with two parallel legs feeding three runways; doglegs for pre-sequencing (EUROCONTROL catalogue).",
+    "source": "https://www.eurocontrol.int/sites/default/files/2026-10/eurocontrol-point-merge-catalogue-july-2026.pdf",
+    "as_of": "2026-07"
+   }
+  ],
+  "sources": [
+   "https://www.eurocontrol.int/sites/default/files/2026-10/eurocontrol-point-merge-catalogue-july-2026.pdf"
+  ],
+  "secondary_fields": [],
+  "airport_ref": {
+   "lat": 41.274874,
+   "lon": 28.732136,
+   "source": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv"
+  }
+ },
+ "LTFJ": {
+  "name": "Istanbul Sabiha Gokcen",
+  "as_of": "2026-07",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [
+   {
+    "type": "point_merge",
+    "name": "Istanbul Sabiha Gokcen Point Merge",
+    "year": 2018,
+    "note": "Single PMS per runway orientation, each feeding both parallel runways; doglegs for pre-sequencing (EUROCONTROL catalogue).",
+    "source": "https://www.eurocontrol.int/sites/default/files/2026-10/eurocontrol-point-merge-catalogue-july-2026.pdf",
+    "as_of": "2026-07"
+   }
+  ],
+  "sources": [
+   "https://www.eurocontrol.int/sites/default/files/2026-10/eurocontrol-point-merge-catalogue-july-2026.pdf"
+  ],
+  "secondary_fields": [],
+  "airport_ref": {
+   "lat": 40.898602,
+   "lon": 29.3092,
+   "source": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv"
+  }
+ },
+ "LIME": {
+  "name": "Milan Bergamo",
+  "as_of": "2026-07",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [
+   {
+    "type": "point_merge",
+    "name": "Milan Bergamo Point Merge",
+    "year": 2019,
+    "note": "Runway-orientation-invariant single PMS with one sequencing leg feeding both runway ends (EUROCONTROL catalogue).",
+    "source": "https://www.eurocontrol.int/sites/default/files/2026-10/eurocontrol-point-merge-catalogue-july-2026.pdf",
+    "as_of": "2026-07"
+   }
+  ],
+  "sources": [
+   "https://www.eurocontrol.int/sites/default/files/2026-10/eurocontrol-point-merge-catalogue-july-2026.pdf"
+  ],
+  "secondary_fields": [],
+  "airport_ref": {
+   "lat": 45.669362,
+   "lon": 9.708851,
+   "source": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv"
+  }
+ },
+ "LPPT": {
+  "name": "Lisbon Humberto Delgado",
+  "as_of": "2026-07",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [
+   {
+    "type": "point_merge",
+    "name": "Lisbon Point Merge",
+    "year": 2024,
+    "note": "Single PMS with two parallel legs per runway orientation; trombone pre-sequencing to the NW for RWY 20 (EUROCONTROL catalogue). Concept page news 2024-06-03: NAV Portugal implements Point Merge.",
+    "source": "https://www.eurocontrol.int/sites/default/files/2026-10/eurocontrol-point-merge-catalogue-july-2026.pdf | https://www.eurocontrol.int/concept/point-merge",
+    "as_of": "2026-07"
+   }
+  ],
+  "sources": [
+   "https://www.eurocontrol.int/sites/default/files/2026-10/eurocontrol-point-merge-catalogue-july-2026.pdf",
+   "https://www.eurocontrol.int/concept/point-merge"
+  ],
+  "secondary_fields": [],
+  "airport_ref": {
+   "lat": 38.7813,
+   "lon": -9.13592,
+   "source": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv"
+  }
+ },
+ "EHAM": {
+  "name": "Amsterdam Schiphol",
+  "as_of": "",
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [
+   {
+    "star": "RKN 2A",
+    "bearing_from_deg": 97,
+    "bearing_to_deg": 97,
+    "fixes": [
+     {
+      "fix": "RKN",
+      "lat": 52.1332,
+      "lon": 6.76388,
+      "bearing_deg": 97.4,
+      "dist_nm": 74.3
+     }
+    ],
+    "basis": "STAR RKN 2A begins at RKN (STAR basic indicator, per arrivals-eu); RKN is the Rekken VOR-DME; bearing from airport reference point to RKN (great circle, true); single point, so a direction not a range; derived by arrivals-gaps",
+    "source": "https://eaip.lvnl.nl/web/eaip/AIRAC%20AMDT%2004-2026_2026_04_16/documents/Root_WePub/Charts/AD/EHAM/EHAM-STAR.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv"
+   }
+  ],
+  "systems": [],
+  "sources": [
+   "https://eaip.lvnl.nl/web/eaip/AIRAC%20AMDT%2004-2026_2026_04_16/documents/Root_WePub/Charts/AD/EHAM/EHAM-STAR.pdf",
+   "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv"
+  ],
+  "secondary_fields": [],
+  "airport_ref": {
+   "lat": 52.308601,
+   "lon": 4.76389,
+   "source": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv"
+  }
+ },
+ "LOWW": {
+  "name": "Vienna",
+  "as_of": "2026-11-27",
+  "stars": [
+   {
+    "name": "ABTAN 2 W",
+    "entry_fixes": [
+     {
+      "fix": "ABTAN",
+      "lat": 47.113611,
+      "lon": 14.495556,
+      "bearing_from_airport_deg": 235.3,
+      "dist_nm": 103.1,
+      "basis": "STAR start fix as listed on the chart; coordinates as printed on the chart (DMS converted to decimal degrees)"
+     }
+    ],
+    "runways": "",
+    "chart": "AD 2 LOWW 11-1 Standard Arrival Chart - Instrument (STAR), Austro Control eAIP edition valid 2026-11-27 to 2026-12-23",
+    "chart_date": "2022-10-06",
+    "chart_note": "route pages 11-1A..E AIRAC AMDT 263 / 6 OCT 2022; holding page 11-1F AIRAC AMDT 254 / 27 JAN 2022",
+    "source": "https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf"
+   },
+   {
+    "name": "BARUG 2 W",
+    "entry_fixes": [
+     {
+      "fix": "BARUG",
+      "lat": 47.896825,
+      "lon": 15.355536,
+      "bearing_from_airport_deg": 255.7,
+      "dist_nm": 50.4,
+      "basis": "STAR start fix as listed on the chart; coordinates as printed on the chart (DMS converted to decimal degrees)"
+     }
+    ],
+    "runways": "",
+    "chart": "AD 2 LOWW 11-1 Standard Arrival Chart - Instrument (STAR), Austro Control eAIP edition valid 2026-11-27 to 2026-12-23",
+    "chart_date": "2022-10-06",
+    "chart_note": "route pages 11-1A..E AIRAC AMDT 263 / 6 OCT 2022; holding page 11-1F AIRAC AMDT 254 / 27 JAN 2022",
+    "source": "https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf"
+   },
+   {
+    "name": "BUDEX 2 W",
+    "entry_fixes": [
+     {
+      "fix": "BUDEX",
+      "lat": 48.948328,
+      "lon": 14.336028,
+      "bearing_from_airport_deg": 300.4,
+      "dist_nm": 102.1,
+      "basis": "STAR start fix as listed on the chart; coordinates as printed on the chart (DMS converted to decimal degrees)"
+     }
+    ],
+    "runways": "",
+    "chart": "AD 2 LOWW 11-1 Standard Arrival Chart - Instrument (STAR), Austro Control eAIP edition valid 2026-11-27 to 2026-12-23",
+    "chart_date": "2022-10-06",
+    "chart_note": "route pages 11-1A..E AIRAC AMDT 263 / 6 OCT 2022; holding page 11-1F AIRAC AMDT 254 / 27 JAN 2022",
+    "source": "https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf"
+   },
+   {
+    "name": "LANUX 7 W",
+    "entry_fixes": [
+     {
+      "fix": "LANUX",
+      "lat": 48.888106,
+      "lon": 15.615789,
+      "bearing_from_airport_deg": 321.3,
+      "dist_nm": 60.2,
+      "basis": "STAR start fix as listed on the chart; coordinates as printed on the chart (DMS converted to decimal degrees)"
+     }
+    ],
+    "runways": "",
+    "chart": "AD 2 LOWW 11-1 Standard Arrival Chart - Instrument (STAR), Austro Control eAIP edition valid 2026-11-27 to 2026-12-23",
+    "chart_date": "2022-10-06",
+    "chart_note": "route pages 11-1A..E AIRAC AMDT 263 / 6 OCT 2022; holding page 11-1F AIRAC AMDT 254 / 27 JAN 2022",
+    "source": "https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf"
+   },
+   {
+    "name": "LAPNA 2 W",
+    "entry_fixes": [
+     {
+      "fix": "LAPNA",
+      "lat": 46.535497,
+      "lon": 15.520431,
+      "bearing_from_airport_deg": 204.7,
+      "dist_nm": 103.7,
+      "basis": "STAR start fix as listed on the chart; coordinates as printed on the chart (DMS converted to decimal degrees)"
+     }
+    ],
+    "runways": "",
+    "chart": "AD 2 LOWW 11-1 Standard Arrival Chart - Instrument (STAR), Austro Control eAIP edition valid 2026-11-27 to 2026-12-23",
+    "chart_date": "2022-10-06",
+    "chart_note": "route pages 11-1A..E AIRAC AMDT 263 / 6 OCT 2022; holding page 11-1F AIRAC AMDT 254 / 27 JAN 2022",
+    "source": "https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf"
+   },
+   {
+    "name": "MASUR 3 W",
+    "entry_fixes": [
+     {
+      "fix": "MASUR",
+      "lat": 48.520097,
+      "lon": 15.439292,
+      "bearing_from_airport_deg": 299.0,
+      "dist_nm": 51.4,
+      "basis": "STAR start fix as listed on the chart; coordinates as printed on the chart (DMS converted to decimal degrees)"
+     }
+    ],
+    "runways": "",
+    "chart": "AD 2 LOWW 11-1 Standard Arrival Chart - Instrument (STAR), Austro Control eAIP edition valid 2026-11-27 to 2026-12-23",
+    "chart_date": "2022-10-06",
+    "chart_note": "route pages 11-1A..E AIRAC AMDT 263 / 6 OCT 2022; holding page 11-1F AIRAC AMDT 254 / 27 JAN 2022",
+    "source": "https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf"
+   },
+   {
+    "name": "MIKOV 8 W",
+    "entry_fixes": [
+     {
+      "fix": "MIKOV",
+      "lat": 48.784744,
+      "lon": 16.621003,
+      "bearing_from_airport_deg": 2.9,
+      "dist_nm": 40.5,
+      "basis": "STAR start fix as listed on the chart; coordinates as printed on the chart (DMS converted to decimal degrees)"
+     }
+    ],
+    "runways": "",
+    "chart": "AD 2 LOWW 11-1 Standard Arrival Chart - Instrument (STAR), Austro Control eAIP edition valid 2026-11-27 to 2026-12-23",
+    "chart_date": "2022-10-06",
+    "chart_note": "route pages 11-1A..E AIRAC AMDT 263 / 6 OCT 2022; holding page 11-1F AIRAC AMDT 254 / 27 JAN 2022",
+    "source": "https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf"
+   },
+   {
+    "name": "NATEX 2 W",
+    "entry_fixes": [
+     {
+      "fix": "NATEX",
+      "lat": 47.746944,
+      "lon": 17.5,
+      "bearing_from_airport_deg": 119.9,
+      "dist_nm": 43.3,
+      "basis": "STAR start fix as listed on the chart; coordinates as printed on the chart (DMS converted to decimal degrees)"
+     }
+    ],
+    "runways": "",
+    "chart": "AD 2 LOWW 11-1 Standard Arrival Chart - Instrument (STAR), Austro Control eAIP edition valid 2026-11-27 to 2026-12-23",
+    "chart_date": "2022-10-06",
+    "chart_note": "route pages 11-1A..E AIRAC AMDT 263 / 6 OCT 2022; holding page 11-1F AIRAC AMDT 254 / 27 JAN 2022",
+    "source": "https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf"
+   },
+   {
+    "name": "NEMAL 2 W",
+    "entry_fixes": [
+     {
+      "fix": "NEMAL",
+      "lat": 47.918056,
+      "lon": 13.498333,
+      "bearing_from_airport_deg": 265.8,
+      "dist_nm": 123.9,
+      "basis": "STAR start fix as listed on the chart; coordinates as printed on the chart (DMS converted to decimal degrees)"
+     }
+    ],
+    "runways": "",
+    "chart": "AD 2 LOWW 11-1 Standard Arrival Chart - Instrument (STAR), Austro Control eAIP edition valid 2026-11-27 to 2026-12-23",
+    "chart_date": "2022-10-06",
+    "chart_note": "route pages 11-1A..E AIRAC AMDT 263 / 6 OCT 2022; holding page 11-1F AIRAC AMDT 254 / 27 JAN 2022",
+    "source": "https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf"
+   },
+   {
+    "name": "NIGSI 2 W",
+    "entry_fixes": [
+     {
+      "fix": "NIGSI",
+      "lat": 47.369167,
+      "lon": 16.036111,
+      "bearing_from_airport_deg": 206.0,
+      "dist_nm": 49.4,
+      "basis": "STAR start fix as listed on the chart; coordinates as printed on the chart (DMS converted to decimal degrees)"
+     }
+    ],
+    "runways": "",
+    "chart": "AD 2 LOWW 11-1 Standard Arrival Chart - Instrument (STAR), Austro Control eAIP edition valid 2026-11-27 to 2026-12-23",
+    "chart_date": "2022-10-06",
+    "chart_note": "route pages 11-1A..E AIRAC AMDT 263 / 6 OCT 2022; holding page 11-1F AIRAC AMDT 254 / 27 JAN 2022",
+    "source": "https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf"
+   },
+   {
+    "name": "OBUTI 2 W",
+    "entry_fixes": [
+     {
+      "fix": "OBUTI",
+      "lat": 46.378303,
+      "lon": 16.27405,
+      "bearing_from_airport_deg": 186.7,
+      "dist_nm": 104.7,
+      "basis": "STAR start fix as listed on the chart; coordinates as printed on the chart (DMS converted to decimal degrees)"
+     }
+    ],
+    "runways": "",
+    "chart": "AD 2 LOWW 11-1 Standard Arrival Chart - Instrument (STAR), Austro Control eAIP edition valid 2026-11-27 to 2026-12-23",
+    "chart_date": "2022-10-06",
+    "chart_note": "route pages 11-1A..E AIRAC AMDT 263 / 6 OCT 2022; holding page 11-1F AIRAC AMDT 254 / 27 JAN 2022",
+    "source": "https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf"
+   },
+   {
+    "name": "REKLU 3 W",
+    "entry_fixes": [
+     {
+      "fix": "REKLU",
+      "lat": 48.5875,
+      "lon": 16.937778,
+      "bearing_from_airport_deg": 27.0,
+      "dist_nm": 32.2,
+      "basis": "STAR start fix as listed on the chart; coordinates as printed on the chart (DMS converted to decimal degrees)"
+     }
+    ],
+    "runways": "",
+    "chart": "AD 2 LOWW 11-1 Standard Arrival Chart - Instrument (STAR), Austro Control eAIP edition valid 2026-11-27 to 2026-12-23",
+    "chart_date": "2022-10-06",
+    "chart_note": "route pages 11-1A..E AIRAC AMDT 263 / 6 OCT 2022; holding page 11-1F AIRAC AMDT 254 / 27 JAN 2022",
+    "source": "https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf"
+   },
+   {
+    "name": "TOVKA 3 W",
+    "entry_fixes": [
+     {
+      "fix": "TOVKA",
+      "lat": 48.270156,
+      "lon": 16.926322,
+      "bearing_from_airport_deg": 56.0,
+      "dist_nm": 17.2,
+      "basis": "STAR start fix as listed on the chart; coordinates as printed on the chart (DMS converted to decimal degrees)"
+     }
+    ],
+    "runways": "",
+    "chart": "AD 2 LOWW 11-1 Standard Arrival Chart - Instrument (STAR), Austro Control eAIP edition valid 2026-11-27 to 2026-12-23",
+    "chart_date": "2022-10-06",
+    "chart_note": "route pages 11-1A..E AIRAC AMDT 263 / 6 OCT 2022; holding page 11-1F AIRAC AMDT 254 / 27 JAN 2022",
+    "source": "https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf"
+   },
+   {
+    "name": "VENEN 3 W",
+    "entry_fixes": [
+     {
+      "fix": "VENEN",
+      "lat": 48.566553,
+      "lon": 14.541344,
+      "bearing_from_airport_deg": 289.5,
+      "dist_nm": 85.5,
+      "basis": "STAR start fix as listed on the chart; coordinates as printed on the chart (DMS converted to decimal degrees)"
+     }
+    ],
+    "runways": "",
+    "chart": "AD 2 LOWW 11-1 Standard Arrival Chart - Instrument (STAR), Austro Control eAIP edition valid 2026-11-27 to 2026-12-23",
+    "chart_date": "2022-10-06",
+    "chart_note": "route pages 11-1A..E AIRAC AMDT 263 / 6 OCT 2022; holding page 11-1F AIRAC AMDT 254 / 27 JAN 2022",
+    "source": "https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf"
+   }
+  ],
+  "holding_fixes": [
+   {
+    "fix": "BALAD",
+    "lat": 47.766725,
+    "lon": 16.234044,
+    "inbound_course_deg": 38.6,
+    "inbound_course_mag_deg": 34.0,
+    "turn": "R",
+    "leg": "1 MIN",
+    "alt_ft": "A8000",
+    "note": "holding table on STAR chart page 11-1F (inbound course given true and magnetic; MHA as printed, A = altitude ft, F = flight level)",
+    "source": "https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf",
+    "bearing_from_airport_deg": 213.3,
+    "dist_nm": 24.7
+   },
+   {
+    "fix": "BARUG",
+    "lat": 47.896825,
+    "lon": 15.355536,
+    "inbound_course_deg": 91.2,
+    "inbound_course_mag_deg": 86.0,
+    "turn": "R",
+    "leg": "1 MIN",
+    "alt_ft": "F130",
+    "note": "holding table on STAR chart page 11-1F (inbound course given true and magnetic; MHA as printed, A = altitude ft, F = flight level)",
+    "source": "https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf",
+    "bearing_from_airport_deg": 255.7,
+    "dist_nm": 50.4
+   },
+   {
+    "fix": "MABOD",
+    "lat": 48.574558,
+    "lon": 16.690097,
+    "inbound_course_deg": 167.7,
+    "inbound_course_mag_deg": 163.0,
+    "turn": "R",
+    "leg": "1 MIN",
+    "alt_ft": "A6000",
+    "note": "holding table on STAR chart page 11-1F (inbound course given true and magnetic; MHA as printed, A = altitude ft, F = flight level)",
+    "source": "https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf",
+    "bearing_from_airport_deg": 9.7,
+    "dist_nm": 28.3
+   },
+   {
+    "fix": "MASUR",
+    "lat": 48.520097,
+    "lon": 15.439292,
+    "inbound_course_deg": 94.6,
+    "inbound_course_mag_deg": 90.0,
+    "turn": "R",
+    "leg": "1 MIN",
+    "alt_ft": "F130",
+    "note": "holding table on STAR chart page 11-1F (inbound course given true and magnetic; MHA as printed, A = altitude ft, F = flight level)",
+    "source": "https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf",
+    "bearing_from_airport_deg": 299.0,
+    "dist_nm": 51.4
+   },
+   {
+    "fix": "NERDU",
+    "lat": 48.481497,
+    "lon": 16.099261,
+    "inbound_course_deg": 107.6,
+    "inbound_course_mag_deg": 103.0,
+    "turn": "R",
+    "leg": "1 MIN",
+    "alt_ft": "A6000",
+    "note": "holding table on STAR chart page 11-1F (inbound course given true and magnetic; MHA as printed, A = altitude ft, F = flight level)",
+    "source": "https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf",
+    "bearing_from_airport_deg": 320.0,
+    "dist_nm": 29.2
+   },
+   {
+    "fix": "NIGSI",
+    "lat": 47.369167,
+    "lon": 16.036111,
+    "inbound_course_deg": 18.5,
+    "inbound_course_mag_deg": 14.0,
+    "turn": "R",
+    "leg": "1 MIN",
+    "alt_ft": "A10000",
+    "note": "holding table on STAR chart page 11-1F (inbound course given true and magnetic; MHA as printed, A = altitude ft, F = flight level)",
+    "source": "https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf",
+    "bearing_from_airport_deg": 206.0,
+    "dist_nm": 49.4
+   },
+   {
+    "fix": "PESAT",
+    "lat": 47.714931,
+    "lon": 17.053158,
+    "inbound_course_deg": 273.9,
+    "inbound_course_mag_deg": 269.0,
+    "turn": "L",
+    "leg": "1 MIN",
+    "alt_ft": "A6000",
+    "note": "holding table on STAR chart page 11-1F (inbound course given true and magnetic; MHA as printed, A = altitude ft, F = flight level)",
+    "source": "https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf",
+    "bearing_from_airport_deg": 140.5,
+    "dist_nm": 30.7
+   }
+  ],
+  "corridors": [
+   {
+    "star": "ABTAN 2 W",
+    "bearing_from_deg": 235,
+    "bearing_to_deg": 235,
+    "fixes": [
+     {
+      "fix": "ABTAN",
+      "lat": 47.113611,
+      "lon": 14.495556,
+      "bearing_deg": 235.3,
+      "dist_nm": 103.1
+     }
+    ],
+    "basis": "bearing (true, great circle) from airport reference point (OurAirports) to the STAR start fix (chart coordinates); single point, so a direction rather than a range; derived by arrivals-gaps",
+    "source": "https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv"
+   },
+   {
+    "star": "BARUG 2 W",
+    "bearing_from_deg": 256,
+    "bearing_to_deg": 256,
+    "fixes": [
+     {
+      "fix": "BARUG",
+      "lat": 47.896825,
+      "lon": 15.355536,
+      "bearing_deg": 255.7,
+      "dist_nm": 50.4
+     }
+    ],
+    "basis": "bearing (true, great circle) from airport reference point (OurAirports) to the STAR start fix (chart coordinates); single point, so a direction rather than a range; derived by arrivals-gaps",
+    "source": "https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv"
+   },
+   {
+    "star": "BUDEX 2 W",
+    "bearing_from_deg": 300,
+    "bearing_to_deg": 300,
+    "fixes": [
+     {
+      "fix": "BUDEX",
+      "lat": 48.948328,
+      "lon": 14.336028,
+      "bearing_deg": 300.4,
+      "dist_nm": 102.1
+     }
+    ],
+    "basis": "bearing (true, great circle) from airport reference point (OurAirports) to the STAR start fix (chart coordinates); single point, so a direction rather than a range; derived by arrivals-gaps",
+    "source": "https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv"
+   },
+   {
+    "star": "LANUX 7 W",
+    "bearing_from_deg": 321,
+    "bearing_to_deg": 321,
+    "fixes": [
+     {
+      "fix": "LANUX",
+      "lat": 48.888106,
+      "lon": 15.615789,
+      "bearing_deg": 321.3,
+      "dist_nm": 60.2
+     }
+    ],
+    "basis": "bearing (true, great circle) from airport reference point (OurAirports) to the STAR start fix (chart coordinates); single point, so a direction rather than a range; derived by arrivals-gaps",
+    "source": "https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv"
+   },
+   {
+    "star": "LAPNA 2 W",
+    "bearing_from_deg": 205,
+    "bearing_to_deg": 205,
+    "fixes": [
+     {
+      "fix": "LAPNA",
+      "lat": 46.535497,
+      "lon": 15.520431,
+      "bearing_deg": 204.7,
+      "dist_nm": 103.7
+     }
+    ],
+    "basis": "bearing (true, great circle) from airport reference point (OurAirports) to the STAR start fix (chart coordinates); single point, so a direction rather than a range; derived by arrivals-gaps",
+    "source": "https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv"
+   },
+   {
+    "star": "MASUR 3 W",
+    "bearing_from_deg": 299,
+    "bearing_to_deg": 299,
+    "fixes": [
+     {
+      "fix": "MASUR",
+      "lat": 48.520097,
+      "lon": 15.439292,
+      "bearing_deg": 299.0,
+      "dist_nm": 51.4
+     }
+    ],
+    "basis": "bearing (true, great circle) from airport reference point (OurAirports) to the STAR start fix (chart coordinates); single point, so a direction rather than a range; derived by arrivals-gaps",
+    "source": "https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv"
+   },
+   {
+    "star": "MIKOV 8 W",
+    "bearing_from_deg": 3,
+    "bearing_to_deg": 3,
+    "fixes": [
+     {
+      "fix": "MIKOV",
+      "lat": 48.784744,
+      "lon": 16.621003,
+      "bearing_deg": 2.9,
+      "dist_nm": 40.5
+     }
+    ],
+    "basis": "bearing (true, great circle) from airport reference point (OurAirports) to the STAR start fix (chart coordinates); single point, so a direction rather than a range; derived by arrivals-gaps",
+    "source": "https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv"
+   },
+   {
+    "star": "NATEX 2 W",
+    "bearing_from_deg": 120,
+    "bearing_to_deg": 120,
+    "fixes": [
+     {
+      "fix": "NATEX",
+      "lat": 47.746944,
+      "lon": 17.5,
+      "bearing_deg": 119.9,
+      "dist_nm": 43.3
+     }
+    ],
+    "basis": "bearing (true, great circle) from airport reference point (OurAirports) to the STAR start fix (chart coordinates); single point, so a direction rather than a range; derived by arrivals-gaps",
+    "source": "https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv"
+   },
+   {
+    "star": "NEMAL 2 W",
+    "bearing_from_deg": 266,
+    "bearing_to_deg": 266,
+    "fixes": [
+     {
+      "fix": "NEMAL",
+      "lat": 47.918056,
+      "lon": 13.498333,
+      "bearing_deg": 265.8,
+      "dist_nm": 123.9
+     }
+    ],
+    "basis": "bearing (true, great circle) from airport reference point (OurAirports) to the STAR start fix (chart coordinates); single point, so a direction rather than a range; derived by arrivals-gaps",
+    "source": "https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv"
+   },
+   {
+    "star": "NIGSI 2 W",
+    "bearing_from_deg": 206,
+    "bearing_to_deg": 206,
+    "fixes": [
+     {
+      "fix": "NIGSI",
+      "lat": 47.369167,
+      "lon": 16.036111,
+      "bearing_deg": 206.0,
+      "dist_nm": 49.4
+     }
+    ],
+    "basis": "bearing (true, great circle) from airport reference point (OurAirports) to the STAR start fix (chart coordinates); single point, so a direction rather than a range; derived by arrivals-gaps",
+    "source": "https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv"
+   },
+   {
+    "star": "OBUTI 2 W",
+    "bearing_from_deg": 187,
+    "bearing_to_deg": 187,
+    "fixes": [
+     {
+      "fix": "OBUTI",
+      "lat": 46.378303,
+      "lon": 16.27405,
+      "bearing_deg": 186.7,
+      "dist_nm": 104.7
+     }
+    ],
+    "basis": "bearing (true, great circle) from airport reference point (OurAirports) to the STAR start fix (chart coordinates); single point, so a direction rather than a range; derived by arrivals-gaps",
+    "source": "https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv"
+   },
+   {
+    "star": "REKLU 3 W",
+    "bearing_from_deg": 27,
+    "bearing_to_deg": 27,
+    "fixes": [
+     {
+      "fix": "REKLU",
+      "lat": 48.5875,
+      "lon": 16.937778,
+      "bearing_deg": 27.0,
+      "dist_nm": 32.2
+     }
+    ],
+    "basis": "bearing (true, great circle) from airport reference point (OurAirports) to the STAR start fix (chart coordinates); single point, so a direction rather than a range; derived by arrivals-gaps",
+    "source": "https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv"
+   },
+   {
+    "star": "TOVKA 3 W",
+    "bearing_from_deg": 56,
+    "bearing_to_deg": 56,
+    "fixes": [
+     {
+      "fix": "TOVKA",
+      "lat": 48.270156,
+      "lon": 16.926322,
+      "bearing_deg": 56.0,
+      "dist_nm": 17.2
+     }
+    ],
+    "basis": "bearing (true, great circle) from airport reference point (OurAirports) to the STAR start fix (chart coordinates); single point, so a direction rather than a range; derived by arrivals-gaps",
+    "source": "https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv"
+   },
+   {
+    "star": "VENEN 3 W",
+    "bearing_from_deg": 289,
+    "bearing_to_deg": 289,
+    "fixes": [
+     {
+      "fix": "VENEN",
+      "lat": 48.566553,
+      "lon": 14.541344,
+      "bearing_deg": 289.5,
+      "dist_nm": 85.5
+     }
+    ],
+    "basis": "bearing (true, great circle) from airport reference point (OurAirports) to the STAR start fix (chart coordinates); single point, so a direction rather than a range; derived by arrivals-gaps",
+    "source": "https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv"
+   }
+  ],
+  "systems": [],
+  "sources": [
+   "https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf"
+  ],
+  "secondary_fields": [],
+  "airport_ref": {
+   "lat": 48.110298,
+   "lon": 16.5697,
+   "source": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv"
+  }
+ }
+}

@@ -1,0 +1,852 @@
+table,key,column,value,source_url,secondary,as_of,note
+aircraft,E75L,wake_category,M; RECAT-EU E,https://www.easa.europa.eu/en/downloads/117238/en,N,2022-09,EASA TE.GEN.00400-006 row: EMBRAER EMB-175 (long wing) E75L M CAT-E
+aircraft,E75S,wake_category,M; RECAT-EU E,https://www.easa.europa.eu/en/downloads/117238/en,N,2022-09,EASA TE.GEN.00400-006 row: EMBRAER EMB-175 (short wing) E75S M CAT-E
+aircraft,E45X,wake_category,M; RECAT-EU E,https://www.easa.europa.eu/en/downloads/117238/en,N,2022-09,EASA TE.GEN.00400-006 row: EMBRAER EMB-145XR E45X M CAT-E
+aircraft,IL76,wake_category,H; RECAT-EU C,https://www.easa.europa.eu/en/downloads/117238/en,N,2022-09,EASA TE.GEN.00400-006 row: ILYUSHIN Il-76 IL76 H CAT-C
+aircraft,SB20,wake_category,M; RECAT-EU E,https://www.easa.europa.eu/en/downloads/117238/en,N,2022-09,EASA TE.GEN.00400-006 row: SAAB 2000 SB20 M CAT-E
+aircraft,L410,wake_category,L; RECAT-EU F,https://www.easa.europa.eu/en/downloads/117238/en,N,2022-09,EASA TE.GEN.00400-006 row: LET Turbolet L410 L CAT-F
+aircraft,SU95,wake_category,M; RECAT-EU E,https://www.easa.europa.eu/en/downloads/117238/en,N,2022-09,EASA TE.GEN.00400-006 row: SUKHOI Superjet 100-95 SU95 M CAT-E
+aircraft,B788,mtow_kg,227930,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/787_ACAP_Rev_Q.pdf,N,2025-10,ACAPS D6-58333 Rev Q sec 2.1; 787-8 single weight variant (502500 lb)
+aircraft,B788,mlw_kg,172365,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/787_ACAP_Rev_Q.pdf,N,2025-10,ACAPS D6-58333 Rev Q sec 2.1
+aircraft,B788,mzfw_kg,161025,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/787_ACAP_Rev_Q.pdf,N,2025-10,ACAPS D6-58333 Rev Q sec 2.1
+aircraft,B788,max_fuel_l,126206,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/787_ACAP_Rev_Q.pdf,N,2025-10,ACAPS sec 2.1 usable fuel 33340 US gal
+aircraft,B788,pax_max_cert,381,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/787_ACAP_Rev_Q.pdf,N,2025-10,FAA exit limit per ACAPS sec 2.1
+aircraft,B788,typical_seats_2class,242,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/787_ACAP_Rev_Q.pdf,N,2025-10,24 business + 218 economy
+aircraft,B788,typical_seats_1class,359,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/787_ACAP_Rev_Q.pdf,N,2025-10,all-economy
+aircraft,B789,mtow_kg,259228,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/787_ACAP_Rev_Q.pdf,N,2025-10,ACAPS D6-58333 Rev Q sec 2.1; highest variant MTW 573000 lb / MTOW 571500 lb
+aircraft,B789,mlw_kg,192776,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/787_ACAP_Rev_Q.pdf,N,2025-10,same variant
+aircraft,B789,mzfw_kg,181436,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/787_ACAP_Rev_Q.pdf,N,2025-10,same variant
+aircraft,B789,max_fuel_l,126429,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/787_ACAP_Rev_Q.pdf,N,2025-10,usable fuel 33399 US gal
+aircraft,B789,pax_max_cert,420,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/787_ACAP_Rev_Q.pdf,N,2025-10,FAA exit limit
+aircraft,B789,typical_seats_2class,290,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/787_ACAP_Rev_Q.pdf,N,2025-10,28 business + 262 economy
+aircraft,B789,typical_seats_1class,406,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/787_ACAP_Rev_Q.pdf,N,2025-10,all-economy
+aircraft,B78X,mtow_kg,260362,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/787_ACAP_Rev_Q.pdf,N,2025-10,ACAPS D6-58333 Rev Q sec 2.1; highest variant MTW 575500 lb / MTOW 574000 lb
+aircraft,B78X,mlw_kg,201848,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/787_ACAP_Rev_Q.pdf,N,2025-10,same variant
+aircraft,B78X,mzfw_kg,192776,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/787_ACAP_Rev_Q.pdf,N,2025-10,same variant
+aircraft,B78X,max_fuel_l,126429,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/787_ACAP_Rev_Q.pdf,N,2025-10,usable fuel 33399 US gal
+aircraft,B78X,pax_max_cert,440,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/787_ACAP_Rev_Q.pdf,N,2025-10,FAA exit limit
+aircraft,B78X,typical_seats_2class,330,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/787_ACAP_Rev_Q.pdf,N,2025-10,32 business + 298 economy
+aircraft,B78X,typical_seats_1class,440,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/787_ACAP_Rev_Q.pdf,N,2025-10,all-economy
+aircraft,B77W,mtow_kg,351534,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200LR-300ER-F_Rev_G.pdf,N,2024-12,replaces secondary SKYbrary 351530; Boeing ACAPS D6-58329-2 Rev G sec 2.1.1 (775000 lb)
+aircraft,B77W,mlw_kg,251290,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200LR-300ER-F_Rev_G.pdf,N,2024-12,ACAPS D6-58329-2 Rev G sec 2.1.1
+aircraft,B77W,mzfw_kg,237682,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200LR-300ER-F_Rev_G.pdf,N,2024-12,ACAPS D6-58329-2 Rev G sec 2.1.1
+aircraft,B77W,max_fuel_l,181283,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200LR-300ER-F_Rev_G.pdf,N,2024-12,usable fuel
+aircraft,B77W,typical_seats_2class,339,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200LR-300ER-F_Rev_G.pdf,N,2024-12,56 first + 283 economy (three-class 370)
+aircraft,B77L,mtow_kg,347451,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200LR-300ER-F_Rev_G.pdf,N,2024-12,"777-200LR (766000 lb), ACAPS D6-58329-2 Rev G; 777F: MTOW 347814 kg, MLW 260815, MZFW 248115"
+aircraft,B77L,mlw_kg,223167,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200LR-300ER-F_Rev_G.pdf,N,2024-12,777-200LR
+aircraft,B77L,mzfw_kg,209106,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200LR-300ER-F_Rev_G.pdf,N,2024-12,777-200LR
+aircraft,B77L,max_fuel_l,181283,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200LR-300ER-F_Rev_G.pdf,N,2024-12,777-200LR and 777F
+aircraft,B77L,typical_seats_2class,279,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200LR-300ER-F_Rev_G.pdf,N,2024-12,777-200LR: 42 first + 237 economy (three-class 301)
+aircraft,B77L,freighter_variant,both,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200LR-300ER-F_Rev_G.pdf,N,2024-12,777F covered by same ACAPS (designator row 777-200LR/777F); both = passenger and freighter versions exist (table convention)
+aircraft,B772,mtow_kg,297550,https://www.boeing.com/commercial/777,N,2026-12,Boeing 777 page: 777-200ER MTOW 656000 lb (highest B772 variant); overrides the 286897 kg ACAPS 777-200 column. MLW/MZFW/OEW patches still come from the ACAPS 632500 lb column
+aircraft,B772,mlw_kg,208652,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200-200ER-300_Rev_E.pdf,N,2024-12,GE engine table; P&W/RR 206384
+aircraft,B772,mzfw_kg,195044,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200-200ER-300_Rev_E.pdf,N,2024-12,same for all engines
+aircraft,B772,oew_kg,138118,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200-200ER-300_Rev_E.pdf,N,2024-12,"spec OEW, GE table; P&W 137075, RR 135624"
+aircraft,B772,max_payload_kg,56948,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200-200ER-300_Rev_E.pdf,N,2024-12,"max structural payload, GE table; P&W 57969, RR 59420"
+aircraft,B772,max_fuel_l,171176,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200-200ER-300_Rev_E.pdf,N,2024-12,45220 US gal as printed (P&W table); GE/RR tables print 117347 L which contradicts the same 45220 gal - looks like a digit transposition
+aircraft,B772,typical_seats_2class,375,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200-200ER-300_Rev_E.pdf,N,2024-12,as printed: 30 first + 345 economy (three-class 305)
+aircraft,B773,mtow_kg,299370,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200-200ER-300_Rev_E.pdf,N,2024-12,ACAPS D6-58329 Rev E sec 2.1 baseline 660000 lb
+aircraft,B773,mlw_kg,237682,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200-200ER-300_Rev_E.pdf,N,2024-12,
+aircraft,B773,mzfw_kg,224528,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200-200ER-300_Rev_E.pdf,N,2024-12,
+aircraft,B773,oew_kg,160480,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200-200ER-300_Rev_E.pdf,N,2024-12,"spec OEW GE; P&W 159528, RR 157759"
+aircraft,B773,max_payload_kg,64047,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200-200ER-300_Rev_E.pdf,N,2024-12,"GE; P&W 64999, RR 66768"
+aircraft,B773,max_fuel_l,169207,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200-200ER-300_Rev_E.pdf,N,2024-12,44700 US gal
+aircraft,B773,typical_seats_2class,451,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200-200ER-300_Rev_E.pdf,N,2024-12,40 first + 411 economy (three-class 368)
+aircraft,B762,mtow_kg,179169,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf,N,2024-12,"ACAPS D6-58328 Rev K sec 2.1, 767-200ER highest-MTOW variant (767-200 max 142881)"
+aircraft,B762,mlw_kg,136077,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf,N,2024-12,767-200ER (767-200: 123377)
+aircraft,B762,mzfw_kg,117934,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf,N,2024-12,767-200ER (767-200: 113398)
+aircraft,B762,oew_kg,82376,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf,N,2024-12,767-200ER (767-200: 80127)
+aircraft,B762,max_payload_kg,35557,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf,N,2024-12,767-200ER max structural payload
+aircraft,B762,max_fuel_l,91379,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf,N,2024-12,767-200ER (767-200: 63216)
+aircraft,B762,pax_max_cert,255,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf,N,2024-12,FAA exit limit (290 with second overwing exit door)
+aircraft,B762,typical_seats_2class,216,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf,N,2024-12,18 first + 198 economy
+aircraft,B763,mtow_kg,186880,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf,N,2024-12,767-300ER highest variant (767-300F same MTOW; 767-300 max 158757)
+aircraft,B763,mlw_kg,145149,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf,N,2024-12,767-300ER (767-300F 147871)
+aircraft,B763,mzfw_kg,133809,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf,N,2024-12,767-300ER (767-300F 140159)
+aircraft,B763,oew_kg,90010,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf,N,2024-12,767-300ER
+aircraft,B763,max_payload_kg,43798,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf,N,2024-12,767-300ER (767-300F about 54884)
+aircraft,B763,max_fuel_l,91379,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf,N,2024-12,767-300ER and -300F
+aircraft,B763,pax_max_cert,290,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf,N,2024-12,FAA exit limit (299 with extra door option)
+aircraft,B763,typical_seats_2class,261,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf,N,2024-12,24 first + 237 economy
+aircraft,B763,freighter_variant,both,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf,N,2024-12,767-300 Freighter in same ACAPS; both = passenger and freighter versions exist (table convention)
+aircraft,B764,mtow_kg,204116,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf,N,2024-12,767-400ER
+aircraft,B764,mlw_kg,158757,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf,N,2024-12,
+aircraft,B764,mzfw_kg,149685,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf,N,2024-12,
+aircraft,B764,oew_kg,103146,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf,N,2024-12,GE engines; PW 103872
+aircraft,B764,max_payload_kg,46538,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf,N,2024-12,GE; PW 45812
+aircraft,B764,max_fuel_l,91379,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf,N,2024-12,
+aircraft,B764,typical_seats_2class,296,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf,N,2024-12,24 first + 272 economy (three-class 243)
+aircraft,B764,typical_seats_1class,409,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf,N,2024-12,all economy
+aircraft,B752,mtow_kg,115666,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/757_Rev_H.pdf,N,2024-12,"ACAPS D6-58327 Rev H sec 2.1, highest 757-200 variant 255000 lb"
+aircraft,B752,mlw_kg,95254,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/757_Rev_H.pdf,N,2024-12,210000 lb
+aircraft,B752,mzfw_kg,85275,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/757_Rev_H.pdf,N,2024-12,188000 lb (757-200PF: 200000 lb / 90718 kg)
+aircraft,B752,oew_kg,62114,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/757_Rev_H.pdf,N,2024-12,RB211 engines; PW 59363
+aircraft,B752,max_payload_kg,21346,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/757_Rev_H.pdf,N,2024-12,RB211; PW 24097; 757-200PF 39008
+aircraft,B752,max_fuel_l,42684,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/757_Rev_H.pdf,N,2024-12,
+aircraft,B752,pax_max_cert,239,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/757_Rev_H.pdf ; https://en.wikipedia.org/wiki/Boeing_757,N,2024-12,"ACAPS FAA exit limit 224 (2) / 239 (3); Wikipedia: 239 with baseline exits, 224 with overwing exit option - higher value used"
+aircraft,B752,typical_seats_2class,186,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/757_Rev_H.pdf,N,2024-12,16 first + 170 economy
+aircraft,B752,freighter_variant,both,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/757_Rev_H.pdf,N,2024-12,757-200PF in same ACAPS; both = passenger and freighter versions exist (table convention)
+aircraft,B753,mtow_kg,122449,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/757_Rev_H.pdf,N,2024-12,270000 lb
+aircraft,B753,mlw_kg,101604,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/757_Rev_H.pdf,N,2024-12,224000 lb
+aircraft,B753,mzfw_kg,95254,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/757_Rev_H.pdf,N,2024-12,210000 lb
+aircraft,B753,oew_kg,64319,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/757_Rev_H.pdf,N,2024-12,PW; RB211 64568
+aircraft,B753,max_payload_kg,30935,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/757_Rev_H.pdf,N,2024-12,PW; RB211 30685
+aircraft,B753,max_fuel_l,43494,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/757_Rev_H.pdf,N,2024-12,
+aircraft,B753,typical_seats_2class,243,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/757_Rev_H.pdf,N,2024-12,12 first + 231 economy
+aircraft,B753,typical_seats_1class,279,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/757_Rev_H.pdf,N,2024-12,all-economy
+aircraft,B744,mtow_kg,412769,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/747-400_Rev_F.pdf,N,2024-12,"ACAPS D6-58326-1 Rev F sec 2.1.10, 747-400ER (highest MTOW, 910000 lb); 747-400ERF same MTOW"
+aircraft,B744,mlw_kg,295742,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/747-400_Rev_F.pdf,N,2024-12,747-400ER (400ERF 302092)
+aircraft,B744,mzfw_kg,251743,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/747-400_Rev_F.pdf,N,2024-12,747-400ER (400ERF 277144)
+aircraft,B744,oew_kg,184566,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/747-400_Rev_F.pdf,N,2024-12,747-400ER spec OEW (400ERF 164381)
+aircraft,B744,max_payload_kg,67177,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/747-400_Rev_F.pdf,N,2024-12,747-400ER (400ERF 112763)
+aircraft,B744,max_fuel_l,240222,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/747-400_Rev_F.pdf,N,2024-12,747-400ER PW/RR; GE 239389
+aircraft,B744,typical_seats_2class,500,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/747-400_Rev_F.pdf,N,2024-12,42 first + 458 economy (three-class 416)
+aircraft,B744,freighter_variant,both,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/747-400_Rev_F.pdf,N,2024-12,747-400F/ERF in same ACAPS; both = passenger and freighter versions exist (table convention)
+aircraft,B748,mtow_kg,447695,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/747-8_Rev_E.pdf,N,2026-01,"ACAPS D6-58326-3 Rev E sec 2.1, 987000 lb (747-8 and 747-8F)"
+aircraft,B748,mlw_kg,312071,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/747-8_Rev_E.pdf,N,2026-01,747-8 Intercontinental (747-8F 346091)
+aircraft,B748,mzfw_kg,295288,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/747-8_Rev_E.pdf,N,2026-01,747-8 (747-8F 329761)
+aircraft,B748,oew_kg,220128,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/747-8_Rev_E.pdf,N,2026-01,747-8 estimated OEW (747-8F 197131)
+aircraft,B748,max_payload_kg,76067,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/747-8_Rev_E.pdf,N,2026-01,747-8 (747-8F 132630)
+aircraft,B748,max_fuel_l,238609,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/747-8_Rev_E.pdf,N,2026-01,747-8 incl tail tank (747-8F 226117)
+aircraft,B748,freighter_variant,both,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/747-8_Rev_E.pdf,N,2026-01,747-8F in same ACAPS; both = passenger and freighter versions exist (table convention)
+aircraft,B733,mtow_kg,63276,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,N,2023-11,ACAPS D6-58325-6 Rev E sec 2.1 highest-MTOW 737-300 column
+aircraft,B733,mlw_kg,52889,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,N,2023-11,
+aircraft,B733,mzfw_kg,49714,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,N,2023-11,
+aircraft,B733,oew_kg,32904,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,N,2023-11,
+aircraft,B733,max_payload_kg,15404,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,N,2023-11,
+aircraft,B733,max_fuel_l,23827,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,N,2023-11,
+aircraft,B733,pax_max_cert,149,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,N,2023-11,FAA exit limit
+aircraft,B733,typical_seats_2class,128,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,N,2023-11,8 first + 120 economy
+aircraft,B733,typical_seats_1class,134,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,N,2023-11,six abreast
+aircraft,B733,length_m,33.40,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,N,2023-11,"sec 1.3: 109 ft 7 in, converted"
+aircraft,B734,mtow_kg,68039,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,N,2023-11,ACAPS D6-58325-6 Rev E sec 2.1 highest-MTOW 737-400 column
+aircraft,B734,mlw_kg,56245,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,N,2023-11,
+aircraft,B734,mzfw_kg,53070,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,N,2023-11,
+aircraft,B734,oew_kg,33643,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,N,2023-11,
+aircraft,B734,max_payload_kg,19427,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,N,2023-11,
+aircraft,B734,max_fuel_l,23827,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,N,2023-11,
+aircraft,B734,pax_max_cert,189,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,N,2023-11,FAA exit limit
+aircraft,B734,typical_seats_2class,146,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,N,2023-11,8 first + 138 economy
+aircraft,B734,typical_seats_1class,159,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,N,2023-11,six abreast
+aircraft,B734,length_m,36.45,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,N,2023-11,derived: sec 1.3 says -400 is 120 in longer than the -300 (109 ft 7 in) = 119 ft 7 in
+aircraft,B735,mtow_kg,61689,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,N,2023-11,ACAPS D6-58325-6 Rev E sec 2.1 highest-MTOW 737-500 column
+aircraft,B735,mlw_kg,49895,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,N,2023-11,
+aircraft,B735,mzfw_kg,46720,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,N,2023-11,
+aircraft,B735,oew_kg,31311,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,N,2023-11,
+aircraft,B735,max_payload_kg,15182,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,N,2023-11,
+aircraft,B735,max_fuel_l,23827,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,N,2023-11,
+aircraft,B735,pax_max_cert,149,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,N,2023-11,FAA exit limit
+aircraft,B735,typical_seats_2class,108,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,N,2023-11,8 first + 100 economy
+aircraft,B735,typical_seats_1class,122,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,N,2023-11,six abreast
+aircraft,B735,length_m,31.01,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,N,2023-11,"sec 1.3: 101 ft 9 in, converted"
+aircraft,B38M,mtow_kg,82644,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737MAX_RevK.pdf,N,2025-07,replaces 82190 from superseded Rev B (2018); ACAPS D6-38A004 Rev K sec 2.1 lists a higher 737-8 MTOW variant
+aircraft,B38M,typical_seats_2class,178,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737MAX_RevK.pdf,N,2025-07,Rev K sec 2.1 two-class 178 / single-class 189
+aircraft,B3XM,mtow_kg,89765,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737MAX_RevK.pdf,N,2025-07,ACAPS D6-38A004 Rev K sec 2.1; marked 737-10 information preliminary
+aircraft,B3XM,mlw_kg,75931,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737MAX_RevK.pdf,N,2025-07,preliminary
+aircraft,B3XM,mzfw_kg,72574,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737MAX_RevK.pdf,N,2025-07,preliminary
+aircraft,B3XM,max_fuel_l,25816,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737MAX_RevK.pdf,N,2025-07,
+aircraft,B3XM,typical_seats_2class,204,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737MAX_RevK.pdf,N,2025-07,preliminary
+aircraft,B3XM,typical_seats_1class,230,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737MAX_RevK.pdf,N,2025-07,preliminary
+aircraft,B779,mtow_kg,351534,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777X_Rev_G.pdf,N,2025-09,ACAPS D6-86073 Rev G sec 2.1 (775000 lb)
+aircraft,B779,mlw_kg,266258,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777X_Rev_G.pdf,N,2025-09,587000 lb
+aircraft,B779,mzfw_kg,254918,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777X_Rev_G.pdf,N,2025-09,562000 lb
+aircraft,B779,max_fuel_l,197356,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777X_Rev_G.pdf,N,2025-09,52136 US gal
+aircraft,B779,typical_seats_2class,426,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777X_Rev_G.pdf,N,2025-09,typical two-class (three-class 357)
+aircraft,A359,mtow_kg,283000,https://aircraft.airbus.com/en/aircraft/a350/a350-900,N,2026-12,Airbus A350-900 product page: MTOW 283.00 t (max taxi 283.90 t)
+aircraft,A359,mlw_kg,207000,https://aircraft.airbus.com/en/aircraft/a350/a350-900,N,2026-12,207.00 t
+aircraft,A359,mzfw_kg,195700,https://aircraft.airbus.com/en/aircraft/a350/a350-900,N,2026-12,195.70 t
+aircraft,A359,max_fuel_l,166488,https://aircraft.airbus.com/en/aircraft/a350/a350-900,N,2026-12,
+aircraft,A359,pax_max_cert,440,https://aircraft.airbus.com/en/aircraft/a350/a350-900,N,2026-12,Airbus 'maximum seating'
+aircraft,A359,range_published_km,15750,https://aircraft.airbus.com/en/aircraft/a350/a350-900,N,2026-12,Key Figures 8600 NM; the same page also says 8500 NM (range section) and 9700 NM (intro)
+aircraft,A359,cruise_mach,0.85,https://aircraft.airbus.com/en/aircraft/a350/a350-900,N,2026-12,
+aircraft,A359,wingspan_m,64.75,https://aircraft.airbus.com/en/aircraft/a350/a350-900,N,2026-12,geometric span
+aircraft,A359,length_m,66.80,https://aircraft.airbus.com/en/aircraft/a350/a350-900,N,2026-12,
+aircraft,A359,faa_adg,V,https://aircraft.airbus.com/en/aircraft/a350/a350-900,N,2026-12,derived per FAA AC 150/5300-13B Chg1 Table 1-2 (https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf): span 64.75 m (V) and height 17.05 m / 55.9 ft (IV) from Airbus page; larger group applies
+aircraft,A35K,mtow_kg,324000,https://www.aircraft.airbus.com/en/aircraft/a350/a350-1000,N,2026-12,Airbus A350-1000 product page: MTOW 324.00 t (max taxi 324.90 t)
+aircraft,A35K,mlw_kg,236000,https://www.aircraft.airbus.com/en/aircraft/a350/a350-1000,N,2026-12,
+aircraft,A35K,mzfw_kg,223000,https://www.aircraft.airbus.com/en/aircraft/a350/a350-1000,N,2026-12,
+aircraft,A35K,max_fuel_l,168300,https://www.aircraft.airbus.com/en/aircraft/a350/a350-1000,N,2026-12,
+aircraft,A35K,pax_max_cert,480,https://www.aircraft.airbus.com/en/aircraft/a350/a350-1000,N,2026-12,Airbus 'max seating'
+aircraft,A35K,range_published_km,16850,https://www.aircraft.airbus.com/en/aircraft/a350/a350-1000,N,2026-12,9100 NM Key Figures; banner says 9000 NM
+aircraft,A35K,cruise_mach,0.85,https://www.aircraft.airbus.com/en/aircraft/a350/a350-1000,N,2026-12,
+aircraft,A35K,wingspan_m,64.75,https://www.aircraft.airbus.com/en/aircraft/a350/a350-1000,N,2026-12,geometric
+aircraft,A35K,length_m,73.78,https://www.aircraft.airbus.com/en/aircraft/a350/a350-1000,N,2026-12,
+aircraft,A19N,faa_adg,III,https://www.airbus.com/sites/g/files/jlcbta136/files/2025-11/Airbus-A320-Family-Facts-and-Figures-November-2025.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2025-11,"derived per FAA AC 150/5300-13B Chg1 Table 1-2: span 35.80 m (III, <36.0 m) and overall height 11.76 m / 38 ft 7 in (III) from Airbus A320 Family Facts & Figures Nov 2025"
+aircraft,A20N,faa_adg,III,https://www.airbus.com/sites/g/files/jlcbta136/files/2025-11/Airbus-A320-Family-Facts-and-Figures-November-2025.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2025-11,"derived per FAA AC 150/5300-13B Chg1 Table 1-2: span 35.80 m (III, <36.0 m) and overall height 11.76 m / 38 ft 7 in (III) from Airbus A320 Family Facts & Figures Nov 2025"
+aircraft,A21N,faa_adg,III,https://www.airbus.com/sites/g/files/jlcbta136/files/2025-11/Airbus-A320-Family-Facts-and-Figures-November-2025.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2025-11,"derived per FAA AC 150/5300-13B Chg1 Table 1-2: span 35.80 m (III, <36.0 m) and overall height 11.76 m / 38 ft 7 in (III) from Airbus A320 Family Facts & Figures Nov 2025"
+aircraft,A319,faa_adg,III,https://www.airbus.com/sites/g/files/jlcbta136/files/2025-11/Airbus-A320-Family-Facts-and-Figures-November-2025.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2025-11,"derived per FAA AC 150/5300-13B Chg1 Table 1-2: span 35.80 m (III, <36.0 m) and overall height 11.76 m / 38 ft 7 in (III) from Airbus A320 Family Facts & Figures Nov 2025"
+aircraft,A320,faa_adg,III,https://www.airbus.com/sites/g/files/jlcbta136/files/2025-11/Airbus-A320-Family-Facts-and-Figures-November-2025.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2025-11,"derived per FAA AC 150/5300-13B Chg1 Table 1-2: span 35.80 m (III, <36.0 m) and overall height 11.76 m / 38 ft 7 in (III) from Airbus A320 Family Facts & Figures Nov 2025"
+aircraft,A321,faa_adg,III,https://www.airbus.com/sites/g/files/jlcbta136/files/2025-11/Airbus-A320-Family-Facts-and-Figures-November-2025.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2025-11,"derived per FAA AC 150/5300-13B Chg1 Table 1-2: span 35.80 m (III, <36.0 m) and overall height 11.76 m / 38 ft 7 in (III) from Airbus A320 Family Facts & Figures Nov 2025"
+aircraft,A332,faa_adg,V,https://www.airbus.com/sites/g/files/jlcbta136/files/2023-06/Airbus-A330-Facts-and-Figures-June%202023.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2023-06,derived per FAA AC 150/5300-13B Chg1 Table 1-2: span 60.30 m (V) and height 17.39 m / 57 ft (IV) from Airbus A330 Facts & Figures; larger group applies
+aircraft,A333,faa_adg,V,https://www.airbus.com/sites/g/files/jlcbta136/files/2023-06/Airbus-A330-Facts-and-Figures-June%202023.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2023-06,"derived: span 60.30 m (V), height 16.79 m / 55 ft (IV); larger applies"
+aircraft,A338,faa_adg,V,https://www.airbus.com/sites/g/files/jlcbta136/files/2023-06/Airbus-A330-Facts-and-Figures-June%202023.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2023-06,"derived: span 64.00 m (V), height 17.39 m / 57 ft (IV)"
+aircraft,A339,faa_adg,V,https://www.airbus.com/sites/g/files/jlcbta136/files/2023-06/Airbus-A330-Facts-and-Figures-June%202023.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2023-06,"derived: span 64.00 m (V), height 16.79 m / 55 ft (IV)"
+aircraft,A333,freighter_variant,both,https://www.airbus.com/sites/g/files/jlcbta136/files/2023-06/Airbus-A330-Facts-and-Figures-June%202023.pdf,N,2023-06,Facts & Figures lists A330-300 P2F conversion; both = passenger and freighter versions exist
+aircraft,B788,wingspan_m,60.12,https://www.boeing.com/commercial/787,N,2026-12,Boeing 787 page: 197 ft 3 in (printed 60.1 m); converted from ft-in
+aircraft,B788,length_m,56.72,https://www.boeing.com/commercial/787,N,2026-12,186 ft 1 in
+aircraft,B788,range_published_km,14820,https://www.boeing.com/commercial/787,N,2026-12,up to 8000 nmi
+aircraft,B788,faa_adg,V,https://www.boeing.com/commercial/787 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2026-12,"derived per AC 150/5300-13B Chg1 Table 1-2: span 197 ft 3 in (V), height 55 ft 6 in (IV) per Boeing 787 page; larger group applies"
+aircraft,B788,oew_kg,120000,https://en.wikipedia.org/wiki/Boeing_787_Dreamliner,Y,2026-11,Wikipedia spec table 264500 lb
+aircraft,B788,max_payload_kg,41100,https://en.wikipedia.org/wiki/Boeing_787_Dreamliner,Y,2026-11,Wikipedia spec table
+aircraft,B788,max_ceiling_ft,43100,https://en.wikipedia.org/wiki/Boeing_787_Dreamliner,Y,2026-11,Wikipedia spec table
+aircraft,B788,takeoff_field_length_m,2600,https://en.wikipedia.org/wiki/Boeing_787_Dreamliner,Y,2026-11,"Wikipedia 'Takeoff 8,500 ft' (basis MTOW, conditions not stated)"
+aircraft,B788,first_flight_year,2009,https://en.wikipedia.org/wiki/Boeing_787_Dreamliner,Y,2026-11,"first flight December 15, 2009"
+aircraft,B788,in_production,Y,https://www.boeing.com/commercial/787 ; https://en.wikipedia.org/wiki/Boeing_787_Dreamliner,N,2026-12,offered on Boeing's current 787 product page; Wikipedia: final assembly at Boeing South Carolina since March 2021
+aircraft,B789,wingspan_m,60.12,https://www.boeing.com/commercial/787,N,2026-12,197 ft 3 in
+aircraft,B789,length_m,62.81,https://www.boeing.com/commercial/787,N,2026-12,206 ft 1 in
+aircraft,B789,range_published_km,15370,https://www.boeing.com/commercial/787,N,2026-12,up to 8300 nmi
+aircraft,B789,faa_adg,V,https://www.boeing.com/commercial/787 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2026-12,"derived: span 197 ft 3 in (V), height 55 ft 10 in (IV)"
+aircraft,B789,oew_kg,129000,https://en.wikipedia.org/wiki/Boeing_787_Dreamliner,Y,2026-11,Wikipedia spec table 284000 lb
+aircraft,B789,max_payload_kg,53000,https://en.wikipedia.org/wiki/Boeing_787_Dreamliner,Y,2026-11,Wikipedia
+aircraft,B789,takeoff_field_length_m,2800,https://en.wikipedia.org/wiki/Boeing_787_Dreamliner,Y,2026-11,"Wikipedia 'Takeoff 9,300 ft'"
+aircraft,B789,first_flight_year,2013,https://en.wikipedia.org/wiki/Boeing_787_Dreamliner,Y,2026-11,"September 17, 2013"
+aircraft,B789,in_production,Y,https://www.boeing.com/commercial/787 ; https://en.wikipedia.org/wiki/Boeing_787_Dreamliner,N,2026-12,current Boeing product
+aircraft,B78X,wingspan_m,60.12,https://www.boeing.com/commercial/787,N,2026-12,197 ft 3 in
+aircraft,B78X,length_m,68.30,https://www.boeing.com/commercial/787,N,2026-12,224 ft 1 in (printed 68.3 m)
+aircraft,B78X,range_published_km,13890,https://www.boeing.com/commercial/787,N,2026-12,up to 7500 nmi
+aircraft,B78X,faa_adg,V,https://www.boeing.com/commercial/787 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2026-12,"derived: span 197 ft 3 in (V), height 55 ft 10 in (IV)"
+aircraft,B78X,oew_kg,135500,https://en.wikipedia.org/wiki/Boeing_787_Dreamliner,Y,2026-11,Wikipedia 298700 lb
+aircraft,B78X,max_payload_kg,57277,https://en.wikipedia.org/wiki/Boeing_787_Dreamliner,Y,2026-11,Wikipedia
+aircraft,B78X,max_ceiling_ft,41100,https://en.wikipedia.org/wiki/Boeing_787_Dreamliner,Y,2026-11,Wikipedia
+aircraft,B78X,takeoff_field_length_m,2800,https://en.wikipedia.org/wiki/Boeing_787_Dreamliner,Y,2026-11,"Wikipedia 'Takeoff 9,100 ft'"
+aircraft,B78X,first_flight_year,2017,https://en.wikipedia.org/wiki/Boeing_787_Dreamliner,Y,2026-11,March 2017
+aircraft,B78X,in_production,Y,https://www.boeing.com/commercial/787 ; https://en.wikipedia.org/wiki/Boeing_787_Dreamliner,N,2026-12,current Boeing product
+aircraft,B772,wingspan_m,60.93,https://www.boeing.com/commercial/777,N,2026-12,777-200ER 199 ft 11 in (printed 60.9 m)
+aircraft,B772,length_m,63.73,https://www.boeing.com/commercial/777,N,2026-12,209 ft 1 in
+aircraft,B772,range_published_km,13890,https://www.boeing.com/commercial/777,N,2026-12,777-200ER up to 7500 nmi
+aircraft,B772,faa_adg,V,https://www.boeing.com/commercial/777 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2026-12,"derived per AC 150/5300-13B Chg1 Table 1-2: span 199 ft 11 in (V), height 60 ft 9 in (V)"
+aircraft,B77L,wingspan_m,64.80,https://www.boeing.com/commercial/777,N,2026-12,777-200LR 212 ft 7 in
+aircraft,B77L,length_m,63.73,https://www.boeing.com/commercial/777,N,2026-12,777-200LR 209 ft 1 in
+aircraft,B77L,range_published_km,15740,https://www.boeing.com/commercial/777,N,2026-12,777-200LR up to 8500 nmi (777F: 4970 nmi / 9200 km at 102010 kg payload)
+aircraft,B77L,faa_adg,V,https://www.boeing.com/commercial/777 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2026-12,"derived: span 212 ft 7 in (V, <214 ft), height 61 ft 1 in (V)"
+aircraft,B77W,wingspan_m,64.80,https://www.boeing.com/commercial/777,N,2026-12,replaces secondary SKYbrary 64.8; Boeing page 212 ft 7 in
+aircraft,B77W,length_m,73.86,https://www.boeing.com/commercial/777,N,2026-12,replaces secondary SKYbrary 73.9; Boeing page 242 ft 4 in
+aircraft,B77W,range_published_km,13890,https://www.boeing.com/commercial/777,N,2026-12,replaces secondary SKYbrary 14492 (basis not stated); Boeing page up to 7500 nmi
+aircraft,B77W,faa_adg,V,https://www.boeing.com/commercial/777 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2026-12,"derived: span 212 ft 7 in (V), height 60 ft 8 in (V)"
+aircraft,B779,wingspan_m,71.75,https://www.boeing.com/commercial/777x,N,2026-12,extended span 235 ft 5 in (printed 71.8 m); on ground with folded tips 212 ft 9 in / 64.85 m
+aircraft,B779,length_m,76.73,https://www.boeing.com/commercial/777x,N,2026-12,251 ft 9 in
+aircraft,B779,range_published_km,14820,https://www.boeing.com/commercial/777x,N,2026-12,up to 8000 nmi
+aircraft,B778,mtow_kg,365140,https://www.boeing.com/commercial/777x,N,2026-12,Boeing 777X page: 805000 lb (777-8 and 777-8F)
+aircraft,B778,wingspan_m,71.75,https://www.boeing.com/commercial/777x,N,2026-12,extended 235 ft 5 in; folded on ground 64.85 m
+aircraft,B778,length_m,70.87,https://www.boeing.com/commercial/777x,N,2026-12,232 ft 6 in
+aircraft,B778,range_published_km,17590,https://www.boeing.com/commercial/777x,N,2026-12,up to 9500 nmi (777-8F: 5000 nmi at 110 t payload)
+aircraft,B778,freighter_variant,both,https://www.boeing.com/commercial/777x,N,2026-12,777-8 and 777-8F; both = passenger and freighter versions
+aircraft,B37M,wingspan_m,35.92,https://www.boeing.com/commercial/737max,N,2026-12,117 ft 10 in (printed 35.9 m)
+aircraft,B37M,length_m,35.56,https://www.boeing.com/commercial/737max,N,2026-12,116 ft 8 in
+aircraft,B37M,pax_max_cert,172,https://www.boeing.com/commercial/737max,N,2026-12,Boeing 'maximum seats'
+aircraft,B37M,range_published_km,7040,https://www.boeing.com/commercial/737max,N,2026-12,up to 3800 nmi
+aircraft,B37M,faa_adg,III,https://www.boeing.com/commercial/737max ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2026-12,"derived per AC 150/5300-13B Chg1 Table 1-2: span 117 ft 10 in (III, <118 ft), height 40 ft 4 in (III)"
+aircraft,B38M,wingspan_m,35.92,https://www.boeing.com/commercial/737max,N,2026-12,117 ft 10 in
+aircraft,B38M,length_m,39.47,https://www.boeing.com/commercial/737max,N,2026-12,129 ft 6 in
+aircraft,B38M,pax_max_cert,210,https://www.boeing.com/commercial/737max,N,2026-12,Boeing 'maximum seats' (includes 737-8-200 layout)
+aircraft,B38M,range_published_km,6480,https://www.boeing.com/commercial/737max,N,2026-12,up to 3500 nmi
+aircraft,B38M,faa_adg,III,https://www.boeing.com/commercial/737max ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2026-12,"derived: span 117 ft 10 in (III), height 40 ft 4 in (III)"
+aircraft,B39M,wingspan_m,35.92,https://www.boeing.com/commercial/737max,N,2026-12,117 ft 10 in
+aircraft,B39M,length_m,42.11,https://www.boeing.com/commercial/737max,N,2026-12,138 ft 2 in
+aircraft,B39M,pax_max_cert,220,https://www.boeing.com/commercial/737max,N,2026-12,Boeing 'maximum seats'
+aircraft,B39M,range_published_km,6110,https://www.boeing.com/commercial/737max,N,2026-12,up to 3300 nmi
+aircraft,B39M,faa_adg,III,https://www.boeing.com/commercial/737max ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2026-12,"derived: span 117 ft 10 in (III), height 40 ft 4 in (III)"
+aircraft,B3XM,wingspan_m,35.92,https://www.boeing.com/commercial/737max,N,2026-12,117 ft 10 in
+aircraft,B3XM,length_m,43.79,https://www.boeing.com/commercial/737max,N,2026-12,143 ft 8 in
+aircraft,B3XM,pax_max_cert,230,https://www.boeing.com/commercial/737max,N,2026-12,Boeing 'maximum seats'
+aircraft,B3XM,range_published_km,5740,https://www.boeing.com/commercial/737max,N,2026-12,up to 3100 nmi
+aircraft,B3XM,faa_adg,III,https://www.boeing.com/commercial/737max ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2026-12,"derived: span 117 ft 10 in (III), height 40 ft 4 in (III)"
+aircraft,B763,wingspan_m,47.57,https://www.boeing.com/commercial/767,N,2026-12,Boeing 767 page gives 767-300 Freighter: 156 ft 1 in (same 767-300 airframe; winglet-equipped passenger aircraft are wider)
+aircraft,B763,length_m,54.94,https://www.boeing.com/commercial/767,N,2026-12,767-300F 180 ft 3 in
+aircraft,B763,faa_adg,IV,https://www.boeing.com/commercial/767 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2026-12,"derived per AC 150/5300-13B Chg1 Table 1-2 from 767-300F: span 156 ft 1 in (IV), height 52 ft (IV); winglet retrofits not considered"
+aircraft,A388,wingspan_m,79.8,https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a380,N,2026-12,Airbus A380 page
+aircraft,A388,length_m,73,https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a380,N,2026-12,as printed on Airbus page (rounded to whole metres)
+aircraft,A388,pax_max_cert,853,https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a380,N,2026-12,Airbus 'max seating'
+aircraft,A388,range_published_km,14800,https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a380,N,2026-12,about 8000 nm
+aircraft,A388,faa_adg,VI,https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a380 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2026-12,"derived per AC 150/5300-13B Chg1 Table 1-2: span 79.8 m (VI, <79.9 m), height 24 m / 78.7 ft (VI)"
+aircraft,A388,first_flight_year,2005,https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a380,N,2026-12,maiden flight 27 April 2005
+aircraft,A388,in_production,N,https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a380,N,2026-12,'production of the A380 has ceased'; 251 delivered
+aircraft,B736,wingspan_m,35.79,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation,Y,2026-12,Wikipedia 737NG generic: 117 ft 5 in with winglets; 34.32 m (112 ft 7 in) without
+aircraft,B737,wingspan_m,35.79,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation,Y,2026-12,with winglets; 34.32 m without
+aircraft,B738,wingspan_m,35.79,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation,Y,2026-12,with winglets; 34.32 m without
+aircraft,B739,wingspan_m,35.79,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation,Y,2026-12,with winglets; 34.32 m without
+aircraft,B739,length_m,42.11,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation,Y,2026-12,Wikipedia 900ER 138 ft 2 in; note Boeing ACAPS D6-58325-6 says -900 is 96 in longer than -800 (129 ft 6 in) which would give 41.91 m - conflict unresolved
+aircraft,B736,faa_adg,III,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation ; https://www.boeing.com/content/dam/boeing/boeingdotcom/commercial/airports/acaps/737.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-12,derived per AC 150/5300-13B Chg1 Table 1-2: span 117 ft 5 in (III; Wikipedia) and vertical tail ground clearance 41 ft 8 in at max OEW (III; Boeing ACAPS D6-58325-6 2013 sec 2.3)
+aircraft,B737,faa_adg,III,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation ; https://www.boeing.com/content/dam/boeing/boeingdotcom/commercial/airports/acaps/737.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-12,"derived: span 117 ft 5 in (III), tail clearance 41 ft 7 in (III)"
+aircraft,B738,faa_adg,III,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation ; https://www.boeing.com/content/dam/boeing/boeingdotcom/commercial/airports/acaps/737.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-12,"derived: span 117 ft 5 in (III), tail clearance 41 ft 5 in (III)"
+aircraft,B739,faa_adg,III,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation ; https://www.boeing.com/content/dam/boeing/boeingdotcom/commercial/airports/acaps/737.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-12,"derived: span 117 ft 5 in (III), tail clearance 41 ft 5 in (III)"
+aircraft,B736,range_published_km,5991,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation,Y,2026-12,Wikipedia spec table 3235 nmi
+aircraft,B737,range_published_km,5570,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation,Y,2026-12,3010 nmi
+aircraft,B738,range_published_km,5436,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation,Y,2026-12,2935 nmi
+aircraft,B739,range_published_km,5460,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation,Y,2026-12,737-900ER 2950 nmi
+aircraft,B736,takeoff_field_length_m,1878,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation,Y,2026-12,Wikipedia 'takeoff' 6161 ft (conditions not stated)
+aircraft,B737,takeoff_field_length_m,2042,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation,Y,2026-12,6699 ft
+aircraft,B738,takeoff_field_length_m,2316,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation,Y,2026-12,7598 ft
+aircraft,B739,takeoff_field_length_m,3000,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation,Y,2026-12,737-900ER 9800 ft (printed 3000 m)
+aircraft,B736,max_ceiling_ft,41000,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation,Y,2026-12,737NG generic
+aircraft,B737,max_ceiling_ft,41000,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation,Y,2026-12,737NG generic
+aircraft,B738,max_ceiling_ft,41000,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation,Y,2026-12,737NG generic
+aircraft,B739,max_ceiling_ft,41000,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation,Y,2026-12,737NG generic
+aircraft,B736,first_flight_year,1998,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation,Y,2026-12,"January 22, 1998"
+aircraft,B737,first_flight_year,1997,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation,Y,2026-12,"February 9, 1997"
+aircraft,B738,first_flight_year,1997,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation,Y,2026-12,"July 31, 1997"
+aircraft,B739,first_flight_year,2000,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation,Y,2026-12,"737-900 August 3, 2000 (900ER September 2006)"
+aircraft,B736,in_production,N,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation,Y,2026-12,civilian variants manufactured 1996-2020; military variants still produced
+aircraft,B737,in_production,N,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation,Y,2026-12,civilian 1996-2020; military (C-40) still produced
+aircraft,B738,in_production,N,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation,Y,2026-12,civilian 1996-2020; P-8 derivative still produced
+aircraft,B739,in_production,N,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation,Y,2026-12,civilian 1996-2020
+aircraft,A318,wingspan_m,34.10,https://en.wikipedia.org/wiki/Airbus_A320_family,Y,2026-12,Wikipedia A320 family spec table
+aircraft,A318,length_m,31.44,https://en.wikipedia.org/wiki/Airbus_A320_family,Y,2026-12,
+aircraft,A318,pax_max_cert,132,https://en.wikipedia.org/wiki/Airbus_A320_family,Y,2026-12,max seats 132 at 29-30 in pitch
+aircraft,A318,range_published_km,5700,https://en.wikipedia.org/wiki/Airbus_A320_family,Y,2026-12,3100 nmi
+aircraft,A318,takeoff_field_length_m,1780,https://en.wikipedia.org/wiki/Airbus_A320_family,Y,2026-12,"takeoff distance at MTOW, sea level, ISA"
+aircraft,A318,faa_adg,III,https://en.wikipedia.org/wiki/Airbus_A320_family ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-12,"derived per AC 150/5300-13B Chg1 Table 1-2: span 111 ft 11 in (III), height 41 ft 2 in (III)"
+aircraft,A319,takeoff_field_length_m,1850,https://en.wikipedia.org/wiki/Airbus_A320_family,Y,2026-12,"takeoff distance at MTOW, SL, ISA"
+aircraft,A318,first_flight_year,2002,https://en.wikipedia.org/wiki/Airbus_A320_family,Y,2026-12,15 January 2002
+aircraft,A319,first_flight_year,1995,https://en.wikipedia.org/wiki/Airbus_A320_family,Y,2026-12,maiden flight the day after 24 August 1995 rollout
+aircraft,A320,first_flight_year,1987,https://en.wikipedia.org/wiki/Airbus_A320_family,Y,2026-12,22 February 1987
+aircraft,A321,first_flight_year,1993,https://en.wikipedia.org/wiki/Airbus_A320_family,Y,2026-12,11 March 1993
+aircraft,A318,in_production,N,https://en.wikipedia.org/wiki/Airbus_A320_family,Y,2026-12,ceo produced 1986-2021; last A320ceo-family delivery 16 Dec 2021
+aircraft,A319,in_production,N,https://en.wikipedia.org/wiki/Airbus_A320_family,Y,2026-12,ceo produced 1986-2021 (A319neo is A19N)
+aircraft,A320,in_production,N,https://en.wikipedia.org/wiki/Airbus_A320_family,Y,2026-12,ceo produced 1986-2021
+aircraft,A321,in_production,N,https://en.wikipedia.org/wiki/Airbus_A320_family,Y,2026-12,ceo produced 1986-2021; last delivery an A321ceo 16 Dec 2021
+aircraft,A19N,in_production,Y,https://en.wikipedia.org/wiki/Airbus_A320_family,Y,2026-12,neo produced 2016-present
+aircraft,A20N,in_production,Y,https://en.wikipedia.org/wiki/Airbus_A320_family,Y,2026-12,neo produced 2016-present
+aircraft,A21N,in_production,Y,https://en.wikipedia.org/wiki/Airbus_A320_family,Y,2026-12,neo produced 2016-present
+aircraft,A19N,first_flight_year,2017,https://en.wikipedia.org/wiki/Airbus_A320neo_family,Y,2026-11,31 March 2017
+aircraft,A20N,first_flight_year,2014,https://en.wikipedia.org/wiki/Airbus_A320neo_family,Y,2026-11,25 September 2014
+aircraft,A21N,first_flight_year,2016,https://en.wikipedia.org/wiki/Airbus_A320neo_family,Y,2026-11,9 February 2016 (A321XLR 15 June 2022)
+aircraft,A19N,takeoff_field_length_m,1829,https://en.wikipedia.org/wiki/Airbus_A320neo_family,Y,2026-11,"Wikipedia 'takeoff' 6000 ft, conditions not stated"
+aircraft,A20N,takeoff_field_length_m,1951,https://en.wikipedia.org/wiki/Airbus_A320neo_family,Y,2026-11,"6400 ft, conditions not stated"
+aircraft,A21N,takeoff_field_length_m,1988,https://en.wikipedia.org/wiki/Airbus_A320neo_family,Y,2026-11,"A321neo 6522 ft, conditions not stated (not XLR)"
+aircraft,A19N,max_ceiling_ft,39800,https://en.wikipedia.org/wiki/Airbus_A320neo_family,Y,2026-11,table gives 39100-39800 ft for the family; upper value
+aircraft,A20N,max_ceiling_ft,39800,https://en.wikipedia.org/wiki/Airbus_A320neo_family,Y,2026-11,family range 39100-39800 ft; upper value
+aircraft,A21N,max_ceiling_ft,39800,https://en.wikipedia.org/wiki/Airbus_A320neo_family,Y,2026-11,family range 39100-39800 ft; upper value
+aircraft,A19N,cruise_mach,0.78,https://en.wikipedia.org/wiki/Airbus_A320neo_family,Y,2026-11,Wikipedia cruise Mach 0.78 (450 kn)
+aircraft,A20N,cruise_mach,0.78,https://en.wikipedia.org/wiki/Airbus_A320neo_family,Y,2026-11,
+aircraft,A21N,cruise_mach,0.78,https://en.wikipedia.org/wiki/Airbus_A320neo_family,Y,2026-11,
+aircraft,A19N,oew_kg,42600,https://en.wikipedia.org/wiki/Airbus_A320neo_family,Y,2026-11,42.6 t
+aircraft,A20N,oew_kg,44300,https://en.wikipedia.org/wiki/Airbus_A320neo_family,Y,2026-11,44.3 t
+aircraft,A21N,oew_kg,50100,https://en.wikipedia.org/wiki/Airbus_A320neo_family,Y,2026-11,A321neo 50.1 t (row weights are XLR)
+aircraft,A19N,max_payload_kg,17700,https://en.wikipedia.org/wiki/Airbus_A320neo_family,Y,2026-11,17.7 t
+aircraft,A20N,max_payload_kg,20000,https://en.wikipedia.org/wiki/Airbus_A320neo_family,Y,2026-11,20 t
+aircraft,A21N,max_payload_kg,25500,https://en.wikipedia.org/wiki/Airbus_A320neo_family,Y,2026-11,A321neo 25.5 t
+aircraft,E75L,faa_adg,III,https://www.embraercommercialaviation.com/wp-content/uploads/2017/06/E175-APM_APM_175-1.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2024-11,"derived per AC 150/5300-13B Chg1 Table 1-2: span over enhanced wingtips 93 ft 11 in (III), max height 32 ft 4 in (III) per Embraer APM 2259 Rev 22 sec 2.2.2"
+aircraft,E75S,faa_adg,III,https://www.embraercommercialaviation.com/wp-content/uploads/2017/06/E175-APM_APM_175-1.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2024-11,"derived: span over winglets 85 ft 4 in (III), max height 32 ft 4 in (III) per APM sec 2.2.1"
+aircraft,E290,faa_adg,III,https://www.embraer.com/media/vmsjxvk5/e-jets-e2_apm_e-jetse2.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2022-08,"derived per AC 150/5300-13B Chg1 Table 1-2: span 110 ft 7.6 in (III), max height 35 ft 11.2 in (III) per Embraer E-Jets E2 APM sec 2.2.1"
+aircraft,E295,faa_adg,III,https://www.embraer.com/media/vmsjxvk5/e-jets-e2_apm_e-jetse2.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2022-08,"derived: span 115 ft 2.7 in (III), max height 35 ft 4.4 in (III) per APM sec 2.2.2"
+aircraft,E190,faa_adg,III,https://embraer.com/media/jwsj1u1u/e190apm_apm_190-1.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2024-07,"derived per AC 150/5300-13B Chg1 Table 1-2: span over winglets 94 ft 3 in (III), max height 34 ft 7 in (III) per Embraer APM 1901 sec 2.2.1"
+aircraft,B37M,first_flight_year,2018,https://en.wikipedia.org/wiki/Boeing_737_MAX,Y,2026-12,"March 16, 2018"
+aircraft,B38M,first_flight_year,2016,https://en.wikipedia.org/wiki/Boeing_737_MAX,Y,2026-12,"program first flight January 29, 2016 (MAX 8)"
+aircraft,B39M,first_flight_year,2017,https://en.wikipedia.org/wiki/Boeing_737_MAX,Y,2026-12,"April 13, 2017"
+aircraft,B3XM,first_flight_year,2021,https://en.wikipedia.org/wiki/Boeing_737_MAX,Y,2026-12,"June 18, 2021"
+aircraft,B37M,in_production,Y,https://en.wikipedia.org/wiki/Boeing_737_MAX,Y,2026-12,manufactured 2014-present
+aircraft,B38M,in_production,Y,https://en.wikipedia.org/wiki/Boeing_737_MAX,Y,2026-12,manufactured 2014-present
+aircraft,B39M,in_production,Y,https://en.wikipedia.org/wiki/Boeing_737_MAX,Y,2026-12,manufactured 2014-present
+aircraft,B3XM,in_production,Y,https://en.wikipedia.org/wiki/Boeing_737_MAX,Y,2026-12,program manufactured 2014-present (MAX 10 certification status not checked)
+aircraft,B37M,takeoff_field_length_m,2100,https://en.wikipedia.org/wiki/Boeing_737_MAX,Y,2026-12,"Wikipedia 'takeoff' 7000 ft, conditions not stated"
+aircraft,B38M,takeoff_field_length_m,2500,https://en.wikipedia.org/wiki/Boeing_737_MAX,Y,2026-12,8300 ft
+aircraft,B39M,takeoff_field_length_m,2600,https://en.wikipedia.org/wiki/Boeing_737_MAX,Y,2026-12,8500 ft
+aircraft,B38M,max_ceiling_ft,41000,https://en.wikipedia.org/wiki/Boeing_737_MAX,Y,2026-12,service ceiling given for MAX 8
+aircraft,B772,first_flight_year,1994,https://en.wikipedia.org/wiki/Boeing_777,Y,2026-12,"777-200 June 12, 1994 (200ER October 7, 1996)"
+aircraft,B773,first_flight_year,1997,https://en.wikipedia.org/wiki/Boeing_777,Y,2026-12,"October 16, 1997"
+aircraft,B77W,first_flight_year,2003,https://en.wikipedia.org/wiki/Boeing_777,Y,2026-12,"February 24, 2003"
+aircraft,B77L,first_flight_year,2005,https://en.wikipedia.org/wiki/Boeing_777,Y,2026-12,"777-200LR March 8, 2005 (777F July 14, 2008)"
+aircraft,B773,in_production,N,https://en.wikipedia.org/wiki/Boeing_777,Y,2026-12,last 777-300 delivery in 2006
+aircraft,B773,length_m,73.9,https://en.wikipedia.org/wiki/Boeing_777,Y,2026-12,Wikipedia 242.4 ft
+aircraft,B773,range_published_km,11121,https://en.wikipedia.org/wiki/Boeing_777,Y,2026-12,6005 nmi with 368 passengers three-class
+aircraft,B762,wingspan_m,47.57,https://en.wikipedia.org/wiki/Boeing_767,Y,2026-12,767-200ER 156 ft 1 in
+aircraft,B762,length_m,48.51,https://en.wikipedia.org/wiki/Boeing_767,Y,2026-12,767-200ER 159 ft 2 in
+aircraft,B762,range_published_km,12200,https://en.wikipedia.org/wiki/Boeing_767,Y,2026-12,767-200ER 6590 nmi
+aircraft,B762,takeoff_field_length_m,2480,https://en.wikipedia.org/wiki/Boeing_767,Y,2026-12,"767-200ER 'takeoff' 8150 ft, conditions not stated"
+aircraft,B762,faa_adg,IV,https://en.wikipedia.org/wiki/Boeing_767 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-12,"derived per AC 150/5300-13B Chg1 Table 1-2: span 156 ft 1 in (IV), generic 767 height 52 ft 7 in (IV) from Wikipedia"
+aircraft,B762,first_flight_year,1981,https://en.wikipedia.org/wiki/Boeing_767,Y,2026-12,"prototype September 26, 1981"
+aircraft,B762,in_production,N,https://en.wikipedia.org/wiki/Boeing_767,Y,2026-12,only cargo and military variants remain in production
+aircraft,B763,range_published_km,11070,https://en.wikipedia.org/wiki/Boeing_767,Y,2026-12,767-300ER/F 5980 nmi
+aircraft,B763,takeoff_field_length_m,2650,https://en.wikipedia.org/wiki/Boeing_767,Y,2026-12,767-300ER 8700 ft
+aircraft,B763,first_flight_year,1986,https://en.wikipedia.org/wiki/Boeing_767,Y,2026-12,"767-300 January 30, 1986 (300ER December 9, 1986)"
+aircraft,B763,in_production,Y,https://en.wikipedia.org/wiki/Boeing_767,Y,2026-12,767-300F freighter only; passenger production not resumed; production expected to end by 2027
+aircraft,B764,wingspan_m,51.92,https://en.wikipedia.org/wiki/Boeing_767,Y,2026-12,170 ft 4 in
+aircraft,B764,length_m,61.37,https://en.wikipedia.org/wiki/Boeing_767,Y,2026-12,201 ft 4 in
+aircraft,B764,range_published_km,10415,https://en.wikipedia.org/wiki/Boeing_767,Y,2026-12,5625 nmi
+aircraft,B764,takeoff_field_length_m,3290,https://en.wikipedia.org/wiki/Boeing_767,Y,2026-12,10800 ft
+aircraft,B764,faa_adg,IV,https://en.wikipedia.org/wiki/Boeing_767 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-12,"derived: span 170 ft 4 in (IV, <171 ft); generic 767 height 52 ft 7 in (IV) from Wikipedia (not 400ER-specific)"
+aircraft,B764,first_flight_year,1999,https://en.wikipedia.org/wiki/Boeing_767,Y,2026-12,"October 9, 1999"
+aircraft,B764,in_production,N,https://en.wikipedia.org/wiki/Boeing_767,Y,2026-12,only cargo/military variants in production
+aircraft,B752,wingspan_m,38.05,https://en.wikipedia.org/wiki/Boeing_757,Y,2026-11,124 ft 10 in (printed 38.0 m); without winglets
+aircraft,B752,length_m,47.32,https://en.wikipedia.org/wiki/Boeing_757,Y,2026-11,155 ft 3 in
+aircraft,B752,range_published_km,7250,https://en.wikipedia.org/wiki/Boeing_757,Y,2026-11,3915 nmi
+aircraft,B752,max_ceiling_ft,42000,https://en.wikipedia.org/wiki/Boeing_757,Y,2026-11,type service ceiling (table lists 42650 ft for -200)
+aircraft,B752,takeoff_field_length_m,2070,https://en.wikipedia.org/wiki/Boeing_757,Y,2026-11,"6800 ft, conditions not stated"
+aircraft,B752,faa_adg,IV,https://en.wikipedia.org/wiki/Boeing_757 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-11,"derived per AC 150/5300-13B Chg1 Table 1-2: span 124 ft 10 in (IV), height 44 ft 6 in (III); larger applies"
+aircraft,B752,first_flight_year,1982,https://en.wikipedia.org/wiki/Boeing_757,Y,2026-11,"February 19, 1982"
+aircraft,B752,in_production,N,https://en.wikipedia.org/wiki/Boeing_757,Y,2026-11,manufactured 1981-2004
+aircraft,B753,wingspan_m,38.05,https://en.wikipedia.org/wiki/Boeing_757,Y,2026-11,type value 124 ft 10 in
+aircraft,B753,length_m,54.43,https://en.wikipedia.org/wiki/Boeing_757,Y,2026-11,178 ft 7 in
+aircraft,B753,pax_max_cert,295,https://en.wikipedia.org/wiki/Boeing_757,Y,2026-11,maximum certified capacity
+aircraft,B753,range_published_km,6295,https://en.wikipedia.org/wiki/Boeing_757,Y,2026-11,3400 nmi
+aircraft,B753,max_ceiling_ft,42000,https://en.wikipedia.org/wiki/Boeing_757,Y,2026-11,type service ceiling
+aircraft,B753,takeoff_field_length_m,2605,https://en.wikipedia.org/wiki/Boeing_757,Y,2026-11,8550 ft
+aircraft,B753,faa_adg,IV,https://en.wikipedia.org/wiki/Boeing_757 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-11,"derived: span 124 ft 10 in (IV), height 44 ft 6 in (III, type value)"
+aircraft,B753,first_flight_year,1998,https://en.wikipedia.org/wiki/Boeing_757,Y,2026-11,"August 2, 1998"
+aircraft,B753,in_production,N,https://en.wikipedia.org/wiki/Boeing_757,Y,2026-11,manufactured 1981-2004
+aircraft,B742,first_flight_year,1970,https://en.wikipedia.org/wiki/Boeing_747,Y,2026-12,"747-200B prototype October 11, 1970"
+aircraft,B748,first_flight_year,2010,https://en.wikipedia.org/wiki/Boeing_747,Y,2026-12,"747-8F February 8, 2010 (747-8I March 20, 2011)"
+aircraft,BLCF,first_flight_year,2006,https://en.wikipedia.org/wiki/Boeing_747,Y,2026-12,"747-400 Dreamlifter September 9, 2006"
+aircraft,B742,in_production,N,https://en.wikipedia.org/wiki/Boeing_747,Y,2026-12,747 manufactured 1968-2023
+aircraft,B744,in_production,N,https://en.wikipedia.org/wiki/Boeing_747,Y,2026-12,747 manufactured 1968-2023
+aircraft,B748,in_production,N,https://en.wikipedia.org/wiki/Boeing_747,Y,2026-12,"last 747 (a 747-8F) delivered January 31, 2023"
+aircraft,B74S,in_production,N,https://en.wikipedia.org/wiki/Boeing_747,Y,2026-12,747 manufactured 1968-2023
+aircraft,BLCF,in_production,N,https://en.wikipedia.org/wiki/Boeing_747,Y,2026-12,747 manufactured 1968-2023 (LCFs are conversions)
+aircraft,B742,mtow_kg,377842,https://en.wikipedia.org/wiki/Boeing_747,Y,2026-12,Wikipedia text: 833000 lb (378 t) for the 747-200 and freighter; converted from lb
+aircraft,B748,range_published_km,14320,https://en.wikipedia.org/wiki/Boeing_747-8,Y,2026-11,747-8I spec table 7730 nmi (747-8F 7899 km); replaces the looser 'more than 8000 nmi' text figure
+aircraft,B744,cruise_mach,0.855,https://en.wikipedia.org/wiki/Boeing_747,Y,2026-12,747-400 cruise 'up to Mach 0.855'
+aircraft,B748,cruise_mach,0.855,https://en.wikipedia.org/wiki/Boeing_747,Y,2026-12,747-8I at Mach 0.855
+aircraft,CRJ9,faa_adg,III,https://customer.aero.bombardier.com/webd/BAG/CustSite/BRAD/RACSDocument.nsf/51aae8b2b3bfdf6685256c300045ff31/ec63f8639ff3ab9d85257c1500635bd8/$FILE/ATTQF1EY.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2015-12,"derived per AC 150/5300-13B Chg1 Table 1-2: span 24.85 m / 81.5 ft (III; A/C 15036 on), total height 7.35 m / 24.1 ft (II) per CRJ900 APM CSP C-020 Rev 11 sec 00-02-02; earlier serials span 23.24 m / 76.2 ft would be II"
+aircraft,AT75,faa_adg,III,https://www.atr-aircraft.com/wp-content/uploads/2020/07/72-500.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2020-07,"derived per AC 150/5300-13B Chg1 Table 1-2: span 88 ft 9 in (III), overall height 25 ft 1 in (II) per ATR 72-500 sheet"
+aircraft,AT75,faa_aac,B,https://www.atr-aircraft.com/wp-content/uploads/2020/07/72-500.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2020-07,derived per AC 150/5300-13B Chg1 Table 1-1: ATR reference landing speed 113 KIAS (B: 91 to <121 kt)
+aircraft,AT45,faa_aac,B,https://www.atr-aircraft.com/wp-content/uploads/2020/07/42-500.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2020-07,derived per AC Table 1-1: reference landing speed 104 kt (B)
+aircraft,AT72,faa_aac,B,https://www.atr-aircraft.com/wp-content/uploads/2020/07/72-200.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2020-07,derived per AC Table 1-1: reference landing speed 114 kt (B)
+aircraft,AT43,faa_aac,B,https://www.atr-aircraft.com/wp-content/uploads/2020/07/42-300.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2020-07,derived per AC Table 1-1: reference landing speed 103 kt (B)
+aircraft,MD82,engines,2,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,2x P&W JT8D-200 series
+aircraft,MD82,engine_type,turbofan,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,JT8D-200 series
+aircraft,MD82,wingspan_m,32.82,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,107 ft 8 in
+aircraft,MD82,in_production,N,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,MD-80 series manufactured 1979-1999
+aircraft,MD82,cruise_mach,0.76,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,long-range cruise Mach 0.76 (high-speed 0.80)
+aircraft,MD83,engines,2,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,2x P&W JT8D-200 series
+aircraft,MD83,engine_type,turbofan,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,JT8D-200 series
+aircraft,MD83,wingspan_m,32.82,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,107 ft 8 in
+aircraft,MD83,in_production,N,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,MD-80 series manufactured 1979-1999
+aircraft,MD83,cruise_mach,0.76,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,long-range cruise Mach 0.76 (high-speed 0.80)
+aircraft,MD87,engines,2,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,2x P&W JT8D-200 series
+aircraft,MD87,engine_type,turbofan,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,JT8D-200 series
+aircraft,MD87,wingspan_m,32.82,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,107 ft 8 in
+aircraft,MD87,in_production,N,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,MD-80 series manufactured 1979-1999
+aircraft,MD87,cruise_mach,0.76,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,long-range cruise Mach 0.76 (high-speed 0.80)
+aircraft,MD88,engines,2,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,2x P&W JT8D-200 series
+aircraft,MD88,engine_type,turbofan,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,JT8D-200 series
+aircraft,MD88,wingspan_m,32.82,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,107 ft 8 in
+aircraft,MD88,in_production,N,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,MD-80 series manufactured 1979-1999
+aircraft,MD88,cruise_mach,0.76,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,long-range cruise Mach 0.76 (high-speed 0.80)
+aircraft,MD82,length_m,45.06,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,147 ft 10 in
+aircraft,MD82,faa_adg,III,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-12,"derived per AC 150/5300-13B Chg1 Table 1-2: span 107 ft 8 in (III), height 29 ft 7 in (II)"
+aircraft,MD82,pax_max_cert,172,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,1-class max 172
+aircraft,MD82,typical_seats_2class,143,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,12J + 131Y
+aircraft,MD82,typical_seats_1class,155,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,155Y at 32-33 in
+aircraft,MD82,oew_kg,36200,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,empty weight range 35300-36200 kg; upper value
+aircraft,MD83,length_m,45.06,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,147 ft 10 in
+aircraft,MD83,faa_adg,III,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-12,"derived per AC 150/5300-13B Chg1 Table 1-2: span 107 ft 8 in (III), height 29 ft 7 in (II)"
+aircraft,MD83,pax_max_cert,172,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,1-class max 172
+aircraft,MD83,typical_seats_2class,143,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,12J + 131Y
+aircraft,MD83,typical_seats_1class,155,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,155Y at 32-33 in
+aircraft,MD83,oew_kg,36200,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,empty weight range 35300-36200 kg; upper value
+aircraft,MD88,length_m,45.06,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,147 ft 10 in
+aircraft,MD88,faa_adg,III,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-12,"derived per AC 150/5300-13B Chg1 Table 1-2: span 107 ft 8 in (III), height 29 ft 7 in (II)"
+aircraft,MD88,pax_max_cert,172,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,1-class max 172
+aircraft,MD88,typical_seats_2class,143,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,12J + 131Y
+aircraft,MD88,typical_seats_1class,155,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,155Y at 32-33 in
+aircraft,MD88,oew_kg,36200,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,empty weight range 35300-36200 kg; upper value
+aircraft,MD82,mtow_kg,67800,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,149500 lb
+aircraft,MD83,mtow_kg,72600,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,160000 lb
+aircraft,MD88,mtow_kg,72600,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,160000 lb
+aircraft,MD82,max_fuel_l,22144,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,5850 US gal converted
+aircraft,MD83,max_fuel_l,26498,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,7000 US gal converted (printed 26000 L)
+aircraft,MD88,max_fuel_l,26498,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,7000 US gal converted
+aircraft,MD82,range_published_km,3800,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,2050 nmi at 155 pax
+aircraft,MD83,range_published_km,4720,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,2550 nmi at 155 pax
+aircraft,MD88,range_published_km,4720,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,2550 nmi at 155 pax
+aircraft,MD82,first_flight_year,1981,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,"January 8, 1981"
+aircraft,MD83,first_flight_year,1984,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,"December 17, 1984"
+aircraft,MD87,first_flight_year,1986,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,"December 4, 1986"
+aircraft,MD88,first_flight_year,1987,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,"August 15, 1987"
+aircraft,MD87,length_m,39.75,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,130 ft 5 in
+aircraft,MD87,mtow_kg,67800,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,range 63500-67800 kg; upper value
+aircraft,MD87,oew_kg,33200,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,73300 lb
+aircraft,MD87,pax_max_cert,139,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,1-class max 139
+aircraft,MD87,typical_seats_2class,117,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,12J + 105Y
+aircraft,MD87,typical_seats_1class,130,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,
+aircraft,MD87,faa_adg,III,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-12,"derived: span 107 ft 8 in (III), height 30 ft 4 in (III)"
+aircraft,A359,first_flight_year,2013,https://en.wikipedia.org/wiki/Airbus_A350,Y,2026-12,14 June 2013
+aircraft,A35K,first_flight_year,2016,https://en.wikipedia.org/wiki/Airbus_A350,Y,2026-12,24 November 2016
+aircraft,A359,in_production,Y,https://en.wikipedia.org/wiki/Airbus_A350,Y,2026-12,produced 2010-present
+aircraft,A35K,in_production,Y,https://en.wikipedia.org/wiki/Airbus_A350,Y,2026-12,produced 2010-present
+aircraft,A359,oew_kg,139300,https://en.wikipedia.org/wiki/Airbus_A350,Y,2026-12,typical OEW 139.3 t
+aircraft,A35K,oew_kg,155000,https://en.wikipedia.org/wiki/Airbus_A350,Y,2026-12,155 t (dry)
+aircraft,A359,max_payload_kg,53300,https://en.wikipedia.org/wiki/Airbus_A350,Y,2026-12,53.3 t
+aircraft,A35K,max_payload_kg,68000,https://en.wikipedia.org/wiki/Airbus_A350,Y,2026-12,68 t
+aircraft,A359,max_ceiling_ft,43100,https://en.wikipedia.org/wiki/Airbus_A350,Y,2026-12,service ceiling
+aircraft,A35K,max_ceiling_ft,41450,https://en.wikipedia.org/wiki/Airbus_A350,Y,2026-12,service ceiling
+aircraft,A332,first_flight_year,1997,https://en.wikipedia.org/wiki/Airbus_A330,Y,2026-11,13 August 1997
+aircraft,A333,first_flight_year,1992,https://en.wikipedia.org/wiki/Airbus_A330,Y,2026-11,2 November 1992
+aircraft,A332,in_production,N,https://en.wikipedia.org/wiki/Airbus_A330,Y,2026-11,A330ceo manufactured 1992-2020 (military MRTT derivative not considered)
+aircraft,A333,in_production,N,https://en.wikipedia.org/wiki/Airbus_A330,Y,2026-11,A330ceo 1992-2020; last A330-300 built flown 28 Feb 2020
+aircraft,A338,in_production,Y,https://en.wikipedia.org/wiki/Airbus_A330,Y,2026-11,A330neo 2015-present
+aircraft,A339,in_production,Y,https://en.wikipedia.org/wiki/Airbus_A330,Y,2026-11,A330neo 2015-present
+aircraft,A332,oew_kg,120600,https://en.wikipedia.org/wiki/Airbus_A330,Y,2026-11,
+aircraft,A333,oew_kg,129400,https://en.wikipedia.org/wiki/Airbus_A330,Y,2026-11,
+aircraft,A332,max_payload_kg,49400,https://en.wikipedia.org/wiki/Airbus_A330,Y,2026-11,
+aircraft,A333,max_payload_kg,45600,https://en.wikipedia.org/wiki/Airbus_A330,Y,2026-11,
+aircraft,B712,wingspan_m,28.45,https://en.wikipedia.org/wiki/Boeing_717,Y,2026-11,93 ft 4 in
+aircraft,B712,length_m,37.80,https://en.wikipedia.org/wiki/Boeing_717,Y,2026-11,124 ft 0 in
+aircraft,B712,mtow_kg,49895,https://en.wikipedia.org/wiki/Boeing_717,Y,2026-11,110000 lb (single spec column; HGW not given)
+aircraft,B712,oew_kg,30617,https://en.wikipedia.org/wiki/Boeing_717,Y,2026-11,67500 lb
+aircraft,B712,max_fuel_l,13904,https://en.wikipedia.org/wiki/Boeing_717,Y,2026-11,3673 US gal converted (printed 13900 L)
+aircraft,B712,typical_seats_2class,106,https://en.wikipedia.org/wiki/Boeing_717,Y,2026-11,
+aircraft,B712,typical_seats_1class,117,https://en.wikipedia.org/wiki/Boeing_717,Y,2026-11,
+aircraft,B712,pax_max_cert,134,https://en.wikipedia.org/wiki/Boeing_717,Y,2026-11,intro: capacity up to 134 passengers
+aircraft,B712,range_published_km,2645,https://en.wikipedia.org/wiki/Boeing_717,Y,2026-11,1430 nmi
+aircraft,B712,cruise_ktas,438,https://en.wikipedia.org/wiki/Boeing_717,Y,2026-11,504 mph
+aircraft,B712,max_ceiling_ft,37000,https://en.wikipedia.org/wiki/Boeing_717,Y,2026-11,
+aircraft,B712,faa_adg,III,https://en.wikipedia.org/wiki/Boeing_717 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-11,"derived per AC 150/5300-13B Chg1 Table 1-2: span 93 ft 4 in (III), height 29 ft 8 in (II)"
+aircraft,B712,first_flight_year,1998,https://en.wikipedia.org/wiki/Boeing_717,Y,2026-11,"September 2, 1998"
+aircraft,B712,in_production,N,https://en.wikipedia.org/wiki/Boeing_717,Y,2026-11,manufactured 1998-2006
+aircraft,MD90,engines,2,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-90,Y,2026-11,IAE V2525-D5 or V2528-D5
+aircraft,MD90,engine_type,turbofan,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-90,Y,2026-11,IAE V2500
+aircraft,MD90,wingspan_m,32.86,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-90,Y,2026-11,107.8 ft
+aircraft,MD90,length_m,46.51,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-90,Y,2026-11,152.6 ft
+aircraft,MD90,mtow_kg,70760,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-90,Y,2026-11,156000 lb
+aircraft,MD90,oew_kg,40007,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-90,Y,2026-11,88200 lb
+aircraft,MD90,max_payload_kg,18960,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-90,Y,2026-11,41800 lb
+aircraft,MD90,typical_seats_2class,153-158,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-90,Y,2026-11,12J + 141/146Y
+aircraft,MD90,typical_seats_1class,163-172,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-90,Y,2026-11,
+aircraft,MD90,range_published_km,3787,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-90,Y,2026-11,2045 nmi with 153 pax (-30ER 2455 nmi)
+aircraft,MD90,cruise_mach,0.76,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-90,Y,2026-11,at 34777 ft
+aircraft,MD90,cruise_ktas,439,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-90,Y,2026-11,
+aircraft,MD90,max_ceiling_ft,37000,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-90,Y,2026-11,
+aircraft,MD90,takeoff_field_length_m,2134,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-90,Y,2026-11,"7000 ft at 156000 lb, ISA, SL"
+aircraft,MD90,faa_adg,III,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-90 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-11,"derived per AC 150/5300-13B Chg1 Table 1-2: span 107.8 ft (III), height 30.6 ft (III)"
+aircraft,MD90,first_flight_year,1993,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-90,Y,2026-11,"February 22, 1993"
+aircraft,MD90,in_production,N,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-90,Y,2026-11,manufactured 1993-2000
+aircraft,MD11,engines,3,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11,Y,2026-11,PW4460/62 or GE CF6-80C2D1F
+aircraft,MD11,engine_type,turbofan,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11,Y,2026-11,
+aircraft,MD11,wingspan_m,51.97,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11,Y,2026-11,170 ft 6 in
+aircraft,MD11,length_m,61.6,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11,Y,2026-11,GE-powered 202 ft 2 in (PW 61.2 m)
+aircraft,MD11,mtow_kg,285988,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11,Y,2026-11,MD-11ER 630500 lb (standard 273294-283722 kg)
+aircraft,MD11,oew_kg,128808,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11,Y,2026-11,passenger (MD-11F 118061)
+aircraft,MD11,max_fuel_l,146173,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11,Y,2026-11,38615 US gal
+aircraft,MD11,max_payload_kg,52632,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11,Y,2026-11,passenger (MD-11F 91185)
+aircraft,MD11,range_published_km,12455,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11,Y,2026-11,passenger 6725 nmi (MD-11F 6543 km)
+aircraft,MD11,cruise_mach,0.83,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11,Y,2026-11,
+aircraft,MD11,cruise_ktas,479,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11,Y,2026-11,
+aircraft,MD11,max_ceiling_ft,43200,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11,Y,2026-11,
+aircraft,MD11,takeoff_field_length_m,2964,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11,Y,2026-11,takeoff distance at MTOW 9725 ft (ER 3292 m)
+aircraft,MD11,faa_adg,IV,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-11,"derived per AC 150/5300-13B Chg1 Table 1-2: span 170 ft 6 in (IV, <171 ft), height 57 ft 11 in (IV)"
+aircraft,MD11,freighter_variant,both,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11,Y,2026-11,MD-11 and MD-11F
+aircraft,MD11,first_flight_year,1990,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11,Y,2026-11,"January 10, 1990"
+aircraft,MD11,in_production,N,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11,Y,2026-11,produced 1988-2000
+aircraft,DC10,engines,3,https://en.wikipedia.org/wiki/McDonnell_Douglas_DC-10,Y,2026-12,three GE CF6 or PW JT9D (-40)
+aircraft,DC10,engine_type,turbofan,https://en.wikipedia.org/wiki/McDonnell_Douglas_DC-10,Y,2026-12,
+aircraft,DC10,wingspan_m,50.39,https://en.wikipedia.org/wiki/McDonnell_Douglas_DC-10,Y,2026-12,DC-10-30 165 ft 4 in (DC-10-10 47.35 m)
+aircraft,DC10,length_m,55.35,https://en.wikipedia.org/wiki/McDonnell_Douglas_DC-10,Y,2026-12,DC-10-30
+aircraft,DC10,mtow_kg,251744,https://en.wikipedia.org/wiki/McDonnell_Douglas_DC-10,Y,2026-12,DC-10-30 555000 lb (highest listed)
+aircraft,DC10,oew_kg,120742,https://en.wikipedia.org/wiki/McDonnell_Douglas_DC-10,Y,2026-12,DC-10-30
+aircraft,DC10,max_fuel_l,138740,https://en.wikipedia.org/wiki/McDonnell_Douglas_DC-10,Y,2026-12,DC-10-30 36652 US gal
+aircraft,DC10,max_payload_kg,46180,https://en.wikipedia.org/wiki/McDonnell_Douglas_DC-10,Y,2026-12,DC-10-30
+aircraft,DC10,pax_max_cert,380,https://en.wikipedia.org/wiki/McDonnell_Douglas_DC-10,Y,2026-12,FAA exit limit 380
+aircraft,DC10,typical_seats_2class,270,https://en.wikipedia.org/wiki/McDonnell_Douglas_DC-10,Y,2026-12,222Y + 48J
+aircraft,DC10,range_published_km,9600,https://en.wikipedia.org/wiki/McDonnell_Douglas_DC-10,Y,2026-12,DC-10-30 5200 nmi
+aircraft,DC10,cruise_mach,0.82,https://en.wikipedia.org/wiki/McDonnell_Douglas_DC-10,Y,2026-12,typical
+aircraft,DC10,cruise_ktas,473,https://en.wikipedia.org/wiki/McDonnell_Douglas_DC-10,Y,2026-12,
+aircraft,DC10,max_ceiling_ft,42000,https://en.wikipedia.org/wiki/McDonnell_Douglas_DC-10,Y,2026-12,
+aircraft,DC10,takeoff_field_length_m,3200,https://en.wikipedia.org/wiki/McDonnell_Douglas_DC-10,Y,2026-12,DC-10-30 10500 ft
+aircraft,DC10,faa_adg,IV,https://en.wikipedia.org/wiki/McDonnell_Douglas_DC-10 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-12,"derived per AC 150/5300-13B Chg1 Table 1-2: DC-10-30 span 165 ft 4 in (IV), height 57 ft 7 in (IV)"
+aircraft,DC10,first_flight_year,1970,https://en.wikipedia.org/wiki/McDonnell_Douglas_DC-10,Y,2026-12,"August 29, 1970"
+aircraft,DC10,in_production,N,https://en.wikipedia.org/wiki/McDonnell_Douglas_DC-10,Y,2026-12,produced 1969-1989
+aircraft,C17,wingspan_m,51.755,https://en.wikipedia.org/wiki/Boeing_C-17_Globemaster_III,Y,2026-11,169 ft 9.6 in
+aircraft,C17,length_m,53,https://en.wikipedia.org/wiki/Boeing_C-17_Globemaster_III,Y,2026-11,174 ft (as printed)
+aircraft,C17,mtow_kg,265352,https://en.wikipedia.org/wiki/Boeing_C-17_Globemaster_III,Y,2026-11,585000 lb
+aircraft,C17,oew_kg,128140,https://en.wikipedia.org/wiki/Boeing_C-17_Globemaster_III,Y,2026-11,empty weight 282500 lb
+aircraft,C17,max_payload_kg,77519,https://en.wikipedia.org/wiki/Boeing_C-17_Globemaster_III,Y,2026-11,170900 lb cargo; takeoff run at MTOW 2499 m and landing distance 1067 m not used as field lengths
+aircraft,C17,max_fuel_l,134560,https://en.wikipedia.org/wiki/Boeing_C-17_Globemaster_III,Y,2026-11,35546 US gal
+aircraft,C17,range_published_km,4480,https://en.wikipedia.org/wiki/Boeing_C-17_Globemaster_III,Y,2026-11,2420 nmi with 71214 kg payload (ferry 11540 km)
+aircraft,C17,cruise_ktas,450,https://en.wikipedia.org/wiki/Boeing_C-17_Globemaster_III,Y,2026-11,Mach 0.74-0.79
+aircraft,C17,max_ceiling_ft,45000,https://en.wikipedia.org/wiki/Boeing_C-17_Globemaster_III,Y,2026-11,
+aircraft,C17,faa_adg,IV,https://en.wikipedia.org/wiki/Boeing_C-17_Globemaster_III ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-11,"derived per AC 150/5300-13B Chg1 Table 1-2: span 169 ft 9.6 in (IV), height 55 ft 1 in (IV)"
+aircraft,C17,first_flight_year,1991,https://en.wikipedia.org/wiki/Boeing_C-17_Globemaster_III,Y,2026-11,15 September 1991
+aircraft,C17,in_production,N,https://en.wikipedia.org/wiki/Boeing_C-17_Globemaster_III,Y,2026-11,manufactured 1991-2015
+aircraft,A400,wingspan_m,42.4,https://en.wikipedia.org/wiki/Airbus_A400M_Atlas,Y,2026-12,139 ft 1 in
+aircraft,A400,length_m,45.1,https://en.wikipedia.org/wiki/Airbus_A400M_Atlas,Y,2026-12,
+aircraft,A400,oew_kg,78600,https://en.wikipedia.org/wiki/Airbus_A400M_Atlas,Y,2026-12,empty weight
+aircraft,A400,mtow_kg,141000,https://en.wikipedia.org/wiki/Airbus_A400M_Atlas,Y,2026-12,
+aircraft,A400,mlw_kg,123000,https://en.wikipedia.org/wiki/Airbus_A400M_Atlas,Y,2026-12,
+aircraft,A400,max_payload_kg,37000,https://en.wikipedia.org/wiki/Airbus_A400M_Atlas,Y,2026-12,listed as capacity 37000 kg
+aircraft,A400,range_published_km,4500,https://en.wikipedia.org/wiki/Airbus_A400M_Atlas,Y,2026-12,with 30 t payload
+aircraft,A400,cruise_ktas,422,https://en.wikipedia.org/wiki/Airbus_A400M_Atlas,Y,2026-12,781 km/h
+aircraft,A400,max_ceiling_ft,40000,https://en.wikipedia.org/wiki/Airbus_A400M_Atlas,Y,2026-12,
+aircraft,A400,faa_adg,IV,https://en.wikipedia.org/wiki/Airbus_A400M_Atlas ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-12,"derived per AC 150/5300-13B Chg1 Table 1-2: span 139 ft 1 in (IV), height 48 ft 3 in (IV)"
+aircraft,A400,first_flight_year,2009,https://en.wikipedia.org/wiki/Airbus_A400M_Atlas,Y,2026-12,11 December 2009
+aircraft,A400,in_production,Y,https://en.wikipedia.org/wiki/Airbus_A400M_Atlas,Y,2026-12,produced 2007-present
+aircraft,A3ST,wingspan_m,44.84,https://en.wikipedia.org/wiki/Airbus_Beluga,Y,2026-11,147 ft 1 in
+aircraft,A3ST,length_m,56.15,https://en.wikipedia.org/wiki/Airbus_Beluga,Y,2026-11,
+aircraft,A3ST,oew_kg,86500,https://en.wikipedia.org/wiki/Airbus_Beluga,Y,2026-11,empty weight
+aircraft,A3ST,mtow_kg,155000,https://en.wikipedia.org/wiki/Airbus_Beluga,Y,2026-11,
+aircraft,A3ST,max_payload_kg,47000,https://en.wikipedia.org/wiki/Airbus_Beluga,Y,2026-11,listed as capacity 47000 kg typical load; fuel 23860 L as printed looked implausible and was not used
+aircraft,A3ST,faa_adg,IV,https://en.wikipedia.org/wiki/Airbus_Beluga ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-11,"derived per AC 150/5300-13B Chg1 Table 1-2: span 147 ft 1 in (IV), height 56 ft 7 in (IV)"
+aircraft,A3ST,first_flight_year,1994,https://en.wikipedia.org/wiki/Airbus_Beluga,Y,2026-11,13 September 1994
+aircraft,A3ST,in_production,N,https://en.wikipedia.org/wiki/Airbus_Beluga,Y,2026-11,manufactured 1992-c.1999; 5 built
+aircraft,A337,wingspan_m,60.3,https://en.wikipedia.org/wiki/Airbus_BelugaXL,Y,2026-12,197 ft 10 in
+aircraft,A337,length_m,63.1,https://en.wikipedia.org/wiki/Airbus_BelugaXL,Y,2026-12,
+aircraft,A337,oew_kg,127500,https://en.wikipedia.org/wiki/Airbus_BelugaXL,Y,2026-12,empty weight
+aircraft,A337,range_published_km,4300,https://en.wikipedia.org/wiki/Airbus_BelugaXL,Y,2026-12,2300 nmi at Mach 0.69 up to 35000 ft
+aircraft,A337,cruise_mach,0.69,https://en.wikipedia.org/wiki/Airbus_BelugaXL,Y,2026-12,
+aircraft,A337,max_ceiling_ft,35000,https://en.wikipedia.org/wiki/Airbus_BelugaXL,Y,2026-12,operates up to 35000 ft (no service ceiling stated)
+aircraft,A337,faa_adg,V,https://en.wikipedia.org/wiki/Airbus_BelugaXL ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-12,"derived per AC 150/5300-13B Chg1 Table 1-2: span 197 ft 10 in (V), height 62 ft 0 in (V)"
+aircraft,A337,first_flight_year,2018,https://en.wikipedia.org/wiki/Airbus_BelugaXL,Y,2026-12,19 July 2018
+aircraft,A337,in_production,N,https://en.wikipedia.org/wiki/Airbus_BelugaXL,Y,2026-12,manufactured 2016-2023; 6 built
+aircraft,K35R,wingspan_m,39.88,https://en.wikipedia.org/wiki/Boeing_KC-135_Stratotanker,Y,2026-11,130 ft 10 in
+aircraft,K35R,length_m,41.53,https://en.wikipedia.org/wiki/Boeing_KC-135_Stratotanker,Y,2026-11,136 ft 3 in
+aircraft,K35R,faa_adg,IV,https://en.wikipedia.org/wiki/Boeing_KC-135_Stratotanker ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-11,"derived per AC 150/5300-13B Chg1 Table 1-2: span 130 ft 10 in (IV), height 41 ft 8 in (III)"
+aircraft,K35R,first_flight_year,1956,https://en.wikipedia.org/wiki/Boeing_KC-135_Stratotanker,Y,2026-11,31 August 1956
+aircraft,K35R,in_production,N,https://en.wikipedia.org/wiki/Boeing_KC-135_Stratotanker,Y,2026-11,manufactured 1955-1965
+aircraft,KC35,wingspan_m,39.88,https://en.wikipedia.org/wiki/Boeing_KC-135_Stratotanker,Y,2026-11,130 ft 10 in
+aircraft,KC35,length_m,41.53,https://en.wikipedia.org/wiki/Boeing_KC-135_Stratotanker,Y,2026-11,136 ft 3 in
+aircraft,KC35,faa_adg,IV,https://en.wikipedia.org/wiki/Boeing_KC-135_Stratotanker ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-11,"derived per AC 150/5300-13B Chg1 Table 1-2: span 130 ft 10 in (IV), height 41 ft 8 in (III)"
+aircraft,KC35,first_flight_year,1956,https://en.wikipedia.org/wiki/Boeing_KC-135_Stratotanker,Y,2026-11,31 August 1956
+aircraft,KC35,in_production,N,https://en.wikipedia.org/wiki/Boeing_KC-135_Stratotanker,Y,2026-11,manufactured 1955-1965
+aircraft,K35R,engines,4,https://en.wikipedia.org/wiki/Boeing_KC-135_Stratotanker,Y,2026-11,4x CFM F108-CF-100 (KC-135R spec block)
+aircraft,K35R,engine_type,turbofan,https://en.wikipedia.org/wiki/Boeing_KC-135_Stratotanker,Y,2026-11,
+aircraft,K35R,oew_kg,44630,https://en.wikipedia.org/wiki/Boeing_KC-135_Stratotanker,Y,2026-11,empty weight; spec block with F108 engines (KC-135R)
+aircraft,K35R,mtow_kg,146284,https://en.wikipedia.org/wiki/Boeing_KC-135_Stratotanker,Y,2026-11,322500 lb
+aircraft,K35R,max_fuel_l,112995,https://en.wikipedia.org/wiki/Boeing_KC-135_Stratotanker,Y,2026-11,29850 US gal
+aircraft,K35R,range_published_km,2400,https://en.wikipedia.org/wiki/Boeing_KC-135_Stratotanker,Y,2026-11,1300 nmi with 68039 kg transferable fuel
+aircraft,K35R,cruise_ktas,460,https://en.wikipedia.org/wiki/Boeing_KC-135_Stratotanker,Y,2026-11,at 30000 ft
+aircraft,K35R,max_ceiling_ft,50000,https://en.wikipedia.org/wiki/Boeing_KC-135_Stratotanker,Y,2026-11,
+aircraft,B703,wingspan_m,44.42,https://en.wikipedia.org/wiki/Boeing_707,Y,2026-12,707-320B 145 ft 9 in
+aircraft,B703,length_m,46.61,https://en.wikipedia.org/wiki/Boeing_707,Y,2026-12,707-320C 152 ft 11 in (no -320B length listed)
+aircraft,B703,mtow_kg,151318,https://en.wikipedia.org/wiki/Boeing_707,Y,2026-12,707-320B 333600 lb converted (printed 151.3 t)
+aircraft,B703,oew_kg,67500,https://en.wikipedia.org/wiki/Boeing_707,Y,2026-12,707-320B 148800 lb (67.5 t)
+aircraft,B703,max_fuel_l,90301,https://en.wikipedia.org/wiki/Boeing_707,Y,2026-12,707-320B 23855 US gal converted (printed 90300 L)
+aircraft,B703,pax_max_cert,219,https://en.wikipedia.org/wiki/Boeing_707,Y,2026-12,707-320C 219 with optional 2 extra emergency exits (194 standard)
+aircraft,B703,range_published_km,9300,https://en.wikipedia.org/wiki/Boeing_707,Y,2026-12,707-320B 5000 nmi
+aircraft,B703,max_ceiling_ft,42000,https://en.wikipedia.org/wiki/Boeing_707,Y,2026-12,707-320C
+aircraft,B703,takeoff_field_length_m,3048,https://en.wikipedia.org/wiki/Boeing_707,Y,2026-12,"'takeoff 10,000 ft' converted (printed 3 km), conditions not stated"
+aircraft,B703,faa_adg,IV,https://en.wikipedia.org/wiki/Boeing_707 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-12,"derived per AC 150/5300-13B Chg1 Table 1-2: span 145 ft 9 in (IV), height 42 ft 0 in (III, -320C)"
+aircraft,B703,first_flight_year,1958,https://en.wikipedia.org/wiki/Boeing_707,Y,2026-12,"707-320 Intercontinental January 11, 1958"
+aircraft,B703,in_production,N,https://en.wikipedia.org/wiki/Boeing_707,Y,2026-12,produced 1956-1978
+aircraft,B703,freighter_variant,both,https://en.wikipedia.org/wiki/Boeing_707,Y,2026-12,707-320C convertible/freighter; both = passenger and freighter versions
+aircraft,A342,wingspan_m,60.3,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,
+aircraft,A345,wingspan_m,63.45,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,
+aircraft,A342,length_m,59.4,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,
+aircraft,A343,length_m,63.69,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,
+aircraft,A345,length_m,67.93,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,
+aircraft,A346,length_m,75.36,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,
+aircraft,A342,oew_kg,118000,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,
+aircraft,A343,oew_kg,131000,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,
+aircraft,A345,oew_kg,168000,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,
+aircraft,A346,oew_kg,174000,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,
+aircraft,A342,max_payload_kg,51000,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,
+aircraft,A343,max_payload_kg,52000,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,
+aircraft,A345,max_payload_kg,54000,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,
+aircraft,A346,max_payload_kg,66000,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,
+aircraft,A342,typical_seats_2class,303,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,30F + 273Y
+aircraft,A343,typical_seats_2class,335,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,30F + 305Y
+aircraft,A345,pax_max_cert,375,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,exit limit
+aircraft,A342,range_published_km,13500,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,3-class
+aircraft,A343,range_published_km,12408,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,3-class
+aircraft,A345,range_published_km,16670,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,3-class
+aircraft,A346,range_published_km,14450,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,3-class
+aircraft,A342,max_ceiling_ft,41099,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,12527 m
+aircraft,A343,max_ceiling_ft,41450,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,
+aircraft,A342,takeoff_field_length_m,2900,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,conditions not stated
+aircraft,A343,takeoff_field_length_m,3000,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,
+aircraft,A345,takeoff_field_length_m,3350,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,
+aircraft,A346,takeoff_field_length_m,3400,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,
+aircraft,A342,faa_adg,V,https://en.wikipedia.org/wiki/Airbus_A340 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-11,"derived per AC 150/5300-13B Chg1 Table 1-2: span 198 ft (V), height 55.9 ft (IV)"
+aircraft,A345,faa_adg,V,https://en.wikipedia.org/wiki/Airbus_A340 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-11,"derived: span 208.2 ft (V), height 57.5 ft (IV)"
+aircraft,A343,first_flight_year,1991,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,25 October 1991
+aircraft,A345,first_flight_year,2002,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,11 February 2002
+aircraft,A346,first_flight_year,2001,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,23 April 2001
+aircraft,A342,in_production,N,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,produced 1991-2012; Airbus announced end of production 10 November 2011
+aircraft,A342,cruise_mach,0.82,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,at 39000 ft
+aircraft,A343,in_production,N,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,produced 1991-2012; Airbus announced end of production 10 November 2011
+aircraft,A343,cruise_mach,0.82,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,at 39000 ft
+aircraft,A345,in_production,N,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,produced 1991-2012; Airbus announced end of production 10 November 2011
+aircraft,A345,cruise_mach,0.82,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,at 39000 ft
+aircraft,A346,in_production,N,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,produced 1991-2012; Airbus announced end of production 10 November 2011
+aircraft,A346,cruise_mach,0.82,https://en.wikipedia.org/wiki/Airbus_A340,Y,2026-11,at 39000 ft
+aircraft,A30B,wingspan_m,44.84,https://en.wikipedia.org/wiki/Airbus_A300,Y,2026-11,A300B4-200
+aircraft,A30B,length_m,53.61,https://en.wikipedia.org/wiki/Airbus_A300,Y,2026-11,A300B4-200
+aircraft,A30B,oew_kg,88505,https://en.wikipedia.org/wiki/Airbus_A300,Y,2026-11,A300B4-200
+aircraft,A30B,mtow_kg,165000,https://en.wikipedia.org/wiki/Airbus_A300,Y,2026-11,A300B4-200
+aircraft,A30B,max_payload_kg,37495,https://en.wikipedia.org/wiki/Airbus_A300,Y,2026-11,A300B4-200
+aircraft,A30B,typical_seats_1class,309,https://en.wikipedia.org/wiki/Airbus_A300,Y,2026-11,printed '281/309Y'
+aircraft,A30B,range_published_km,5375,https://en.wikipedia.org/wiki/Airbus_A300,Y,2026-11,A300B4-200 2900 nmi
+aircraft,A30B,cruise_mach,0.78,https://en.wikipedia.org/wiki/Airbus_A300,Y,2026-11,at 35000 ft
+aircraft,A30B,takeoff_field_length_m,2300,https://en.wikipedia.org/wiki/Airbus_A300,Y,2026-11,conditions not stated
+aircraft,A30B,faa_adg,IV,https://en.wikipedia.org/wiki/Airbus_A300 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-11,"derived per AC 150/5300-13B Chg1 Table 1-2: span 147.1 ft (IV), height 54.9 ft (IV)"
+aircraft,A30B,first_flight_year,1973,https://en.wikipedia.org/wiki/Airbus_A300,Y,2026-11,A300B2 28 June 1973 (B4 26 December 1974)
+aircraft,A30B,in_production,N,https://en.wikipedia.org/wiki/Airbus_A300,Y,2026-11,A300 production ceased July 2007
+aircraft,A306,wingspan_m,44.84,https://en.wikipedia.org/wiki/Airbus_A300,Y,2026-11,A300-600R
+aircraft,A306,length_m,54.08,https://en.wikipedia.org/wiki/Airbus_A300,Y,2026-11,A300-600R
+aircraft,A306,oew_kg,88626,https://en.wikipedia.org/wiki/Airbus_A300,Y,2026-11,A300-600R
+aircraft,A306,max_payload_kg,41374,https://en.wikipedia.org/wiki/Airbus_A300,Y,2026-11,A300-600R
+aircraft,A306,typical_seats_2class,247,https://en.wikipedia.org/wiki/Airbus_A300,Y,2026-11,46F + 201Y
+aircraft,A306,range_published_km,7500,https://en.wikipedia.org/wiki/Airbus_A300,Y,2026-11,A300-600R 4050 nmi
+aircraft,A306,cruise_mach,0.78,https://en.wikipedia.org/wiki/Airbus_A300,Y,2026-11,at 35000 ft
+aircraft,A306,takeoff_field_length_m,2400,https://en.wikipedia.org/wiki/Airbus_A300,Y,2026-11,"A300-600R, conditions not stated"
+aircraft,A306,faa_adg,IV,https://en.wikipedia.org/wiki/Airbus_A300 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-11,"derived: span 147.1 ft (IV), height 54.7 ft (IV)"
+aircraft,A306,first_flight_year,1983,https://en.wikipedia.org/wiki/Airbus_A300,Y,2026-11,8 July 1983
+aircraft,A306,in_production,N,https://en.wikipedia.org/wiki/Airbus_A300,Y,2026-11,production ceased July 2007 after 561 deliveries
+aircraft,A310,wingspan_m,43.90,https://en.wikipedia.org/wiki/Airbus_A310,Y,2026-11,family value
+aircraft,A310,length_m,46.66,https://en.wikipedia.org/wiki/Airbus_A310,Y,2026-11,family value
+aircraft,A310,oew_kg,79166,https://en.wikipedia.org/wiki/Airbus_A310,Y,2026-11,family empty weight
+aircraft,A310,max_payload_kg,37293,https://en.wikipedia.org/wiki/Airbus_A310,Y,2026-11,A310-300 (row MTOW 164000 is the -300)
+aircraft,A310,typical_seats_2class,220,https://en.wikipedia.org/wiki/Airbus_A310,Y,2026-11,text: 220 in two classes
+aircraft,A310,range_published_km,9540,https://en.wikipedia.org/wiki/Airbus_A310,Y,2026-11,A310-300 5150 nmi
+aircraft,A310,max_ceiling_ft,41100,https://en.wikipedia.org/wiki/Airbus_A310,Y,2026-11,
+aircraft,A310,faa_adg,IV,https://en.wikipedia.org/wiki/Airbus_A310 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-11,"derived per AC 150/5300-13B Chg1 Table 1-2: span 144 ft (IV), height at OEW 52 ft 0.7 in (IV)"
+aircraft,A310,first_flight_year,1982,https://en.wikipedia.org/wiki/Airbus_A310,Y,2026-11,3 April 1982
+aircraft,A310,in_production,N,https://en.wikipedia.org/wiki/Airbus_A310,Y,2026-11,manufactured 1981-1998; final delivery June 1998
+aircraft,B744,wingspan_m,64.44,https://en.wikipedia.org/wiki/Boeing_747-400,Y,2026-11,211 ft 5 in
+aircraft,B744,length_m,70.66,https://en.wikipedia.org/wiki/Boeing_747-400,Y,2026-11,231 ft 10 in
+aircraft,B744,range_published_km,14045,https://en.wikipedia.org/wiki/Boeing_747-400,Y,2026-11,747-400ER 7585 nmi (747-400 13490 km; 400F 8250 km)
+aircraft,B744,takeoff_field_length_m,3260,https://en.wikipedia.org/wiki/Boeing_747-400,Y,2026-11,"747-400ER 10700 ft (747-400 2955 m), conditions not stated"
+aircraft,B744,faa_adg,V,https://en.wikipedia.org/wiki/Boeing_747-400 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-11,"derived per AC 150/5300-13B Chg1 Table 1-2: span 211 ft 5 in (V), height 63 ft 8 in (V)"
+aircraft,B744,first_flight_year,1988,https://en.wikipedia.org/wiki/Boeing_747-400,Y,2026-11,"April 29, 1988"
+aircraft,B748,wingspan_m,68.40,https://en.wikipedia.org/wiki/Boeing_747-8,Y,2026-11,224 ft 5 in
+aircraft,B748,length_m,76.25,https://en.wikipedia.org/wiki/Boeing_747-8,Y,2026-11,250 ft 2 in
+aircraft,B748,max_ceiling_ft,43100,https://en.wikipedia.org/wiki/Boeing_747-8,Y,2026-11,
+aircraft,B748,faa_adg,VI,https://en.wikipedia.org/wiki/Boeing_747-8 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-11,"derived per AC 150/5300-13B Chg1 Table 1-2: span 224 ft 5 in (VI), height 64 ft (V); larger applies"
+aircraft,B74S,engines,4,https://en.wikipedia.org/wiki/Boeing_747SP,Y,2026-11,4x PW JT9D-7J
+aircraft,B74S,engine_type,turbofan,https://en.wikipedia.org/wiki/Boeing_747SP,Y,2026-11,high-bypass turbofan
+aircraft,B74S,wingspan_m,59.64,https://en.wikipedia.org/wiki/Boeing_747SP,Y,2026-11,195 ft 8 in
+aircraft,B74S,oew_kg,152906,https://en.wikipedia.org/wiki/Boeing_747SP,Y,2026-11,337100 lb
+aircraft,B74S,mtow_kg,317515,https://en.wikipedia.org/wiki/Boeing_747SP,Y,2026-11,700000 lb
+aircraft,B74S,max_fuel_l,190630,https://en.wikipedia.org/wiki/Boeing_747SP,Y,2026-11,50359 US gal
+aircraft,B74S,pax_max_cert,400,https://en.wikipedia.org/wiki/Boeing_747SP,Y,2026-11,up to 400 in one class
+aircraft,B74S,range_published_km,10800,https://en.wikipedia.org/wiki/Boeing_747SP,Y,2026-11,5830 nmi
+aircraft,B74S,max_ceiling_ft,45100,https://en.wikipedia.org/wiki/Boeing_747SP,Y,2026-11,
+aircraft,B74S,takeoff_field_length_m,2820,https://en.wikipedia.org/wiki/Boeing_747SP,Y,2026-11,9250 ft at MTOW
+aircraft,B74S,faa_adg,V,https://en.wikipedia.org/wiki/Boeing_747SP ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-11,"derived per AC 150/5300-13B Chg1 Table 1-2: span 195 ft 8 in (V), height 65 ft 10 in (V)"
+aircraft,B74S,first_flight_year,1975,https://en.wikipedia.org/wiki/Boeing_747SP,Y,2026-11,"July 4, 1975"
+aircraft,BLCF,wingspan_m,64.44,https://en.wikipedia.org/wiki/Boeing_Dreamlifter,Y,2026-12,211 ft 5 in
+aircraft,BLCF,length_m,71.68,https://en.wikipedia.org/wiki/Boeing_Dreamlifter,Y,2026-12,235 ft 2 in
+aircraft,BLCF,oew_kg,180530,https://en.wikipedia.org/wiki/Boeing_Dreamlifter,Y,2026-12,
+aircraft,BLCF,mtow_kg,364235,https://en.wikipedia.org/wiki/Boeing_Dreamlifter,Y,2026-12,803000 lb
+aircraft,BLCF,max_payload_kg,113400,https://en.wikipedia.org/wiki/Boeing_Dreamlifter,Y,2026-12,250000 lb
+aircraft,BLCF,range_published_km,7800,https://en.wikipedia.org/wiki/Boeing_Dreamlifter,Y,2026-12,4200 nmi fully loaded
+aircraft,BLCF,cruise_mach,0.82,https://en.wikipedia.org/wiki/Boeing_Dreamlifter,Y,2026-12,
+aircraft,BLCF,faa_adg,VI,https://en.wikipedia.org/wiki/Boeing_Dreamlifter ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-12,"derived per AC 150/5300-13B Chg1 Table 1-2: span 211 ft 5 in (V), height 70 ft 8 in (VI); larger applies"
+aircraft,B742,oew_kg,176000,https://en.wikipedia.org/wiki/Boeing_747,Y,2026-12,747-200B OEW range 170.63-176.00 t; upper value
+aircraft,B742,max_fuel_l,198390,https://en.wikipedia.org/wiki/Boeing_747,Y,2026-12,747-200B 52035-52410 US gal; upper value
+aircraft,B742,range_published_km,12150,https://en.wikipedia.org/wiki/Boeing_747,Y,2026-12,747-200B 6560 nmi
+aircraft,B742,takeoff_field_length_m,3300,https://en.wikipedia.org/wiki/Boeing_747,Y,2026-12,"747-200B 'takeoff' 10900 ft, conditions not stated"
+aircraft,E170,faa_adg,III,https://en.wikipedia.org/wiki/Embraer_E-Jet_family ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-12,"derived per AC 150/5300-13B Chg1 Table 1-2: span 26.01 m / 85.3 ft (III), height 32 ft 3 in (III)"
+aircraft,E170,pax_max_cert,78,https://en.wikipedia.org/wiki/Embraer_E-Jet_family,Y,2026-12,'maximum seats'
+aircraft,E75L,pax_max_cert,88,https://en.wikipedia.org/wiki/Embraer_E-Jet_family,Y,2026-12,'maximum seats' E175
+aircraft,E75S,pax_max_cert,88,https://en.wikipedia.org/wiki/Embraer_E-Jet_family,Y,2026-12,'maximum seats' E175
+aircraft,E75S,in_production,Y,https://en.wikipedia.org/wiki/Embraer_E-Jet_family,Y,2026-12,first-generation E175 remains in production for US regional airlines
+aircraft,E75L,cruise_ktas,430,https://en.wikipedia.org/wiki/Embraer_E-Jet_family,Y,2026-12,Mach 0.75 cruise
+aircraft,E75S,cruise_ktas,430,https://en.wikipedia.org/wiki/Embraer_E-Jet_family,Y,2026-12,Mach 0.75 cruise
+aircraft,E190,cruise_ktas,447,https://en.wikipedia.org/wiki/Embraer_E-Jet_family,Y,2026-12,Mach 0.78 cruise
+aircraft,E195,cruise_ktas,447,https://en.wikipedia.org/wiki/Embraer_E-Jet_family,Y,2026-12,Mach 0.78 cruise
+aircraft,BCS3,mlw_kg,61000,https://aircraft.airbus.com/en/aircraft/a220/a220-300,N,2026-12,Airbus A220-300 page 61.0 t
+aircraft,BCS3,mzfw_kg,58000,https://aircraft.airbus.com/en/aircraft/a220/a220-300,N,2026-12,58.0 t
+aircraft,BCS3,typical_seats_2class,120-150,https://aircraft.airbus.com/en/aircraft/a220/a220-300,N,2026-12,Airbus typical 2-class
+aircraft,BCS3,faa_adg,III,https://aircraft.airbus.com/en/aircraft/a220/a220-300 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2026-12,"derived per AC 150/5300-13B Chg1 Table 1-2: span 115 ft 1 in (III), height 38 ft 8 in (III)"
+aircraft,BCS3,max_fuel_l,21508,https://aircraft.airbus.com/en/aircraft/a220/a220-300,N,2026-12,replaces secondary Wikipedia 21918; Airbus page 21508 L (5681 USG)
+aircraft,BCS3,range_published_km,6300,https://aircraft.airbus.com/en/aircraft/a220/a220-300,N,2026-12,replaces secondary Wikipedia 6297; Airbus page 3400 NM
+aircraft,BCS3,mtow_kg,70900,https://aircraft.airbus.com/en/aircraft/a220/a220-300,N,2026-12,"same value, now from primary Airbus page (was secondary)"
+aircraft,BCS1,mlw_kg,54700,https://www.aircraft.airbus.com/en/aircraft/a220/a220-100,N,2026-12,Airbus A220-100 page 54.7 t
+aircraft,BCS1,mzfw_kg,52600,https://www.aircraft.airbus.com/en/aircraft/a220/a220-100,N,2026-12,52.6 t
+aircraft,BCS1,typical_seats_2class,100-120,https://www.aircraft.airbus.com/en/aircraft/a220/a220-100,N,2026-12,
+aircraft,BCS1,max_fuel_l,21805,https://www.aircraft.airbus.com/en/aircraft/a220/a220-100,N,2026-12,replaces secondary Wikipedia 21918
+aircraft,BCS1,range_published_km,6700,https://www.aircraft.airbus.com/en/aircraft/a220/a220-100,N,2026-12,replaces secondary Wikipedia 6667; 3600 NM
+aircraft,BCS1,mtow_kg,63700,https://www.aircraft.airbus.com/en/aircraft/a220/a220-100,N,2026-12,"same value, now primary"
+aircraft,BCS1,faa_adg,III,https://www.aircraft.airbus.com/en/aircraft/a220/a220-100 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2026-12,"derived per AC 150/5300-13B Chg1 Table 1-2: span 35.1 m / 115.2 ft (III), height 11.5 m / 37.7 ft (III)"
+aircraft,DH8D,pax_max_cert,90,https://dehavilland.com/wp-content/uploads/2026/07/DHC_Dash8_Spec-Sheet_v11_Digital.pdf,N,2026-07,'Seating up to 90 passengers' (DHC spec sheet v11; not an exit limit statement)
+aircraft,DH8A,faa_adg,III,https://en.wikipedia.org/wiki/De_Havilland_Canada_Dash_8 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-11,"derived per AC 150/5300-13B Chg1 Table 1-2: span 85 ft (III), height 24 ft 7 in (II) (Q200/-100 column)"
+aircraft,DH8B,faa_adg,III,https://en.wikipedia.org/wiki/De_Havilland_Canada_Dash_8 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-11,"derived: span 85 ft (III), height 24 ft 7 in (II) (Q200 column)"
+aircraft,DH8D,faa_adg,III,https://en.wikipedia.org/wiki/De_Havilland_Canada_Dash_8 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-11,"derived: span 93 ft 3 in (III), height 27 ft 5 in (II)"
+aircraft,DH8D,max_fuel_l,6526,https://en.wikipedia.org/wiki/De_Havilland_Canada_Dash_8,Y,2026-11,1724 US gal
+aircraft,CRJ9,cruise_ktas,447,https://en.wikipedia.org/wiki/Bombardier_CRJ700_series,Y,2026-11,CRJ900 spec block cruise 515 mph / 447 kn
+aircraft,B779,first_flight_year,2020,https://en.wikipedia.org/wiki/Boeing_777X,Y,2026-12,"January 25, 2020"
+aircraft,B779,in_production,Y,https://en.wikipedia.org/wiki/Boeing_777X,Y,2026-12,"manufactured 2017-present; still in flight testing, first delivery expected 2027"
+aircraft,B779,oew_kg,181437,https://en.wikipedia.org/wiki/Boeing_777X,Y,2026-12,400000 lb converted (printed 180 t)
+aircraft,B779,max_payload_kg,73500,https://en.wikipedia.org/wiki/Boeing_777X,Y,2026-12,162000 lb (73.5 t)
+aircraft,E145,faa_adg,II,https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/APM_ERJ145.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2007-01,"derived per AC 150/5300-13B Chg1 Table 1-2: overall span 20.04 m / 65 ft 9 in (II), max height 6.75 m / 22 ft 2 in (II) per ERJ145 APM Rev N sec 2.2.1"
+aircraft,E45X,faa_adg,II,https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/APM_ERJ145.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2007-01,"derived: EMB-145XR span 21.00 m / 68.9 ft (II), max height 6.75 m / 22 ft 2 in (II) per ERJ145 APM Rev N sec 2.2.1"
+aircraft,E135,faa_adg,II,https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/APM_ERJ135.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N,2008-01,"derived per AC 150/5300-13B Chg1 Table 1-2: span 20.04 m / 65 ft 9 in (II), max height 6.76 m / 22 ft 2 in (II) per ERJ135 APM Rev L sec 2.2.1"
+aircraft,CRJ1,faa_adg,II,https://en.wikipedia.org/wiki/Bombardier_CRJ100/200 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-10,"derived per AC 150/5300-13B Chg1 Table 1-2: span 69 ft 6 in (II), height 20 ft 8 in (II)"
+aircraft,CRJ2,faa_adg,II,https://en.wikipedia.org/wiki/Bombardier_CRJ100/200 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-10,"derived: span 69 ft 6 in (II), height 20 ft 8 in (II)"
+aircraft,AT72,faa_adg,III,https://en.wikipedia.org/wiki/ATR_72 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-11,"derived per AC 150/5300-13B Chg1 Table 1-2: span 88 ft 9 in (III), height 25 ft 1 in (II) per Wikipedia ATR 72 table (height cell shared across variants)"
+aircraft,AT76,faa_adg,III,https://en.wikipedia.org/wiki/ATR_72 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-11,"derived: span 88 ft 9 in (III), height 25 ft 1 in (II) per Wikipedia ATR 72 table"
+aircraft,AT43,faa_adg,III,https://en.wikipedia.org/wiki/ATR_42 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-11,"derived per AC 150/5300-13B Chg1 Table 1-2: span 80 ft 7 in (III, >=79 ft), height 24 ft 11 in (II) per Wikipedia ATR 42 table (shared across variants)"
+aircraft,AT45,faa_adg,III,https://en.wikipedia.org/wiki/ATR_42 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-11,"derived: span 80 ft 7 in (III), height 24 ft 11 in (II)"
+aircraft,AT46,faa_adg,III,https://en.wikipedia.org/wiki/ATR_42 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-11,"derived: span 80 ft 7 in (III), height 24 ft 11 in (II)"
+aircraft,B461,faa_adg,III,https://en.wikipedia.org/wiki/British_Aerospace_146 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-11,"derived per AC 150/5300-13B Chg1 Table 1-2: span 86.4 ft (III), height 28.2 ft (II), both shared across 146/RJ variants"
+aircraft,B462,faa_adg,III,https://en.wikipedia.org/wiki/British_Aerospace_146 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-11,"derived per AC 150/5300-13B Chg1 Table 1-2: span 86.4 ft (III), height 28.2 ft (II), both shared across 146/RJ variants"
+aircraft,B463,faa_adg,III,https://en.wikipedia.org/wiki/British_Aerospace_146 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-11,"derived per AC 150/5300-13B Chg1 Table 1-2: span 86.4 ft (III), height 28.2 ft (II), both shared across 146/RJ variants"
+aircraft,RJ85,faa_adg,III,https://en.wikipedia.org/wiki/British_Aerospace_146 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-11,"derived per AC 150/5300-13B Chg1 Table 1-2: span 86.4 ft (III), height 28.2 ft (II), both shared across 146/RJ variants"
+aircraft,RJ1H,faa_adg,III,https://en.wikipedia.org/wiki/British_Aerospace_146 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-11,"derived per AC 150/5300-13B Chg1 Table 1-2: span 86.4 ft (III), height 28.2 ft (II), both shared across 146/RJ variants"
+aircraft,F100,faa_adg,III,https://en.wikipedia.org/wiki/Fokker_100 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-11,"derived per AC 150/5300-13B Chg1 Table 1-2: span 92 ft 2 in (III), height 27 ft 11 in (II)"
+aircraft,B733,wingspan_m,28.88,https://en.wikipedia.org/wiki/Boeing_737_Classic,Y,2026-09,"94 ft 9 in (printed 28.9 m), type value"
+aircraft,B733,faa_adg,III,https://en.wikipedia.org/wiki/Boeing_737_Classic ; https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-09,"derived per AC 150/5300-13B Chg1 Table 1-2: span 94 ft 9 in (III; Wikipedia), vertical tail ground clearance 36 ft 4 in at OEW (III; Boeing ACAPS 737CL Rev E sec 2.3.2)"
+aircraft,B733,in_production,N,https://en.wikipedia.org/wiki/Boeing_737_Classic,Y,2026-09,737 Classic manufactured 1981-2000
+aircraft,B733,max_ceiling_ft,37000,https://en.wikipedia.org/wiki/Boeing_737_Classic,Y,2026-09,type value
+aircraft,B733,cruise_ktas,427,https://en.wikipedia.org/wiki/Boeing_737_Classic,Y,2026-09,"at 26000 ft, type value"
+aircraft,B734,wingspan_m,28.88,https://en.wikipedia.org/wiki/Boeing_737_Classic,Y,2026-09,"94 ft 9 in (printed 28.9 m), type value"
+aircraft,B734,faa_adg,III,https://en.wikipedia.org/wiki/Boeing_737_Classic ; https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-09,"derived per AC 150/5300-13B Chg1 Table 1-2: span 94 ft 9 in (III; Wikipedia), vertical tail ground clearance 36 ft 4 in at OEW (III; Boeing ACAPS 737CL Rev E sec 2.3.2)"
+aircraft,B734,in_production,N,https://en.wikipedia.org/wiki/Boeing_737_Classic,Y,2026-09,737 Classic manufactured 1981-2000
+aircraft,B734,max_ceiling_ft,37000,https://en.wikipedia.org/wiki/Boeing_737_Classic,Y,2026-09,type value
+aircraft,B734,cruise_ktas,427,https://en.wikipedia.org/wiki/Boeing_737_Classic,Y,2026-09,"at 26000 ft, type value"
+aircraft,B735,wingspan_m,28.88,https://en.wikipedia.org/wiki/Boeing_737_Classic,Y,2026-09,"94 ft 9 in (printed 28.9 m), type value"
+aircraft,B735,faa_adg,III,https://en.wikipedia.org/wiki/Boeing_737_Classic ; https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-09,"derived per AC 150/5300-13B Chg1 Table 1-2: span 94 ft 9 in (III; Wikipedia), vertical tail ground clearance 36 ft 4 in at OEW (III; Boeing ACAPS 737CL Rev E sec 2.3.2)"
+aircraft,B735,in_production,N,https://en.wikipedia.org/wiki/Boeing_737_Classic,Y,2026-09,737 Classic manufactured 1981-2000
+aircraft,B735,max_ceiling_ft,37000,https://en.wikipedia.org/wiki/Boeing_737_Classic,Y,2026-09,type value
+aircraft,B735,cruise_ktas,427,https://en.wikipedia.org/wiki/Boeing_737_Classic,Y,2026-09,"at 26000 ft, type value"
+aircraft,B733,first_flight_year,1984,https://en.wikipedia.org/wiki/Boeing_737_Classic,Y,2026-09,"February 24, 1984"
+aircraft,B734,first_flight_year,1988,https://en.wikipedia.org/wiki/Boeing_737_Classic,Y,2026-09,"February 19, 1988"
+aircraft,B735,first_flight_year,1989,https://en.wikipedia.org/wiki/Boeing_737_Classic,Y,2026-09,"June 30, 1989"
+aircraft,B733,range_published_km,4176,https://en.wikipedia.org/wiki/Boeing_737_Classic,Y,2026-09,2255 nmi
+aircraft,B734,range_published_km,3820,https://en.wikipedia.org/wiki/Boeing_737_Classic,Y,2026-09,2060 nmi
+aircraft,B735,range_published_km,4398,https://en.wikipedia.org/wiki/Boeing_737_Classic,Y,2026-09,2375 nmi
+aircraft,B733,takeoff_field_length_m,2286,https://en.wikipedia.org/wiki/Boeing_737_Classic,Y,2026-09,"7500 ft, conditions not stated"
+aircraft,B734,takeoff_field_length_m,2649,https://en.wikipedia.org/wiki/Boeing_737_Classic,Y,2026-09,8690 ft
+aircraft,B735,takeoff_field_length_m,2630,https://en.wikipedia.org/wiki/Boeing_737_Classic,Y,2026-09,8630 ft
+aircraft,B773,wingspan_m,60.93,https://en.wikipedia.org/wiki/Boeing_777,Y,2026-09,"199 ft 11 in, spec table"
+aircraft,B773,faa_adg,V,https://en.wikipedia.org/wiki/Boeing_777 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-09,"derived per AC 150/5300-13B Chg1 Table 1-2: span 199 ft 11 in (V), height 60 ft 8 in (V)"
+aircraft,B772,takeoff_field_length_m,3380,https://en.wikipedia.org/wiki/Boeing_777,Y,2026-09,777-200ER figure (row weights follow 200ER); 777-200 base 2440 m
+aircraft,B773,takeoff_field_length_m,3230,https://en.wikipedia.org/wiki/Boeing_777,Y,2026-09,"10600 ft, conditions not stated"
+aircraft,B77L,takeoff_field_length_m,2800,https://en.wikipedia.org/wiki/Boeing_777,Y,2026-09,777-200LR
+aircraft,B772,cruise_mach,0.84,https://en.wikipedia.org/wiki/Boeing_777,Y,2026-09,spec-table cell shared by all 777 variants
+aircraft,B773,cruise_mach,0.84,https://en.wikipedia.org/wiki/Boeing_777,Y,2026-09,spec-table cell shared by all 777 variants
+aircraft,B77L,cruise_mach,0.84,https://en.wikipedia.org/wiki/Boeing_777,Y,2026-09,spec-table cell shared by all 777 variants
+aircraft,B772,max_ceiling_ft,43100,https://en.wikipedia.org/wiki/Boeing_777,Y,2026-09,spec-table cell shared by all 777 variants
+aircraft,B773,max_ceiling_ft,43100,https://en.wikipedia.org/wiki/Boeing_777,Y,2026-09,spec-table cell shared by all 777 variants
+aircraft,B77L,max_ceiling_ft,43100,https://en.wikipedia.org/wiki/Boeing_777,Y,2026-09,spec-table cell shared by all 777 variants
+aircraft,E195,wingspan_m,28.73,https://en.wikipedia.org/wiki/Embraer_E-Jet_family,Y,2026-12,94 ft 3 in; spec-table cell appears merged across E190/E195 (E190 APM gives 28.72 m for E190)
+aircraft,E195,faa_adg,III,https://en.wikipedia.org/wiki/Embraer_E-Jet_family ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y,2026-12,"derived per AC 150/5300-13B Chg1 Table 1-2: span 94 ft 3 in (III), height 34 ft 7 in (III)"
+aircraft,CRJ7,wingspan_m,23.24,https://en.wikipedia.org/wiki/Bombardier_CRJ700_series,Y,2026-11,76 ft 3 in (printed 23.2 m); cell merged with CRJ550
+aircraft,CRJ7,length_m,32.33,https://en.wikipedia.org/wiki/Bombardier_CRJ700_series,Y,2026-11,106 ft 1 in (printed 32.3 m); cell merged with CRJ550
+aircraft,B736,cruise_mach,0.785,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation,Y,2026-12,"body text figure for the 737NG family (with FL410), not variant specific"
+aircraft,B737,cruise_mach,0.785,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation,Y,2026-12,"body text figure for the 737NG family (with FL410), not variant specific"
+aircraft,B738,cruise_mach,0.785,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation,Y,2026-12,"body text figure for the 737NG family (with FL410), not variant specific"
+aircraft,B739,cruise_mach,0.785,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation,Y,2026-12,"body text figure for the 737NG family (with FL410), not variant specific"
+aircraft,A338,oew_kg,132000,https://en.wikipedia.org/wiki/Airbus_A330neo,Y,2026-12,132 t; A330-900 given only as a range 135-137 t so left blank
+aircraft,A338,max_ceiling_ft,41450,https://en.wikipedia.org/wiki/Airbus_A330neo,Y,2026-12,"family value from general characteristics, not variant specific"
+aircraft,A339,max_ceiling_ft,41450,https://en.wikipedia.org/wiki/Airbus_A330neo,Y,2026-12,"family value from general characteristics, not variant specific"
+aircraft,A388,oew_kg,285000,https://en.wikipedia.org/wiki/Airbus_A380,Y,2026-11,285 t
+aircraft,A388,takeoff_field_length_m,3000,https://en.wikipedia.org/wiki/Airbus_A380,Y,2026-11,"MTOW, SL, ISA"
+aircraft,A388,cruise_mach,0.85,https://en.wikipedia.org/wiki/Airbus_A380,Y,2026-11,typical cruise; max Mach 0.89
+aircraft,A388,max_ceiling_ft,43100,https://en.wikipedia.org/wiki/Airbus_A380,Y,2026-11,
+aircraft,B762,max_ceiling_ft,43100,https://en.wikipedia.org/wiki/Boeing_767,Y,2026-12,"family value from general characteristics, not variant specific"
+aircraft,B763,max_ceiling_ft,43100,https://en.wikipedia.org/wiki/Boeing_767,Y,2026-12,"family value from general characteristics, not variant specific"
+aircraft,B764,max_ceiling_ft,43100,https://en.wikipedia.org/wiki/Boeing_767,Y,2026-12,"family value from general characteristics, not variant specific"
+aircraft,B37M,max_ceiling_ft,41000,https://en.wikipedia.org/wiki/Boeing_737_MAX,Y,2026-12,"family value from Performance section, not variant specific"
+aircraft,B39M,max_ceiling_ft,41000,https://en.wikipedia.org/wiki/Boeing_737_MAX,Y,2026-12,"family value from Performance section, not variant specific"
+aircraft,B3XM,max_ceiling_ft,41000,https://en.wikipedia.org/wiki/Boeing_737_MAX,Y,2026-12,"family value from Performance section, not variant specific"
+aircraft,B752,cruise_mach,0.80,https://en.wikipedia.org/wiki/Boeing_757,Y,2026-11,wing design cruise speed from body text (wings largely identical across variants); max Mach 0.86
+aircraft,B753,cruise_mach,0.80,https://en.wikipedia.org/wiki/Boeing_757,Y,2026-11,wing design cruise speed from body text (wings largely identical across variants); max Mach 0.86
+aircraft,B762,cruise_mach,0.80,https://en.wikipedia.org/wiki/Boeing_767,Y,2026-12,"wing design cruise speed from body text, not variant specific"
+aircraft,B763,cruise_mach,0.80,https://en.wikipedia.org/wiki/Boeing_767,Y,2026-12,"wing design cruise speed from body text, not variant specific"
+aircraft,B764,cruise_mach,0.80,https://en.wikipedia.org/wiki/Boeing_767,Y,2026-12,"wing design cruise speed from body text, not variant specific"
+aircraft,B788,cruise_mach,0.85,https://en.wikipedia.org/wiki/Boeing_787_Dreamliner,Y,2026-11,"body text family figure, not variant specific"
+aircraft,B789,cruise_mach,0.85,https://en.wikipedia.org/wiki/Boeing_787_Dreamliner,Y,2026-11,"body text family figure, not variant specific"
+aircraft,B78X,cruise_mach,0.85,https://en.wikipedia.org/wiki/Boeing_787_Dreamliner,Y,2026-11,"body text family figure, not variant specific"
+aircraft,AT76,oew_kg,13010,https://en.wikipedia.org/wiki/ATR_72,Y,2026-11,ATR 72-600 column
+aircraft,MD87,takeoff_field_length_m,2286,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,"7500 ft (printed 2300 m), conditions not stated"
+aircraft,MD87,max_fuel_l,22107,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y,2026-12,"5840 US gal from body text (spec-table cell blank), converted at 3.785411784 L/gal"
+aircraft,A321,cruise_mach,0.78,https://en.wikipedia.org/wiki/Airbus_A321,Y,2026-11,spec-table cell merged across A321 variants
+aircraft,A321,oew_kg,48500,https://en.wikipedia.org/wiki/Airbus_A321,Y,2026-11,"A321-200 (ceo), 48.5 t"
+aircraft,A319,cruise_mach,0.78,https://en.wikipedia.org/wiki/Airbus_A319,Y,2026-12,
+aircraft,A319,oew_kg,40800,https://en.wikipedia.org/wiki/Airbus_A319,Y,2026-12,40.8 t; ceiling given only as range 39100-41000 ft so left blank
+aircraft,A318,cruise_mach,0.78,https://en.wikipedia.org/wiki/Airbus_A318,Y,2026-11,
+aircraft,A318,oew_kg,39500,https://en.wikipedia.org/wiki/Airbus_A318,Y,2026-11,ceiling given only as range 39100-41000 ft so left blank
+aircraft,C17,takeoff_field_length_m,2499,https://en.wikipedia.org/wiki/Boeing_C-17_Globemaster_III,Y,2026-11,"takeoff run at MTOW, 8200 ft (run, not field length); 914 m at 179169 kg"
+aircraft,MD11,typical_seats_2class,323,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11,Y,2026-11,"34J + 289Y layout from main-deck row; 3-class 298, all-economy 410"

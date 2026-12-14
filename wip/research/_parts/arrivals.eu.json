@@ -1,0 +1,1998 @@
+{
+ "EGLL": {
+  "name": "London Heathrow",
+  "as_of": "",
+  "pax_2025": 84482126,
+  "pax_rank_2025": 1,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LTFM": {
+  "name": "Istanbul Airport",
+  "as_of": "",
+  "pax_2025": 84457421,
+  "pax_rank_2025": 2,
+  "pax_source": "https://dhmi.gov.tr/Lists/Istatislikler/Attachments/416/YOLCU.pdf",
+  "secondary_fields": [],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://dhmi.gov.tr/Lists/Istatislikler/Attachments/416/YOLCU.pdf"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)",
+  "pax_note": "DHMI table row is printed as 'Istanbul Ataturk'; 84,457,421 matches Istanbul Airport (Wikipedia list: 84,437,710)"
+ },
+ "LFPG": {
+  "name": "Paris Charles de Gaulle",
+  "as_of": "",
+  "pax_2025": 72029407,
+  "pax_rank_2025": 3,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+   "https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_26_NOV_2026/FRANCE/AIRAC-2026-11-26/html/eAIP/FR-AD-2.LFPG-fr-FR.html"
+  ],
+  "status": "not_collected: eAIP AD 2.LFPG page (valid from 01 OCT 2026 per its header) was reachable but AD 2.22/2.24 lie beyond the fetch tool's 120,000-character limit"
+ },
+ "EHAM": {
+  "name": "Amsterdam Schiphol",
+  "as_of": "2026-04-16",
+  "pax_2025": 68771592,
+  "pax_rank_2025": 4,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [
+   {
+    "name": "MOLIX 2A",
+    "entry_fixes": [
+     {
+      "fix": "MOLIX",
+      "lat": null,
+      "lon": null,
+      "basis": "fix name = STAR basic indicator (ICAO Annex 11 App. 3 naming: a STAR is named after the significant point where it begins); coordinates not collected"
+     }
+    ],
+    "runways": "",
+    "chart": "AD 2 EHAM STAR (EHAM-STAR.pdf), LVNL AIRAC AMDT 03/2026",
+    "chart_date": "2026-03-19",
+    "source": "https://eaip.lvnl.nl/web/eaip/AIRAC%20AMDT%2004-2026_2026_04_16/documents/Root_WePub/Charts/AD/EHAM/EHAM-STAR.pdf"
+   },
+   {
+    "name": "TOPPA 2A",
+    "entry_fixes": [
+     {
+      "fix": "TOPPA",
+      "lat": null,
+      "lon": null,
+      "basis": "fix name = STAR basic indicator (ICAO Annex 11 App. 3 naming: a STAR is named after the significant point where it begins); coordinates not collected"
+     }
+    ],
+    "runways": "",
+    "chart": "AD 2 EHAM STAR (EHAM-STAR.pdf), LVNL AIRAC AMDT 03/2026",
+    "chart_date": "2026-03-19",
+    "source": "https://eaip.lvnl.nl/web/eaip/AIRAC%20AMDT%2004-2026_2026_04_16/documents/Root_WePub/Charts/AD/EHAM/EHAM-STAR.pdf"
+   },
+   {
+    "name": "REDFA 1A",
+    "entry_fixes": [
+     {
+      "fix": "REDFA",
+      "lat": null,
+      "lon": null,
+      "basis": "fix name = STAR basic indicator (ICAO Annex 11 App. 3 naming: a STAR is named after the significant point where it begins); coordinates not collected"
+     }
+    ],
+    "runways": "",
+    "chart": "AD 2 EHAM STAR (EHAM-STAR.pdf), LVNL AIRAC AMDT 03/2026",
+    "chart_date": "2026-03-19",
+    "source": "https://eaip.lvnl.nl/web/eaip/AIRAC%20AMDT%2004-2026_2026_04_16/documents/Root_WePub/Charts/AD/EHAM/EHAM-STAR.pdf"
+   },
+   {
+    "name": "NORKU 2A",
+    "entry_fixes": [
+     {
+      "fix": "NORKU",
+      "lat": null,
+      "lon": null,
+      "basis": "fix name = STAR basic indicator (ICAO Annex 11 App. 3 naming: a STAR is named after the significant point where it begins); coordinates not collected"
+     }
+    ],
+    "runways": "",
+    "chart": "AD 2 EHAM STAR (EHAM-STAR.pdf), LVNL AIRAC AMDT 03/2026",
+    "chart_date": "2026-03-19",
+    "source": "https://eaip.lvnl.nl/web/eaip/AIRAC%20AMDT%2004-2026_2026_04_16/documents/Root_WePub/Charts/AD/EHAM/EHAM-STAR.pdf"
+   },
+   {
+    "name": "LAMSO 2A",
+    "entry_fixes": [
+     {
+      "fix": "LAMSO",
+      "lat": null,
+      "lon": null,
+      "basis": "fix name = STAR basic indicator (ICAO Annex 11 App. 3 naming: a STAR is named after the significant point where it begins); coordinates not collected"
+     }
+    ],
+    "runways": "",
+    "chart": "AD 2 EHAM STAR (EHAM-STAR.pdf), LVNL AIRAC AMDT 03/2026",
+    "chart_date": "2026-03-19",
+    "source": "https://eaip.lvnl.nl/web/eaip/AIRAC%20AMDT%2004-2026_2026_04_16/documents/Root_WePub/Charts/AD/EHAM/EHAM-STAR.pdf"
+   },
+   {
+    "name": "DENUT 3A",
+    "entry_fixes": [
+     {
+      "fix": "DENUT",
+      "lat": null,
+      "lon": null,
+      "basis": "fix name = STAR basic indicator (ICAO Annex 11 App. 3 naming: a STAR is named after the significant point where it begins); coordinates not collected"
+     }
+    ],
+    "runways": "",
+    "chart": "AD 2 EHAM STAR (EHAM-STAR.pdf), LVNL AIRAC AMDT 03/2026",
+    "chart_date": "2026-03-19",
+    "source": "https://eaip.lvnl.nl/web/eaip/AIRAC%20AMDT%2004-2026_2026_04_16/documents/Root_WePub/Charts/AD/EHAM/EHAM-STAR.pdf"
+   },
+   {
+    "name": "PESER 3A",
+    "entry_fixes": [
+     {
+      "fix": "PESER",
+      "lat": null,
+      "lon": null,
+      "basis": "fix name = STAR basic indicator (ICAO Annex 11 App. 3 naming: a STAR is named after the significant point where it begins); coordinates not collected"
+     }
+    ],
+    "runways": "",
+    "chart": "AD 2 EHAM STAR (EHAM-STAR.pdf), LVNL AIRAC AMDT 03/2026",
+    "chart_date": "2026-03-19",
+    "source": "https://eaip.lvnl.nl/web/eaip/AIRAC%20AMDT%2004-2026_2026_04_16/documents/Root_WePub/Charts/AD/EHAM/EHAM-STAR.pdf"
+   },
+   {
+    "name": "HELEN 2A",
+    "entry_fixes": [
+     {
+      "fix": "HELEN",
+      "lat": null,
+      "lon": null,
+      "basis": "fix name = STAR basic indicator (ICAO Annex 11 App. 3 naming: a STAR is named after the significant point where it begins); coordinates not collected"
+     }
+    ],
+    "runways": "",
+    "chart": "AD 2 EHAM STAR (EHAM-STAR.pdf), LVNL AIRAC AMDT 03/2026",
+    "chart_date": "2026-03-19",
+    "source": "https://eaip.lvnl.nl/web/eaip/AIRAC%20AMDT%2004-2026_2026_04_16/documents/Root_WePub/Charts/AD/EHAM/EHAM-STAR.pdf"
+   },
+   {
+    "name": "RKN 2A",
+    "entry_fixes": [
+     {
+      "fix": "RKN",
+      "lat": null,
+      "lon": null,
+      "basis": "fix name = STAR basic indicator (ICAO Annex 11 App. 3 naming: a STAR is named after the significant point where it begins); coordinates not collected"
+     }
+    ],
+    "runways": "",
+    "chart": "AD 2 EHAM STAR (EHAM-STAR.pdf), LVNL AIRAC AMDT 03/2026",
+    "chart_date": "2026-03-19",
+    "source": "https://eaip.lvnl.nl/web/eaip/AIRAC%20AMDT%2004-2026_2026_04_16/documents/Root_WePub/Charts/AD/EHAM/EHAM-STAR.pdf"
+   },
+   {
+    "name": "BLUFA 1A",
+    "entry_fixes": [
+     {
+      "fix": "BLUFA",
+      "lat": null,
+      "lon": null,
+      "basis": "fix name = STAR basic indicator (ICAO Annex 11 App. 3 naming: a STAR is named after the significant point where it begins); coordinates not collected"
+     }
+    ],
+    "runways": "",
+    "chart": "AD 2 EHAM STAR (EHAM-STAR.pdf), LVNL AIRAC AMDT 03/2026",
+    "chart_date": "2026-03-19",
+    "source": "https://eaip.lvnl.nl/web/eaip/AIRAC%20AMDT%2004-2026_2026_04_16/documents/Root_WePub/Charts/AD/EHAM/EHAM-STAR.pdf"
+   }
+  ],
+  "holding_fixes": [
+   {
+    "fix": "ARTIP",
+    "lat": null,
+    "lon": null,
+    "inbound_course_deg": null,
+    "turn": "",
+    "leg": "",
+    "alt_ft": "",
+    "note": "named as an arrival holding in AD 2.18 ('Arrivals via holding ARTIP'); marked IAF on STAR chart. STAR chart general notes: MAX HLDG speed 250 KIAS (EXC NARSO 220 KIAS); MNM HLDG level FL 070 (EXC NARSO FL 200). Inbound course/turn not read.",
+    "source": "https://eaip.lvnl.nl/web/2025-04-03-AIRAC/html/eAIP/EH-AD-2.EHAM-en-GB.html | https://eaip.lvnl.nl/web/eaip/AIRAC%20AMDT%2004-2026_2026_04_16/documents/Root_WePub/Charts/AD/EHAM/EHAM-STAR.pdf"
+   },
+   {
+    "fix": "RIVER",
+    "lat": null,
+    "lon": null,
+    "inbound_course_deg": null,
+    "turn": "",
+    "leg": "",
+    "alt_ft": "",
+    "note": "named as an arrival holding in AD 2.18 ('Arrivals via holding RIVER'); marked IAF on STAR chart. STAR chart general notes: MAX HLDG speed 250 KIAS (EXC NARSO 220 KIAS); MNM HLDG level FL 070 (EXC NARSO FL 200). Inbound course/turn not read.",
+    "source": "https://eaip.lvnl.nl/web/2025-04-03-AIRAC/html/eAIP/EH-AD-2.EHAM-en-GB.html | https://eaip.lvnl.nl/web/eaip/AIRAC%20AMDT%2004-2026_2026_04_16/documents/Root_WePub/Charts/AD/EHAM/EHAM-STAR.pdf"
+   },
+   {
+    "fix": "SUGOL",
+    "lat": null,
+    "lon": null,
+    "inbound_course_deg": null,
+    "turn": "",
+    "leg": "",
+    "alt_ft": "",
+    "note": "named as an arrival holding in AD 2.18 ('Arrivals via holding SUGOL'); marked IAF on STAR chart. STAR chart general notes: MAX HLDG speed 250 KIAS (EXC NARSO 220 KIAS); MNM HLDG level FL 070 (EXC NARSO FL 200). Inbound course/turn not read.",
+    "source": "https://eaip.lvnl.nl/web/2025-04-03-AIRAC/html/eAIP/EH-AD-2.EHAM-en-GB.html | https://eaip.lvnl.nl/web/eaip/AIRAC%20AMDT%2004-2026_2026_04_16/documents/Root_WePub/Charts/AD/EHAM/EHAM-STAR.pdf"
+   },
+   {
+    "fix": "NARSO",
+    "lat": null,
+    "lon": null,
+    "inbound_course_deg": null,
+    "turn": "",
+    "leg": "",
+    "alt_ft": "min FL200",
+    "note": "STAR chart general notes: MAX HLDG speed 220 KIAS and MNM HLDG level FL 200 at NARSO (exception to 250 KIAS / FL070)",
+    "source": "https://eaip.lvnl.nl/web/eaip/AIRAC%20AMDT%2004-2026_2026_04_16/documents/Root_WePub/Charts/AD/EHAM/EHAM-STAR.pdf"
+   }
+  ],
+  "corridors": [],
+  "systems": [
+   {
+    "type": "holding_stack",
+    "name": "ARTIP",
+    "note": "Schiphol arrival holding / IAF ('Arrivals via holding ARTIP', AD 2.18; IAF on AD 2 EHAM STAR chart)",
+    "source": "https://eaip.lvnl.nl/web/2025-04-03-AIRAC/html/eAIP/EH-AD-2.EHAM-en-GB.html | https://eaip.lvnl.nl/web/eaip/AIRAC%20AMDT%2004-2026_2026_04_16/documents/Root_WePub/Charts/AD/EHAM/EHAM-STAR.pdf"
+   },
+   {
+    "type": "holding_stack",
+    "name": "RIVER",
+    "note": "Schiphol arrival holding / IAF ('Arrivals via holding RIVER', AD 2.18; IAF on AD 2 EHAM STAR chart)",
+    "source": "https://eaip.lvnl.nl/web/2025-04-03-AIRAC/html/eAIP/EH-AD-2.EHAM-en-GB.html | https://eaip.lvnl.nl/web/eaip/AIRAC%20AMDT%2004-2026_2026_04_16/documents/Root_WePub/Charts/AD/EHAM/EHAM-STAR.pdf"
+   },
+   {
+    "type": "holding_stack",
+    "name": "SUGOL",
+    "note": "Schiphol arrival holding / IAF ('Arrivals via holding SUGOL', AD 2.18; IAF on AD 2 EHAM STAR chart)",
+    "source": "https://eaip.lvnl.nl/web/2025-04-03-AIRAC/html/eAIP/EH-AD-2.EHAM-en-GB.html | https://eaip.lvnl.nl/web/eaip/AIRAC%20AMDT%2004-2026_2026_04_16/documents/Root_WePub/Charts/AD/EHAM/EHAM-STAR.pdf"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+   "https://eaip.lvnl.nl/web/eaip/AIRAC%20AMDT%2004-2026_2026_04_16/documents/Root_WePub/Charts/AD/EHAM/EHAM-STAR.pdf",
+   "https://eaip.lvnl.nl/web/2025-04-03-AIRAC/html/eAIP/EH-AD-2.EHAM-en-GB.html"
+  ],
+  "status": "partial: STAR names, IAF/holding names and chart holding notes only; no coordinates (ENR 4.4 not reachable before budget ran out)",
+  "notes": "STAR chart read is dated 19 MAR 2026 (AMDT 03/2026) inside the AIRAC 2026-04-16 package; later AIRACs up to 2026-11-26 were not checked and may supersede it. AD 2.18 text is from the AIRAC 2025-04-03 edition."
+ },
+ "LEMD": {
+  "name": "Madrid-Barajas",
+  "as_of": "",
+  "pax_2025": 68118754,
+  "pax_rank_2025": 5,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "EDDF": {
+  "name": "Frankfurt am Main",
+  "as_of": "",
+  "pax_2025": 63189666,
+  "pax_rank_2025": 6,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LEBL": {
+  "name": "Barcelona-El Prat",
+  "as_of": "",
+  "pax_2025": 57483036,
+  "pax_rank_2025": 7,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LIRF": {
+  "name": "Rome Fiumicino",
+  "as_of": "",
+  "pax_2025": 51306744,
+  "pax_rank_2025": 8,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LTFJ": {
+  "name": "Istanbul Sabiha Gokcen",
+  "as_of": "",
+  "pax_2025": 48420757,
+  "pax_rank_2025": 9,
+  "pax_source": "https://dhmi.gov.tr/Lists/Istatislikler/Attachments/416/YOLCU.pdf",
+  "secondary_fields": [],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://dhmi.gov.tr/Lists/Istatislikler/Attachments/416/YOLCU.pdf"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "EDDM": {
+  "name": "Munich",
+  "as_of": "",
+  "pax_2025": 43394442,
+  "pax_rank_2025": 10,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "EGKK": {
+  "name": "London Gatwick",
+  "as_of": "",
+  "pax_2025": 42775241,
+  "pax_rank_2025": 11,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LTAI": {
+  "name": "Antalya",
+  "as_of": "",
+  "pax_2025": 39160491,
+  "pax_rank_2025": 12,
+  "pax_source": "https://dhmi.gov.tr/Lists/Istatislikler/Attachments/416/YOLCU.pdf",
+  "secondary_fields": [],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://dhmi.gov.tr/Lists/Istatislikler/Attachments/416/YOLCU.pdf"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "EIDW": {
+  "name": "Dublin",
+  "as_of": "",
+  "pax_2025": 36420915,
+  "pax_rank_2025": 13,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LPPT": {
+  "name": "Lisbon Humberto Delgado",
+  "as_of": "",
+  "pax_2025": 36126000,
+  "pax_rank_2025": 14,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LFPO": {
+  "name": "Paris Orly",
+  "as_of": "",
+  "pax_2025": 34927304,
+  "pax_rank_2025": 15,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LGAV": {
+  "name": "Athens",
+  "as_of": "",
+  "pax_2025": 33993746,
+  "pax_rank_2025": 16,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LEPA": {
+  "name": "Palma de Mallorca",
+  "as_of": "",
+  "pax_2025": 33806427,
+  "pax_rank_2025": 17,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LSZH": {
+  "name": "Zurich",
+  "as_of": "",
+  "pax_2025": 32593966,
+  "pax_rank_2025": 18,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LOWW": {
+  "name": "Vienna",
+  "as_of": "",
+  "pax_2025": 32559115,
+  "pax_rank_2025": 19,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "EKCH": {
+  "name": "Copenhagen",
+  "as_of": "",
+  "pax_2025": 32433694,
+  "pax_rank_2025": 20,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "EGCC": {
+  "name": "Manchester",
+  "as_of": "",
+  "pax_2025": 32072136,
+  "pax_rank_2025": 21,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LIMC": {
+  "name": "Milan Malpensa",
+  "as_of": "",
+  "pax_2025": 31385585,
+  "pax_rank_2025": 22,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "EGSS": {
+  "name": "London Stansted",
+  "as_of": "",
+  "pax_2025": 29758490,
+  "pax_rank_2025": 23,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "ENGM": {
+  "name": "Oslo Gardermoen",
+  "as_of": "",
+  "pax_2025": 27072860,
+  "pax_rank_2025": 24,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LEMG": {
+  "name": "Malaga",
+  "as_of": "",
+  "pax_2025": 26760549,
+  "pax_rank_2025": 25,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "EDDB": {
+  "name": "Berlin Brandenburg",
+  "as_of": "",
+  "pax_2025": 26050740,
+  "pax_rank_2025": 26,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "EBBR": {
+  "name": "Brussels",
+  "as_of": "",
+  "pax_2025": 24383115,
+  "pax_rank_2025": 27,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "ESSA": {
+  "name": "Stockholm Arlanda",
+  "as_of": "",
+  "pax_2025": 24294277,
+  "pax_rank_2025": 28,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "EPWA": {
+  "name": "Warsaw Chopin",
+  "as_of": "",
+  "pax_2025": 24097059,
+  "pax_rank_2025": 29,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "EDDL": {
+  "name": "Dusseldorf",
+  "as_of": "",
+  "pax_2025": 21000000,
+  "pax_rank_2025": 30,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LEAL": {
+  "name": "Alicante-Elche",
+  "as_of": "",
+  "pax_2025": 19950394,
+  "pax_rank_2025": 31,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LHBP": {
+  "name": "Budapest",
+  "as_of": "",
+  "pax_2025": 19584000,
+  "pax_rank_2025": 32,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LSGG": {
+  "name": "Geneva",
+  "as_of": "",
+  "pax_2025": 17848371,
+  "pax_rank_2025": 33,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "EGGW": {
+  "name": "London Luton",
+  "as_of": "",
+  "pax_2025": 17770247,
+  "pax_rank_2025": 34,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LKPR": {
+  "name": "Prague",
+  "as_of": "",
+  "pax_2025": 17750528,
+  "pax_rank_2025": 35,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LROP": {
+  "name": "Bucharest Henri Coanda",
+  "as_of": "",
+  "pax_2025": 17005524,
+  "pax_rank_2025": 36,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "EFHK": {
+  "name": "Helsinki",
+  "as_of": "",
+  "pax_2025": 16980287,
+  "pax_rank_2025": 37,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "EGPH": {
+  "name": "Edinburgh",
+  "as_of": "",
+  "pax_2025": 16970685,
+  "pax_rank_2025": 38,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LPPR": {
+  "name": "Porto",
+  "as_of": "",
+  "pax_2025": 16939000,
+  "pax_rank_2025": 39,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LIME": {
+  "name": "Milan Bergamo",
+  "as_of": "",
+  "pax_2025": 16937976,
+  "pax_rank_2025": 40,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "GCLP": {
+  "name": "Gran Canaria",
+  "as_of": "",
+  "pax_2025": 15826553,
+  "pax_rank_2025": 41,
+  "pax_source": "https://www.aena.es/es/prensa/los-aeropuertos-canarios-cierran-2025-con-mas-de-54-millones-de---pasajeros.html",
+  "secondary_fields": [],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.aena.es/es/prensa/los-aeropuertos-canarios-cierran-2025-con-mas-de-54-millones-de---pasajeros.html"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LFMN": {
+  "name": "Nice Cote d'Azur",
+  "as_of": "",
+  "pax_2025": 15226077,
+  "pax_rank_2025": 42,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "EDDH": {
+  "name": "Hamburg",
+  "as_of": "",
+  "pax_2025": 14800000,
+  "pax_rank_2025": 43,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LTAC": {
+  "name": "Ankara Esenboga",
+  "as_of": "",
+  "pax_2025": 13987298,
+  "pax_rank_2025": 44,
+  "pax_source": "https://dhmi.gov.tr/Lists/Istatislikler/Attachments/416/YOLCU.pdf",
+  "secondary_fields": [],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://dhmi.gov.tr/Lists/Istatislikler/Attachments/416/YOLCU.pdf"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "GCTS": {
+  "name": "Tenerife Sur",
+  "as_of": "",
+  "pax_2025": 13969678,
+  "pax_rank_2025": 45,
+  "pax_source": "https://www.aena.es/es/prensa/los-aeropuertos-canarios-cierran-2025-con-mas-de-54-millones-de---pasajeros.html",
+  "secondary_fields": [],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.aena.es/es/prensa/los-aeropuertos-canarios-cierran-2025-con-mas-de-54-millones-de---pasajeros.html"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "EGBB": {
+  "name": "Birmingham",
+  "as_of": "",
+  "pax_2025": 13663877,
+  "pax_rank_2025": 46,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LIRN": {
+  "name": "Naples",
+  "as_of": "",
+  "pax_2025": 13271094,
+  "pax_rank_2025": 47,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "EPKK": {
+  "name": "Krakow",
+  "as_of": "",
+  "pax_2025": 13248355,
+  "pax_rank_2025": 48,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LTBJ": {
+  "name": "Izmir Adnan Menderes",
+  "as_of": "",
+  "pax_2025": 12660080,
+  "pax_rank_2025": 49,
+  "pax_source": "https://dhmi.gov.tr/Lists/Istatislikler/Attachments/416/YOLCU.pdf",
+  "secondary_fields": [],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://dhmi.gov.tr/Lists/Istatislikler/Attachments/416/YOLCU.pdf"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LICC": {
+  "name": "Catania",
+  "as_of": "",
+  "pax_2025": 12369485,
+  "pax_rank_2025": 50,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LIPZ": {
+  "name": "Venice Marco Polo",
+  "as_of": "",
+  "pax_2025": 11850336,
+  "pax_rank_2025": 51,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LEVC": {
+  "name": "Valencia",
+  "as_of": "",
+  "pax_2025": 11847527,
+  "pax_rank_2025": 52,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "EBCI": {
+  "name": "Brussels South Charleroi",
+  "as_of": "",
+  "pax_2025": 11545067,
+  "pax_rank_2025": 53,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LFML": {
+  "name": "Marseille Provence",
+  "as_of": "",
+  "pax_2025": 11258580,
+  "pax_rank_2025": 54,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LIPE": {
+  "name": "Bologna",
+  "as_of": "",
+  "pax_2025": 11138013,
+  "pax_rank_2025": 55,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LIML": {
+  "name": "Milan Linate",
+  "as_of": "",
+  "pax_2025": 11131764,
+  "pax_rank_2025": 56,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "EGGD": {
+  "name": "Bristol",
+  "as_of": "",
+  "pax_2025": 10833730,
+  "pax_rank_2025": 57,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LFLL": {
+  "name": "Lyon Saint-Exupery",
+  "as_of": "",
+  "pax_2025": 10666333,
+  "pax_rank_2025": 58,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LPFR": {
+  "name": "Faro",
+  "as_of": "",
+  "pax_2025": 10395000,
+  "pax_rank_2025": 59,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "EDDK": {
+  "name": "Cologne Bonn",
+  "as_of": "",
+  "pax_2025": 10100000,
+  "pax_rank_2025": 60,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LMML": {
+  "name": "Malta",
+  "as_of": "",
+  "pax_2025": 10061969,
+  "pax_rank_2025": 61,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LGIR": {
+  "name": "Heraklion",
+  "as_of": "",
+  "pax_2025": 10033151,
+  "pax_rank_2025": 62,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LCLK": {
+  "name": "Larnaca",
+  "as_of": "",
+  "pax_2025": 9910000,
+  "pax_rank_2025": 63,
+  "pax_source": "https://www.routesonline.com/airports/8258/hermes-airports/news/299665741/cyprus-airports-reach-all-time-high-passenger-traffic-in-2025",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.routesonline.com/airports/8258/hermes-airports/news/299665741/cyprus-airports-reach-all-time-high-passenger-traffic-in-2025"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LEZL": {
+  "name": "Seville",
+  "as_of": "",
+  "pax_2025": 9686487,
+  "pax_rank_2025": 64,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LFSB": {
+  "name": "EuroAirport Basel Mulhouse Freiburg",
+  "as_of": "",
+  "pax_2025": 9621959,
+  "pax_rank_2025": 65,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "EDDS": {
+  "name": "Stuttgart",
+  "as_of": "",
+  "pax_2025": 9569617,
+  "pax_rank_2025": 66,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LEIB": {
+  "name": "Ibiza",
+  "as_of": "",
+  "pax_2025": 9138224,
+  "pax_rank_2025": 67,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LICJ": {
+  "name": "Palermo",
+  "as_of": "",
+  "pax_2025": 9118922,
+  "pax_rank_2025": 68,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "GCRR": {
+  "name": "Lanzarote",
+  "as_of": "",
+  "pax_2025": 8920901,
+  "pax_rank_2025": 69,
+  "pax_source": "https://www.aena.es/es/prensa/los-aeropuertos-canarios-cierran-2025-con-mas-de-54-millones-de---pasajeros.html",
+  "secondary_fields": [],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.aena.es/es/prensa/los-aeropuertos-canarios-cierran-2025-con-mas-de-54-millones-de---pasajeros.html"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LBSF": {
+  "name": "Sofia",
+  "as_of": "",
+  "pax_2025": 8413762,
+  "pax_rank_2025": 70,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "EGPF": {
+  "name": "Glasgow",
+  "as_of": "",
+  "pax_2025": 8207395,
+  "pax_rank_2025": 71,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "BIKF": {
+  "name": "Keflavik",
+  "as_of": "",
+  "pax_2025": 8159461,
+  "pax_rank_2025": 72,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LGTS": {
+  "name": "Thessaloniki",
+  "as_of": "",
+  "pax_2025": 7982798,
+  "pax_rank_2025": 73,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LIBD": {
+  "name": "Bari",
+  "as_of": "",
+  "pax_2025": 7977881,
+  "pax_rank_2025": 74,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LFBO": {
+  "name": "Toulouse-Blagnac",
+  "as_of": "",
+  "pax_2025": 7630871,
+  "pax_rank_2025": 75,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "EPGD": {
+  "name": "Gdansk",
+  "as_of": "",
+  "pax_2025": 7393016,
+  "pax_rank_2025": 76,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "EPKT": {
+  "name": "Katowice",
+  "as_of": "",
+  "pax_2025": 7299085,
+  "pax_rank_2025": 77,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LFRS": {
+  "name": "Nantes Atlantique",
+  "as_of": "",
+  "pax_2025": 7182046,
+  "pax_rank_2025": 78,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "GCXO": {
+  "name": "Tenerife Norte",
+  "as_of": "",
+  "pax_2025": 7174977,
+  "pax_rank_2025": 79,
+  "pax_source": "https://www.aena.es/es/prensa/los-aeropuertos-canarios-cierran-2025-con-mas-de-54-millones-de---pasajeros.html",
+  "secondary_fields": [],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.aena.es/es/prensa/los-aeropuertos-canarios-cierran-2025-con-mas-de-54-millones-de---pasajeros.html"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "EVRA": {
+  "name": "Riga",
+  "as_of": "",
+  "pax_2025": 7111000,
+  "pax_rank_2025": 80,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LGRP": {
+  "name": "Rhodes",
+  "as_of": "",
+  "pax_2025": 7093264,
+  "pax_rank_2025": 81,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LEBB": {
+  "name": "Bilbao",
+  "as_of": "",
+  "pax_2025": 7062681,
+  "pax_rank_2025": 82,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "EHEH": {
+  "name": "Eindhoven",
+  "as_of": "",
+  "pax_2025": 6956486,
+  "pax_rank_2025": 83,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "GCFV": {
+  "name": "Fuerteventura",
+  "as_of": "",
+  "pax_2025": 6886935,
+  "pax_rank_2025": 84,
+  "pax_source": "https://www.aena.es/es/prensa/los-aeropuertos-canarios-cierran-2025-con-mas-de-54-millones-de---pasajeros.html",
+  "secondary_fields": [],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://www.aena.es/es/prensa/los-aeropuertos-canarios-cierran-2025-con-mas-de-54-millones-de---pasajeros.html"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "EGAA": {
+  "name": "Belfast International",
+  "as_of": "",
+  "pax_2025": 6750440,
+  "pax_rank_2025": 85,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "ENBR": {
+  "name": "Bergen Flesland",
+  "as_of": "",
+  "pax_2025": 6704306,
+  "pax_rank_2025": 86,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LFOB": {
+  "name": "Paris Beauvais-Tille",
+  "as_of": "",
+  "pax_2025": 6676328,
+  "pax_rank_2025": 87,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LIRP": {
+  "name": "Pisa",
+  "as_of": "",
+  "pax_2025": 5964000,
+  "pax_rank_2025": 88,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LFBD": {
+  "name": "Bordeaux-Merignac",
+  "as_of": "",
+  "pax_2025": 5873275,
+  "pax_rank_2025": 89,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LTBS": {
+  "name": "Dalaman",
+  "as_of": "",
+  "pax_2025": 5638025,
+  "pax_rank_2025": 90,
+  "pax_source": "https://dhmi.gov.tr/Lists/Istatislikler/Attachments/416/YOLCU.pdf",
+  "secondary_fields": [],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://dhmi.gov.tr/Lists/Istatislikler/Attachments/416/YOLCU.pdf"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "EGGP": {
+  "name": "Liverpool John Lennon",
+  "as_of": "",
+  "pax_2025": 5611423,
+  "pax_rank_2025": 91,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "EGNT": {
+  "name": "Newcastle",
+  "as_of": "",
+  "pax_2025": 5480401,
+  "pax_rank_2025": 92,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "ESGG": {
+  "name": "Gothenburg Landvetter",
+  "as_of": "",
+  "pax_2025": 5434878,
+  "pax_rank_2025": 93,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LTDB": {
+  "name": "Cukurova (Adana-Mersin)",
+  "as_of": "",
+  "pax_2025": 5401952,
+  "pax_rank_2025": 94,
+  "pax_source": "https://dhmi.gov.tr/Lists/Istatislikler/Attachments/416/YOLCU.pdf",
+  "secondary_fields": [],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://dhmi.gov.tr/Lists/Istatislikler/Attachments/416/YOLCU.pdf"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "ELLX": {
+  "name": "Luxembourg",
+  "as_of": "",
+  "pax_2025": 5361456,
+  "pax_rank_2025": 95,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LIEE": {
+  "name": "Cagliari",
+  "as_of": "",
+  "pax_2025": 5245912,
+  "pax_rank_2025": 96,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "EDDV": {
+  "name": "Hannover",
+  "as_of": "",
+  "pax_2025": 5223745,
+  "pax_rank_2025": 97,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)",
+  "pax_note": "2025 not reported in source list; value is the 2024 figure shown there; ranked at the position the list gives"
+ },
+ "EYVI": {
+  "name": "Vilnius",
+  "as_of": "",
+  "pax_2025": 5113452,
+  "pax_rank_2025": 98,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LIMF": {
+  "name": "Turin",
+  "as_of": "",
+  "pax_2025": 5006169,
+  "pax_rank_2025": 99,
+  "pax_source": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe",
+  "secondary_fields": [
+   "pax_2025"
+  ],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)"
+ },
+ "LPMA": {
+  "name": "Madeira (Funchal)",
+  "as_of": "",
+  "pax_2025": 5000000,
+  "pax_rank_2025": 100,
+  "pax_source": "https://portugal.gov.pt/gc25/comunicacao/comunicados/aeroporto-da-madeira-alcanca-5-milhoes-de-passageiros",
+  "secondary_fields": [],
+  "stars": [],
+  "holding_fixes": [],
+  "corridors": [],
+  "systems": [],
+  "sources": [
+   "https://portugal.gov.pt/gc25/comunicacao/comunicados/aeroporto-da-madeira-alcanca-5-milhoes-de-passageiros"
+  ],
+  "status": "not_collected: web-fetch/search budget exhausted and eAIP hosts blocked for direct download (see _notes/arrivals-eu.md)",
+  "pax_note": "lower bound: 5,000,000 reached by late Nov 2025 per Portuguese government release; full-year figure not collected"
+ }
+}

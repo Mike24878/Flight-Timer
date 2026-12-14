@@ -1,0 +1,1058 @@
+{
+ "AMS": [
+  {
+   "type": "video",
+   "title": "AMS LIVE - LIVE Polderbaan 18R arrivals at Amsterdam Schiphol",
+   "channel_id": "UCDRT7uomQAQFfFzGT4T7Ekg",
+   "example_url": "https://www.youtube.com/watch?v=A8w54Lhy6Eg",
+   "source": "https://www.youtube.com/@AMSLIVE | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=A8w54Lhy6Eg&format=json",
+   "schedule": "usual hours",
+   "view": "Polderbaan runway 18R arrivals (other Schiphol spots on other days)",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": true
+  },
+  {
+   "type": "video",
+   "title": "Euro Aviation TV - LIVE 18R Polderbaan arrivals from Amsterdam Schiphol (channel covers several European airports)",
+   "channel_id": "UC_dbS8B2kKvVlcAzlozH44w",
+   "example_url": "https://www.youtube.com/watch?v=RAS-CFkN-JM",
+   "source": "https://www.youtube.com/@EuroAviationTV | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=RAS-CFkN-JM&format=json",
+   "schedule": "usual hours",
+   "view": "Polderbaan 18R arrivals; channel-level embed may show another European airport",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": true
+  },
+  {
+   "type": "video",
+   "title": "Airflybest - LIVE plane spotting at Amsterdam Schiphol (AMS), close-ups",
+   "channel_id": "UCnmbG6HblWF_hkIu-ki6xAQ",
+   "example_url": "https://www.youtube.com/watch?v=h-Sn_tWUsp8",
+   "source": "https://www.youtube.com/@Airflybest | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=h-Sn_tWUsp8&format=json",
+   "schedule": "usual hours",
+   "view": "Schiphol close-ups (spot not stated)",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": true,
+   "verification": "video_oembed",
+   "note": "Fresh oEmbed: author Airflybest, iframe returned; title undated. Channel page gives no airport list (keywords Amsterdam, Schiphol). feeds.md had attributed this video to a 'Joe Adam' channel UCK55q-7SjiqlONJuCF-qHgg; oEmbed shows the author is Airflybest, so that attribution was wrong."
+  }
+ ],
+ "ATL": [
+  {
+   "type": "video",
+   "title": "Center of Aviation - LIVE Evening Plane Spotting at Atlanta Airport (ATL/KATL)",
+   "channel_id": "UCo3qJL3rMJvYmRvO4Ug11dw",
+   "example_url": "https://www.youtube.com/watch?v=wr9vMYwBBLk",
+   "source": "https://www.youtube.com/@CenterofAviation | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=wr9vMYwBBLk&format=json",
+   "schedule": "usual hours",
+   "view": "Atlanta airfield (evening sessions); channel also posts sim and trip content, so channel-level embed is live only during sessions",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": true
+  },
+  {
+   "type": "video",
+   "title": "Carolina Aviation - LIVE takeoffs and landings (home base RDU; also ATL, CLT, IAD sessions)",
+   "channel_id": "UCzyIH7UxW2uGOAhWwzZhscA",
+   "example_url": "https://www.youtube.com/watch?v=oDCCZFcu6_M",
+   "source": "https://www.youtube.com/@CarolinaAviation | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=oDCCZFcu6_M&format=json",
+   "schedule": "usual hours",
+   "view": "Example video is ATL runway action with ATC; channel description says live streams at RDU and trips to Charlotte and Dulles",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": true
+  },
+  {
+   "type": "video",
+   "title": "L.A FLIGHTS - LIVE ATLANTA (ATL) plane spotting (occasional trips; channel mostly LAX)",
+   "channel_id": "UC7WAqB7dyv1t8jKunD-8krA",
+   "example_url": "https://www.youtube.com/watch?v=0IA3JF6xT9w",
+   "source": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=0IA3JF6xT9w&format=json",
+   "schedule": "usual hours",
+   "view": "Atlanta Hartsfield-Jackson runways (session dated March 25, year not in title); channel-level embed usually shows LAX",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": true,
+   "verification": "video_oembed",
+   "note": "Fresh oEmbed read: author L.A FLIGHTS (@L.A.FLIGHTS). Channel ID as already recorded under LAX in airport_live.json. Candidate taken from feeds.md. Rotating channel: embed by video ID."
+  }
+ ],
+ "BOS": [
+  {
+   "type": "video",
+   "title": "Boston Logan View EastieGuys - off-airport cams on South Runway 04L/22R",
+   "channel_id": "UCjv7CEme1v-ShPG5aSImS0A",
+   "example_url": null,
+   "source": "https://www.youtube.com/@BostonLoganViewEastieGuys-g6c | https://airportwebcams.net/boston-logan-international-airport-webcam/",
+   "schedule": "",
+   "view": "Two cams north of the airport on runway 04L/22R and taxiways (per airportwebcams.net)",
+   "verified": false,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": null,
+   "verification": "channel_name_plus_aggregator",
+   "note": "Channel ID read from channel page; page showed no description. Airport tie rests on the channel name and airportwebcams.net (secondary). No video checked."
+  },
+  {
+   "type": "video",
+   "title": "Logan in Flight - Boston Logan plane spotting from nearby spots (live streams per airportwebcams.net)",
+   "channel_id": "UCXWLm3D9yhffVg4UUOPgC5g",
+   "example_url": null,
+   "source": "https://www.youtube.com/@loganinflight | https://airportwebcams.net/boston-logan-international-airport-webcam/",
+   "schedule": "",
+   "view": "Boston Logan from nearby spotting locations",
+   "verified": false,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": null,
+   "verification": "channel_description_plus_aggregator",
+   "note": "Channel description is about Boston Logan footage; 'live stream' appears only in its keywords. airportwebcams.net (secondary) lists it as a streamer with regular broadcasts. No video checked."
+  }
+ ],
+ "CGN": [
+  {
+   "type": "link",
+   "title": "Koeln Bonn Airport official webcams (live apron stream at Terminal 1 C-star; Vorfeld Terminal 1C, Vorfeld Terminal 2, Vorfeld Cargo)",
+   "channel_id": null,
+   "example_url": "https://www.koeln-bonn-airport.de/fluggaeste/flughafen-erleben/webcams.html",
+   "source": "https://www.koeln-bonn-airport.de/fluggaeste/flughafen-erleben/webcams.html | https://airportwebcams.net/cologne-bonn-airport-webcam/",
+   "schedule": "24/7 per page; airportwebcams.net says 10-12 min security delay",
+   "view": "Passenger and cargo aprons",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "Footer '© 2026 Köln Bonn Airport'; no webcam terms or embedding statement; HLS stream hosted by a third party (1000eyes.de); link only",
+   "embeddable": false,
+   "verification": "official_page",
+   "note": "Fresh read via the old URL koeln-bonn-airport.de/am-airport/airport-webcam.html; canonical path is the one given. Delay figures only from airportwebcams.net (secondary). Do not hot-link the HLS playlist."
+  }
+ ],
+ "CLT": [
+  {
+   "type": "video",
+   "title": "Sierra Bravo TV - live streams from home base Charlotte Douglas (CLT)",
+   "channel_id": "UCQrYGMCZj5KYtO_4XufHNfg",
+   "example_url": null,
+   "source": "https://www.youtube.com/@SierraBravoTV | https://airportwebcams.net/charlotte-douglas-international-airport-webcam/",
+   "schedule": "usual hours",
+   "view": "Charlotte Douglas (spot not stated)",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": null,
+   "verification": "channel_description_only",
+   "note": "Channel description: home base CLT, live streams from there (formerly based at SDF). No video checked."
+  }
+ ],
+ "DEN": [
+  {
+   "type": "video",
+   "title": "Captain Will - plane spotting at Denver International (channel also streams flight-sim VATSIM events)",
+   "channel_id": "UCkKHN861aj_9UixrDR_B8ug",
+   "example_url": null,
+   "source": "https://www.youtube.com/@Captain_Will | https://airportwebcams.net/denver-international-airport-webcam/",
+   "schedule": "",
+   "view": "Denver International (spot not stated)",
+   "verified": false,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": null,
+   "verification": "channel_description_plus_aggregator",
+   "note": "Channel description names plane spotting at Denver International, but its stated live streams are VATSIM flight-sim events; airportwebcams.net (secondary, stored copy 2026-11-09) lists it as a DEN live streamer. A channel-level live embed may show a flight sim. No video checked."
+  }
+ ],
+ "DFW": [
+  {
+   "type": "video",
+   "title": "Runway DFW - live aviation streams based at Dallas/Fort Worth International",
+   "channel_id": "UCxEfOZF4qEwygVVxlpPBObw",
+   "example_url": null,
+   "source": "https://www.youtube.com/@RunwayDFW | https://airportwebcams.net/dallas-fort-worth-international-airport-webcam/",
+   "schedule": "usual hours",
+   "view": "DFW (spot not stated); channel says multiple streams each week",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": null,
+   "verification": "channel_description_only",
+   "note": "Channel description: based at DFW, multiple streams each week. No video ID checked, so embeddability unknown."
+  }
+ ],
+ "DUB": [
+  {
+   "type": "video",
+   "title": "DubJet Aviation Videos - Dublin Airport live streams (plane spotting from the airport's sidelines)",
+   "channel_id": "UC_pswI1cii7RFiz7yYcExGw",
+   "example_url": null,
+   "source": "https://www.youtube.com/@DubJetAV | https://airportwebcams.net/dublin-airport-webcam/",
+   "schedule": "usual hours",
+   "view": "Dublin Airport sidelines",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": null,
+   "verification": "channel_description_only",
+   "note": "Channel description: 'Dublin Airport Live Streams'; only DUB named. No schedule; no video checked."
+  },
+  {
+   "type": "video",
+   "title": "EU Plane Spotters - airport livestreams, Dublin plus other European airports",
+   "channel_id": "UCKuq85Q0BCGWJ4Pl93ThkPg",
+   "example_url": null,
+   "source": "https://www.youtube.com/@euplanespotters | https://airportwebcams.net/dublin-airport-webcam/",
+   "schedule": "",
+   "view": "Dublin named; other European airports too",
+   "verified": false,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": null,
+   "verification": "channel_description_plus_aggregator",
+   "note": "Channel description mentions airport livestreams and names Dublin Airport, but also travel/lifestyle content and other airports. Rotating; no video checked."
+  }
+ ],
+ "DUS": [
+  {
+   "type": "link",
+   "title": "Duesseldorf Airport official webcams (Flugzeugabfertigung, Rollweg, Vorfeld, Flugbetrieb, Terminal)",
+   "channel_id": null,
+   "example_url": "https://www.dus.com/de-de/erleben/webcams",
+   "source": "https://www.dus.com/de-de/erleben/webcams | https://airportwebcams.net/dusseldorf-airport-webcam/",
+   "schedule": "continuous video; airportwebcams.net says 12-minute security delay (not stated on the page I read)",
+   "view": "Aircraft handling, taxiway, apron, flight operations, terminal check-in hall (pixelated)",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "No copyright, terms or embedding statement on the page; link only",
+   "embeddable": false,
+   "verification": "official_page",
+   "note": "Fresh read. Page says five webcams. The 12-minute delay and the runway 05/23 view details come only from airportwebcams.net (secondary)."
+  }
+ ],
+ "FLL": [
+  {
+   "type": "video",
+   "title": "HORI's BOX - weekend airport live streams (FLL per airportwebcams.net); also Haulover Inlet boats",
+   "channel_id": "UCNhKsVHclT2v3JSARoV2IQg",
+   "example_url": null,
+   "source": "https://www.youtube.com/@HORISBOX | https://airportwebcams.net/fort-lauderdale-airport-webcam/",
+   "schedule": "weekends, sometimes weekdays",
+   "view": "Airport not named by the channel; aggregator lists it for FLL",
+   "verified": false,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": null,
+   "verification": "channel_description_plus_aggregator",
+   "note": "Channel description: airport live streams on weekends, also boats at Haulover Inlet; names no airport. FLL tie from airportwebcams.net (secondary). No video checked."
+  }
+ ],
+ "FNC": [
+  {
+   "type": "video",
+   "title": "Madeira Airport Live - Madeira Airport LIVE 24/7 ATC",
+   "channel_id": "UCwTBv_iSPKJZ8jAeeDPJZnw",
+   "example_url": "https://www.youtube.com/watch?v=WgKgF9JnvbE",
+   "source": "https://www.youtube.com/@madeiraairportlive | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=WgKgF9JnvbE&format=json",
+   "schedule": "24/7",
+   "view": "Madeira (Cristiano Ronaldo) airfield, with ATC audio",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": true
+  }
+ ],
+ "FRA": [
+  {
+   "type": "video",
+   "title": "Planespotter-Rhein-Main - regular livestreams from Frankfurt Airport (FRA)",
+   "channel_id": "UCwCtFkNek40kZdKesRHKuIA",
+   "example_url": null,
+   "source": "https://www.youtube.com/@Planespotter-Rhein-Main/streams | https://airportwebcams.net/frankfurt-international-airport-webcam/",
+   "schedule": "usual hours",
+   "view": "Frankfurt Airport (German-language channel)",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": null,
+   "verification": "channel_description_only",
+   "note": "Channel description: regular livestreams from Frankfurt Airport. Listed by airportwebcams.net (secondary). No video ID found, so not oEmbed-checked. Single-airport channel, but it also posts non-live videos."
+  },
+  {
+   "type": "video",
+   "title": "One and More Aviation - regular livestreams from Frankfurt Airport",
+   "channel_id": "UC4Wd3aS1XKA39dCveZExSkg",
+   "example_url": null,
+   "source": "https://www.youtube.com/@oneandmoreaviation | https://airportwebcams.net/frankfurt-international-airport-webcam/",
+   "schedule": "usual hours (regular livestreams)",
+   "view": "Frankfurt take-offs and landings",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": null,
+   "verification": "channel_description_only",
+   "note": "Channel page read only as a WebFetch stored copy dated 2026-10-18: description says it focuses on Frankfurt Airport and offers regular livestreams. No video checked."
+  }
+ ],
+ "HAM": [
+  {
+   "type": "link",
+   "title": "Hamburg Airport official webcams (Vorfeld Nord, Vorfeld Sued, Terminal 1, Terminal 2), 15-minute security delay",
+   "channel_id": null,
+   "example_url": "https://www.hamburg-airport.de/de/orientieren-erleben/airport-erleben/webcam-10932",
+   "source": "https://www.hamburg-airport.de/de/orientieren-erleben/airport-erleben/webcam-10932 | https://airportwebcams.net/hamburg-airport-webcam/",
+   "schedule": "continuous video, shown with a 15-minute delay",
+   "view": "North and south aprons (aircraft traffic) plus two terminal interiors",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "Footer '© Flughafen Hamburg GmbH'; no webcam terms or embedding statement; streams are HLS (.m3u8) in the page; link only",
+   "embeddable": false,
+   "verification": "official_page",
+   "note": "Fresh read. The page states a 15-minute delay 'for security reasons'. Do not hot-link the HLS playlists: no permission stated."
+  }
+ ],
+ "HEL": [
+  {
+   "type": "video",
+   "title": "Helsinki Spotting - aviation at Helsinki-Vantaa (live streams per airportwebcams.net)",
+   "channel_id": "UCPsNO2v-dopnleat8uliv-g",
+   "example_url": null,
+   "source": "https://www.youtube.com/@HELSINKIspotting | https://airportwebcams.net/helsinki-vantaa-airport-webcam/",
+   "schedule": "",
+   "view": "Helsinki-Vantaa (spot not stated)",
+   "verified": false,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": null,
+   "verification": "channel_description_plus_aggregator",
+   "note": "Channel description: mostly Helsinki-Vantaa aviation; does not mention live streams. airportwebcams.net (secondary) lists it as a live streamer. No video checked."
+  }
+ ],
+ "HND": [
+  {
+   "type": "video",
+   "title": "sola channel - live aircraft streams from various spots at Haneda and Narita, several times a week",
+   "channel_id": "UCdx0QbTyxgKQOjlph3Qm-oA",
+   "example_url": null,
+   "source": "https://www.youtube.com/@sola747 | https://airportwebcams.net/tokyo-haneda-airport-webcam-2/",
+   "schedule": "several times a week",
+   "view": "Haneda or Narita, shooting point varies",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": null,
+   "verification": "channel_description_only",
+   "note": "Channel description names Haneda and Narita. Rotates between two airports: needs per-video IDs; none checked."
+  }
+ ],
+ "HNL": [
+  {
+   "type": "video",
+   "title": "Reverse Ops - plane spotting live streams from Daniel K. Inouye International (Honolulu), three times a week",
+   "channel_id": "UCKcDyXwWIlVRa_7XNWXyYFQ",
+   "example_url": null,
+   "source": "https://www.youtube.com/@ReverseOps",
+   "schedule": "usual hours",
+   "view": "Honolulu (PHNL) airfield",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": null,
+   "verification": "channel_description_only",
+   "note": "Channel description: based at PHNL, live three times a week. No HNL video ID checked. Channel also streams elsewhere (JFK TWA Hotel video), so channel-level embed may show another airport."
+  }
+ ],
+ "JFK": [
+  {
+   "type": "video",
+   "title": "PLANES & FRIENDS - JFK Airport LIVESTREAM, nonstop aviation action from New York",
+   "channel_id": "UCWRF4e8eNqvbLXDk-rPhx3w",
+   "example_url": "https://www.youtube.com/watch?v=VJ0vntHrink",
+   "source": "https://www.youtube.com/@PlanesAndFriends | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=VJ0vntHrink&format=json | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=tqufVZvS1ME&format=json",
+   "schedule": "usual hours",
+   "view": "JFK runways (channel covers mostly JFK, occasionally other airports)",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": true
+  },
+  {
+   "type": "video",
+   "title": "AIRLINE VIDEOS - LIVE JFK Plane Spotting (occasional; channel mostly LAX)",
+   "channel_id": "UCZpB0MKAHs4k_TTpHllCLSQ",
+   "example_url": "https://www.youtube.com/watch?v=VxAJT0kQ2kU",
+   "source": "https://www.youtube.com/@AIRLINEVIDEOS | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=VxAJT0kQ2kU&format=json",
+   "schedule": "usual hours",
+   "view": "JFK arrivals and departures; channel-level embed usually shows another airport",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": true
+  },
+  {
+   "type": "video",
+   "title": "Reverse Ops - LIVE TWA Hotel plane spotting at JFK (occasional; channel home base HNL)",
+   "channel_id": "UCKcDyXwWIlVRa_7XNWXyYFQ",
+   "example_url": "https://www.youtube.com/watch?v=GC7J40yoYkE",
+   "source": "https://www.youtube.com/@ReverseOps | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=GC7J40yoYkE&format=json",
+   "schedule": "usual hours",
+   "view": "JFK from the TWA Hotel; channel normally streams Honolulu (PHNL)",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": true,
+   "verification": "video_oembed",
+   "note": "Fresh oEmbed: 'Live TWA HOTEL PLANE SPOTTING at JFK NEW YORK', author Reverse Ops. Channel description: based at Daniel K. Inouye Intl (PHNL), goes live three times a week. Rotating: embed by video ID."
+  }
+ ],
+ "LAS": [
+  {
+   "type": "video",
+   "title": "Flightradar24 - LAS Vegas Airport LIVE 24/7 with views of 26R & 26L",
+   "channel_id": "UCcGI_kXwKl_QhyW9jK_8gIA",
+   "example_url": "https://www.youtube.com/watch?v=V7_orOtu-oo",
+   "source": "https://www.youtube.com/@Flightradar24DotCom/streams | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=V7_orOtu-oo&format=json",
+   "schedule": "24/7",
+   "view": "Harry Reid runways 26R and 26L",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only. Channel runs several 24/7 airport streams at once, so the channel-level live_stream embed may show another airport; use the video URL",
+   "embeddable": true
+  },
+  {
+   "type": "video",
+   "title": "LAS Vegas Airport LIVE - runways 26R/26L with the Strip in the background",
+   "channel_id": "UCYDCnc3YBEqxfuhvQ4rxqSA",
+   "example_url": null,
+   "source": "https://www.youtube.com/@LASVEGASAIRPORTLIVE",
+   "schedule": "",
+   "view": "Departures and arrivals on runways 26R and 26L, Las Vegas Strip in background (per channel description)",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": null,
+   "verification": "channel_description_only",
+   "note": "Channel ID and description read from the channel page. No video ID found (stream lists are not readable through the fetcher), so oEmbed/embeddability not checked. Single-airport channel, so embed/live_stream?channel= should show LAS when live."
+  }
+ ],
+ "LAX": [
+  {
+   "type": "video",
+   "title": "AIRLINE VIDEOS - LIVE Los Angeles (LAX) Airport Plane Spotting",
+   "channel_id": "UCZpB0MKAHs4k_TTpHllCLSQ",
+   "example_url": "https://www.youtube.com/watch?v=n5cf3hi3Slc",
+   "source": "https://www.youtube.com/@AIRLINEVIDEOS | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=n5cf3hi3Slc&format=json",
+   "schedule": "usual hours",
+   "view": "LAX runways (spotting position varies); channel description says it also streams from other airports such as SXM",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": true
+  },
+  {
+   "type": "video",
+   "title": "L.A FLIGHTS - LIVE LAX Airport plane spotting",
+   "channel_id": "UC7WAqB7dyv1t8jKunD-8krA",
+   "example_url": "https://www.youtube.com/watch?v=ZUmcPcRCx1s",
+   "source": "https://www.youtube.com/channel/UC7WAqB7dyv1t8jKunD-8krA | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ZUmcPcRCx1s&format=json",
+   "schedule": "usual hours",
+   "view": "LAX runways (dated live sessions)",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": true
+  },
+  {
+   "type": "video",
+   "title": "LIVE LAX - live plane spotting at Los Angeles International",
+   "channel_id": "UCwzHn7MOuoc8b3auamOoXqA",
+   "example_url": null,
+   "source": "https://www.youtube.com/@LIVELAX.",
+   "schedule": "",
+   "view": "LAX takeoffs and landings (per channel description)",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": null
+  },
+  {
+   "type": "video",
+   "title": "AirlineVideosLive+ - LIVE 24/7 LAX Airport Action Runways 24L & 24R (with ATC)",
+   "channel_id": "UCox5yCEEjk4iYbhLgyj90EQ",
+   "example_url": "https://www.youtube.com/watch?v=n4I0d44oBEs",
+   "source": "https://www.youtube.com/@AirlineVideosLivePlus/streams | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=n4I0d44oBEs&format=json",
+   "schedule": "24/7",
+   "view": "LAX south complex, runways 24L and 24R",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": true
+  }
+ ],
+ "LCY": [
+  {
+   "type": "video",
+   "title": "SDTV Live - London aviation live streams (rotates between London airports)",
+   "channel_id": "UCscGu5ifZ0hfO9mQKEVUy5Q",
+   "example_url": null,
+   "source": "https://www.youtube.com/@SDTVLiveAviation | https://airportwebcams.net/london-city-airport-webcam/",
+   "schedule": "usual hours",
+   "view": "London airports; which one on a given day not stated",
+   "verified": false,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": null,
+   "verification": "channel_description_plus_aggregator",
+   "note": "Same channel as the LGW entry. airportwebcams.net (secondary) lists it for London City. No video checked."
+  },
+  {
+   "type": "video",
+   "title": "RankUpAviation - London planespotting live streams, three a week (London City, Stansted, RAF Mildenhall)",
+   "channel_id": "UC1mqHqRtOA7c5ip4cttSKeg",
+   "example_url": null,
+   "source": "https://www.youtube.com/@RankupAviation | https://airportwebcams.net/london-city-airport-webcam/",
+   "schedule": "three scheduled streams per week plus bonus streams",
+   "view": "London City (LCY) among its locations",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": null,
+   "verification": "channel_description_only",
+   "note": "Channel description names LCY, STN and RAF Mildenhall and three live streams per week. Rotates: needs per-video IDs; none checked. airportwebcams.net also lists it for LGW, which the channel description does not name."
+  }
+ ],
+ "LGW": [
+  {
+   "type": "video",
+   "title": "SDTV Live - London aviation live streams (rotates between London airports)",
+   "channel_id": "UCscGu5ifZ0hfO9mQKEVUy5Q",
+   "example_url": null,
+   "source": "https://www.youtube.com/@SDTVLiveAviation | https://airportwebcams.net/london-gatwick-airport-webcam/",
+   "schedule": "usual hours",
+   "view": "London airports; which one on a given day not stated",
+   "verified": false,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": null,
+   "verification": "channel_description_plus_aggregator",
+   "note": "Channel description: aviation live streaming, 'connecting the capital's airports' (London), names no airport. airportwebcams.net (secondary) lists it for LGW and LCY. Rotating channel: needs per-video IDs; none checked."
+  }
+ ],
+ "LHR": [
+  {
+   "type": "video",
+   "title": "BIG JET TV - Heathrow Airport LIVE 24/7 camera, plus presenter-led 'LIVE: London Heathrow Airport' shows",
+   "channel_id": "UCkQef3Fidr7tm3gNuXgGKPw",
+   "example_url": "https://www.youtube.com/watch?v=uDBYuEV4zjI",
+   "source": "https://www.youtube.com/@BigJetTV/videos | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=RzoaKk8epJU&format=json | https://en.wikipedia.org/wiki/Big_Jet_TV | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=uDBYuEV4zjI&format=json",
+   "schedule": "24/7",
+   "view": "Heathrow runways; 24/7 camera stream plus presenter shows from several filming locations around the airport (Wikipedia: six locations as of May 2025)",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": true
+  },
+  {
+   "type": "video",
+   "title": "Little & Great Adventures - LIVE 24/7 PTZ CCTV Heathrow Airport Plane Spotting",
+   "channel_id": "UCrRi157wAo3ibI1PUGWiFtQ",
+   "example_url": "https://www.youtube.com/watch?v=SgpSqiMGPiQ",
+   "source": "https://www.youtube.com/@LittleGreatAdventures | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=SgpSqiMGPiQ&format=json",
+   "schedule": "24/7",
+   "view": "Heathrow, PTZ camera following landings and takeoffs",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": true
+  }
+ ],
+ "LIS": [
+  {
+   "type": "video",
+   "title": "AVIACAO TV ('24h Aviation Channel', Portugal) - on-airport streaming cam at Lisbon per airportwebcams.net",
+   "channel_id": "UC0R-K3crhMX9jzswbmfIORw",
+   "example_url": null,
+   "source": "https://www.youtube.com/channel/UC0R-K3crhMX9jzswbmfIORw | https://airportwebcams.net/lisbon-international-airport-webcam/",
+   "schedule": "24h (channel's own words)",
+   "view": "On-airport near the SkyShop, north of the terminal, host-controlled, generally SW across runway 03/21 (per airportwebcams.net)",
+   "verified": false,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": null,
+   "verification": "channel_description_plus_aggregator",
+   "note": "Channel page read only as a stored copy (2026-10-11): '24h Aviation Channel', Portugal-based; Lisbon only in keywords. Camera location from airportwebcams.net (secondary). No video checked."
+  }
+ ],
+ "LTN": [
+  {
+   "type": "video",
+   "title": "SDTV Live - London aviation live streams (rotates between London airports)",
+   "channel_id": "UCscGu5ifZ0hfO9mQKEVUy5Q",
+   "example_url": null,
+   "source": "https://www.youtube.com/@SDTVLiveAviation | https://airportwebcams.net/london-luton-airport-webcam/",
+   "schedule": "usual hours",
+   "view": "London airports; which one on a given day not stated",
+   "verified": false,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": null,
+   "verification": "channel_description_plus_aggregator",
+   "note": "Same channel as LGW/LCY entries; airportwebcams.net (secondary) lists it for Luton. No video checked."
+  }
+ ],
+ "MAN": [
+  {
+   "type": "video",
+   "title": "Airliners Live - Manchester Airport LIVE (weekly shows)",
+   "channel_id": "UCMT8bf9CCfdLb_DTwJidOng",
+   "example_url": "https://www.youtube.com/watch?v=Kach3kLoRUg",
+   "source": "https://www.youtube.com/@AirlinersLive | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=Kach3kLoRUg&format=json",
+   "schedule": "usual hours",
+   "view": "Manchester Airport (multicam on Sunday show); channel lists Wed 10:00, Fri 10:00, Sun 09:00 UK time",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": true
+  },
+  {
+   "type": "video",
+   "title": "Simon Lowe Aviation - Manchester Airport Live, runway 23R arrivals",
+   "channel_id": "UCH3v-NvNtwmFFmK5PVGzkQg",
+   "example_url": "https://www.youtube.com/watch?v=or4OrWU0S00",
+   "source": "https://www.youtube.com/@SimonLoweAviation | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=or4OrWU0S00&format=json",
+   "schedule": "usual hours",
+   "view": "Manchester runway 23R arrivals; channel says live every Tuesday, Thursday and Saturday",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": true
+  },
+  {
+   "type": "video",
+   "title": "Macc Aviation - plane spotting livestreams, home airport Manchester (also visits London and other UK airports)",
+   "channel_id": "UCzunsM1zsg11ERGC3Axvxxw",
+   "example_url": null,
+   "source": "https://www.youtube.com/@MaccAviation | https://airportwebcams.net/edinburgh-airport-webcam/",
+   "schedule": "usual hours",
+   "view": "Manchester mostly; other UK airports on trips",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": null,
+   "verification": "channel_description_only",
+   "note": "Channel description: home airport Manchester, where most streams happen. Found via airportwebcams.net's Edinburgh page. Mostly-MAN but rotating; no video checked."
+  }
+ ],
+ "MEL": [
+  {
+   "type": "video",
+   "title": "Melbourne Flyer - live streams from Melbourne Airport (aims for weekly)",
+   "channel_id": "UCnksJSCumHaxXOOLFXvsK3A",
+   "example_url": null,
+   "source": "https://www.youtube.com/@MelbourneFlyer | https://airportwebcams.net/melbourne-airport-webcam/",
+   "schedule": "weekly sessions",
+   "view": "Melbourne Airport; some streams members-only",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": null,
+   "verification": "channel_description_only",
+   "note": "Channel description: live streams from Melbourne Airport, aims for weekly; also travel vlogs and members-only streams (those will not embed for the public). No video checked."
+  }
+ ],
+ "MIA": [
+  {
+   "type": "video",
+   "title": "Cruise Ships Live - LIVE 24/7 MIAMI Airport Action (with ATC)",
+   "channel_id": "UC-8U3VCeOEqdPJd2D77RqKw",
+   "example_url": "https://www.youtube.com/watch?v=c4NrJI-P1Cs",
+   "source": "https://www.youtube.com/@HauloverDaily | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=c4NrJI-P1Cs&format=json",
+   "schedule": "24/7",
+   "view": "Miami International airfield",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only. Channel mainly streams Haulover Inlet boats, so the channel-level embed will often show boats; use the video URL",
+   "embeddable": true
+  }
+ ],
+ "MSP": [
+  {
+   "type": "video",
+   "title": "MSP Airport LIVE - live shows from Minneapolis-St Paul International (hobby channel, not affiliated with MSP/MAC)",
+   "channel_id": "UCm9WVBYC-aFjJss4GTGYm0A",
+   "example_url": null,
+   "source": "https://www.youtube.com/@mspairportlive | https://airportwebcams.net/minneapolis-st-paul-international-airport-webcam/",
+   "schedule": "usual hours",
+   "view": "MSP (spot not stated)",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": null,
+   "verification": "channel_description_only",
+   "note": "Channel description: live shows covering commercial aviation at MSP; states it is not affiliated with MSP or the Metropolitan Airports Commission. No schedule; no video checked."
+  },
+  {
+   "type": "video",
+   "title": "MNCam - interactive live airport camera, Minneapolis (off-airport, west of MSP per airportwebcams.net)",
+   "channel_id": "UCGMCIiOelr1UlVNxFXibrgQ",
+   "example_url": null,
+   "source": "https://www.youtube.com/@mncam_com | https://mncam.com/ | https://airportwebcams.net/minneapolis-st-paul-international-airport-webcam/",
+   "schedule": "24/7 (keyword only)",
+   "view": "Controllable cam covering runways 17/35, 04/22, 12/30L&R, gates and terminals (per airportwebcams.net), about 5 s delay",
+   "verified": false,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": null,
+   "verification": "channel_description_plus_aggregator",
+   "note": "Channel description: live airport takeoffs/landings with viewer camera control; names no airport (Minneapolis, Delta, Sun Country and 24/7 only in keywords). MSP tie and view from airportwebcams.net (secondary). No video checked. Good 24/7 candidate if a video ID can be confirmed."
+  }
+ ],
+ "MSY": [
+  {
+   "type": "video",
+   "title": "Flightradar24 - FR24 MSY New Orleans LIVE 24/7",
+   "channel_id": "UCcGI_kXwKl_QhyW9jK_8gIA",
+   "example_url": "https://www.youtube.com/watch?v=iZRbml7fnXI",
+   "source": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=iZRbml7fnXI&format=json",
+   "schedule": "24/7",
+   "view": "New Orleans airfield",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only. Multi-stream channel: use the video URL, not the channel-level embed",
+   "embeddable": true
+  }
+ ],
+ "MUC": [
+  {
+   "type": "video",
+   "title": "Frank Aviation - livestreams from Munich Airport, south and north runways",
+   "channel_id": "UCnE4NITKDnX4D27045-MhkQ",
+   "example_url": null,
+   "source": "https://www.youtube.com/@FrankAviationHD | https://airportwebcams.net/munich-airport-webcam/",
+   "schedule": "usual hours (regular intervals)",
+   "view": "Munich south and north runways",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": null,
+   "verification": "channel_description_only",
+   "note": "Channel description (German): livestreams and videos at regular intervals from Munich Airport (EDDM), south and north runways. No video checked."
+  }
+ ],
+ "NRT": [
+  {
+   "type": "video",
+   "title": "Charlie FURUSHO NRT Base - streaming cam at Sakuranoyama Park facing runway 16R/34L (per airportwebcams.net)",
+   "channel_id": "UCvJZPd6aw2lb54M4E-vtwjw",
+   "example_url": null,
+   "source": "https://www.youtube.com/@charliefurushonrtbase3055 | https://airportwebcams.net/tokyo-narita-airport-webcam/",
+   "schedule": "",
+   "view": "Off-airport, Sakuranoyama Park NW of Narita, SE toward runway 16R/34L, taxiways, west gates (per aggregator)",
+   "verified": false,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": null,
+   "verification": "channel_name_plus_aggregator",
+   "note": "Channel description (aircraft photographer) does not mention live streams or Narita; tie rests on channel name 'NRT Base' and airportwebcams.net. No video checked."
+  },
+  {
+   "type": "video",
+   "title": "sola channel - live aircraft streams from various spots at Haneda and Narita, several times a week",
+   "channel_id": "UCdx0QbTyxgKQOjlph3Qm-oA",
+   "example_url": null,
+   "source": "https://www.youtube.com/@sola747",
+   "schedule": "several times a week",
+   "view": "Haneda or Narita, shooting point varies",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": null,
+   "verification": "channel_description_only",
+   "note": "Same channel as the HND entry; rotates between HND and NRT. No video checked."
+  }
+ ],
+ "ORD": [
+  {
+   "type": "video",
+   "title": "The Curious Spotter - LIVE Plane Spotting at Chicago O'Hare",
+   "channel_id": "UCtNU9KHJgefhdU5N0mFUU8g",
+   "example_url": "https://www.youtube.com/watch?v=Qu7mmtUzkI8",
+   "source": "https://www.youtube.com/@TheCuriousSpotter | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=Qu7mmtUzkI8&format=json",
+   "schedule": "usual hours",
+   "view": "O'Hare close-up landings/takeoffs with ATC audio (channel says frequent streams from ORD 'and beyond')",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": true
+  },
+  {
+   "type": "video",
+   "title": "AIRLINE VIDEOS - LIVE Chicago O'Hare (ORD) Plane Spotting (occasional; channel mostly LAX)",
+   "channel_id": "UCZpB0MKAHs4k_TTpHllCLSQ",
+   "example_url": "https://www.youtube.com/watch?v=keb0s_LrCGc",
+   "source": "https://www.youtube.com/@AIRLINEVIDEOS | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=keb0s_LrCGc&format=json",
+   "schedule": "usual hours",
+   "view": "O'Hare runways; channel-level embed usually shows another airport",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": true
+  }
+ ],
+ "PHX": [
+  {
+   "type": "video",
+   "title": "ThePlaneSpotter - Phoenix-based, live plane-spotting streams (also LAX, SFO, ATL, SAN)",
+   "channel_id": "UCiBrYMk3gywQ6TzBaALCqxw",
+   "example_url": null,
+   "source": "https://www.youtube.com/@ThePlaneSpotter1 | https://airportwebcams.net/phoenix-sky-harbor-airport-webcam/",
+   "schedule": "usual hours",
+   "view": "Rotates between PHX, LAX, SFO, ATL, SAN and others",
+   "verified": false,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": null,
+   "verification": "channel_description_plus_aggregator",
+   "note": "Channel description: based in Phoenix, live streams from LAX, SFO, ATL, SAN and more; does not say it streams PHX itself (airportwebcams.net lists it for PHX and SAN). Rotating; needs video IDs; none checked."
+  }
+ ],
+ "RDU": [
+  {
+   "type": "video",
+   "title": "Carolina Aviation - LIVE takeoffs and landings (home base RDU; also ATL, CLT, IAD sessions)",
+   "channel_id": "UCzyIH7UxW2uGOAhWwzZhscA",
+   "example_url": "https://www.youtube.com/watch?v=oDCCZFcu6_M",
+   "source": "https://www.youtube.com/@CarolinaAviation | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=oDCCZFcu6_M&format=json",
+   "schedule": "usual hours",
+   "view": "Example video is ATL runway action with ATC; channel description says live streams at RDU and trips to Charlotte and Dulles",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": true
+  }
+ ],
+ "RNO": [
+  {
+   "type": "video",
+   "title": "Flightradar24 - RNO Airport LIVE 24/7, Reno",
+   "channel_id": "UCcGI_kXwKl_QhyW9jK_8gIA",
+   "example_url": "https://www.youtube.com/watch?v=fFl0qD108sk",
+   "source": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=fFl0qD108sk&format=json",
+   "schedule": "24/7",
+   "view": "Reno-Tahoe airfield",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only. Multi-stream channel: use the video URL, not the channel-level embed",
+   "embeddable": true
+  }
+ ],
+ "SBH": [
+  {
+   "type": "video",
+   "title": "St-Barth LiveCam - off-airport streaming cam over St Barth runway 10/28",
+   "channel_id": "UC4nkl9OncDSVGZS9qdcRLxA",
+   "example_url": null,
+   "source": "https://www.youtube.com/@st-barthlivecam5889 | https://airportwebcams.net/saint-barthelemy-airport-webcam/",
+   "schedule": "",
+   "view": "From a building south of the airport, facing W/NE/N over runway 10/28, taxiways, apron (per airportwebcams.net)",
+   "verified": false,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": null,
+   "verification": "channel_name_plus_aggregator",
+   "note": "Channel ID read from channel page, which had no description. Airport tie from airportwebcams.net (secondary, stored copy 2026-11-20). No video checked."
+  }
+ ],
+ "SEA": [
+  {
+   "type": "video",
+   "title": "Beaker & Honeydew - LIVE 24/7 SEA-TAC Airport (SEA) with AirNav Radar Flight Data",
+   "channel_id": "UCpI9GLMAgiGTKyFnsmbptuQ",
+   "example_url": "https://www.youtube.com/watch?v=AaVe6Z1b2G4",
+   "source": "https://www.youtube.com/@BeakerHoneydew_MuppetLabs | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=AaVe6Z1b2G4&format=json",
+   "schedule": "24/7",
+   "view": "Seattle-Tacoma airfield with flight-data overlay",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": true
+  }
+ ],
+ "SFO": [
+  {
+   "type": "video",
+   "title": "AIRLINE VIDEOS - LIVE San Francisco (SFO) Airport Plane Spotting (some days; same channel also streams LAX)",
+   "channel_id": "UCZpB0MKAHs4k_TTpHllCLSQ",
+   "example_url": "https://www.youtube.com/watch?v=1BXVRuzhXZ0",
+   "source": "https://www.youtube.com/@AIRLINEVIDEOS | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=1BXVRuzhXZ0&format=json",
+   "schedule": "usual hours",
+   "view": "SFO runways (spotting position varies); channel-level embed may show LAX or another airport on other days",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": true
+  },
+  {
+   "type": "video",
+   "title": "SF FLIGHTS - LIVE SFO Stream, San Francisco Airport Plane Spotting",
+   "channel_id": "UCUbhwy4N1HXGvPqz2yqMTRQ",
+   "example_url": "https://www.youtube.com/watch?v=YNt_A708NJ4",
+   "source": "https://www.youtube.com/@SF.FLIGHTS | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=DGhiAwfEejw&format=json",
+   "schedule": "",
+   "view": "SFO takeoffs and landings",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": true
+  },
+  {
+   "type": "video",
+   "title": "Luftra Aviation - 24/7 live camera overlooking San Francisco International (SFO) with flight data and tower/ground ATC",
+   "channel_id": "UClONWXOnZqm8lPKTNqvi2og",
+   "example_url": null,
+   "source": "https://www.youtube.com/@LuftraAI/streams",
+   "schedule": "24/7",
+   "view": "SFO airfield, with flight-data overlay and live tower/ground ATC audio (per channel description)",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": null,
+   "verification": "channel_description_only",
+   "note": "Channel description states a 24/7 live camera at SFO. No video ID found, so oEmbed/embeddability not checked. Candidate from feeds.md listed it as multi-airport, but the description names only SFO (OAK appears only in keywords). Carries ATC audio inside the stream; its licensing not checked."
+  }
+ ],
+ "STN": [
+  {
+   "type": "video",
+   "title": "RankUpAviation - London planespotting live streams, three a week (London City, Stansted, RAF Mildenhall)",
+   "channel_id": "UC1mqHqRtOA7c5ip4cttSKeg",
+   "example_url": null,
+   "source": "https://www.youtube.com/@RankupAviation",
+   "schedule": "three scheduled streams per week plus bonus streams",
+   "view": "London Stansted among its locations",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": null,
+   "verification": "channel_description_only",
+   "note": "Same channel as LCY entry; rotating. No video checked."
+  }
+ ],
+ "STR": [
+  {
+   "type": "video",
+   "title": "Flughafen Live - live streams mostly from home base Stuttgart (EDDS)",
+   "channel_id": "UCzeCy3zf9cS0hJv-fadYkdw",
+   "example_url": null,
+   "source": "https://www.youtube.com/@FlughafenLive | https://airportwebcams.net/stuttgart-airport-webcam/",
+   "schedule": "usual hours",
+   "view": "Stuttgart air traffic, terminal, weather",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": null,
+   "verification": "channel_description_only",
+   "note": "Channel description: streams from European airports, home base and most streams Stuttgart. No video checked."
+  }
+ ],
+ "SXM": [
+  {
+   "type": "video",
+   "title": "Flightradar24 - Iconic SXM Airport LIVE 24/7, Sint Maarten Maho Beach",
+   "channel_id": "UCcGI_kXwKl_QhyW9jK_8gIA",
+   "example_url": "https://www.youtube.com/watch?v=2IQmpCXbOmM",
+   "source": "https://www.youtube.com/@Flightradar24DotCom/streams | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=2IQmpCXbOmM&format=json",
+   "schedule": "24/7",
+   "view": "Maho Beach approach end of runway 10 at Princess Juliana (per stream title: Maho Beach)",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only. Note: channel-level live_stream embed may show a different Flightradar24 stream if several run at once; prefer the video URL",
+   "embeddable": true
+  },
+  {
+   "type": "video",
+   "title": "SHOWME Caribbean - 24/7 webcams from Curacao, Sint Maarten, Aruba and Bonaire (Maho Beach jets)",
+   "channel_id": "UCRjMuOBDCfSsCNIe2p0_tdg",
+   "example_url": null,
+   "source": "https://www.youtube.com/channel/UCRjMuOBDCfSsCNIe2p0_tdg",
+   "schedule": "24/7",
+   "view": "Several island webcams; Maho Beach / SXM approach among them (per channel description)",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": null,
+   "verification": "channel_description_only",
+   "note": "Multi-camera channel (four islands): channel-level live_stream embed may show a non-airport cam; needs a video ID, which I could not read. Not oEmbed-checked."
+  }
+ ],
+ "SYD": [
+  {
+   "type": "video",
+   "title": "SYDspotterguy - weekly live plane spotting at Sydney Airport from multiple locations",
+   "channel_id": "UCILycYtVnKFad8HwFmUel2g",
+   "example_url": null,
+   "source": "https://www.youtube.com/@Sydspotterguy | https://airportwebcams.net/sydney-kingsford-smith-airport-webcam/",
+   "schedule": "weekly sessions",
+   "view": "Sydney Airport, spotting location varies",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": null,
+   "verification": "channel_description_only",
+   "note": "Channel description names Sydney International Airport and weekly live spotting. No video checked."
+  }
+ ],
+ "YVR": [
+  {
+   "type": "video",
+   "title": "JetFlix - weekly live stream from Vancouver International (Thursdays, ~9:00 AM Pacific)",
+   "channel_id": "UC-GDtKOILM3Mg_NyHJO6u8A",
+   "example_url": null,
+   "source": "https://www.youtube.com/@JetFlix | https://airportwebcams.net/vancouver-international-airport-webcam/",
+   "schedule": "Thursdays, target start 09:00 America/Vancouver, weather permitting",
+   "view": "Vancouver International (spot not stated)",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "YouTube Terms of Service; embedding via YouTube player only",
+   "embeddable": null,
+   "verification": "channel_description_only",
+   "note": "Channel description: host streams live from YVR every Thursday, target 9:00 AM Pacific. Channel also promotes a separate paid JetFlix TV service. No video checked."
+  }
+ ],
+ "ZQN": [
+  {
+   "type": "link",
+   "title": "Queenstown Airport official 'Webcams & Weather' page (5 cams: west view, stands 2&3, RWY 23 threshold, RWY 05 threshold, stands 7&8)",
+   "channel_id": null,
+   "example_url": "http://www.queenstownairport.co.nz/travelling/flight-info/webcam",
+   "source": "http://www.queenstownairport.co.nz/travelling/flight-info/webcam | https://airportwebcams.net/queenstown-airport-webcam/",
+   "schedule": "near-live stills (airportwebcams.net says manual refresh every 15 min)",
+   "view": "Apron stands and runway 05/23 thresholds, lake and mountain backdrop",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "Page shows '© 2025 Queenstown Airport Corporation Ltd'; no embedding permission stated; link only",
+   "embeddable": false,
+   "verification": "official_page",
+   "note": "Read as a WebFetch stored copy of unknown date. Page calls the feed 'a close-to-live view'; the 15-minute refresh figure is from airportwebcams.net (secondary)."
+  }
+ ],
+ "ZRH": [
+  {
+   "type": "link",
+   "title": "Zurich Airport official webcams (Dock E Midfield Cam 1/2, Dock B, Hangar, Operation Center, Snapshot Dock E Runway 16)",
+   "channel_id": null,
+   "example_url": "https://www.flughafen-zuerich.ch/en/passengers/experience/experiences/webcams",
+   "source": "https://www.flughafen-zuerich.ch/en/passengers/experience/experiences/webcams",
+   "schedule": "",
+   "view": "Runways 10/28, 16 and 28 touchdowns, midfield, Dock B stands, hangar/runway 16 take-offs",
+   "verified": true,
+   "verified_date": "2026-12-13",
+   "terms": "Page shows '© 2026 Zurich Airport Ltd.'; no embedding permission stated - link out only",
+   "embeddable": false
+  }
+ ]
+}

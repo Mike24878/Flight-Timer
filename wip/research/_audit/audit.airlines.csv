@@ -1,0 +1,534 @@
+table,key,column,value,source_url,verdict,correct_value,evidence
+airlines,AEA,alliance,SkyTeam,https://en.wikipedia.org/wiki/Air_Europa,ok,,Wiki infobox alliance SkyTeam
+airlines,ARG,alliance,SkyTeam,https://en.wikipedia.org/wiki/Aerol%C3%ADneas_Argentinas,ok,,Wiki infobox: SkyTeam
+airlines,ACA,alliance,Star Alliance,https://en.wikipedia.org/wiki/Air_Canada,ok,,Wiki infobox alliance Star Alliance
+airlines,SWR,alliance,Star Alliance,https://en.wikipedia.org/wiki/Star_Alliance,ok,,"Wiki Star Alliance members table: Swiss International Air Lines, 1 April 2006"
+airlines,THY,alliance,Star Alliance,https://en.wikipedia.org/wiki/Star_Alliance,ok,,"Wiki Star Alliance members table: Turkish Airlines, 1 April 2008"
+airlines,DAL,alliance,SkyTeam,https://en.wikipedia.org/wiki/Delta_Air_Lines,unchecked,,
+airlines,BTI,alliance,none,https://en.wikipedia.org/wiki/AirBaltic,ok,,Wiki: airBaltic 'is not a member of any airline alliance'
+airlines,SJX,alliance,none,https://en.wikipedia.org/wiki/Starlux_Airlines,ok,,Wiki infobox: no alliance
+airlines,ANE,alliance,oneworld (affiliate),https://en.wikipedia.org/wiki/Air_Nostrum,ok,,Wiki: 'affiliate member of the Oneworld airline alliance'
+airlines,AVA,alliance,Star Alliance,https://en.wikipedia.org/wiki/Avianca,ok,,Wiki infobox: Star Alliance
+airlines,CSZ,alliance,Star Alliance,https://en.wikipedia.org/wiki/Star_Alliance,ok,,"Wiki Star Alliance members table: Shenzhen Airlines, 29 November 2012"
+airlines,TAP,alliance,Star Alliance,https://en.wikipedia.org/wiki/Star_Alliance,ok,,"Wiki Star Alliance members table: TAP Air Portugal, 14 March 2005"
+airlines,HVN,alliance,SkyTeam,https://en.wikipedia.org/wiki/Vietnam_Airlines,ok,,Wiki infobox alliance SkyTeam
+airlines,AFR,alliance,SkyTeam,https://en.wikipedia.org/wiki/SkyTeam,unchecked,,
+airlines,DTR,bases,RNN; SCN; AOI; PMO; OSL,https://en.wikipedia.org/wiki/DAT_(airline),unchecked,,
+airlines,CFE,bases,LCY; STN,https://en.wikipedia.org/wiki/BA_CityFlyer,wrong,LCY; STN; EDI,"Wiki infobox operating bases: London City, London Stansted, Edinburgh (EDI missing from value)"
+airlines,EZY,bases,BFS; BHX; BRS; EDI; GLA; LPL; LGW; LTN; SEN; MAN; NCL,https://en.wikipedia.org/wiki/EasyJet,unchecked,,
+airlines,CQH,bases,LHW; SHA; PVG; SJW,https://en.wikipedia.org/wiki/Spring_Airlines,ok,,Wiki infobox bases: Lanzhou; Shanghai-Hongqiao; Shanghai-Pudong; Shijiazhuang
+airlines,ENY,bases,ORD; DFW; MIA; PHX (DCA announced 2026-05),https://en.wikipedia.org/wiki/Envoy_Air,ok,,"Wiki: hubs ORD, DFW, MIA, PHX; future DCA base announced May 2026"
+airlines,AWQ,bases,DPS; KNO; CGK; SUB,https://en.wikipedia.org/wiki/Indonesia_AirAsia,unchecked,,
+airlines,LNI,bases,BTH; DPS; CGK; UPG; MDC; KNO; PLM; SUB; YIA,https://en.wikipedia.org/wiki/Lion_Air,ok,,Wiki infobox operating bases: Batam; Denpasar; Jakarta-Soekarno-Hatta; Makassar; Manado; Medan; Palembang; Surabaya; Yogyakarta-International
+airlines,CFG,bases,BER; DUS; FRA; HAM; MUC; STR; ZRH,https://en.wikipedia.org/wiki/Condor_(airline),ok,,Wiki infobox bases: Berlin Brandenburg; Dusseldorf; Frankfurt; Hamburg; Munich; Stuttgart; Zurich
+airlines,VLG,bases,ALC; AMS; BCN; BIO; FLR; LPA; IBZ; LGW; AGP; PMI; ORY; FCO; SCQ; SVQ; TFN; VLC,https://en.wikipedia.org/wiki/Vueling,ok,,Wiki infobox bases: Alicante; Amsterdam; Barcelona; Bilbao; Florence; Gran Canaria; Ibiza; London-Gatwick; Malaga; Palma; Paris-Orly; Rome-Fiumicino; Santiago de Compostela; Seville; Tenerife-North; Valencia
+airlines,WIF,bases,BGO; BOO; OSL; TRF; TOS,https://en.wikipedia.org/wiki/Wider%C3%B8e,ok,,Wiki infobox bases: Bergen; Bodo; Oslo; Sandefjord; Tromso
+airlines,PGT,business_model,low-cost,https://en.wikipedia.org/wiki/Pegasus_Airlines,ok,,Wiki: 'a Turkish low-cost airline'
+airlines,JJP,business_model,low-cost,https://en.wikipedia.org/wiki/Jetstar_Japan,ok,,Wiki: 'a Japanese low-cost airline'
+airlines,CFG,business_model,leisure,https://en.wikipedia.org/wiki/Condor_(airline),ok,,Wiki: 'leisure-oriented airline'
+airlines,TSC,business_model,charter,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada,ok,,"Canada list notes: 'Passenger service, charters'"
+airlines,GJS,business_model,regional,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: GoJet in regional table
+airlines,MAS,business_model,full-service,https://en.wikipedia.org/wiki/Malaysia_Airlines,unchecked,,
+airlines,TFL,business_model,leisure,https://en.wikipedia.org/wiki/TUI_fly_Netherlands,ok,,Wiki: 'a Dutch charter airline' for TUI tour operator
+airlines,EAL,business_model,charter,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: Eastern Airlines in charter table
+airlines,AIC,business_model,full-service,https://en.wikipedia.org/wiki/Air_India,ok,,"Wiki: 'flag carrier of India', multi-class long-haul fleet"
+airlines,HAL,business_model,full-service,https://en.wikipedia.org/wiki/Hawaiian_Airlines,unverifiable,,Wiki calls Hawaiian 'a U.S. commercial airline brand'; does not say full-service
+airlines,BLS,business_model,regional,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada,ok,,"Canada list notes: 'Regional airline, charters'"
+airlines,EZS,business_model,low-cost,https://en.wikipedia.org/wiki/EasyJet_Switzerland,unchecked,,
+airlines,CAV,business_model,regional,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada,unverifiable,,"Canada list notes for Calm Air: 'Passenger service, charters, cargo' (does not say regional)"
+airlines,PCO,business_model,regional,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada,ok,,"Canada list notes: 'Regional, charters'"
+airlines,QXE,business_model,regional,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: Horizon Air in regional table
+airlines,KEW,business_model,charter,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada,ok,,Canada list notes: 'Charters and MEDIVAC (air ambulance) only'
+airlines,GTI,business_model,cargo,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States | https://en.wikipedia.org/wiki/Atlas_Air,ok,,US list: Atlas Air in cargo table
+airlines,CSS,business_model,cargo,https://en.wikipedia.org/wiki/SF_Airlines,ok,,Wiki: 'a Chinese cargo airline owned by SF Express'
+airlines,TXG,business_model,cargo,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: 7Air Cargo in cargo table
+airlines,AAL,business_model,full-service,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,unverifiable,,US list only places AAL in the mainline table; 'full-service' is not stated there
+airlines,TLM,business_model,low-cost,https://en.wikipedia.org/wiki/Thai_Lion_Air,unchecked,,
+airlines,BHS,business_model,full-service,https://en.wikipedia.org/wiki/Bahamasair,ok,,Wiki: 'the flag carrier of The Bahamas'
+airlines,JBU,business_model,low-cost,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,unverifiable,,US list only places JetBlue in the mainline table; 'low-cost' not stated there
+airlines,MEI,business_model,cargo,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: Merlin Airways in cargo table
+airlines,LTG,business_model,cargo,https://en.wikipedia.org/wiki/LATAM_Airlines_Group,ok,,Wiki subsidiaries list: LATAM Cargo Brasil
+airlines,LOT,business_model,full-service,https://en.wikipedia.org/wiki/LOT_Polish_Airlines,ok,,Wiki: 'the flag carrier airline of Poland'
+airlines,ATN,business_model,cargo,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: ATI in cargo table
+airlines,SAA,business_model,full-service,https://en.wikipedia.org/wiki/South_African_Airways,unchecked,,
+airlines,KFA,business_model,cargo,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada,ok,,Canada list notes: 'Cargo charter airline'
+airlines,CMP,business_model,full-service,https://en.wikipedia.org/wiki/Copa_Airlines,ok,,Wiki: 'the flag carrier of Panama'
+airlines,MGE,business_model,cargo,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: Asia Pacific Airlines in cargo table
+airlines,CFE,business_model,regional,https://en.wikipedia.org/wiki/BA_CityFlyer,ok,,Wiki: 'a British regional airline'
+airlines,ARG,business_model,full-service,https://en.wikipedia.org/wiki/Aerol%C3%ADneas_Argentinas,ok,,Wiki: 'state-owned flag carrier of Argentina'
+airlines,DLA,business_model,regional,https://en.wikipedia.org/wiki/Air_Dolomiti,ok,,Wiki: 'an Italian regional airline wholly owned by Lufthansa'
+airlines,CTV,business_model,low-cost,https://en.wikipedia.org/wiki/Citilink,ok,,Wiki: 'an Indonesian low-cost airline'
+airlines,GUN,business_model,regional,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: Grant Aviation in small/regional table
+airlines,MHO,business_model,regional,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: Mokulele in small/regional table
+airlines,SWQ,business_model,charter,https://en.wikipedia.org/wiki/IAero_Airways,ok,,Wiki: 'an American charter airline from 1997 to 2024'
+airlines,NOZ,business_model,low-cost,https://en.wikipedia.org/wiki/Norwegian_Air_Shuttle,ok,,Wiki: 'a Norwegian low-cost airline'
+airlines,TNO,business_model,cargo,https://en.wikipedia.org/wiki/List_of_airlines_of_Mexico,ok,,Mexico list: AeroUnion in cargo-airline table
+airlines,VCV,business_model,full-service,https://en.wikipedia.org/wiki/Conviasa,ok,,Wiki: 'flag carrier' of Venezuela
+airlines,BVN,business_model,cargo,https://en.wikipedia.org/wiki/FedEx_Express,ok,,Wiki FedEx Express: Baron Aviation Services listed among FedEx Feeder contract carriers
+airlines,IRA,business_model,full-service,https://en.wikipedia.org/wiki/Iran_Air,unchecked,,
+airlines,WGN,business_model,ACMI,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States | https://en.wikipedia.org/wiki/Western_Global_Airlines,unverifiable,,"Wiki: 'an American cargo airline'; services 'aircraft leasing, commercial charters, and military charters'; ACMI not stated"
+airlines,LYM,business_model,regional,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: Key Lime Air in small/regional table
+airlines,AJT,business_model,cargo,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: Amerijet in cargo table
+airlines,SBI,country,Russian Federation,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-S.htm,ok,,FAA 3-3-S: SBI SIBERIA AIRLINES RUSSIAN FEDERATION
+airlines,THA,country,THAILAND,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-1-T.htm,ok,,FAA 3-1-T: THAI AIRWAYS INTERNATIONAL LTD. THAILAND THAI THA
+airlines,MXD,country,MALAYSIA,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-1-M.htm,ok,,FAA 3-1-M: MALINDO AIRWAYS SDN. BHD. MALAYSIA MALINDO MXD
+airlines,BOV,country,Bolivia,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: BOV BOLIVIANA DE AVIACION BOLIVIA BOLIVIANA
+airlines,QLK,country,AUSTRALIA,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-1-Q.htm,unchecked,,
+airlines,ARA,country,NIGERIA,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_1.html,ok,,FAA s1: ARIK AIR LTD NIGERIA ARIK AIR ARA
+airlines,SJX,country,Taiwan,https://en.wikipedia.org/wiki/Starlux_Airlines,ok,,"Wiki: HQ Taipei, Taiwan"
+airlines,GFA,country,BAHRAIN,https://www.faa.gov/documentLibrary/media/Order/7340.2N_Basic_dtd_5_16_24.pdf,unchecked,,
+airlines,ESR,country,REPUBLIC OF KOREA,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: ESR EASTARJET REPUBLIC OF KOREA EASTARJET
+airlines,NCR,country,United States,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: National Airlines
+airlines,ANG,country,PAPUA NEW GUINEA,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: ANG AIR NIUGINI PAPUA NEW GUINEA NIUGINI
+airlines,BRU,country,Belarus,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: BRU BELAVIA BELARUS BELARUS AVIA
+airlines,CSQ,country,United States,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: IBC Airways (charter table)
+airlines,MNB,country,Turkey,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-M.htm,unchecked,,
+airlines,CEY,country,Dominican Republic,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_1.html,ok,,"FAA s1: AIR CENTURY, S.A. DOMINICAN REPUBLIC CENTURYFLIGHT CEY"
+airlines,TPA,country,Colombia,https://en.wikipedia.org/wiki/Avianca_Cargo,ok,,"Wiki infobox: HQ Medellin, Colombia"
+airlines,PGA,country,Portugal,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-P.htm,ok,,FAA 3-3-P: PGA PORTUGALIA ... PORTUGAL PORTUGALIA
+airlines,AEA,country,Spain,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: AEA AIR EUROPA SPAIN EUROPA
+airlines,ASA,country,United States,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html | https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,FAA: ASA ... UNITED STATES
+airlines,HVN,country,Vietnam,https://en.wikipedia.org/wiki/Vietnam_Airlines,ok,,"Wiki: HQ Hanoi, Vietnam; flag carrier of Vietnam"
+airlines,RPA,country,United States,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_2.html | https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,FAA s2: ... UNITED STATES RPA
+airlines,BDA,country,INDIA,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: BDA BLUE DART AVIATION LTD INDIA BLUE DART
+airlines,VCV,country,Venezuela,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_1.html,ok,,FAA s1: CONVIASA VENEZUELA CONVIASA VCV
+airlines,ART,country,Latvia,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: ART SMART LYNX AIRLINES LTD LATVIA
+airlines,AUR,country,United Kingdom,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: AUR AURIGNY AIR SERVICES LTD. UNITED KINGDOM AYLINE
+airlines,WHT,country,Portugal,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-W.htm,ok,,FAA 3-3-W: WHT WHITE PORTUGAL WHITEJET
+airlines,IRM,country,IRAN (ISLAMIC REPUBLIC OF),https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-1-M.htm,ok,,FAA 3-1-M: MAHAN AIR IRAN (ISLAMIC REPUBLIC OF) MAHAN AIR IRM
+airlines,BRG,country,United States,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: Bering Air
+airlines,AWI,country,United States,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html | https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,FAA: AWI AIR WISCONSIN AIRLINES CORPORATION ... UNITED STATES
+airlines,AIP,country,United States,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html | https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,"FAA: AIP ALPINE AVIATION, INC. (PROVO, UT) UNITED STATES"
+airlines,WRF,country,United States,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: Wright Air Service
+airlines,TIN,country,Canada,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada,ok,,Canada list: Air Tindi
+airlines,SIA,country,SINGAPORE,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-1-S.htm,ok,,FAA 3-1-S: SINGAPORE AIRLINES LIMITED SINGAPORE SINGAPORE SIA
+airlines,VKG,country,Denmark,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-V.htm,ok,,FAA 3-3-V: VKG THOMAS COOK AIRLINES SCANDINAVIA A/S DENMARK VIKING
+airlines,UAE,country,UNITED ARAB EMIRATES,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_2.html,ok,,FAA s2: EMIRATES EMIRATES UNITED ARAB EMIRATES UAE
+airlines,SFJ,country,JAPAN,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-1-S.htm,ok,,FAA 3-1-S: STAR FLYER INC JAPAN STARFLYER SFJ
+airlines,ENY,country,United States,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html | https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,FAA: ENY ENVOY AIR INC. UNITED STATES
+airlines,KNE,country,Saudi Arabia,https://en.wikipedia.org/wiki/Flynas,ok,,"Wiki: HQ Riyadh, Saudi Arabia"
+airlines,SDM,country,Russian Federation,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-S.htm,ok,,"FAA 3-3-S: SDM ROSSIYA AIRLINES, OPEN JSC RUSSIAN FEDERATION RUSSIA"
+airlines,QXE,country,United States,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: Horizon Air
+airlines,WSG,country,Canada,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada,ok,,Canada list: Wasaya Airways
+airlines,SKU,country,Chile,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_2.html,ok,,FAA s2: AEROSKY ... CHILE SKU
+airlines,AAH,country,United States,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: Aloha Air Cargo (cargo table)
+airlines,TWB,country,REPUBLIC OF KOREA,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-1-T.htm,ok,,"FAA 3-1-T: T'WAY AIR CO., LTD REPUBLIC OF KOREA TEEWAY TWB"
+airlines,ASL,country,Serbia,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: ASL AIR SERBIA SERBIA AIR SERBIA
+airlines,POE,country,Canada,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada,ok,,Canada list: Porter Airlines
+airlines,MXY,country,United States,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_1.html | https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,FAA s1: BREEZE AIRWAYS UNITED STATES MOXY MXY
+airlines,SVR,country,Russian Federation,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-S.htm,ok,,FAA 3-3-S: SVR URAL AIRLINES RUSSIAN FEDERATION SVERDLOVSK AIR
+airlines,SIL,country,United States,https://en.wikipedia.org/wiki/Silver_Airways,unchecked,,
+airlines,MXA,country,Mexico,https://en.wikipedia.org/wiki/List_of_airlines_of_Mexico,ok,,Mexico list: Mexicana de Aviacion
+airlines,BCY,country,Ireland,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: BCY CITYJET IRELAND CITY-IRELAND
+airlines,PLM,country,Spain,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-P.htm,ok,,FAA 3-3-P: PLM PULLMANTUR AIR SPAIN PULLMANTUR
+airlines,CXI,country,Malta,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: CXI CORENDON AIRLINES EUROPE MALTA TOURISTIC
+airlines,AKJ,country,INDIA,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: AKJ AKASA AIR INDIA AKASA AIR
+airlines,MHO,country,United States,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: Mokulele Airlines
+airlines,BAW,country,United Kingdom,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: BAW BRITISH AIRWAYS UNITED KINGDOM SPEEDBIRD
+airlines,ABL,country,REPUBLIC OF KOREA,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: ABL AIR BUSAN REPUBLIC OF KOREA AIR BUSAN
+airlines,CLH,country,Germany,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,"FAA: CLH LUFTHANSA CITYLINE GMBH, KOELN GERMANY HANSALINE"
+airlines,TAR,country,TUNISIA,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-1-T.htm,ok,,FAA 3-1-T: TUNIS AIR ... TUNISIA TUNAIR TAR
+airlines,AXM,country,MALAYSIA,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: AXM AIRASIA SDN BHD MALAYSIA RED CAP
+airlines,PVG,country,Spain,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-P.htm,ok,,"FAA 3-3-P: PVG PRIVILEGE STYLE, S.A. SPAIN PRIVILEGE"
+airlines,RWZ,country,Russian Federation,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-R.htm,unchecked,,
+airlines,PTR,country,Canada,https://en.wikipedia.org/wiki/Porter_Airlines,ok,,Wiki infobox: ICAO POE; PTR with Canadian AOCs
+airlines,LYC,country,United States,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: Lynden Air Cargo
+airlines,GJT,country,Lithuania,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,"FAA: GJT GETJET AIRLINES, UAB, LITHUANIA, GETJET"
+airlines,FRG,country,United States,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_2.html | https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,"FAA s2: FREIGHT RUNNERS EXPRESS, INC. (MILWAUKEE, WI) UNITED STATES FRG"
+airlines,LOG,country,United Kingdom,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-L.htm,ok,,FAA 3-3-L: LOG LOGAN AIR LIMITED UNITED KINGDOM LOGAN
+airlines,UBG,country,BANGLADESH,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_2.html,ok,,FAA s2: BANGLASTAR US-BANGLA AIRLINES LTD. BANGLADESH UBG
+airlines,CSA,country,Czechia,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: CSA CZECH AIRLINES J.S.C. CZECHIA CSA-LINES
+airlines,CQH,country,CHINA,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,"FAA: CQH SPRING AIRLINES CO., LTD CHINA AIR SPRING"
+airlines,GCR,country,CHINA,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-1-T.htm,ok,,"FAA 3-1-T: TIANJIN AIRLINES CO., LTD CHINA BO HAI GCR"
+airlines,EWL,country,Malta,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: EWL EUROWINGS EUROPE LTD. MALTA BLACK PEARL
+airlines,LNI,country,Indonesia,https://en.wikipedia.org/wiki/Lion_Air,ok,,"Wiki: HQ Jakarta, Indonesia"
+airlines,MPH,fleet_by_type,"{""B744"":4}",https://en.wikipedia.org/wiki/Martinair,ok,,Wiki fleet as of April 2026: 747-400BCF 1 + 747-400ERF 3 = 4
+airlines,SWQ,fleet_by_type,"{""B734"":4,""B738"":6}",https://en.wikipedia.org/wiki/IAero_Airways,ok,,Wiki fleet as of April 2024: 737-400 4; 737-800 3; 737-800BDSF 3; total 10
+airlines,SVA,fleet_by_type,"{""A320"":37,""A321"":15,""A21N"":12,""A333"":31,""B77W"":37,""B789"":13,""B78X"":8}",https://en.wikipedia.org/wiki/Saudia,ok,,Wiki fleet as of Sep 2025: A320 37; A321 15; A321neo 12; A330-300 31; 777-300ER 37; 787-9 13; 787-10 8 (total 153)
+airlines,CJT,fleet_by_type,"{""B752"":18,""B762"":4,""B763"":23}",https://en.wikipedia.org/wiki/Cargojet,ok,,Wiki fleet as of June 2025: 757-200PCF 18; 767-200 4; 767-300 23
+airlines,ARG,fleet_by_type,"{""A332"":10,""B737"":4,""B738"":30,""B38M"":15,""E190"":24}",https://en.wikipedia.org/wiki/Aerol%C3%ADneas_Argentinas,ok,,Wiki fleet as of Dec 2025: A330-200 10; 737-700 4; 737-800 28 + 737-800BCF 2; MAX 8 15; E190 24; total 83 (as_of note explains B738=30)
+airlines,AKJ,fleet_by_type,"{""B38M"":42}",https://en.wikipedia.org/wiki/Akasa_Air,ok,,Wiki fleet as of Jan 2026: 737 MAX 8/MAX 200 rows total 42 in service
+airlines,ANZ,fleet_by_type,"{""A320"":17,""A21N"":14,""A20N"":6,""AT76"":31,""DH8C"":23,""B77W"":10,""B789"":14}",https://en.wikipedia.org/wiki/Air_New_Zealand,ok,,Wiki as of Sep 2025: A320 17; A321neo 5+9; A320neo 6; ATR72-600 31; Q300 23; 777-300ER 10; 787-9 14 (total 115)
+airlines,JZR,fleet_by_type,"{""A320"":13,""A20N"":11}",https://en.wikipedia.org/wiki/Jazeera_Airways,ok,,Wiki fleet as of Aug 2025: A320-200 13; A320neo 11
+airlines,AAR,fleet_by_type,"{""A321"":11,""A21N"":13,""A333"":14,""A359"":15,""A388"":6,""B772"":8}",https://en.wikipedia.org/wiki/Asiana_Airlines,ok,,Wiki fleet as of July 2026: A321 11; A321neo 13; A330-300 14; A350-900 15; A380 6; 777-200ER 8 (total 67; config rows repeat counts)
+airlines,AAY,fleet_by_type,"{""A319"":28,""A320"":79,""B38M"":16}",https://en.wikipedia.org/wiki/Allegiant_Air,ok,,Wiki fleet as of Jan 2026: A319 28; A320 4+75; 737 MAX 200 16 (total 123)
+airlines,SDM,fleet_by_type,"{""A319"":18,""A320"":8,""B738"":12,""B739"":2,""B744"":5,""B773"":4,""B77W"":5,""SU95"":75}",https://en.wikipedia.org/wiki/Rossiya_Airlines,ok,,Wiki fleet as of Aug 2025: A319 18; A320 8; 737-800 12; 737-900ER 2; 747-400 5; 777-300 4; 777-300ER 5; SSJ100 75 (infobox now 136 as of July 2026; row as_of 2025-08 explains)
+airlines,CES,fleet_by_type,"{""A319"":31,""A320"":134,""A20N"":123,""A321"":74,""A21N"":30,""A332"":30,""A333"":26,""A359"":20,""B737"":36,""B738"":100,""B38M"":5,""B77W"":20,""B789"":7,""AJ27"":32,""C919"":17}",https://en.wikipedia.org/wiki/China_Eastern_Airlines,ok,,Wiki fleet as of Dec 2025: A319 31; A320 134; A320neo 123; A321 74; A321neo 30; A330-200 30; A330-300 26; A350-900 20; 737-700 36; 737-800 100; MAX 8 5; 777-300ER 20; 787-9 7; C909 32; C919 17 (total 685)
+airlines,PIA,fleet_by_type,"{""AT45"":3,""A320"":20,""B772"":6,""B77L"":2,""B77W"":4}",https://en.wikipedia.org/wiki/Pakistan_International_Airlines,ok,,Wiki fleet as of Feb 2026: ATR 42-500 3; A320 20; 777-200ER 6; 777-200LR 2; 777-300ER 4; total 35
+airlines,TAP,fleet_by_type,"{""A319"":3,""A320"":14,""A20N"":18,""A321"":3,""A21N"":37,""A332"":3,""A339"":19}",https://en.wikipedia.org/wiki/TAP_Air_Portugal,ok,,Wiki fleet as of May 2026: A319 3; A320 14; A320neo 18; A321 3; A321LR 13 + A321neo 24; A330-200 3; A330-900 19 (total 97)
+airlines,MSR,fleet_by_type,"{""A20N"":8,""A21N"":7,""A332"":3,""A333"":4,""A359"":3,""B738"":30,""B38M"":3,""B77W"":5,""B789"":8}",https://en.wikipedia.org/wiki/EgyptAir,ok,,Wiki fleet as of May 2026: A320neo 8; A321neo 7; A330-200 3; A330-300 4; A350-900 3; 737-800 30; MAX 8 3; 777-300ER 5; 787-9 8
+airlines,EPA,fleet_by_type,"{""B738"":19,""B38M"":2}",https://en.wikipedia.org/wiki/Donghai_Airlines,ok,,Wiki fleet as of Aug 2025: 737-800 19; MAX 8 2
+airlines,CAL,fleet_by_type,"{""A21N"":22,""A333"":12,""A359"":17,""B738"":6,""B77W"":10,""B744"":8,""B77L"":10}",https://en.wikipedia.org/wiki/China_Airlines,ok,,Wiki fleet as of Aug 2026: A321neo 22; A330-300 12; A350-900 17; 737-800 6; 777-300ER 10; 747-400F 8; 777F 10 (total 85)
+airlines,SEJ,fleet_by_type,"{""B737"":8,""B738"":12,""B739"":3,""B38M"":7,""DH8D"":24}",https://en.wikipedia.org/wiki/SpiceJet,ok,,Wiki fleet as of Aug 2025: 737-700 2+3 + 737-700BDSF 3 = 8; 737-800 12; 737-900ER 3; MAX 8 7; Dash 8-400 24 (total 54)
+airlines,CDG,fleet_by_type,"{""B737"":2,""B738"":123,""B38M"":15}",https://en.wikipedia.org/wiki/Shandong_Airlines,ok,,Wiki fleet as of May 2026: 737-700 2; 737-800 118 + 800BCF 5 = 123; MAX 8 15 (total 140)
+airlines,MDA,fleet_by_type,"{""AT76"":13,""B738"":1}",https://en.wikipedia.org/wiki/Mandarin_Airlines,ok,,Wiki fleet as of Nov 2026: ATR 72-600 13; 737-800 1; total 14
+airlines,THY,fleet_by_type,"{""A319"":6,""A320"":21,""A321"":67,""A21N"":58,""A332"":22,""A333"":37,""A359"":30,""B738"":40,""B739"":15,""B38M"":20,""B39M"":5,""B77W"":34,""B789"":25,""B77L"":8}",https://en.wikipedia.org/wiki/Turkish_Airlines_fleet,ok,,Wiki fleet as of June 2026: A330-200 12 + A330-200F 10 = 22; other types match; 777F 8; total 388
+airlines,BHS,fleet_by_type,"{""AT46"":3,""AT76"":3,""B737"":4}",https://en.wikipedia.org/wiki/Bahamasair,ok,,Wiki fleet as of Aug 2025: ATR 42-600 3; ATR 72-600 3; 737-700 4
+airlines,LGL,fleet_by_type,"{""B737"":3,""B738"":4,""B38M"":2,""DH8D"":10,""E295"":4}",https://en.wikipedia.org/wiki/Luxair,ok,,Wiki fleet as of July 2026: 737-700 3; 737-800 4; MAX 8 2; Dash 8-400 10; E195-E2 4
+airlines,CHB,fleet_by_type,"{""A319"":4,""A19N"":2,""A320"":26,""A20N"":10,""A321"":4,""A21N"":4}",https://en.wikipedia.org/wiki/West_Air_(China),ok,,Wiki fleet as of Feb 2026: A319 4; A319neo 2; A320 26; A320neo 10; A321 4; A321neo 4
+airlines,DHK,fleet_by_type,"{""B752"":5,""B763"":8,""B77L"":7}",https://en.wikipedia.org/wiki/DHL_Air_UK,ok,,Wiki fleet as of Aug 2025: 757-200SF 5; 767-300ER/BCF 5 + 767-300F 3; 777F 7; total 20
+airlines,GEC,fleet_by_type,"{""B77L"": 12}",https://www.lufthansagroup.com/en/company/fleet/lufthansa-cargo.html,ok,,"Lufthansa Group page: Boeing 777F total 12, as of 31 October 2026 (primary)"
+airlines,DKH,fleet_by_type,"{""A320"":30,""A20N"":22,""A321"":27,""A21N"":14,""B789"":10}",https://en.wikipedia.org/wiki/Juneyao_Air,ok,,Wiki fleet as of Aug 2025: A320 30; A320neo 22; A321 27; A321neo 14; 787-9 10 (infobox now 105 as of Oct 2026; row as_of 2025-08 explains)
+airlines,AXB,fleet_by_type,"{""A320"":11,""A20N"":12,""A21N"":4,""B738"":26,""B38M"":53}",https://en.wikipedia.org/wiki/Air_India_Express,ok,,Wiki fleet as of June 2026: A320 11; A320neo 12; A321neo 4; 737-800 26; MAX 8 53 (total 106)
+airlines,VOE,fleet_by_type,"{""A319"":17,""A320"":24}",https://en.wikipedia.org/wiki/Volotea,ok,,Wiki fleet as of Aug 2025: A319 17; A320 24
+airlines,UAL,fleet_size,1145,https://en.wikipedia.org/wiki/United_Airlines,ok,,"Wiki: 'As of October 2026, the United Airlines fleet consists of 1,145 mainline aircraft' (infobox 1,144)"
+airlines,KQA,fleet_size,39,https://en.wikipedia.org/wiki/Kenya_Airways,ok,,Wiki fleet table total 39 as of July 2026 incl. cargo (infobox 37)
+airlines,ADY,fleet_size,12,https://en.wikipedia.org/wiki/Air_Arabia_Abu_Dhabi,ok,,Wiki fleet table as of Aug 2025: 12 in service
+airlines,FBZ,fleet_size,15,https://en.wikipedia.org/wiki/Flybondi,ok,,Wiki fleet table as of Aug 2025: 15 in service
+airlines,AMX,fleet_size,136,https://en.wikipedia.org/wiki/Aerom%C3%A9xico,ok,,Wiki mainline fleet table total 136 as of Oct 2026 (infobox 135)
+airlines,JJP,fleet_size,22,https://en.wikipedia.org/wiki/Jetstar_Japan,ok,,Wiki fleet as of Feb 2026: 22 in service
+airlines,CCM,fleet_size,13,https://en.wikipedia.org/wiki/Air_Corsica,ok,,Wiki fleet as of Aug 2025: total 13
+airlines,PGT,fleet_size,129,https://en.wikipedia.org/wiki/Pegasus_Airlines,ok,,"Wiki fleet table as of Aug 2025: 129 in service (infobox now 131, June 2026; row as_of 2025-08 explains)"
+airlines,QTR,fleet_size,230,https://en.wikipedia.org/wiki/Qatar_Airways,ok,,Wiki infobox fleet size 230; fleet section 'totalling 230 aircraft' (undated)
+airlines,QFA,fleet_size,132,https://en.wikipedia.org/wiki/Qantas,ok,,Wiki infobox fleet size 132 (undated); no mainline table total on page
+airlines,SVA,fleet_size,153,https://en.wikipedia.org/wiki/Saudia,ok,,Wiki fleet table total 153 as of Sep 2025 (infobox 157)
+airlines,DWI,fleet_size,16,https://en.wikipedia.org/wiki/Arajet,ok,,Wiki fleet as of July 2026: 16 in service
+airlines,CSS,fleet_size,90,https://en.wikipedia.org/wiki/SF_Airlines,ok,,Wiki fleet table as of Aug 2025: 90
+airlines,CJT,fleet_size,45,https://en.wikipedia.org/wiki/Cargojet,ok,,Wiki fleet table total 45 as of June 2025 (infobox 41)
+airlines,UPS,fleet_size,272,https://en.wikipedia.org/wiki/UPS_Airlines,ok,,Wiki fleet table as of March 2026: total 272
+airlines,GIA,fleet_size,78,https://en.wikipedia.org/wiki/Garuda_Indonesia,ok,,Wiki fleet table as of Oct 2026: total 78 (config rows repeat counts)
+airlines,CHH,fleet_size,233,https://en.wikipedia.org/wiki/Hainan_Airlines,ok,,Wiki: 'As of July 2026' fleet table total 233
+airlines,PVL,fleet_size,24,https://en.wikipedia.org/wiki/PAL_Airlines,unchecked,,
+airlines,AVA,fleet_size,102,https://en.wikipedia.org/wiki/Avianca,ok,,Wiki fleet table as of July 2026: total 102
+airlines,BAW,fleet_size,254,https://en.wikipedia.org/wiki/British_Airways_fleet,ok,,Wiki BA fleet: 254 in service as of October 2025
+airlines,VJC,fleet_size,104,https://en.wikipedia.org/wiki/VietJet_Air,ok,,Wiki: 'As of July 2026' fleet table total 104
+airlines,BTI,fleet_size,55,https://en.wikipedia.org/wiki/AirBaltic,ok,,Wiki fleet table as of April 2026: 55 in service
+airlines,PAC,fleet_size,4,https://en.wikipedia.org/wiki/Polar_Air_Cargo,ok,,Wiki fleet table as of Aug 2025: 4
+airlines,CFS,fleet_size,54,https://en.wikipedia.org/wiki/Empire_Airlines,ok,,"Wiki Empire fleet table total 54 (rows dated Aug 2025, intro July 2024)"
+airlines,APJ,fleet_size,35,https://en.wikipedia.org/wiki/Peach_Aviation,ok,,Wiki fleet table as of Oct 2025: total 35
+airlines,LNI,fleet_size,99,https://en.wikipedia.org/wiki/Lion_Air,ok,,Wiki fleet table as of Feb 2026: 99 in service (row as_of 2026-02)
+airlines,POE,fleet_size,82,https://en.wikipedia.org/wiki/Porter_Airlines,ok,,"Wiki fleet table total 82 (Dash 8-400 29 + E195-E2 53, undated); infobox says 83"
+airlines,LGL,fleet_size,23,https://en.wikipedia.org/wiki/Luxair,ok,,Wiki fleet table total 23 as of July 2026
+airlines,CQH,fleet_size,139,https://en.wikipedia.org/wiki/Spring_Airlines,ok,,Wiki fleet table as of May 2026: 139 in service
+airlines,RVF,fleet_size,12,https://en.wikipedia.org/wiki/Ravn_Alaska,unchecked,,
+airlines,LZB,fleet_size,17,https://en.wikipedia.org/wiki/Bulgaria_Air,ok,,Wiki fleet table total 17 as of Aug 2025 (A320 row repeated per configuration)
+airlines,AJT,fleet_size,10,https://en.wikipedia.org/wiki/Amerijet_International,ok,,Wiki fleet as of Aug 2025: total 10 (767-200PCF 1; 767-300 1+8)
+airlines,FIN,fleet_size,53,https://en.wikipedia.org/wiki/Finnair,ok,,Wiki: 'As of March 2026' mainline fleet total 53 (infobox 80 incl. Nordic Regional)
+airlines,TRA,fleet_size,52,https://en.wikipedia.org/wiki/Transavia,ok,,"Wiki fleet table as of Oct 2026: 52 in service (infobox 47, 2024)"
+airlines,WIF,fleet_size,50,https://en.wikipedia.org/wiki/Wider%C3%B8e,ok,,Wiki fleet table as of Aug 2025: total 50
+airlines,VIV,fleet_size,116,https://en.wikipedia.org/wiki/Viva_(airline),ok,,Wiki fleet as of July 2025: 116 in service
+airlines,AXM,fleet_size,111,https://en.wikipedia.org/wiki/AirAsia,ok,,Wiki AirAsia fleet as of July 2026: total 111
+airlines,ESR,fleet_size,20,https://en.wikipedia.org/wiki/Eastar_Jet,unchecked,,
+airlines,GJS,fleet_size,57,https://en.wikipedia.org/wiki/GoJet_Airlines,ok,,Wiki fleet table as of Aug 2025: CRJ550 57 (10 parked); page also notes 54 frames as of 2026-03 (row as_of 2025-08 explains)
+airlines,SKW,flight_number_ranges,UA 4628-4809; UA 5015-6009 (United guide 2021-07-10),https://media.united.com/assets/m/4588adfcaa41375d/original/UA-UAX_Flight_Number_Guide-Effective_10-JUL-2021-xlsx.pdf,ok,,United guide eff. 10 Jul 2021: SkyWest (OO) 4628-4809; 5015-6009
+airlines,ASH,flight_number_ranges,UA 6010-6379 (United guide 2021-07-10),https://media.united.com/assets/m/4588adfcaa41375d/original/UA-UAX_Flight_Number_Guide-Effective_10-JUL-2021-xlsx.pdf,ok,,United guide eff. 10 Jul 2021: Mesa Air (YV) 6010-6379
+airlines,BTK,focus_cities,HLP; DPS; SUB,https://en.wikipedia.org/wiki/Batik_Air,unchecked,,
+airlines,DLA,focus_cities,Verona (VRN); Florence (FLR),https://en.wikipedia.org/wiki/Air_Dolomiti,ok,,Wiki infobox focus cities: Verona Villafranca; Florence
+airlines,AVA,focus_cities,BAQ; MIA; SJO; UIO,https://en.wikipedia.org/wiki/Avianca,ok,,Wiki: Barranquilla; Miami; San Jose (CR); Quito
+airlines,AEE,focus_cities,CHQ; HER; KLX; LCA; RHO,https://en.wikipedia.org/wiki/Aegean_Airlines,ok,,Wiki infobox secondary hubs: Chania; Heraklion; Kalamata; Larnaca; Rhodes
+airlines,EIN,focus_cities,ORK,https://en.wikipedia.org/wiki/Aer_Lingus,unchecked,,
+airlines,ASL,focus_cities,INI; KVO,https://en.wikipedia.org/wiki/Air_Serbia,unchecked,,
+airlines,GCR,focus_cities,HAK; HET; URC; XIY,https://en.wikipedia.org/wiki/Tianjin_Airlines,unchecked,,
+airlines,AZU,hubs,CNF; VCP; REC,https://en.wikipedia.org/wiki/Azul_Brazilian_Airlines,unchecked,,
+airlines,CAV,hubs,YTH,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada,ok,,Canada list: Calm Air hub Thompson
+airlines,UCA,hubs,IAH; IAD,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States | https://en.wikipedia.org/wiki/CommuteAir,ok,,Wiki CommuteAir infobox hubs: Houston-Intercontinental; Washington-Dulles (Denver ended May 2024)
+airlines,AJI,hubs,ADS; ELP; YIP,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: Dallas-Addison; El Paso; Willow Run
+airlines,CSH,hubs,SHA; PVG,https://en.wikipedia.org/wiki/Shanghai_Airlines,ok,,Wiki infobox hubs: Shanghai-Hongqiao; Shanghai-Pudong
+airlines,PHA,hubs,VPC,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: Phoenix Air hub Cartersville (VPC)
+airlines,AEE,hubs,ATH; SKG,https://en.wikipedia.org/wiki/Aegean_Airlines,ok,,Wiki infobox hubs: Athens; Thessaloniki
+airlines,AHK,hubs,HKG,https://en.wikipedia.org/wiki/Air_Hong_Kong,unchecked,,
+airlines,ACA,hubs,YUL; YYZ; YVR,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada,ok,,Canada list: Montreal-Trudeau; Toronto-Pearson; Vancouver
+airlines,CTN,hubs,ZAG,https://en.wikipedia.org/wiki/Croatia_Airlines,ok,,Wiki infobox hub Zagreb
+airlines,VCV,hubs,CCS (primary); PMV,https://en.wikipedia.org/wiki/Conviasa,ok,,Wiki: Simon Bolivar (CCS) primary; Santiago Marino (PMV) secondary
+airlines,SDM,hubs,SVO; LED; KJA; AER,https://en.wikipedia.org/wiki/Rossiya_Airlines,ok,,Wiki infobox hubs: Moscow-Sheremetyevo; Saint Petersburg; Krasnoyarsk; Sochi
+airlines,DAH,hubs,ALG,https://en.wikipedia.org/wiki/Air_Alg%C3%A9rie,unchecked,,
+airlines,TQN,hubs,KTN,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: Taquan Air: Ketchikan; Harbor
+airlines,CUA,hubs,PKX,https://en.wikipedia.org/wiki/China_United_Airlines,unchecked,,
+airlines,PAG,hubs,YWG,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada,ok,,Canada list: Perimeter hub Winnipeg
+airlines,CTV,hubs,BTH; HLP; CGK; UPG; KNO; SUB,https://en.wikipedia.org/wiki/Citilink,ok,,Wiki destinations table hubs: Batam; Jakarta-Halim; Jakarta-Soekarno-Hatta; Makassar; Medan; Surabaya
+airlines,VTE,hubs,MQY,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: Contour Airlines hub Smyrna (TN)
+airlines,SAS,hubs,CPH; OSL; ARN,https://en.wikipedia.org/wiki/Scandinavian_Airlines,ok,,Wiki infobox hubs: Copenhagen; Oslo; Stockholm-Arlanda
+airlines,VIR,hubs,LHR; MAN,https://en.wikipedia.org/wiki/Virgin_Atlantic,ok,,Wiki infobox hubs: London-Heathrow; Manchester
+airlines,KFA,hubs,YLW,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada,ok,,Canada list: KF Cargo hub Kelowna
+airlines,OMS,hubs,MCT,https://en.wikipedia.org/wiki/SalamAir,unchecked,,
+airlines,TNO,hubs,NLU,https://en.wikipedia.org/wiki/List_of_airlines_of_Mexico,ok,,Mexico list: AeroUnion hub Mexico City-AIFA (NLU)
+airlines,JUS,hubs,YIP; LRD,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: Ypsilanti; Laredo
+airlines,AMX,hubs,MEX,https://en.wikipedia.org/wiki/List_of_airlines_of_Mexico | https://en.wikipedia.org/wiki/Aerom%C3%A9xico,ok,,Mexico list: Aeromexico hub Mexico City
+airlines,BBC,hubs,DAC,https://en.wikipedia.org/wiki/Biman_Bangladesh_Airlines,unchecked,,
+airlines,APK,hubs,LOS; ABV,https://en.wikipedia.org/wiki/Air_Peace,ok,,Wiki: Lagos and Abuja marked Hub
+airlines,LZB,hubs,SOF,https://en.wikipedia.org/wiki/Bulgaria_Air,ok,,Wiki infobox hub Sofia
+airlines,BTQ,hubs,DFW; DEN; PHX,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: Dallas/Ft. Worth; Denver; Phoenix-Sky Harbor
+airlines,APZ,hubs,ICN,https://en.wikipedia.org/wiki/Air_Premia,unchecked,,
+airlines,RXI,hubs,RUH,https://en.wikipedia.org/wiki/Riyadh_Air,unchecked,,
+airlines,WJA,hubs,YYC; YYZ; YVR,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada | https://en.wikipedia.org/wiki/WestJet,ok,,Canada list: WestJet hubs Calgary; Vancouver; Toronto-Pearson
+airlines,IWY,hubs,PLS; EIS; BGI,https://en.wikipedia.org/wiki/InterCaribbean_Airways,ok,,Wiki infobox hubs: Providenciales; Terrance B. Lettsome (EIS); Grantley Adams (BGI)
+airlines,DAL,hubs,ATL; DTW; MSP; JFK; SLC; BOS; LAX; LGA; SEA,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: Atlanta; Detroit; Minneapolis/St. Paul; New York-JFK; Salt Lake City; Boston; Los Angeles; New York-LaGuardia; Seattle/Tacoma
+airlines,NAC,hubs,ANC; MIA,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: Anchorage; Miami
+airlines,AIC,hubs,DEL; BLR; BOM,https://en.wikipedia.org/wiki/Air_India,ok,,Wiki infobox hubs: Delhi; secondary Bengaluru; Mumbai
+airlines,ENY,hubs,DFW; ORD; MIA; PHX,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: Dallas/Fort Worth; Chicago-O'Hare; Miami; Phoenix-Sky Harbor
+airlines,UAL,hubs,ORD; DEN; IAH; EWR; SFO; IAD; GUM; LAX,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: Chicago-O'Hare; Denver; Houston-Intercontinental; Newark; San Francisco; Washington-Dulles; Guam; Los Angeles
+airlines,DHK,hubs,BRU; EMA; LEJ,https://en.wikipedia.org/wiki/DHL_Air_UK,ok,,Wiki infobox hubs: Brussels; East Midlands; Leipzig/Halle
+airlines,CXA,hubs,FOC; XMN; PKX; HGH,https://en.wikipedia.org/wiki/Xiamen_Airlines,unchecked,,
+airlines,PCO,hubs,YVR,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada,ok,,Canada list: Pacific Coastal hub Vancouver
+airlines,AIE,hubs,YUL,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada,ok,,Canada list: Air Inuit hub Montreal-Trudeau
+airlines,PAC,hubs,ANC; CVG; HKG; LAX; ICN; NRT,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States | https://en.wikipedia.org/wiki/Polar_Air_Cargo,ok,,Wiki Polar infobox hubs: Anchorage; Cincinnati; Hong Kong; Los Angeles; Seoul-Incheon; Tokyo-Narita
+airlines,AIP,iata,5A,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: Alpine Air Express IATA 5A
+airlines,JAT,iata,JA,https://en.wikipedia.org/wiki/JetSmart,ok,,Wiki infobox IATA JA
+airlines,CFG,iata,DE,https://en.wikipedia.org/wiki/Condor_(airline),ok,,Wiki infobox IATA DE
+airlines,TUI,iata,X3,https://en.wikipedia.org/wiki/TUI_fly_Deutschland,unchecked,,
+airlines,BWA,iata,BW,https://en.wikipedia.org/wiki/Caribbean_Airlines,unchecked,,
+airlines,GGN,iata,ZX,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada,ok,,Canada list: Pivot Airlines IATA ZX
+airlines,LNE,iata,XL,"owner:flight-timer/wip/model/data/airlines.csv (OpenFlights airlines.dat, ODbL 1.0)",ok,,owner airlines.csv row LNE: iata=XL
+airlines,VIR,iata,VS,https://en.wikipedia.org/wiki/Virgin_Atlantic,ok,,Wiki infobox IATA VS
+airlines,MDA,iata,AE,https://en.wikipedia.org/wiki/Mandarin_Airlines,ok,,Wiki infobox IATA AE
+airlines,SAS,iata,SK,https://en.wikipedia.org/wiki/Scandinavian_Airlines,ok,,Wiki infobox IATA SK
+airlines,WAL,iata,WL,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: World Atlantic IATA WL
+airlines,APK,iata,P4,https://en.wikipedia.org/wiki/Air_Peace,ok,,Wiki infobox IATA P4
+airlines,XAX,iata,D7,https://en.wikipedia.org/wiki/AirAsia_X,unchecked,,
+airlines,RAM,iata,AT,https://en.wikipedia.org/wiki/Royal_Air_Maroc,unchecked,,
+airlines,DWI,iata,DM,https://en.wikipedia.org/wiki/Arajet,ok,,Wiki infobox IATA DM
+airlines,FDY,iata,9X,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: Southern Airways Express IATA 9X
+airlines,DAL,iata,DL,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: Delta IATA DL
+airlines,TAR,iata,TU,https://en.wikipedia.org/wiki/Tunisair,ok,,Wiki infobox IATA TU
+airlines,PVL,iata,PB,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada,ok,,Canada list: PAL Airlines IATA PB
+airlines,PHA,iata,PH,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: IATA PH
+airlines,EWG,iata,EW,https://en.wikipedia.org/wiki/Eurowings,ok,,Wiki infobox IATA EW
+airlines,NOZ,iata,DY,https://en.wikipedia.org/wiki/Norwegian_Air_Shuttle,ok,,"Wiki infobox: IATA DY, ICAO NOZ"
+airlines,AMF,iata,A8,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: Ameriflight IATA A8
+airlines,LOT,iata,LO,https://en.wikipedia.org/wiki/LOT_Polish_Airlines,ok,,Wiki infobox IATA LO
+airlines,WIF,iata,WF,https://en.wikipedia.org/wiki/Wider%C3%B8e,ok,,Wiki infobox IATA WF
+airlines,AFR,iata,AF,https://en.wikipedia.org/wiki/Air_France,unchecked,,
+airlines,ITY,iata,AZ,https://en.wikipedia.org/wiki/ITA_Airways,ok,,Wiki infobox IATA AZ
+airlines,CAY,iata,KX,https://en.wikipedia.org/wiki/Cayman_Airways,unchecked,,
+airlines,PIA,iata,PK,https://en.wikipedia.org/wiki/Pakistan_International_Airlines,ok,,Wiki infobox IATA PK
+airlines,HAL,iata,HA (until 2026-04-22; now AS),https://en.wikipedia.org/wiki/Hawaiian_Airlines,ok,,"Wiki: IATA moved from HA to AS on April 22, 2026"
+airlines,KLM,iata,KL,https://en.wikipedia.org/wiki/KLM,unchecked,,
+airlines,AZP,iata,ZP,https://en.wikipedia.org/wiki/Paranair,unchecked,,
+airlines,THY,iata,TK,https://en.wikipedia.org/wiki/Turkish_Airlines,unchecked,,
+airlines,SCX,iata,SY,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: Sun Country IATA SY
+airlines,BAW,iata,BA,https://en.wikipedia.org/wiki/British_Airways,unchecked,,
+airlines,VCV,iata,V0,https://en.wikipedia.org/wiki/Conviasa,ok,,Wiki infobox IATA V0
+airlines,MGE,iata,P9,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: IATA P9
+airlines,MAU,iata,MK,https://en.wikipedia.org/wiki/Air_Mauritius,unchecked,,
+airlines,CSZ,iata,ZH,https://en.wikipedia.org/wiki/Shenzhen_Airlines,ok,,Wiki infobox IATA ZH
+airlines,AIE,iata,3H,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada,ok,,Canada list: IATA 3H
+airlines,BEL,iata,SN,https://en.wikipedia.org/wiki/Brussels_Airlines,ok,,Wiki infobox IATA SN
+airlines,TRA,iata,HV,https://en.wikipedia.org/wiki/Transavia,ok,,Wiki infobox IATA HV
+airlines,SDM,iata,FV,https://en.wikipedia.org/wiki/Rossiya_Airlines,ok,,Wiki infobox IATA FV
+airlines,KQA,iata,KQ,https://en.wikipedia.org/wiki/Kenya_Airways,ok,,Wiki infobox IATA KQ
+airlines,MXA,iata,XN,https://en.wikipedia.org/wiki/List_of_airlines_of_Mexico,ok,,Mexico list: IATA XN
+airlines,CRL,iata,SS,https://en.wikipedia.org/wiki/Corsair_International,unchecked,,
+airlines,NOS,iata,NO,https://en.wikipedia.org/wiki/Neos_(airline),unchecked,,
+airlines,EAI,iata,EA,https://en.wikipedia.org/wiki/Emerald_Airlines,ok,,Wiki infobox IATA EA
+airlines,CES,long_haul,Y,https://en.wikipedia.org/wiki/China_Eastern_Airlines,ok,,Wiki: Shanghai-New York longest route; flights to Europe
+airlines,OAE,long_haul,Y,https://en.wikipedia.org/wiki/Omni_Air_International,unchecked,,
+airlines,ATN,long_haul,Y,https://en.wikipedia.org/wiki/Air_Transport_International,unchecked,,
+airlines,EXS,long_haul,N,https://en.wikipedia.org/wiki/Jet2.com,unchecked,,
+airlines,LXJ,long_haul,Y,https://en.wikipedia.org/wiki/Flexjet,unchecked,,
+airlines,JJP,long_haul,N,https://en.wikipedia.org/wiki/Jetstar_Japan,ok,,Wiki: A320 family only; destinations within Asia-Pacific
+airlines,TFL,long_haul,Y,https://en.wikipedia.org/wiki/TUI_fly_Netherlands,ok,,"Wiki fleet: Boeing 787-8, 4 in service"
+airlines,AWI,long_haul,N,https://en.wikipedia.org/wiki/Air_Wisconsin,unchecked,,
+airlines,UAE,long_haul,Y,https://en.wikipedia.org/wiki/Emirates_(airline),unchecked,,
+airlines,KLC,long_haul,N,https://en.wikipedia.org/wiki/KLM_Cityhopper,unchecked,,
+airlines,JAT,long_haul,N,https://en.wikipedia.org/wiki/JetSmart,ok,,Wiki: all-A320 family fleet
+airlines,SWQ,long_haul,N,https://en.wikipedia.org/wiki/IAero_Airways,ok,,Wiki: closing fleet all Boeing 737
+airlines,LZB,long_haul,N,https://en.wikipedia.org/wiki/Bulgaria_Air,ok,,Wiki: short and medium-haul narrowbody fleet only
+airlines,HKE,long_haul,N,https://en.wikipedia.org/wiki/HK_Express,unchecked,,
+airlines,POE,long_haul,N,https://en.wikipedia.org/wiki/Porter_Airlines,ok,,Wiki: only Dash 8-400 and E195-E2
+airlines,CFE,long_haul,N,https://en.wikipedia.org/wiki/BA_CityFlyer,ok,,Wiki fleet: 20 Embraer E190 only
+airlines,AEE,long_haul,N,https://en.wikipedia.org/wiki/Aegean_Airlines,ok,,"Wiki: A320/A321 family only, no widebody"
+airlines,AJT,long_haul,N,https://en.wikipedia.org/wiki/Amerijet_International,unverifiable,,Wiki: Miami hub serving Caribbean and Latin America; page does not say whether it flies long-haul
+airlines,ITY,long_haul,Y,https://en.wikipedia.org/wiki/ITA_Airways,ok,,"Wiki: A330-900 17, A350-900 6 in service; intercontinental from FCO"
+airlines,SNJ,long_haul,N,https://en.wikipedia.org/wiki/Solaseed_Air,unchecked,,
+airlines,QXE,long_haul,N,https://en.wikipedia.org/wiki/Horizon_Air,ok,,Wiki: only type Embraer 175 regional jet
+airlines,HOP,long_haul,N,https://en.wikipedia.org/wiki/Air_France_Hop,unchecked,,
+airlines,TAI,long_haul,N,https://en.wikipedia.org/wiki/Avianca_El_Salvador,unchecked,,
+airlines,LTG,long_haul,Y,https://en.wikipedia.org/wiki/LATAM_Airlines_Group,unverifiable,,Wiki group page lists LATAM Cargo 767F fleet but does not assign it to LATAM Cargo Brasil or state its routes
+airlines,CJT,long_haul,Y,https://en.wikipedia.org/wiki/Cargojet,ok,,Wiki: scheduled international routes to Germany and Japan
+airlines,SAS,long_haul,Y,https://en.wikipedia.org/wiki/Scandinavian_Airlines,ok,,Wiki: A330-300 8 and A350-900 6 in service; long-haul flights
+airlines,GJS,long_haul,N,https://en.wikipedia.org/wiki/GoJet_Airlines,ok,,Wiki: CRJ550 only
+airlines,GXA,long_haul,N,https://en.wikipedia.org/wiki/Global_Crossing_Airlines,unchecked,,
+airlines,ENY,long_haul,N,https://en.wikipedia.org/wiki/Envoy_Air,ok,,Wiki: fleet exclusively Embraer regional jets
+airlines,JAL,long_haul,Y,https://en.wikipedia.org/wiki/Japan_Airlines,unchecked,,
+airlines,NCR,long_haul,Y,https://en.wikipedia.org/wiki/National_Airlines_(N8),unchecked,,
+airlines,ANE,long_haul,N,https://en.wikipedia.org/wiki/Air_Nostrum,ok,,Wiki fleet: ATR 72-600 and CRJ1000 only
+airlines,SVA,long_haul,Y,https://en.wikipedia.org/wiki/Saudia,ok,,Wiki: 777-300ER/787 to North America
+airlines,TAP,long_haul,Y,https://en.wikipedia.org/wiki/TAP_Air_Portugal,ok,,"Wiki: long-haul fleet of A330, A330neo and A321LR"
+airlines,FWI,name,AIR CARAIBES,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,"FAA: FWI AIR CARAIBES, FRANCE, FRENCH WEST"
+airlines,VOE,name,"VOLOTEA, S.L.",https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-V.htm,ok,,"FAA 3-3-V: VOE VOLOTEA, S.L. SPAIN VOLOTEA"
+airlines,SIF,name,AIR SIAL LTD,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_1.html,ok,,FAA s1: AIR SIAL LTD PAKISTAN AIR SIAL SIF
+airlines,AZG,name,SILK WAY WEST AIRLINES,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: AZG SILK WAY WEST AIRLINES AZERBAIJAN SILK WEST
+airlines,OAW,name,HELVETIC AIRWAYS AG,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-O.htm,unchecked,,
+airlines,MXD,name,MALINDO AIRWAYS SDN. BHD.,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-1-M.htm,ok,,FAA 3-1-M: MALINDO AIRWAYS SDN. BHD.
+airlines,LTG,name,ABSA AEROLINHAS BRASILEIRAS S/A (LATAM Cargo Brasil),https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_1.html,ok,,FAA s1: ABSA AEROLINHAS BRASILEIRAS S/A BRAZIL TAMCARGO LTG (the added '(LATAM Cargo Brasil)' is not in FAA; core name matches)
+airlines,EZY,name,EASYJET UK LTD,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: EZY EASYJET UK LTD UNITED KINGDOM EASY
+airlines,BRX,name,BRAATHENS REGIONAL AIRWAYS AB,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: BRX BRAATHENS REGIONAL AIRWAYS AB SWEDEN BRAATHENS
+airlines,THY,name,TURK HAVA YOLLARI (TURKISH AIRLINES CO.),https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-T.htm,ok,,FAA 3-3-T: THY TURK HAVA YOLLARI (TURKISH AIRLINES CO.) TURKEY TURKISH
+airlines,SIA,name,SINGAPORE AIRLINES LIMITED,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-1-S.htm,ok,,FAA 3-1-S: SINGAPORE AIRLINES LIMITED
+airlines,TPA,name,Avianca Cargo,https://en.wikipedia.org/wiki/Avianca_Cargo,ok,,Wiki infobox: Avianca Cargo
+airlines,KQA,name,KENYA AIRWAYS LTD.,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-1-K.htm,ok,,FAA 3-1-K: KENYA AIRWAYS LTD. KENYA KENYA KQA
+airlines,VSV,name,SCAT,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-1-S.htm,ok,,FAA 3-1-S: SCAT KAZAKHSTAN VLASTA VSV
+airlines,IRM,name,MAHAN AIR,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-1-M.htm,ok,,FAA 3-1-M: MAHAN AIR
+airlines,ACI,name,AIR CALEDONIE INTERNATIONAL,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_1.html,ok,,FAA s1: AIR CALEDONIE INTERNATIONAL FRANCE AIRCALIN ACI
+airlines,LCO,name,LATAM Cargo Chile,https://en.wikipedia.org/wiki/LATAM_Airlines_Group,ok,,Wiki subsidiaries list: LATAM Cargo Chile
+airlines,CEY,name,"AIR CENTURY, S.A.",https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_1.html,ok,,"FAA s1: AIR CENTURY, S.A."
+airlines,IWY,name,InterCaribbean Airways,https://en.wikipedia.org/wiki/InterCaribbean_Airways,ok,,Wiki: interCaribbean Airways
+airlines,CTN,name,CROATIA AIRLINES,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: CTN CROATIA AIRLINES CROATIA CROATIA
+airlines,TAP,name,"TRANSPORTES AEREOS PORTUGUESES, E.P.",https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-T.htm,ok,,"FAA 3-3-T: TAP TRANSPORTES AEREOS PORTUGUESES, E.P. PORTUGAL AIR PORTUGAL"
+airlines,ARE,name,AIRES S.A. d/b/a LATAM Airlines Colombia,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,wrong,AIRES S.A. (AEROVIAS DE INTEGRACION REGIONAL S.A.) D/B/A LAN COLOMBIA AIRLINES,FAA: ARE AIRES S.A. (AEROVIAS DE INTEGRACION REGIONAL S.A.) D/B/A LAN COLOMBIA AIRLINES COLOMBIA LAN COLOMBIA; 'LATAM Airlines Colombia' is not in the cited source
+airlines,ANZ,name,AIR NEW ZEALAND LTD,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: ANZ AIR NEW ZEALAND LTD NEW ZEALAND NEW ZEALAND
+airlines,CAY,name,Cayman Airways,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html | https://en.wikipedia.org/wiki/Cayman_Airways,ok,,FAA: CAY CAYMAN AIRWAYS LTD.; brand Cayman Airways per cited Wikipedia
+airlines,AIQ,name,"THAI AIR ASIA CO., LTD",https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,"FAA: AIQ THAI AIR ASIA CO., LTD THAILAND THAI ASIA"
+airlines,RJA,name,Royal Jordanian Airlines,https://en.wikipedia.org/wiki/Royal_Jordanian,unchecked,,
+airlines,EWL,name,EUROWINGS EUROPE LTD.,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: EWL EUROWINGS EUROPE LTD.
+airlines,BKP,name,BANGKOK AIRWAYS,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: BKP BANGKOK AIRWAYS THAILAND BANGKOK AIR
+airlines,EDV,name,ENDEAVOR AIR,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: EDV ENDEAVOR AIR UNITED STATES ENDEAVOR
+airlines,DAL,name,"DELTA AIR LINES, INC.",https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,"FAA: DAL DELTA AIR LINES, INC. UNITED STATES DELTA"
+airlines,LGL,name,LUXAIR - SOCIETE LUXEMBOURGEOISE DE NAVIGATION AERIENNE S.A.,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-L.htm,ok,,FAA 3-3-L: LGL LUXAIR - SOCIETE LUXEMBOURGEOISE DE NAVIGATION AERIENNE S.A. LUXEMBOURG LUXAIR
+airlines,ASL,name,AIR SERBIA,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: ASL AIR SERBIA
+airlines,LLR,name,ALLIANCE AIR,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_1.html,ok,,FAA s1: ALLIANCE AIR INDIA ALLIED LLR
+airlines,SFJ,name,STAR FLYER INC,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-1-S.htm,ok,,FAA 3-1-S: STAR FLYER INC
+airlines,JIA,name,PSA AIRLINES,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_2.html,ok,,FAA s2: BLUE STREAK PSA AIRLINES UNITED STATES JIA
+airlines,RPA,name,"REPUBLIC AIRLINES, INC.",https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_2.html,ok,,"FAA s2: BRICKYARD REPUBLIC AIRLINES, INC. (INDIANAPOLIS, IN) UNITED STATES RPA"
+airlines,KNE,name,Flynas (National Air Services),https://en.wikipedia.org/wiki/Flynas,ok,,Wiki: Flynas; parent National Air Services (no separate legal name given)
+airlines,GXA,name,Global Crossing Airlines (GlobalX),https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html | https://en.wikipedia.org/wiki/Global_Crossing_Airlines,ok,,"FAA: GXA GLOBAL CROSSING AIRLINES, UNITED STATES, GEMINI (GlobalX brand from cited Wikipedia)"
+airlines,AIC,name,AIR INDIA LIMITED,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: AIC AIR INDIA LIMITED INDIA AIRINDIA
+airlines,BCI,name,BLUE ISLANDS,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: BCI BLUE ISLANDS UNITED KINGDOM BLUE ISLAND
+airlines,UBG,name,US-BANGLA AIRLINES LTD.,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_2.html,ok,,FAA s2: US-BANGLA AIRLINES LTD.
+airlines,WHT,name,WHITE,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-W.htm,ok,,FAA 3-3-W: WHT WHITE
+airlines,TLM,name,"THAI LION MENTARI CO., LTD",https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-1-T.htm,ok,,"FAA 3-1-T: THAI LION MENTARI CO., LTD THAILAND MENTARI TLM"
+airlines,SKK,name,ASKY,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_1.html,ok,,FAA s1: ASKY TOGO ASKY AIRLINE SKK
+airlines,LXJ,name,Flexjet,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_2.html | https://en.wikipedia.org/wiki/Flexjet,ok,,"FAA s2: FLEXJET FLEXJET LLC (RICHARDSON, TX) UNITED STATES LXJ"
+airlines,GUG,name,EMPRESA GUATEMALTECA DE AVIACION (AVIATECA),https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,"FAA: GUG EMPRESA GUATEMALTECA DE AVIACION (AVIATECA), GUATEMALA"
+airlines,LOG,name,LOGAN AIR LIMITED,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-L.htm,ok,,FAA 3-3-L: LOGAN AIR LIMITED
+airlines,DLA,name,AIR DOLOMITI,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: DLA AIR DOLOMITI ITALY DOLOMITI
+airlines,AXM,name,AIRASIA SDN BHD,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: AXM AIRASIA SDN BHD
+airlines,ARA,name,ARIK AIR LTD,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_1.html,ok,,FAA s1: ARIK AIR LTD
+airlines,ICE,name,ICELANDAIR,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-I.htm,ok,,FAA 3-3-I: ICE ICELANDAIR ICELAND ICEAIR
+airlines,EVA,name,EVA AIRWAYS CORPORATION,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: EVA EVA AIRWAYS CORPORATION CHINA EVA
+airlines,SAA,name,SOUTH AFRICAN AIRWAYS (SAA),https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-1-S.htm,ok,,FAA 3-1-S: SOUTH AFRICAN AIRWAYS (SAA) SOUTH AFRICA SPRINGBOK SAA
+airlines,WIF,name,WIDEROE'S FLYVESELSKAP A/S,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-W.htm,ok,,FAA 3-3-W: WIF WIDEROE'S FLYVESELSKAP A/S NORWAY WIDEROE
+airlines,TAY,name,TNT AIRWAYS S.A.,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-T.htm,ok,,"FAA 3-3-T: TAY TNT AIRWAYS S.A. BELGIUM QUALITY (old 2015 edition, as_of explains)"
+airlines,VOZ,name,VIRGIN AUSTRALIA,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-1-V.htm,unchecked,,
+airlines,CSS,name,SF AIRLINES COMPANY LIMITED,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: CSS SF AIRLINES COMPANY LIMITED CHINA SHUN FENG
+airlines,GUN,name,Grant Aviation,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: Grant Aviation
+airlines,CCM,name,AIR CORSICA,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: CCM AIR CORSICA FRANCE CORSICA
+airlines,JAL,name,"JAPAN AIRLINES CO., LTD",https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-1-J.htm,unchecked,,
+airlines,CSZ,name,SHENZHEN AIRLINES,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: CSZ SHENZHEN AIRLINES CHINA SHENZHEN AIR
+airlines,CJT,name,CARGOJET AIRWAYS LTD,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: CJT CARGOJET AIRWAYS LTD CANADA CARGOJET
+airlines,BTK,name,PT. BATIK AIR,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: BTK PT. BATIK AIR INDONESIA INDONESIA BATIK
+airlines,LNI,name,PT Lion Mentari Airlines (Lion Air),https://en.wikipedia.org/wiki/Lion_Air,ok,,Wiki: PT Lion Mentari Airlines
+airlines,PVL,name,PAL Airlines,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada | https://en.wikipedia.org/wiki/PAL_Airlines,ok,,Canada list: PAL Airlines
+airlines,ASV,name,AIR SEOUL,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: ASV AIR SEOUL REPUBLIC OF KOREA AIR SEOUL
+airlines,SNC,name,"AIR CARGO CARRIERS, INC.",https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_1.html,ok,,"FAA s1: AIR CARGO CARRIERS, INC. (MILWAUKEE, WI) UNITED STATES NIGHT CARGO SNC"
+airlines,ARU,name,ARUBA AIRLINES,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: ARU ARUBA AIRLINES NETHERLANDS ARUBA
+airlines,TRA,name,TRANSAVIA HOLLAND B.V.,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-T.htm,ok,,FAA 3-3-T: TRA TRANSAVIA HOLLAND B.V. NETHERLANDS TRANSAVIA
+airlines,CAO,name,"AIR CHINA CARGO CO., LTD",https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,"FAA: CAO AIR CHINA CARGO CO., LTD CHINA AIRCHINA FREIGHT"
+airlines,VRE,name,AIR COTE D' IVOIRE,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_1.html,ok,,FAA s1: AIR COTE D' IVOIRE COTE D'IVOIRE COTE D'IVOIRE VRE
+airlines,KFA,name,FLIGHTCRAFT AIR CHARTER LTD. (KF Cargo),https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_2.html,ok,,"FAA s2: FLIGHTCRAFT KELOWNA FLIGHTCRAFT AIR CHARTER LTD. CANADA KFA ('(KF Cargo)' added, not in FAA)"
+airlines,ROU,name,AIR CANADA ROUGE,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_1.html,ok,,FAA s1: AIR CANADA ROUGE CANADA ROUGE ROU
+airlines,MAL,operates_for,FedEx Feeder,https://en.wikipedia.org/wiki/FedEx_Express,ok,,Wiki FedEx Express: Morningstar Air Express listed among FedEx Feeder contract carriers
+airlines,QXE,operates_for,Alaska (Alaska Horizon),https://en.wikipedia.org/wiki/Horizon_Air,ok,,Wiki: co-branded as Alaska Horizon
+airlines,MTN,operates_for,FedEx Feeder,https://en.wikipedia.org/wiki/FedEx_Express,ok,,Wiki FedEx Express: Mountain Air Cargo listed among FedEx Feeder contract carriers
+airlines,ENY,operates_for,American Eagle,https://en.wikipedia.org/wiki/Envoy_Air,ok,,Wiki: operates under American Eagle brand
+airlines,EAI,operates_for,Aer Lingus (Aer Lingus Regional franchise); British Airways (one LGW route),https://en.wikipedia.org/wiki/Emerald_Airlines,ok,,Wiki: Aer Lingus Regional franchise; London Gatwick 'Operated for British Airways'
+airlines,ASH,operates_for,United Express,https://en.wikipedia.org/wiki/Republic_Airways,unchecked,,
+airlines,GTI,operates_for,"ACMI/charter customers incl. DHL, Amazon, Boeing (Dreamlifter), Nippon Cargo, Kuehne+Nagel, MSC Air Cargo; US military",https://en.wikipedia.org/wiki/Atlas_Air,unchecked,,
+airlines,ANE,operates_for,Iberia (as Iberia Regional); Brussels Airlines (wet-lease),https://en.wikipedia.org/wiki/Air_Nostrum,ok,,Wiki: does business as Iberia Regional; limited wet-lease ops for Brussels Airlines
+airlines,ENY,parent_group,American Airlines Group,https://en.wikipedia.org/wiki/Envoy_Air,ok,,Wiki: parent American Airlines Group
+airlines,RPB,parent_group,Copa Holdings,https://en.wikipedia.org/wiki/Copa_Airlines,ok,,"Wiki Copa page: Copa Holdings owns AeroRepublica, which operates as Copa Airlines Colombia"
+airlines,VIV,parent_group,Grupo IAMSA,https://en.wikipedia.org/wiki/Viva_(airline),ok,,Wiki infobox parent Grupo IAMSA
+airlines,GJS,parent_group,Trans States Holdings,https://en.wikipedia.org/wiki/GoJet_Airlines,ok,,Wiki infobox parent Trans States Holdings
+airlines,DHK,parent_group,DHL (Deutsche Post),https://en.wikipedia.org/wiki/DHL_Air_UK,ok,,Wiki infobox parent DHL
+airlines,EWG,parent_group,Lufthansa Group,https://en.wikipedia.org/wiki/Eurowings,ok,,Wiki infobox parent Lufthansa Group
+airlines,UAL,parent_group,"United Airlines Holdings, Inc.",https://en.wikipedia.org/wiki/United_Airlines,ok,,Wiki infobox parent United Airlines Holdings
+airlines,PDT,parent_group,American Airlines Group,https://en.wikipedia.org/wiki/Piedmont_Airlines,unchecked,,
+airlines,MDA,parent_group,China Airlines Group,https://en.wikipedia.org/wiki/Mandarin_Airlines,ok,,Wiki infobox parent China Airlines Group
+airlines,CTN,parent_group,Republic of Croatia (99.64%),https://en.wikipedia.org/wiki/Croatia_Airlines,ok,,Wiki share table: Republic of Croatia 99.64%
+airlines,IBS,parent_group,Iberia (IAG),https://en.wikipedia.org/wiki/Iberia_Express,unchecked,,
+airlines,ABX,parent_group,Air Transport Services Group (ATSG),https://en.wikipedia.org/wiki/ABX_Air,unchecked,,
+airlines,KNE,parent_group,National Air Services,https://en.wikipedia.org/wiki/Flynas,ok,,Wiki infobox: parent National Air Services
+airlines,BEL,parent_group,Lufthansa Group,https://en.wikipedia.org/wiki/Brussels_Airlines,ok,,Wiki infobox parent Lufthansa Group
+airlines,AKJ,parent_group,SNV Aviation,https://en.wikipedia.org/wiki/Akasa_Air,ok,,Wiki infobox parent SNV Aviation
+airlines,SWA,parent_group,Southwest Airlines Co.,https://en.wikipedia.org/wiki/Southwest_Airlines,unchecked,,
+airlines,SEH,parent_group,Aviareps Hellas,https://en.wikipedia.org/wiki/Sky_Express_(Greece),unchecked,,
+airlines,CSZ,parent_group,Air China (51%); Shenzhen International Holdings (28.1%); Kunhang Investment (20.9%),https://en.wikipedia.org/wiki/Shenzhen_Airlines,ok,,"Wiki: Air China (51%), Shenzhen International Holdings (28.1%), Kunhang Investment (20.9%)"
+airlines,HAL,parent_group,Alaska Air Group,https://en.wikipedia.org/wiki/Hawaiian_Airlines,ok,,Wiki infobox: parent Alaska Air Group
+airlines,ROT,parent_group,Government of Romania (98.0141%),https://en.wikipedia.org/wiki/TAROM,unchecked,,
+airlines,TAR,parent_group,Tunisian State (64.86%),https://en.wikipedia.org/wiki/Tunisair,ok,,Wiki: 'owned 64.86% by the Tunisian state'
+airlines,VLG,parent_group,IAG (97.52%),https://en.wikipedia.org/wiki/Vueling,ok,,Wiki infobox parent IAG (97.52%)
+airlines,CCM,parent_group,Collectivite Territoriale de Corse; Air France-KLM,https://en.wikipedia.org/wiki/Air_Corsica,ok,,"Wiki infobox parent: Collectivite Territoriale de Corse, Air France-KLM"
+airlines,CAL,parent_group,China Airlines Group,https://en.wikipedia.org/wiki/China_Airlines,ok,,Wiki infobox parent China Airlines Group
+airlines,AUA,parent_group,Lufthansa Group,https://en.wikipedia.org/wiki/Austrian_Airlines,unchecked,,
+airlines,ACA,parent_group,"Air Canada (subsidiaries: Air Canada Rouge, Air Canada Express, Air Canada Cargo, Air Canada Jetz)",https://en.wikipedia.org/wiki/Air_Canada,ok,,"Wiki: no parent in infobox; subsidiaries Air Canada Cargo, Air Canada Express, Air Canada Jetz, Air Canada Rouge"
+airlines,AEA,parent_group,Globalia (IAG 20%),https://en.wikipedia.org/wiki/Air_Europa,ok,,Wiki: parent Globalia; 'IAG converted a loan to Air Europa into a 20% shareholding'
+airlines,FDY,parent_group,Southern Airways Express (owns Mokulele Airlines since 2019-02),https://en.wikipedia.org/wiki/Southern_Airways_Express,unchecked,,
+airlines,LNI,parent_group,Lion Air Group,https://en.wikipedia.org/wiki/Lion_Air,ok,,Wiki: parent Lion Air Group
+airlines,AMX,parent_group,Grupo Aeromexico,https://en.wikipedia.org/wiki/Aerom%C3%A9xico,ok,,Wiki infobox parent Grupo Aeromexico
+airlines,SRR,parent_group,Maersk Group,https://en.wikipedia.org/wiki/Star_Air_(Maersk),unchecked,,
+airlines,JAT,parent_group,Indigo Partners (control); American Airlines minority,https://en.wikipedia.org/wiki/JetSmart,ok,,Wiki: controlled by Indigo Partners; American Airlines minority investment (2021)
+airlines,CSH,parent_group,China Eastern Airlines,https://en.wikipedia.org/wiki/Shanghai_Airlines,ok,,Wiki infobox parent China Eastern Airlines
+airlines,LAN,parent_group,LATAM Airlines Group,https://en.wikipedia.org/wiki/LATAM_Airlines_Group,ok,,Wiki: LATAM Chile listed as subsidiary of LATAM Airlines Group S.A.
+airlines,AVA,parent_group,Avianca Group,https://en.wikipedia.org/wiki/Avianca,ok,,Wiki: parent Avianca Group
+airlines,VJC,radio_callsign,VIETJETAIR,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-1-V.htm,unchecked,,
+airlines,AYN,radio_callsign,ARYSTAN,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_2.html,ok,,FAA s2: ARYSTAN FLYARYSTAN KAZAKHSTAN AYN
+airlines,TFL,radio_callsign,ARKEFLY,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-T.htm,ok,,FAA 3-3-T: TFL TUI AIRLINES NEDERLAND NETHERLANDS ARKEFLY (old 2015 edition)
+airlines,NAC,radio_callsign,YUKON,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: callsign YUKON
+airlines,NOS,radio_callsign,MOONFLOWER,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-N.htm,unchecked,,
+airlines,BOX,radio_callsign,GERMAN CARGO,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,"FAA: BOX AEROLOGIC GMBH, LEIPZIG GERMANY GERMAN CARGO"
+airlines,PGA,radio_callsign,PORTUGALIA,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-P.htm,ok,,FAA 3-3-P: telephony PORTUGALIA
+airlines,TNO,radio_callsign,AEROUNION,https://en.wikipedia.org/wiki/List_of_airlines_of_Mexico,ok,,Mexico list: callsign AEROUNION
+airlines,TAP,radio_callsign,AIR PORTUGAL,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-T.htm,ok,,FAA 3-3-T: telephony AIR PORTUGAL
+airlines,AWQ,radio_callsign,WAGON AIR,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,"FAA: AWQ INDONESIA AIRASIA, PT. INDONESIA WAGON AIR"
+airlines,BOT,radio_callsign,BOTSWANA,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,"FAA: BOT AIR BOTSWANA (PTY.), LTD. BOTSWANA BOTSWANA"
+airlines,PIA,radio_callsign,PAKISTAN,https://en.wikipedia.org/wiki/Pakistan_International_Airlines,ok,,Wiki infobox callsign PAKISTAN
+airlines,RFD,radio_callsign,RAFILHER,https://en.wikipedia.org/wiki/List_of_airlines_of_Mexico,ok,,Mexico list: Aerus callsign RAFILHER
+airlines,TPA,radio_callsign,TAMPA,https://en.wikipedia.org/wiki/Avianca_Cargo,ok,,Wiki infobox: callsign TAMPA
+airlines,AIC,radio_callsign,AIRINDIA,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: telephony AIRINDIA
+airlines,VOE,radio_callsign,VOLOTEA,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-V.htm,ok,,FAA 3-3-V: telephony VOLOTEA
+airlines,BKP,radio_callsign,BANGKOK AIR,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: telephony BANGKOK AIR
+airlines,CFG,radio_callsign,CONDOR,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: CFG CONDOR FLUGDIENST GMBH ... GERMANY CONDOR
+airlines,VCV,radio_callsign,CONVIASA,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_1.html,ok,,FAA s1: telephony CONVIASA
+airlines,VOI,radio_callsign,VOLARIS,https://en.wikipedia.org/wiki/List_of_airlines_of_Mexico,ok,,Mexico list: callsign VOLARIS
+airlines,OAE,radio_callsign,OMNI-EXPRESS,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: callsign OMNI-EXPRESS
+airlines,BRG,radio_callsign,BERING AIR,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: callsign BERING AIR
+airlines,TAM,radio_callsign,TAM,"owner:flight-timer/wip/model/data/airlines.csv (OpenFlights airlines.dat, ODbL 1.0)",ok,,owner airlines.csv row TAM: radio_callsign=TAM
+airlines,AZG,radio_callsign,SILK WEST,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: telephony SILK WEST
+airlines,KYE,radio_callsign,SKY CUBE,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: Sky Lease Cargo callsign SKY CUBE
+airlines,ICV,radio_callsign,CARGOLUX ITALIA,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-I.htm,ok,,FAA 3-3-I: ICV CARGOLUX ITALIA S.P.A. ITALY CARGOLUX ITALIA
+airlines,GUN,radio_callsign,HOOT,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: callsign HOOT
+airlines,KAC,radio_callsign,KUWAITI,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-1-K.htm,ok,,FAA 3-1-K: KUWAIT AIRWAYS CORPORATION KUWAIT KUWAITI KAC
+airlines,ANZ,radio_callsign,NEW ZEALAND,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: telephony NEW ZEALAND
+airlines,ASL,radio_callsign,AIR SERBIA,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: telephony AIR SERBIA
+airlines,AEE,radio_callsign,AEGEAN,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: AEE AEGEAN AIRLINES GREECE AEGEAN
+airlines,CLH,radio_callsign,HANSALINE,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: telephony HANSALINE
+airlines,AJT,radio_callsign,AMERIJET,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: AJT AMERIJET INTERNATIONAL ... AMERIJET
+airlines,RBG,radio_callsign,ARABIA EGYPT,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_1.html,ok,,FAA s1: AIR ARABIA EGYPT EGYPT ARABIA EGYPT RBG
+airlines,WIG,radio_callsign,WIGGINS AIRWAYS,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: callsign WIGGINS AIRWAYS
+airlines,SAA,radio_callsign,SPRINGBOK,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-1-S.htm,ok,,FAA 3-1-S: telephony SPRINGBOK
+airlines,KBA,radio_callsign,BOREK AIR,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada,ok,,Canada list: callsign BOREK AIR
+airlines,JZA,radio_callsign,JAZZ,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada,ok,,Canada list: callsign JAZZ
+airlines,AKJ,radio_callsign,AKASA AIR,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: telephony AKASA AIR
+airlines,KNE,radio_callsign,FLYNAS,https://en.wikipedia.org/wiki/Flynas,ok,,Wiki infobox: callsign FLYNAS
+airlines,ARU,radio_callsign,ARUBA,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: telephony ARUBA
+airlines,ABL,radio_callsign,AIR BUSAN,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: telephony AIR BUSAN
+airlines,WSN,radio_callsign,WINGSPAN,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_1.html,ok,,"FAA s1: ADVANCED AIR, LLC UNITED STATES WINGSPAN WSN"
+airlines,BOV,radio_callsign,BOLIVIANA,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: telephony BOLIVIANA
+airlines,BDA,radio_callsign,BLUE DART,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: telephony BLUE DART
+airlines,IRO,radio_callsign,IRON AIR,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_1.html,ok,,"FAA s1: CSA AIR, INC. (IRON MOUNTAIN, MI) UNITED STATES IRON AIR IRO"
+airlines,QXE,radio_callsign,HORIZON AIR,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States | https://en.wikipedia.org/wiki/Horizon_Air,ok,,Wiki Horizon infobox callsign HORIZON AIR (US list shows HORIZON)
+airlines,WSG,radio_callsign,WASAYA,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada,ok,,Canada list: callsign WASAYA
+airlines,ATC,radio_callsign,TANZANIA,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: ATC AIR TANZANIA UNITED REPUBLIC OF TANZANIA TANZANIA
+airlines,CYP,radio_callsign,CYPRUS,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: CYP CYPRUS AIRWAYS CYPRUS CYPRUS
+airlines,ASA,radio_callsign,ALASKA,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: ASA ALASKA AIRLINES INC. UNITED STATES ALASKA
+airlines,THT,radio_callsign,TAHITI AIRLINES,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_1.html,ok,,FAA s1: AIR TAHITI NUI FRANCE TAHITI AIRLINES THT
+airlines,GPD,radio_callsign,GOODSPEED,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: Tradewind callsign GOODSPEED
+airlines,FLE,radio_callsign,FLAIR,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: FLE FLAIR AIRLINES LTD CANADA FLAIR
+airlines,POE,radio_callsign,PORTER AIR,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada,ok,,Canada list: callsign PORTER AIR
+airlines,APJ,radio_callsign,AIR PEACH,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: APJ PEACH AVIATION LIMITED JAPAN AIR PEACH
+airlines,ALK,radio_callsign,SRILANKAN,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: ALK SRILANKAN AIRLINES SRI LANKA SRILANKAN
+airlines,LZB,radio_callsign,FLYING BULGARIA,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-L.htm,ok,,FAA 3-3-L: LZB BULGARIA AIR BULGARIA FLYING BULGARIA
+airlines,LYM,radio_callsign,KEY LIME,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States,ok,,US list: callsign KEY LIME
+airlines,EUK,radio_callsign,GREEN FLIGHT,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: EUK AER LINGUS (UK) LIMITED UNITED KINGDOM GREEN FLIGHT
+airlines,ASV,radio_callsign,AIR SEOUL,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: telephony AIR SEOUL
+airlines,UTA,radio_callsign,UTAIR,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-U.htm,unchecked,,
+airlines,TTW,radio_callsign,SMART CAT,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-1-T.htm,ok,,FAA 3-1-T: TIGER TAIWAN CANADA SMART CAT TTW
+airlines,CND,radio_callsign,DUTCH CORENDON,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: CND CORENDON DUTCH AIRLINES B.V. NETHERLANDS DUTCH CORENDON
+airlines,AIQ,radio_callsign,THAI ASIA,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: telephony THAI ASIA
+airlines,SWT,radio_callsign,SWIFT,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-S.htm,ok,,FAA 3-3-S: SWT SWIFTAIR S.A. SPAIN SWIFT
+airlines,SFJ,radio_callsign,STARFLYER,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-1-S.htm,ok,,FAA 3-1-S: telephony STARFLYER
+airlines,EWG,radio_callsign,EUROWINGS,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: EWG EUROWINGS GMBH GERMANY EUROWINGS
+airlines,LAN,radio_callsign,LAN,"owner:flight-timer/wip/model/data/airlines.csv (OpenFlights airlines.dat, ODbL 1.0)",ok,,owner airlines.csv row LAN: radio_callsign=LAN
+airlines,BRU,radio_callsign,BELARUS AVIA,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,ok,,FAA: telephony BELARUS AVIA
+airlines,SKU,radio_callsign,AEROSKY,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_2.html,ok,,FAA s2: telephony AEROSKY
+airlines,UZB,radio_callsign,UZBEK,https://en.wikipedia.org/wiki/Uzbekistan_Airways,unchecked,,
