@@ -503,7 +503,7 @@ airlines,CFE,business_model,regional,https://en.wikipedia.org/wiki/BA_CityFlyer,
 airlines,CFE,parent_group,British Airways (IAG),https://en.wikipedia.org/wiki/BA_CityFlyer,Y
 airlines,CFE,fleet_size,20,https://en.wikipedia.org/wiki/BA_CityFlyer,Y
 airlines,CFE,fleet_by_type,"{""E190"":20}",https://en.wikipedia.org/wiki/BA_CityFlyer,Y
-airlines,CFE,bases,LCY; STN,https://en.wikipedia.org/wiki/BA_CityFlyer,Y
+airlines,CFE,bases,LCY; STN; EDI,https://en.wikipedia.org/wiki/BA_CityFlyer,Y
 airlines,CFE,operates_for,British Airways,https://en.wikipedia.org/wiki/BA_CityFlyer,Y
 airlines,CFE,long_haul,N,https://en.wikipedia.org/wiki/BA_CityFlyer,Y
 airlines,CLX,iata,CV,https://en.wikipedia.org/wiki/Cargolux,Y
@@ -1813,7 +1813,7 @@ airlines,ANT,radio_callsign,AIR NORTH,https://www.faa.gov/air_traffic/publicatio
 airlines,ANT,country,Canada,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html | https://en.wikipedia.org/wiki/List_of_airlines_of_Canada,Y
 airlines,ANT,business_model,regional,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada,Y
 airlines,ANT,hubs,YXY,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada,Y
-airlines,ARE,name,AIRES S.A. d/b/a LATAM Airlines Colombia,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,N
+airlines,ARE,name,AIRES S.A. (AEROVIAS DE INTEGRACION REGIONAL S.A.) D/B/A LAN COLOMBIA AIRLINES,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,N
 airlines,ARE,radio_callsign,LAN COLOMBIA,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,N
 airlines,ARE,country,Colombia,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html,N
 airlines,ARE,business_model,full-service,https://en.wikipedia.org/wiki/LATAM_Airlines_Group,Y

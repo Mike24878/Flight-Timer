@@ -1,0 +1,557 @@
+table,key,column,value,source_url,verdict,correct_value,evidence
+aircraft,A19N,variant_notes,A319neo WV054 (highest non-ACJ MTOW); ACJ319neo WV120 MTOW 78200 excluded,,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,A19N,mlw_kg,62800,https://aircraft.airbus.com/sites/g/files/jlcbta126/files/2023-12/ac_a319_1223.pdf,ok,,A319neo WV054 MLW 62 800 kg
+aircraft,A20N,model,A320neo,,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,A20N,engines,2,https://www.faa.gov/documentLibrary/media/Order/JO_7360.1G_Aircraft_Type_Designators_FINAL.pdf,ok,,JO 7360.1G: A20N 2J/L
+aircraft,A20N,wake_category,M; RECAT-EU D,https://www.easa.europa.eu/en/downloads/117238/en,ok,,A20N M CAT-D
+aircraft,A20N,mlw_kg,68400,https://aircraft.airbus.com/sites/g/files/jlcbta126/files/2024-06/AC_A320_0624.pdf,ok,,A320neo WV103 MLW 68 400 kg
+aircraft,A20N,oew_kg,44300,https://en.wikipedia.org/wiki/Airbus_A320neo_family,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,A20N,max_fuel_l,23740,https://aircraft.airbus.com/sites/g/files/jlcbta126/files/2024-06/AC_A320_0624.pdf,ok,,Maximum Total Aircraft-Fuel 23 740 l
+aircraft,A21N,manufacturer,Airbus,,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,A21N,mzfw_kg,75600,https://aircraft.airbus.com/sites/g/files/jlcbta126/files/2024-06/AC_A321_0624.pdf,ok,,A321neo-XLR WV100 MZFW 75 600 kg
+aircraft,A21N,range_published_km,8700,https://www.airbus.com/sites/g/files/jlcbta136/files/2025-11/Airbus-A320-Family-Facts-and-Figures-November-2025.pdf,ok,,"A321XLR up to 4,700nm / 8,700km"
+aircraft,A21N,range_payload_basis,A321XLR (101 t) as printed in Airbus A320 Family Facts & Figures; A321LR (97 t) 7400 km,https://www.airbus.com/sites/g/files/jlcbta136/files/2025-11/Airbus-A320-Family-Facts-and-Figures-November-2025.pdf,ok,,"A321XLR 8,700 km; A321LR up to 4,000nm (7,400km)"
+aircraft,A21N,wingspan_m,35.8,https://www.airbus.com/sites/g/files/jlcbta136/files/2025-11/Airbus-A320-Family-Facts-and-Figures-November-2025.pdf,ok,,35.80m
+aircraft,A318,mzfw_kg,54500,https://aircraft.airbus.com/sites/g/files/jlcbta126/files/2024-06/AC_A318_0624.pdf,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,A318,cruise_mach,0.78,https://en.wikipedia.org/wiki/Airbus_A318,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,A318,length_m,31.44,https://en.wikipedia.org/wiki/Airbus_A320_family,ok,,31.44 m
+aircraft,A318,takeoff_field_length_m,1780,https://en.wikipedia.org/wiki/Airbus_A320_family,ok,,"Takeoff (MTOW, SL, ISA) 1,780 m"
+aircraft,A318,in_production,N,https://en.wikipedia.org/wiki/Airbus_A320_family,ok,,last A320ceo-family aircraft delivered 16 Dec 2021; A318 80 orders / 80 delivered
+aircraft,A319,model,A319,,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,A319,mzfw_kg,58500,https://aircraft.airbus.com/sites/g/files/jlcbta126/files/2023-12/ac_a319_1223.pdf,ok,,A319ceo max MZFW 58 500 kg
+aircraft,A319,typical_seats_2class,124,https://www.airbus.com/sites/g/files/jlcbta136/files/2025-11/Airbus-A320-Family-Facts-and-Figures-November-2025.pdf,ok,,A319ceo 2-class 124
+aircraft,A319,cruise_mach,0.78,https://en.wikipedia.org/wiki/Airbus_A319,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,A320,model,A320,,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,A320,wingspan_m,35.8,https://www.airbus.com/sites/g/files/jlcbta136/files/2025-11/Airbus-A320-Family-Facts-and-Figures-November-2025.pdf,ok,,35.80m
+aircraft,A320,in_production,N,https://en.wikipedia.org/wiki/Airbus_A320_family,ok,,last A320ceo family member delivered 16 Dec 2021
+aircraft,A321,mtow_kg,93500,https://aircraft.airbus.com/sites/g/files/jlcbta126/files/2024-06/AC_A321_0624.pdf,ok,,A321-200 WV011 MTOW 93 500 kg (first summary missed it; confirmed on re-ask)
+aircraft,A321,wingspan_m,35.8,https://www.airbus.com/sites/g/files/jlcbta136/files/2025-11/Airbus-A320-Family-Facts-and-Figures-November-2025.pdf,ok,,35.80m
+aircraft,A321,first_flight_year,1993,https://en.wikipedia.org/wiki/Airbus_A320_family,ok,,maiden flight 11 March 1993
+aircraft,A332,wake_category,H; RECAT-EU B,https://www.easa.europa.eu/en/downloads/117238/en,ok,,A332 H CAT-B
+aircraft,A332,mlw_kg,182000,https://aircraft.airbus.com/sites/g/files/jlcbta126/files/2023-08/ac_a330_jul2023_0.pdf,ok,,A330-200 MLW up to 182 000 kg
+aircraft,A332,max_fuel_l,139090,https://aircraft.airbus.com/sites/g/files/jlcbta126/files/2023-08/ac_a330_jul2023_0.pdf,ok,,A330-200 usable fuel 139 090 l
+aircraft,A332,typical_seats_2class,210-250,https://www.airbus.com/sites/g/files/jlcbta136/files/2023-06/Airbus-A330-Facts-and-Figures-June%202023.pdf,ok,,Typical seating from 210 to 250 passengers (class layout not stated)
+aircraft,A332,cruise_mach,0.81,https://skybrary.aero/aircraft/a332,ok,,SKYbrary cruise Mach 0.81
+aircraft,A332,takeoff_field_length_m,2300,https://skybrary.aero/aircraft/a332,ok,,SKYbrary take-off distance 2300 m
+aircraft,A332,approach_speed_kt,140,https://skybrary.aero/aircraft/a332,ok,,SKYbrary Vapp (IAS) 140 kts
+aircraft,A333,mlw_kg,187000,https://aircraft.airbus.com/sites/g/files/jlcbta126/files/2023-08/ac_a330_jul2023_0.pdf,ok,,A330-300 MLW up to 187 000 kg
+aircraft,A333,max_fuel_l,97530,https://aircraft.airbus.com/sites/g/files/jlcbta126/files/2023-08/ac_a330_jul2023_0.pdf,ok,,A330-300 usable fuel 97 530 l
+aircraft,A333,cruise_mach,0.81,https://skybrary.aero/aircraft/a333,ok,,SKYbrary cruise MACH 0.81
+aircraft,A333,wingspan_m,60.3,https://www.airbus.com/sites/g/files/jlcbta136/files/2023-06/Airbus-A330-Facts-and-Figures-June%202023.pdf,ok,,60.30m
+aircraft,A333,icao_aerodrome_ref_code,4E,https://skybrary.aero/aircraft/a333,ok,,SKYbrary ARC 4E
+aircraft,A338,pax_max_cert,406,https://www.airbus.com/sites/g/files/jlcbta136/files/2023-06/Airbus-A330-Facts-and-Figures-June%202023.pdf,ok,,Max. seating 406
+aircraft,A339,wake_category,H; RECAT-EU B,https://www.easa.europa.eu/en/downloads/117238/en,ok,,A339 H CAT-B
+aircraft,A342,mzfw_kg,173000,https://aircraft.airbus.com/sites/g/files/jlcbta126/files/2023-08/ac_a340-200_300_jul2023.pdf,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,A342,typical_seats_2class,303,https://en.wikipedia.org/wiki/Airbus_A340,ok,,typ. layout 303 (30F + 273Y)
+aircraft,A342,length_m,59.4,https://en.wikipedia.org/wiki/Airbus_A340,ok,,59.4 m
+aircraft,A342,takeoff_field_length_m,2900,https://en.wikipedia.org/wiki/Airbus_A340,ok,,"Take off 2,900 m"
+aircraft,A342,faa_adg,V,https://en.wikipedia.org/wiki/Airbus_A340 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,ok,,re-derived: span 60.3 m = 198 ft -> V; height 55.9 ft -> IV; max V
+aircraft,A343,manufacturer,Airbus,,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,A343,oew_kg,131000,https://en.wikipedia.org/wiki/Airbus_A340,ok,,OEW 131 t
+aircraft,A345,variant_notes,A340-500 WV101; fuel 214066 L (production) to 222036 L (option) - column mapping in AC table was ambiguous in extraction; AC standard seating 313,,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,A345,engine_type,turbofan,https://www.faa.gov/air_traffic/publications/media/aircraft_characteristics.pdf,ok,,FAA JO 7340.2: 4/J
+aircraft,A345,mtow_kg,380000,https://www.airbus.com/sites/default/files/2022-08/Airbus-Commercial-Aircraft-AC-A340-500_600.pdf,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,A346,engines,4,https://www.faa.gov/air_traffic/publications/media/aircraft_characteristics.pdf,ok,,FAA JO 7340.2: 4/J
+aircraft,A359,mtow_kg,283000,https://aircraft.airbus.com/en/aircraft/a350/a350-900,ok,,Max take-off weight 283.00 tonnes
+aircraft,A359,max_fuel_l,166488,https://aircraft.airbus.com/en/aircraft/a350/a350-900,ok,,"Max fuel capacity 166,488 litres"
+aircraft,A359,cruise_mach,0.85,https://aircraft.airbus.com/en/aircraft/a350/a350-900,ok,,Cruise Mach 0.85
+aircraft,A35K,manufacturer,Airbus,,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,A35K,in_production,Y,https://en.wikipedia.org/wiki/Airbus_A350,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,A388,length_m,73,https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a380,ok,,The Airbus A380 is 73 metres long
+aircraft,A388,in_production,N,https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a380,ok,,production of the A380 has ceased
+aircraft,A306,model,A300-600,,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,A306,mtow_kg,171700,https://www.aircraft.airbus.com/sites/default/files/2023-02/Airbus-Commercial-Aircraft-AC-A300-600-Dec-2009.pdf,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,A30B,oew_kg,88505,https://en.wikipedia.org/wiki/Airbus_A300,ok,,"A300B4-200 OEW 88,505 kg"
+aircraft,A30B,range_published_km,5375,https://en.wikipedia.org/wiki/Airbus_A300,ok,,"5,375 km"
+aircraft,A30B,length_m,53.61,https://en.wikipedia.org/wiki/Airbus_A300,ok,,53.61 m
+aircraft,A30B,takeoff_field_length_m,2300,https://en.wikipedia.org/wiki/Airbus_A300,ok,,"2,300 m"
+aircraft,A310,typical_seats_1class,243,https://www.aircraft.airbus.com/sites/default/files/2023-02/Airbus-Commercial-Aircraft-AC-A310-Dec-2009.pdf,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,A310,range_published_km,9540,https://en.wikipedia.org/wiki/Airbus_A310,ok,,"A310-300 5,150 nmi (9,540 km)"
+aircraft,A310,wingspan_m,43.90,https://en.wikipedia.org/wiki/Airbus_A310,ok,,43.90 m
+aircraft,A400,manufacturer,Airbus,,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,A400,wake_category,H; RECAT-EU C,https://www.easa.europa.eu/en/downloads/117238/en,ok,,A400 H CAT-C
+aircraft,A400,cruise_ktas,422,https://en.wikipedia.org/wiki/Airbus_A400M_Atlas,ok,,"Cruise speed 422 kn at 31,000 ft"
+aircraft,A400,wingspan_m,42.4,https://en.wikipedia.org/wiki/Airbus_A400M_Atlas,ok,,42.4 m
+aircraft,A3ST,length_m,56.15,https://en.wikipedia.org/wiki/Airbus_Beluga,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,A337,model,A330-700 Beluga XL,,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,A337,variant_notes,"BelugaXL (A330-743L) WV000; usable fuel given as 73000 kg at 0.785 kg/l, converted to litres; engines RR Trent 700",,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,A337,engines,2,https://www.faa.gov/documentLibrary/media/Order/JO_7360.1G_Aircraft_Type_Designators_FINAL.pdf,ok,,JO 7360.1G: A337 2J/H
+aircraft,A337,oew_kg,127500,https://en.wikipedia.org/wiki/Airbus_BelugaXL,ok,,"Empty weight 127,500 kg"
+aircraft,A337,range_published_km,4300,https://en.wikipedia.org/wiki/Airbus_BelugaXL,ok,,"2,300 nmi (4,300 km)"
+aircraft,A337,length_m,63.1,https://en.wikipedia.org/wiki/Airbus_BelugaXL,ok,,63.1 m
+aircraft,B712,manufacturer,Boeing,,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,B712,cruise_ktas,438,https://en.wikipedia.org/wiki/Boeing_717,ok,,Cruise speed 438 kn
+aircraft,B712,max_ceiling_ft,37000,https://en.wikipedia.org/wiki/Boeing_717,ok,,"Service ceiling 37,000 ft"
+aircraft,B712,wingspan_m,28.45,https://en.wikipedia.org/wiki/Boeing_717,ok,,93 ft 4 in (28.45 m)
+aircraft,B733,mlw_kg,52889,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,ok,,"737-300 MLW 116,600 lb / 52,889 kg (highest-MTOW columns)"
+aircraft,B733,max_payload_kg,15404,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,ok,,"737-300 max structural payload 15,404 kg (highest-MTOW columns)"
+aircraft,B733,typical_seats_1class,134,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,ok,,ALL-ECONOMY 134 AT SIX ABREAST
+aircraft,B734,mzfw_kg,53070,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,ok,,"737-400 MZFW 117,000 lb / 53,070 kg"
+aircraft,B734,length_m,36.45,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,ok,,"text: -300 109 ft 7 in, -400 120 in longer = 119 ft 7 in = 36.45 m (drawing value not in text)"
+aircraft,B735,mtow_kg,61689,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,ok,,"737-500 MTOW 136,000 lb / 61,689 kg"
+aircraft,B735,pax_max_cert,149,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,ok,,FAA EXIT LIMIT: 149
+aircraft,B735,cruise_ktas,427,https://en.wikipedia.org/wiki/Boeing_737_Classic,ok,,"general Cruise speed 427 kn at 26,000 ft (family value)"
+aircraft,B735,takeoff_field_length_m,2630,https://en.wikipedia.org/wiki/Boeing_737_Classic,ok,,"737-500 8,630 ft (2,630 m)"
+aircraft,B735,in_production,N,https://en.wikipedia.org/wiki/Boeing_737_Classic,ok,,last 737 Classic completed February 2000
+aircraft,B736,model,737-600,,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,B736,engine_type,turbofan,https://www.faa.gov/air_traffic/publications/media/aircraft_characteristics.pdf,ok,,FAA JO 7340.2: 2/J
+aircraft,B736,mlw_kg,55111,https://www.boeing.com/content/dam/boeing/boeingdotcom/commercial/airports/acaps/737.pdf,ok,,"737-600 MLW 54,658 / 54,658 / 55,111 kg"
+aircraft,B736,range_published_km,5991,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation,ok,,"3,235 nmi (5,991 km)"
+aircraft,B737,model,737-700,,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,B737,mtow_kg,70080,https://www.boeing.com/content/dam/boeing/boeingdotcom/commercial/airports/acaps/737.pdf,ok,,"737-700 MTOW up to 70,080 kg"
+aircraft,B737,in_production,N,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation,ok,,all -700 on order delivered as of July 2018 (military variants still built; cell note says so)
+aircraft,B738,max_fuel_l,26022,https://www.boeing.com/content/dam/boeing/boeingdotcom/commercial/airports/acaps/737.pdf,ok,,"737-800 usable fuel 26,022 L"
+aircraft,B738,typical_seats_2class,160,https://www.boeing.com/content/dam/boeing/boeingdotcom/commercial/airports/acaps/737.pdf,ok,,737-800 two-class 160
+aircraft,B738,cruise_mach,0.785,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation,ok,,"body text: Mach 0.785 long-range cruise, stated for the -700; cell note says family value (variant mismatch, minor)"
+aircraft,B739,variant_notes,"737-900ER with winglets (187,700 lb), highest MTOW under B739; fuel 26025 L base (27974 / 29666 L with 1 / 2 aux tanks); 737-900 (non-ER): MTOW 79016 MLW 66814 MZFW 63639 OEW 42901; 1-class 186 with mid exit door",,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,B739,engine_type,turbofan,https://www.faa.gov/air_traffic/publications/media/aircraft_characteristics.pdf,ok,,FAA JO 7340.2: 2/J
+aircraft,B739,wingspan_m,35.79,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation,ok,,117 ft 5 in (35.79 m) with winglets (family)
+aircraft,B739,faa_adg,III,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation ; https://www.boeing.com/content/dam/boeing/boeingdotcom/commercial/airports/acaps/737.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,ok,,re-derived: span 117.4 ft -> III (height not in cited page)
+aircraft,B37M,model,737 MAX 7,,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,B37M,range_published_km,7040,https://www.boeing.com/commercial/737max,ok,,"737-7 up to 3,800 nmi (7,040 km)"
+aircraft,B37M,length_m,35.56,https://www.boeing.com/commercial/737max,ok,,35.6 m (116 ft 8 in) = 35.56 m
+aircraft,B37M,first_flight_year,2018,https://en.wikipedia.org/wiki/Boeing_737_MAX,ok,,"MAX 7 first flight March 16, 2018"
+aircraft,B38M,max_ceiling_ft,41000,https://en.wikipedia.org/wiki/Boeing_737_MAX,ok,,"Service ceiling 41,000 ft (spec figures match MAX 8)"
+aircraft,B39M,max_fuel_l,25817,https://www.boeing.com/content/dam/boeing/boeingdotcom/commercial/airports/acaps/737MAX.pdf,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,B39M,range_published_km,6110,https://www.boeing.com/commercial/737max,ok,,"737-9 up to 3,300 nmi (6,110 km)"
+aircraft,B39M,max_ceiling_ft,41000,https://en.wikipedia.org/wiki/Boeing_737_MAX,ok,,"Service ceiling 41,000 ft (general spec, not variant-specific; family value)"
+aircraft,B39M,length_m,42.11,https://www.boeing.com/commercial/737max,ok,,42.1 m (138 ft 2 in) = 42.11 m
+aircraft,B39M,in_production,Y,https://en.wikipedia.org/wiki/Boeing_737_MAX,ok,,190 MAX 9 unfilled orders; manufactured 2014-present
+aircraft,B3XM,manufacturer,Boeing,,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,B3XM,max_fuel_l,25816,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737MAX_RevK.pdf,ok,,"737-10 usable fuel 6,820 US gal / 25,816 L"
+aircraft,B3XM,typical_seats_2class,204,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737MAX_RevK.pdf,ok,,737-10 two-class 204
+aircraft,B742,model,747-200,,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,B742,engines,4,https://www.faa.gov/air_traffic/publications/media/aircraft_characteristics.pdf,ok,,FAA JO 7340.2: 4/J
+aircraft,B744,oew_kg,184566,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/747-400_Rev_F.pdf,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,B744,range_published_km,14045,https://en.wikipedia.org/wiki/Boeing_747-400,ok,,"747-400ER 7,585 nmi (14,045 km)"
+aircraft,B744,cruise_mach,0.855,https://en.wikipedia.org/wiki/Boeing_747,ok,,Cruising speed is up to Mach 0.855 on different versions of the 747-400
+aircraft,B744,length_m,70.66,https://en.wikipedia.org/wiki/Boeing_747-400,ok,,231 ft 10 in (70.66 m)
+aircraft,B748,range_published_km,14320,https://en.wikipedia.org/wiki/Boeing_747-8,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,B748,in_production,N,https://en.wikipedia.org/wiki/Boeing_747,ok,,"final 747-8F delivered January 31, 2023, end of 747 production"
+aircraft,BLCF,range_published_km,7800,https://en.wikipedia.org/wiki/Boeing_Dreamlifter,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,B752,mtow_kg,115666,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/757_Rev_H.pdf,ok,,"255,000 lb / 115,666 kg"
+aircraft,B752,mlw_kg,95254,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/757_Rev_H.pdf,ok,,"210,000 lb / 95,254 kg"
+aircraft,B752,max_fuel_l,42684,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/757_Rev_H.pdf,ok,,"11,276 gal / 42,684 L"
+aircraft,B752,pax_max_cert,239,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/757_Rev_H.pdf ; https://en.wikipedia.org/wiki/Boeing_757,ok,,"FAA EXIT LIMIT: 224 (2), 239(3)"
+aircraft,B753,mtow_kg,122449,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/757_Rev_H.pdf,ok,,"270,000 lb / 122,449 kg"
+aircraft,B753,max_payload_kg,30935,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/757_Rev_H.pdf,ok,,"PW2040 column 30,935 kg"
+aircraft,B753,max_ceiling_ft,42000,https://en.wikipedia.org/wiki/Boeing_757,ok,,"General characteristics ceiling 42,000 ft (table: 42,650 ft in -200 column, -300 blank)"
+aircraft,B753,first_flight_year,1998,https://en.wikipedia.org/wiki/Boeing_757,ok,,"757-300 maiden flight August 2, 1998"
+aircraft,B762,wake_category,H; RECAT-EU C,https://www.easa.europa.eu/en/downloads/117238/en,ok,,B762 H CAT-C
+aircraft,B762,takeoff_field_length_m,2480,https://en.wikipedia.org/wiki/Boeing_767,ok,,"767-200ER Takeoff 8,150 ft (2,480 m)"
+aircraft,B763,engines,2,https://www.faa.gov/air_traffic/publications/media/aircraft_characteristics.pdf,ok,,FAA JO 7340.2: 2/J
+aircraft,B763,engine_type,turbofan,https://www.faa.gov/air_traffic/publications/media/aircraft_characteristics.pdf,ok,,FAA JO 7340.2: 2/J
+aircraft,B763,max_payload_kg,43798,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf,ok,,"767-300ER max structural payload up to 43,798 kg"
+aircraft,B763,max_ceiling_ft,43100,https://en.wikipedia.org/wiki/Boeing_767,ok,,"general performance ceiling 43,100 ft (family value)"
+aircraft,B763,length_m,54.94,https://www.boeing.com/commercial/767,ok,,767F 54.94 m (cell note: 767-300F figure)
+aircraft,B763,faa_adg,IV,https://www.boeing.com/commercial/767 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,ok,,re-derived: 767F span 156 ft 1 in -> IV; height 52 ft -> IV
+aircraft,B763,first_flight_year,1986,https://en.wikipedia.org/wiki/Boeing_767,ok,,"767-300 first flight January 30, 1986"
+aircraft,B764,max_fuel_l,91379,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf,ok,,"767-400ER 24,140 US gal (91,379 L)"
+aircraft,B764,typical_seats_2class,296,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf,ok,,TWO-CLASS 296
+aircraft,B764,faa_adg,IV,https://en.wikipedia.org/wiki/Boeing_767 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,ok,,re-derived: span 170 ft 4 in -> IV; generic height 52 ft 7 in -> IV
+aircraft,B772,engines,2,https://www.faa.gov/air_traffic/publications/media/aircraft_characteristics.pdf,ok,,FAA JO 7340.2: 2/J
+aircraft,B772,mtow_kg,297550,https://www.boeing.com/commercial/777,ok,,"777-200ER MTOW 297,550 kg (656,000 lb)"
+aircraft,B772,max_payload_kg,56948,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200-200ER-300_Rev_E.pdf,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,B772,length_m,63.73,https://www.boeing.com/commercial/777,ok,,63.7 m (209 ft 1 in) = 63.73 m
+aircraft,B773,engine_type,turbofan,https://www.faa.gov/air_traffic/publications/media/aircraft_characteristics.pdf,ok,,FAA JO 7340.2: 2/J
+aircraft,B773,wingspan_m,60.93,https://en.wikipedia.org/wiki/Boeing_777,ok,,"777-200/200ER 199 ft 11 in (60.93 m), cell shared with -300 (blank)"
+aircraft,B773,first_flight_year,1997,https://en.wikipedia.org/wiki/Boeing_777,ok,,"777-300 first flight October 16, 1997"
+aircraft,B77L,max_fuel_l,181283,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200LR-300ER-F_Rev_G.pdf,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,B77L,range_published_km,15740,https://www.boeing.com/commercial/777,ok,,"777-200LR up to 8,500 nmi (15,740 km)"
+aircraft,B77L,wingspan_m,64.80,https://www.boeing.com/commercial/777,ok,,64.8 m (212 ft 7 in)
+aircraft,B77L,faa_adg,V,https://www.boeing.com/commercial/777 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,ok,,re-derived: span 212.6 ft -> V; height 61 ft 1 in -> V
+aircraft,B77W,model,777-300ER,,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,B77W,mtow_kg,351534,https://skybrary.aero/aircraft/b77w | https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200LR-300ER-F_Rev_G.pdf,ok,,"SKYbrary 351530 kg; value 351534 = 775,000 lb (ACAPS co-cited); within rounding"
+aircraft,B77W,landing_field_length_m,1800,https://skybrary.aero/aircraft/b77w,ok,,SKYbrary landing distance 1800 m
+aircraft,B77W,first_flight_year,2003,https://en.wikipedia.org/wiki/Boeing_777,ok,,"-300ER first flight February 24, 2003"
+aircraft,B779,model,777-9,,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,B779,engine_type,turbofan,https://www.faa.gov/documentLibrary/media/Order/JO_7360.1G_Aircraft_Type_Designators_FINAL.pdf,ok,,JO 7360.1G: B779 2J/H
+aircraft,B779,wake_category,H; RECAT-EU B,https://www.easa.europa.eu/en/downloads/117238/en,ok,,B779 H CAT-B
+aircraft,B779,oew_kg,181437,https://en.wikipedia.org/wiki/Boeing_777X,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,B779,typical_seats_2class,426,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777X_Rev_G.pdf,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,B788,manufacturer,Boeing,,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,B788,engines,2,https://www.faa.gov/air_traffic/publications/media/aircraft_characteristics.pdf,ok,,FAA JO 7340.2: 2/J
+aircraft,B788,wake_category,H; RECAT-EU B,https://www.easa.europa.eu/en/downloads/117238/en,ok,,B788 H CAT-B
+aircraft,B789,engine_type,turbofan,https://www.faa.gov/air_traffic/publications/media/aircraft_characteristics.pdf,ok,,FAA JO 7340.2: 2/J
+aircraft,B789,wake_category,H; RECAT-EU B,https://www.easa.europa.eu/en/downloads/117238/en,ok,,B789 H CAT-B
+aircraft,B78X,takeoff_field_length_m,2800,https://en.wikipedia.org/wiki/Boeing_787_Dreamliner,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,MD11,engine_type,turbofan,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11,ok,,PW4460/62 / GE CF6-80C2D1F (turbofan models)
+aircraft,MD11,wake_category,H; RECAT-EU C,https://www.easa.europa.eu/en/downloads/117238/en,ok,,MD11 H CAT-C
+aircraft,MD11,cruise_ktas,479,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11,ok,,Mach 0.83 (479 kn) cruise
+aircraft,MD82,wake_category,M; RECAT-EU D,https://www.easa.europa.eu/en/downloads/117238/en,ok,,MD82 M CAT-D
+aircraft,MD82,first_flight_year,1981,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,ok,,"First flight: January 8, 1981"
+aircraft,MD87,engines,2,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,ok,,Engines (x2) for family
+aircraft,MD87,length_m,39.75,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,ok,,130 ft 5 in (39.75 m)
+aircraft,MD88,typical_seats_1class,155,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,ok,,155Y @ 32-33 in (max 172)
+aircraft,MD90,oew_kg,40007,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-90,ok,,"Empty weight 88,200 lb (40,007 kg) (labelled empty, not operating empty)"
+aircraft,MD90,cruise_ktas,439,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-90,ok,,Mach 0.76 (439 kn)
+aircraft,DC10,model,DC-10,,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,DC10,engines,3,https://en.wikipedia.org/wiki/McDonnell_Douglas_DC-10,ok,,Engines x3
+aircraft,DC10,mtow_kg,251744,https://en.wikipedia.org/wiki/McDonnell_Douglas_DC-10,ok,,"DC-10-30 555,000 lb / 251,744 kg"
+aircraft,KC35,model,KC-135,,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,KC35,length_m,41.53,https://en.wikipedia.org/wiki/Boeing_KC-135_Stratotanker,ok,,136 ft 3 in (41.53 m)
+aircraft,K35R,wake_category,H; RECAT-EU C,https://www.easa.europa.eu/en/downloads/117238/en,ok,,K35R H CAT-C
+aircraft,K35R,first_flight_year,1956,https://en.wikipedia.org/wiki/Boeing_KC-135_Stratotanker,ok,,KC-135 first flew 31 August 1956
+aircraft,C17,manufacturer,McDonnell Douglas/Boeing,,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,C17,first_flight_year,1991,https://en.wikipedia.org/wiki/Boeing_C-17_Globemaster_III,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,E75L,wake_category,M; RECAT-EU E,https://www.easa.europa.eu/en/downloads/117238/en,ok,,E75L M CAT-E
+aircraft,E75L,typical_seats_1class,78,https://www.embraer.com/media/5hun3qcb/e175_spec.pdf,ok,,E175 single class 78 seats
+aircraft,E75L,cruise_ktas,430,https://en.wikipedia.org/wiki/Embraer_E-Jet_family,ok,,"Mach .75 (430 kn), E170 column shared with blank E175 cell"
+aircraft,E75S,oew_kg,21886,https://www.embraer.com/media/5hun3qcb/e175_spec.pdf,ok,,"LR Basic Operating Weight (std) 21,886 kg"
+aircraft,E75S,typical_seats_1class,78,https://www.embraer.com/media/5hun3qcb/e175_spec.pdf,ok,,"78 SEATS AT 33""/32"" PITCH"
+aircraft,E75S,cruise_ktas,430,https://en.wikipedia.org/wiki/Embraer_E-Jet_family,ok,,"Mach .75 (430 kn), shared E170/E175"
+aircraft,E75S,wingspan_m,26.0,https://www.embraercommercialaviation.com/wp-content/uploads/2017/06/E175-APM_APM_175-1.pdf (APM Rev 22 2024-11-29),ok,,Span over winglets 26.00 m
+aircraft,E75S,faa_adg,III,https://www.embraercommercialaviation.com/wp-content/uploads/2017/06/E175-APM_APM_175-1.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,ok,,re-derived: span 26.00 m = 85.3 ft -> III; height 9.86 m = 32.3 ft -> III
+aircraft,E75S,first_flight_year,2003,https://en.wikipedia.org/wiki/Embraer_E-Jet_family,ok,,first flight of the E175 June 2003
+aircraft,E170,engines,2,https://www.embraercommercialaviation.com/wp-content/uploads/2017/06/Embraer_spec_E170_web-EN.pdf,wrong,blank (not stated in cited spec sheet),"re-asked: sheet says only ""E5 engines"", no count (2 is plausible but unsupported by this source)"
+aircraft,E170,mtow_kg,37200,https://www.embraercommercialaviation.com/wp-content/uploads/2017/06/Embraer_spec_E170_web-EN.pdf,ok,,"LR 37,200 kg (AR 38,600 in variant_notes)"
+aircraft,E170,oew_kg,21137,https://www.embraercommercialaviation.com/wp-content/uploads/2017/06/Embraer_spec_E170_web-EN.pdf,ok,,"LR Basic Operating Weight (std) 21,137 kg"
+aircraft,E170,range_payload_basis,"full pax, LRC, typical mission reserves (LR)",https://www.embraercommercialaviation.com/wp-content/uploads/2017/06/Embraer_spec_E170_web-EN.pdf,ok,,"Full PAX, LRC, typical mission reserves"
+aircraft,E170,approach_speed_kt,124,https://skybrary.aero/aircraft/e170,ok,,SKYbrary Vapp 124 kts
+aircraft,E170,faa_aac,C,https://skybrary.aero/aircraft/e170,ok,,SKYbrary APC C; 124 kt also falls in AAC C (121-140 kt)
+aircraft,E170,first_flight_year,2002,https://skybrary.aero/aircraft/e170,ok,,maiden flight February 2002
+aircraft,E190,engine_type,turbofan,,unverifiable,,no source_url in provenance file
+aircraft,E190,wake_category,M; RECAT-EU E,https://www.eurocontrol.int/archive_download/all/node/13669 ; https://www.faa.gov/documentLibrary/media/Order/2024-04-29_FAA_Order_JO_7360.1J_Aircraft_Type_Designators--post.pdf,ok,,E190 M CAT-E
+aircraft,E190,range_published_km,4445,https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/Embraer_spec_190_web.pdf,ok,,"LR 2,400 nm / 4,445 km"
+aircraft,E190,length_m,36.24,https://embraer.com/media/jwsj1u1u/e190apm_apm_190-1.pdf (APM Rev 24 2024-11-29),unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,E190,takeoff_field_length_m,1830,https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/Embraer_spec_190_web.pdf,ok,,"LR (E5) 1,830 m"
+aircraft,E195,manufacturer,Embraer,https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/Embraer_spec_195_web.pdf,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,E195,variant_notes,"LR version; AR: MTOW 52290 kg, range 4260 km",https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/Embraer_spec_195_web.pdf,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,E195,mzfw_kg,42500,https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/Embraer_spec_195_web.pdf,ok,,"LR MZFW 42,500 kg"
+aircraft,E195,max_payload_kg,13917,https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/Embraer_spec_195_web.pdf,ok,,"Maximum Payload 13,917 kg"
+aircraft,E290,typical_seats_1class,106,https://www.embraer.com/media/e5whgknk/e190-e2_spec.pdf,ok,,"106 SEATS @ 31"""
+aircraft,E290,max_ceiling_ft,41000,https://www.embraer.com/media/e5whgknk/e190-e2_spec.pdf,ok,,"Service Ceiling 41,000 ft"
+aircraft,E290,faa_adg,III,https://www.embraer.com/media/vmsjxvk5/e-jets-e2_apm_e-jetse2.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,ok,,re-derived: span 33.72 m = 110.6 ft -> III; height 10.95 m = 35.9 ft -> III
+aircraft,E290,first_flight_year,2016,https://en.wikipedia.org/wiki/Embraer_E-Jet_E2_family,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,E295,range_published_km,5556,https://www.embraer.com/media/q5sll1p5/e195-e2-spec.pdf,ok,,"3,000 nm / 5,556 km"
+aircraft,E295,length_m,41.6,https://www.embraer.com/media/vmsjxvk5/e-jets-e2_apm_e-jetse2.pdf (APM Rev 25 2024-11-29),ok,,Overall length 41.60 m
+aircraft,E295,takeoff_field_length_m,1840,https://www.embraer.com/media/q5sll1p5/e195-e2-spec.pdf,ok,,"1,840 m (MTOW, ISA, SL)"
+aircraft,E295,faa_adg,III,https://www.embraer.com/media/vmsjxvk5/e-jets-e2_apm_e-jetse2.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,ok,,re-derived: span 35.12 m = 115.2 ft -> III; height 10.78 m = 35.4 ft -> III
+aircraft,E295,freighter_variant,N,,unverifiable,,no source_url in provenance file
+aircraft,E145,model,ERJ 145 (EMB-145),https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/APM_ERJ145.pdf,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,E145,variant_notes,"EMB-145LR shown; ER: MTOW 20600 kg, 5146 l fuel (APM-145 Rev N 2007-01-29). ERJ 145XR is a separate row (E45X)",https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/APM_ERJ145.pdf,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,E145,mzfw_kg,17900,https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/APM_ERJ145.pdf,ok,,EMB-145LR MZFW 17900 kg
+aircraft,E145,oew_kg,12114,https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/APM_ERJ145.pdf,ok,,EMB-145LR OEW 12114 kg
+aircraft,E135,max_payload_kg,4499,https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/APM_ERJ135.pdf,ok,,EMB-135LR max payload 4499 kg
+aircraft,E135,cruise_mach,0.78,https://en.wikipedia.org/wiki/Embraer_ERJ_family,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,E135,wingspan_m,20.04,https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/APM_ERJ135.pdf,ok,,Overall span 20.04 m
+aircraft,CRJ9,model,CRJ900 (CL-600-2D24),https://customer.aero.bombardier.com/webd/BAG/CustSite/BRAD/RACSDocument.nsf/51aae8b2b3bfdf6685256c300045ff31/ec63f8639ff3ab9d85257c1500635bd8/$FILE/ATTQF1EY.pdf,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,CRJ9,pax_max_cert,86,https://customer.aero.bombardier.com/webd/BAG/CustSite/BRAD/RACSDocument.nsf/51aae8b2b3bfdf6685256c300045ff31/ec63f8639ff3ab9d85257c1500635bd8/$FILE/ATTQF1EY.pdf,ok,,CL-600-2D24 Maximum Seating Capacity 86
+aircraft,CRJ9,landing_field_length_m,1630,https://en.wikipedia.org/wiki/Bombardier_CRJ700_series,ok,,"general spec box Landing distance 1,630 m (5,360 ft); CRJ900 column of variant table blank (box variant not confirmed)"
+aircraft,CRJ9,freighter_variant,N,https://customer.aero.bombardier.com/webd/BAG/CustSite/BRAD/RACSDocument.nsf/51aae8b2b3bfdf6685256c300045ff31/ec63f8639ff3ab9d85257c1500635bd8/$FILE/ATTQF1EY.pdf,ok,,"APM mentions no freighter version (consistent with N; negative claim, weak evidence)"
+aircraft,AT76,variant_notes,max fuel load 5000 kg (no litre figure published on page); range basis: max pax,https://www.atr-aircraft.com/our-aircraft/atr-72-600/ (ATR 72-600F freighter page linked there),unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,AT76,mzfw_kg,21000,https://www.atr-aircraft.com/our-aircraft/atr-72-600/ (ATR 72-600F freighter page linked there),ok,,"Maximum Zero Fuel Weight 21,000kg"
+aircraft,AT76,max_ceiling_ft,25000,https://en.wikipedia.org/wiki/ATR_72,ok,,"ceiling 7,600 m (25,000 ft) in 72-200 column, 72-600 cell blank (shared)"
+aircraft,AT76,takeoff_field_length_m,1304,https://www.atr-aircraft.com/our-aircraft/atr-72-600/ (ATR 72-600F freighter page linked there),ok,,"Take-off distance (MTOW, ISA, SL) 1,304m"
+aircraft,AT76,faa_adg,III,https://en.wikipedia.org/wiki/ATR_72 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,ok,,re-derived: span 27.05 m = 88.7 ft -> III; height 25 ft 1 in -> II; max III
+aircraft,AT76,freighter_variant,both,https://www.atr-aircraft.com/our-aircraft/atr-72-600/ (ATR 72-600F freighter page linked there),ok,,ATR 72-600F listed as separate aircraft
+aircraft,AT75,manufacturer,ATR,https://www.atr-aircraft.com/wp-content/uploads/2020/07/72-500.pdf,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,AT75,engine_type,turboprop,https://www.atr-aircraft.com/wp-content/uploads/2020/07/72-500.pdf,ok,,Engines Pratt & Whitney Canada PW127F/M (turboprop model)
+aircraft,AT75,range_payload_basis,max pax,https://www.atr-aircraft.com/wp-content/uploads/2020/07/72-500.pdf,ok,,Range with max pax 772 NM
+aircraft,AT75,cruise_ktas,275,https://www.atr-aircraft.com/wp-content/uploads/2020/07/72-500.pdf,ok,,Max Cruise speed 275 KTAS
+aircraft,AT45,engines,2,https://www.atr-aircraft.com/wp-content/uploads/2020/07/42-500.pdf,wrong,blank (count not stated in cited sheet),"sheet names PW127E/M and gives ""Take-off power - One engine 2,400 SHP"" but no engine count (2 is plausible but unsupported)"
+aircraft,AT45,mzfw_kg,16700,https://www.atr-aircraft.com/wp-content/uploads/2020/07/42-500.pdf,ok,,"Max zero fuel weight (basic) 16,700 kg (option 17,000)"
+aircraft,AT72,manufacturer,ATR,https://www.atr-aircraft.com/wp-content/uploads/2020/07/72-200.pdf,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,AT72,engine_type,turboprop,https://www.atr-aircraft.com/wp-content/uploads/2020/07/72-200.pdf,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,AT72,wingspan_m,27.05,https://www.atr-aircraft.com/wp-content/uploads/2020/07/72-500.pdf,ok,,"27.050 m - 88'9"" (unlabelled dimension on 72-500 sheet)"
+aircraft,AT72,freighter_variant,both,https://en.wikipedia.org/wiki/ATR_72,ok,,600F purpose-built freighter; first-generation conversions
+aircraft,AT43,length_m,22.67,https://www.atr-aircraft.com/regional-mobility/regional-aircraft/atr-42-600/,ok,,22.67m on ATR 42-600 page (row is 42-300; same fuselage length assumed by builder)
+aircraft,AT43,freighter_variant,both,https://en.wikipedia.org/wiki/ATR_42,ok,,ATR 42-300QC; >1/5 of first-generation ATR 42/72 converted to freighters
+aircraft,CRJ2,faa_adg,II,https://en.wikipedia.org/wiki/Bombardier_CRJ100/200 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,CRJ2,faa_aac,C,https://skybrary.aero/aircraft/crj2,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,AT46,engine_type,turboprop,https://www.atr-aircraft.com/regional-mobility/regional-aircraft/atr-42-600/,ok,,page links PW127XT engine (turboprop model; type word not stated)
+aircraft,AT46,wake_category,M,https://www.faa.gov/documentLibrary/media/Order/2024-04-29_FAA_Order_JO_7360.1J_Aircraft_Type_Designators--post.pdf,ok,,JO 7360.1J: AT46 2T/L Medium
+aircraft,AT46,freighter_variant,both,https://en.wikipedia.org/wiki/ATR_42,ok,,STC exists to convert all ATR-42 variants to all-cargo (weak: conversion only)
+aircraft,AT46,first_flight_year,2010,https://en.wikipedia.org/wiki/ATR_42,ok,,prototype ATR 42-600 first flew 4 March 2010
+aircraft,DH8D,oew_kg,17885,https://dehavilland.com/wp-content/uploads/2026/07/DHC_Dash8_Spec-Sheet_v11_Digital.pdf,ok,,"Typical Operational Weight Empty 17,885 kg"
+aircraft,DH8D,max_fuel_l,6526,https://en.wikipedia.org/wiki/De_Havilland_Canada_Dash_8,ok,,"Q400 max fuel 1,724 US gal (6,526 L)"
+aircraft,DH8D,pax_max_cert,90,https://dehavilland.com/wp-content/uploads/2026/07/DHC_Dash8_Spec-Sheet_v11_Digital.pdf,ok,,single-class up to 90 seats
+aircraft,DH8D,typical_seats_2class,74,https://dehavilland.com/wp-content/uploads/2026/07/DHC_Dash8_Spec-Sheet_v11_Digital.pdf,ok,,Optional Dual-class 74 seats
+aircraft,DH8D,typical_seats_1class,82,https://dehavilland.com/wp-content/uploads/2026/07/DHC_Dash8_Spec-Sheet_v11_Digital.pdf,ok,,Standard 82 seats @ 30 in pitch
+aircraft,DH8D,range_payload_basis,full passengers at 102 kg each,https://dehavilland.com/wp-content/uploads/2026/07/DHC_Dash8_Spec-Sheet_v11_Digital.pdf,ok,,Full Passenger Range (102 kg / 225 lb per passenger)
+aircraft,DH8D,wingspan_m,28.4,https://en.wikipedia.org/wiki/De_Havilland_Canada_Dash_8,ok,,Q400 93 ft 3 in (28.4 m)
+aircraft,DH8D,faa_adg,III,https://en.wikipedia.org/wiki/De_Havilland_Canada_Dash_8 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,ok,,re-derived: span 93.25 ft = III; height 27 ft 5 in = II; max III
+aircraft,CRJ7,engines,2,,unverifiable,,no source_url in provenance file
+aircraft,CRJ7,wake_category,M; RECAT-EU E,https://www.eurocontrol.int/archive_download/all/node/13669,ok,,CRJ7 M CAT-E
+aircraft,CRJ7,max_payload_kg,8190,https://en.wikipedia.org/wiki/Bombardier_CRJ700_series,ok,,"CRJ700 max payload 18,055 lb (8,190 kg)"
+aircraft,CRJ7,freighter_variant,N,,unverifiable,,no source_url in provenance file
+aircraft,CRJX,oew_kg,23188,https://en.wikipedia.org/wiki/Bombardier_CRJ700_series,ok,,"CRJ1000 OEW 51,120 lb (23,188 kg)"
+aircraft,CRJX,range_published_km,2698,https://en.wikipedia.org/wiki/Bombardier_CRJ700_series,ok,,"CRJ1000 range 2,698 to 3,069 km (low end = baseline; variant_notes give ER)"
+aircraft,CRJX,freighter_variant,N,,unverifiable,,no source_url in provenance file
+aircraft,BCS1,variant_notes,Wikipedia spec table values (latest MTOW option); typical 2-class seats 100-120; cruise = typical M0.78 / 447 kn (max M0.82); engines PW1500G,,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,BCS1,wake_category,M; RECAT-EU D,https://www.eurocontrol.int/archive_download/all/node/13669,ok,,BCS1 M CAT-D
+aircraft,BCS1,max_payload_kg,15100,https://en.wikipedia.org/wiki/Airbus_A220,ok,,Maximum payload 15.1 t (A220-100)
+aircraft,BCS1,in_production,Y,https://en.wikipedia.org/wiki/Airbus_A220,ok,,Manufactured 2012-present
+aircraft,BCS3,manufacturer,Airbus Canada (ex-Bombardier CSeries),,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,BCS3,engines,2,,unverifiable,,no source_url in provenance file
+aircraft,BCS3,mtow_kg,70900,https://en.wikipedia.org/wiki/Airbus_A220,ok,,A220-300 MTOW 70.9 t from mid-2021
+aircraft,BCS3,typical_seats_2class,120-150,https://aircraft.airbus.com/en/aircraft/a220/a220-300,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,DH8A,variant_notes,Wikipedia spec table; engines PW120 (or PW121); manufactured 1983-2005; range basis not stated,,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,DH8A,engine_type,turboprop,,unverifiable,,no source_url in provenance file
+aircraft,DH8A,oew_kg,10477,https://en.wikipedia.org/wiki/De_Havilland_Canada_Dash_8,ok,,"Q200(-100) column 10,477 kg, no separate -100 value"
+aircraft,DH8A,landing_field_length_m,780,https://en.wikipedia.org/wiki/De_Havilland_Canada_Dash_8,ok,,"Q200(-100) column 780 m, no separate -100 value"
+aircraft,DH8B,variant_notes,Wikipedia spec table; engines PW123C/D; manufactured 1995-2009; range basis not stated,,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,DH8B,wake_category,M,https://www.faa.gov/documentLibrary/media/Order/2024-04-29_FAA_Order_JO_7360.1J_Aircraft_Type_Designators--post.pdf,ok,,JO 7360.1J: DH8B 2T/L Medium
+aircraft,DH8B,cruise_ktas,289,https://en.wikipedia.org/wiki/De_Havilland_Canada_Dash_8,ok,,Q200 289 kn
+aircraft,DH8B,landing_field_length_m,780,https://en.wikipedia.org/wiki/De_Havilland_Canada_Dash_8,ok,,Q200(-100) 780 m
+aircraft,DH8B,freighter_variant,N,,unverifiable,,no source_url in provenance file
+aircraft,DH8C,model,Dash 8-300 (DHC-8-300),,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,DH8C,engines,2,,unverifiable,,no source_url in provenance file
+aircraft,DH8C,oew_kg,11793,https://en.wikipedia.org/wiki/De_Havilland_Canada_Dash_8,ok,,"Q300 11,793 kg"
+aircraft,DH8C,range_published_km,1711,https://en.wikipedia.org/wiki/De_Havilland_Canada_Dash_8,ok,,"Q300 924 nmi (1,711 km)"
+aircraft,DH8C,length_m,25.7,https://en.wikipedia.org/wiki/De_Havilland_Canada_Dash_8,ok,,Q300 84 ft 3 in (25.7 m)
+aircraft,B461,model,BAe 146-100,,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,B461,pax_max_cert,82,https://en.wikipedia.org/wiki/British_Aerospace_146,ok,,Passenger seats (max) 70-82
+aircraft,B461,range_payload_basis,82 pax,,unverifiable,,no source_url in provenance file
+aircraft,B461,max_ceiling_ft,35000,https://en.wikipedia.org/wiki/British_Aerospace_146,ok,,"Ceiling 35,000 ft (shared)"
+aircraft,B461,landing_field_length_m,1180,https://en.wikipedia.org/wiki/British_Aerospace_146,ok,,"Landing (SL, ISA) 1,180 m"
+aircraft,B462,oew_kg,24600,https://en.wikipedia.org/wiki/British_Aerospace_146,ok,,"OEW 24,600 kg"
+aircraft,B463,manufacturer,British Aerospace / Avro International,,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,B463,engines,4,,unverifiable,,no source_url in provenance file
+aircraft,B463,oew_kg,25640,https://en.wikipedia.org/wiki/British_Aerospace_146,ok,,"OEW 25,640 kg"
+aircraft,B463,length_m,30.99,https://en.wikipedia.org/wiki/British_Aerospace_146,ok,,30.99 m
+aircraft,B463,takeoff_field_length_m,1535,https://en.wikipedia.org/wiki/British_Aerospace_146,ok,,"Takeoff 1,535 m"
+aircraft,RJ85,engines,4,,unverifiable,,no source_url in provenance file
+aircraft,RJ85,range_published_km,3650,https://en.wikipedia.org/wiki/British_Aerospace_146,ok,,"100 pax: 3,650 km"
+aircraft,RJ85,range_payload_basis,100 pax,,unverifiable,,no source_url in provenance file
+aircraft,RJ85,in_production,N,https://en.wikipedia.org/wiki/British_Aerospace_146,ok,,final Avro RJ delivered late 2003
+aircraft,RJ1H,mtow_kg,44225,https://en.wikipedia.org/wiki/British_Aerospace_146,ok,,"MTOW 44,225 kg"
+aircraft,RJ1H,range_published_km,3340,https://en.wikipedia.org/wiki/British_Aerospace_146,ok,,"100 pax: 3,340 km"
+aircraft,RJ1H,max_ceiling_ft,35000,https://en.wikipedia.org/wiki/British_Aerospace_146,ok,,"Ceiling 35,000 ft"
+aircraft,RJ1H,wingspan_m,26.34,https://en.wikipedia.org/wiki/British_Aerospace_146,ok,,26.34 m span (shared)
+aircraft,RJ1H,takeoff_field_length_m,1535,https://en.wikipedia.org/wiki/British_Aerospace_146,ok,,"Takeoff 1,535 m"
+aircraft,F70,length_m,30.91,https://en.wikipedia.org/wiki/Fokker_70,ok,,30.91 m
+aircraft,F70,in_production,N,https://en.wikipedia.org/wiki/Fokker_70,ok,,"April 1997 final Fokker 70 delivered, line closed"
+aircraft,F100,model,Fokker 100,,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,F100,mtow_kg,43090,https://en.wikipedia.org/wiki/Fokker_100,ok,,"Tay Mk 620-15 MTOW 43,090 kg (Tay 650-15 45,810 kg; row uses 620-15 column, contrary to highest-MTOW convention, documented in variant_notes)"
+aircraft,F100,pax_max_cert,122,https://en.wikipedia.org/wiki/Fokker_100,ok,,122 max.
+aircraft,F100,cruise_ktas,456,https://en.wikipedia.org/wiki/Fokker_100,ok,,Max. cruise speed 456 kn
+aircraft,SF34,engine_type,turboprop,,unverifiable,,no source_url in provenance file
+aircraft,SF34,takeoff_field_length_m,1285,https://en.wikipedia.org/wiki/Saab_340,ok,,Take-off distance 4220 ft / 1285 m (340B datasheet)
+aircraft,SF34,first_flight_year,1983,https://en.wikipedia.org/wiki/Saab_340,ok,,First flight 25 January 1983
+aircraft,SB20,mtow_kg,22800,https://en.wikipedia.org/wiki/Saab_2000,ok,,"22,800 kg"
+aircraft,SB20,max_payload_kg,5900,https://en.wikipedia.org/wiki/Saab_2000,ok,,"5,900 kg"
+aircraft,SB20,range_published_km,2869,https://en.wikipedia.org/wiki/Saab_2000,ok,,"2,869 km"
+aircraft,SB20,range_payload_basis,Wikipedia (basis not stated),,unverifiable,,no source_url in provenance file
+aircraft,D328,max_fuel_l,4268,https://en.wikipedia.org/wiki/Dornier_328,ok,,"4,268 L"
+aircraft,D328,range_published_km,1852,https://en.wikipedia.org/wiki/Dornier_328,ok,,"1,852 km"
+aircraft,D328,range_payload_basis,at FL310 with 100 nm diversion + 45 min hold reserves (payload not stated),,unverifiable,,no source_url in provenance file
+aircraft,D328,first_flight_year,1991,https://en.wikipedia.org/wiki/Dornier_328,ok,,First flight 6 December 1991
+aircraft,J328,mtow_kg,15660,https://en.wikipedia.org/wiki/Fairchild_Dornier_328JET,ok,,"15,660 kg"
+aircraft,J328,max_payload_kg,3266,https://en.wikipedia.org/wiki/Fairchild_Dornier_328JET,ok,,"3,266 kg"
+aircraft,C130,engines,4,,unverifiable,,no source_url in provenance file
+aircraft,C130,cruise_ktas,292,https://en.wikipedia.org/wiki/Lockheed_C-130_Hercules,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,IL76,manufacturer,Ilyushin,,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,IL76,range_published_km,5000,https://en.wikipedia.org/wiki/Ilyushin_Il-76,ok,,"5,000 km Il-76MD-90A with 52 t payload"
+aircraft,IL76,range_payload_basis,Il-76MD-90A with 52 t payload,,unverifiable,,no source_url in provenance file
+aircraft,IL76,first_flight_year,1971,https://en.wikipedia.org/wiki/Ilyushin_Il-76,ok,,first flew 25 March 1971
+aircraft,A124,engine_type,turbofan,,unverifiable,,no source_url in provenance file
+aircraft,E45X,variant_notes,designator E45X taken from SKYbrary page name (secondary); range basis printed oddly on spec sheet; spec gives service ceiling 37000 ft,https://www.embraercommercialaviation.com/wp-content/uploads/2017/06/Embraer_Spec_E145XR_EN.pdf,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,E45X,mzfw_kg,18500,https://www.embraercommercialaviation.com/wp-content/uploads/2017/06/Embraer_Spec_E145XR_EN.pdf,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,E45X,length_m,29.87,https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/APM_ERJ145.pdf,ok,,EMB-145XR overall length 29.87 m
+aircraft,E120,manufacturer,Embraer,,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,E120,range_published_km,1750,https://en.wikipedia.org/wiki/Embraer_EMB_120_Brasilia,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,E120,first_flight_year,1983,https://en.wikipedia.org/wiki/Embraer_EMB_120_Brasilia,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,F50,wake_category,M; RECAT-EU E,https://www.eurocontrol.int/archive_download/all/node/13669,ok,,F50 M CAT-E
+aircraft,F50,max_payload_kg,5500,https://en.wikipedia.org/wiki/Fokker_50,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,F50,range_payload_basis,Wikipedia (basis not stated),,unverifiable,,no source_url in provenance file
+aircraft,B190,pax_max_cert,19,https://en.wikipedia.org/wiki/Beechcraft_1900,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,B190,range_payload_basis,19 passengers,,unverifiable,,no source_url in provenance file
+aircraft,DHC6,max_ceiling_ft,25000,https://en.wikipedia.org/wiki/De_Havilland_Canada_DHC-6_Twin_Otter,ok,,"Service ceiling 25,000 ft (Series 100 column, others blank)"
+aircraft,DHC6,wingspan_m,19.81,https://en.wikipedia.org/wiki/De_Havilland_Canada_DHC-6_Twin_Otter,ok,,65 ft 0 in (19.81 m)
+aircraft,DHC6,length_m,15.77,https://en.wikipedia.org/wiki/De_Havilland_Canada_DHC-6_Twin_Otter,ok,,Series 300 51 ft 9 in (15.77 m)
+aircraft,L410,variant_notes,"Wikipedia UVP-E20 spec; fuel 1300 kg (no litres); cruise = max cruise; take-off run 510 m and landing run 500 m are runs, not field lengths; engines 2x GE H80-200",,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,L410,max_ceiling_ft,27500,https://en.wikipedia.org/wiki/Let_L-410_Turbolet,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,L410,in_production,Y,https://en.wikipedia.org/wiki/Let_L-410_Turbolet,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,SU95,mtow_kg,49450,https://en.wikipedia.org/wiki/Sukhoi_Superjet_100,ok,,"95LR MTOW 49,450 kg"
+aircraft,SU95,max_fuel_l,15805,https://en.wikipedia.org/wiki/Sukhoi_Superjet_100,ok,,"15,805 L"
+aircraft,SU95,max_payload_kg,12245,https://en.wikipedia.org/wiki/Sukhoi_Superjet_100,ok,,"12,245 kg"
+aircraft,SU95,cruise_mach,0.78,https://en.wikipedia.org/wiki/Sukhoi_Superjet_100,ok,,Mach 0.78-0.81 at FL400 (low end)
+aircraft,SU95,freighter_variant,N,,unverifiable,,no source_url in provenance file
+aircraft,C919,manufacturer,COMAC,,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,C919,oew_kg,45700,https://en.wikipedia.org/wiki/Comac_C919,ok,,"C919 STD OEW 45,700 kg"
+aircraft,C919,takeoff_field_length_m,2052,https://en.wikipedia.org/wiki/Comac_C919,ok,,"C919 STD 2,052 m (MTOW, ISA)"
+aircraft,AJ27,manufacturer,COMAC,,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,AJ27,mtow_kg,40500,https://en.wikipedia.org/wiki/Comac_ARJ21,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,A225,model,An-225 Mriya,,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,A225,engine_type,turbofan,,unverifiable,,no source_url in provenance file
+aircraft,A225,wake_category,H,https://www.faa.gov/documentLibrary/media/Order/2024-04-29_FAA_Order_JO_7360.1J_Aircraft_Type_Designators--post.pdf,ok,,JO 7360.1J: A225 6J/J Heavy
+aircraft,C27J,max_ceiling_ft,30000,https://en.wikipedia.org/wiki/Alenia_C-27J_Spartan,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,A748,model,HS 748 (Series 2B spec),,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,A748,max_fuel_l,6500,https://en.wikipedia.org/wiki/Hawker_Siddeley_HS_748,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,A748,pax_max_cert,58,https://en.wikipedia.org/wiki/Hawker_Siddeley_HS_748,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,E35L,range_payload_basis,Wikipedia (basis not stated),,unverifiable,,no source_url in provenance file
+aircraft,B350,model,King Air 350/360,https://beechcraft.txtav.com/en/king-air-360,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,B350,range_payload_basis,"minimum crew, ferry mission, LRC, NBAA IFR reserves",https://beechcraft.txtav.com/en/king-air-c90gtx,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,B350,wingspan_m,17.65,https://beechcraft.txtav.com/en/king-air-360,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,B350,faa_adg,II,derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md,ok,,"re-derived: span 17.65 m = 57.9 ft -> II (height not in table, can only raise group)"
+aircraft,B350,in_production,Y,https://beechcraft.txtav.com/en/king-air-360,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,BE20,landing_field_length_m,867,https://beechcraft.txtav.com/en/king-air-260,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,BE30,manufacturer,Beechcraft,https://en.wikipedia.org/wiki/Beechcraft_Super_King_Air,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,BE30,model,Super King Air 300,https://en.wikipedia.org/wiki/Beechcraft_Super_King_Air,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,BE30,wake_category,ICAO:L(derived from MTOW),wake_category(ICAO part)=derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md,ok,,re-derived: MTOW 6350 kg <= 7000 -> L
+aircraft,BE30,first_flight_year,1983,https://en.wikipedia.org/wiki/Beechcraft_Super_King_Air,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,BE40,mtow_kg,7394,https://en.wikipedia.org/wiki/Beechjet_400,ok,,"16,300 lb (7,394 kg)"
+aircraft,BE40,range_published_km,4000,https://en.wikipedia.org/wiki/Beechjet_400,ok,,"2,160 nmi (4,000 km)"
+aircraft,BE40,wingspan_m,13.36,https://en.wikipedia.org/wiki/Beechjet_400,ok,,43 ft 10 in (13.36 m)
+aircraft,BE9L,variant_notes,"values for C90GTi (Wikipedia table); C90GTx MTOW 10,485 lb; Model 90 production ended March 2021 per Wikipedia",https://en.wikipedia.org/wiki/Beechcraft_King_Air,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,BE9L,wingspan_m,15.32,https://en.wikipedia.org/wiki/Beechcraft_King_Air,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,BE9L,first_flight_year,1964,https://en.wikipedia.org/wiki/Beechcraft_King_Air,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,C172,mtow_kg,1157,https://cessna.txtav.com/en/piston/cessna-skyhawk,ok,,"Maximum Takeoff Weight 2,550 lb (1,157 kg)"
+aircraft,C172,landing_field_length_m,407,https://cessna.txtav.com/en/piston/cessna-skyhawk,ok,,"Landing Distance 1,335 ft (407 m)"
+aircraft,C208,wake_category,ICAO:L(derived from MTOW),"wake_category(ICAO part),icao_aerodrome_ref_code,faa_adg=derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md",ok,,re-derived: MTOW 3995 kg -> L
+aircraft,C208,mtow_kg,3995,https://cessna.txtav.com/en/turboprop/grand-caravan-ex,ok,,"EX-Pod takeoff weight 8,807 lb (3,995 kg)"
+aircraft,C208,mlw_kg,3856,https://cessna.txtav.com/en/turboprop/grand-caravan-ex,ok,,"EX-Pod landing weight 8,500 lb (3,856 kg)"
+aircraft,C25A,engines,2,https://www.faa.gov/air_traffic/publications/media/aircraft_characteristics.pdf,ok,,FAA JO 7340.2: 2/J
+aircraft,C25B,engine_type,turbofan,https://www.faa.gov/air_traffic/publications/media/aircraft_characteristics.pdf,ok,,FAA JO 7340.2: 2/J
+aircraft,C25B,mzfw_kg,4842,https://cessna.txtav.com/en/citation/cj3-gen3,ok,,"Maximum Zero Fuel Weight 10,675 lb (4,842 kg)"
+aircraft,C25B,max_fuel_l,2661,https://cessna.txtav.com/en/citation/cj3-gen3,ok,,"Usable Fuel Volume 703 gal (2,661 l)"
+aircraft,C25B,icao_aerodrome_ref_code,2B,derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md,ok,,re-derived: TOFL 969 m -> 2; span 16.26 m -> B
+aircraft,C25B,faa_adg,II,derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md,ok,,re-derived: span 53.3 ft -> II
+aircraft,C25C,model,Citation CJ4 Gen2,https://cessna.txtav.com/en/citation/cj4-gen2,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,C25C,variant_notes,Model 525C; values for CJ4 Gen2,https://cessna.txtav.com/en/citation/cj4-gen2,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,C25C,oew_kg,4672,https://cessna.txtav.com/en/citation/cj4-gen2,ok,,"Basic Operating Weight 10,300 lb (4,672 kg)"
+aircraft,C25C,max_payload_kg,998,https://cessna.txtav.com/en/citation/cj4-gen2,ok,,"Maximum Payload 2,200 lb (998 kg)"
+aircraft,C25C,in_production,Y,https://cessna.txtav.com/en/citation/cj4-gen2,ok,,offered with sales contact; page also says CJ4 Gen3 progressing toward certification (no explicit production statement)
+aircraft,C25M,pax_max_cert,7,https://en.wikipedia.org/wiki/Cessna_CitationJet/M2,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,C25M,max_ceiling_ft,41000,https://cessna.txtav.com/en/citation/m2-gen3,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,C25M,in_production,Y,https://cessna.txtav.com/en/citation/m2-gen3,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,C406,pax_max_cert,12,https://en.wikipedia.org/wiki/Reims-Cessna_F406_Caravan_II,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,C510,pax_max_cert,5,https://en.wikipedia.org/wiki/Cessna_Citation_Mustang,ok,,up to 5 passengers
+aircraft,C510,cruise_ktas,340,https://en.wikipedia.org/wiki/Cessna_Citation_Mustang,ok,,340 kn
+aircraft,C510,wingspan_m,13.16,https://en.wikipedia.org/wiki/Cessna_Citation_Mustang,ok,,43 ft 2 in (13.16 m)
+aircraft,C510,faa_adg,I,derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md,ok,,re-derived: span 43.2 ft -> I
+aircraft,C550,engines,2,https://www.faa.gov/air_traffic/publications/media/aircraft_characteristics.pdf,ok,,FAA JO 7340.2: 2/J
+aircraft,C550,faa_adg,II,derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md,ok,,re-derived: span 52.2 ft -> II
+aircraft,C560,takeoff_field_length_m,969,https://en.wikipedia.org/wiki/Cessna_Citation_V,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,C560,icao_aerodrome_ref_code,2B,derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md,ok,,re-derived: TOFL 969 m -> 2; span 15.90 m -> B
+aircraft,C56X,variant_notes,Model 560XL family; values for Citation Ascend,https://cessna.txtav.com/en/citation/ascend,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,C56X,engine_type,turbofan,https://www.faa.gov/air_traffic/publications/media/aircraft_characteristics.pdf,ok,,FAA JO 7340.2: 2/J
+aircraft,C56X,mlw_kg,8482,https://cessna.txtav.com/en/citation/ascend,ok,,"Maximum Landing Weight 18,700 lb (8,482 kg)"
+aircraft,C56X,takeoff_field_length_m,1158,https://cessna.txtav.com/en/citation/ascend,ok,,"Takeoff Field Length 3,800 ft (1,158 m)"
+aircraft,C56X,faa_adg,II,derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md,ok,,re-derived: span 55.7 ft -> II
+aircraft,C650,range_payload_basis,"2 crew, 4 passengers",https://en.wikipedia.org/wiki/Cessna_Citation_III,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,C680,variant_notes,"Model 680; values for Sovereign+ (Wikipedia, citing Cessna Sovereign+ spec page); production ended March 2021 per Wikipedia",https://en.wikipedia.org/wiki/Cessna_Citation_Sovereign,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,C680,mtow_kg,13959,https://en.wikipedia.org/wiki/Cessna_Citation_Sovereign,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,C680,takeoff_field_length_m,1076,https://en.wikipedia.org/wiki/Cessna_Citation_Sovereign,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,C68A,mlw_kg,12508,https://cessna.txtav.com/en/citation/latitude,ok,,"Maximum Landing Weight 27,575 lb (12,508 kg)"
+aircraft,C68A,in_production,Y,https://cessna.txtav.com/en/citation/latitude,ok,,current model page with sales contact (no explicit production statement)
+aircraft,C700,manufacturer,Textron Aviation (Cessna),https://cessna.txtav.com/en/citation/longitude,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,C700,mlw_kg,15195,https://cessna.txtav.com/en/citation/longitude,ok,,"Maximum landing weight 33,500 lb (15,195 kg)"
+aircraft,C700,max_ceiling_ft,45000,https://cessna.txtav.com/en/citation/longitude,ok,,"Maximum operating altitude 45,000 ft"
+aircraft,C700,faa_adg,II,"wake_category(ICAO part),icao_aerodrome_ref_code,faa_adg=derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md",ok,,re-derived: span 68.9 ft -> II
+aircraft,C750,pax_max_cert,12,https://en.wikipedia.org/wiki/Cessna_Citation_X,ok,,Up to 12
+aircraft,C750,length_m,22.43,https://en.wikipedia.org/wiki/Cessna_Citation_X,ok,,X+ 73 ft 7 in (22.43 m)
+aircraft,C750,first_flight_year,1993,https://en.wikipedia.org/wiki/Cessna_Citation_X,ok,,maiden flight 21 December 1993
+aircraft,C750,in_production,N,https://en.wikipedia.org/wiki/Cessna_Citation_X,ok,,production ended in 2018
+aircraft,CL30,model,Challenger 300,https://en.wikipedia.org/wiki/Bombardier_Challenger_300,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,CL30,max_ceiling_ft,45000,https://en.wikipedia.org/wiki/Bombardier_Challenger_300,ok,,"45,000 ft (Challenger 300 column)"
+aircraft,CL30,length_m,20.92,https://en.wikipedia.org/wiki/Bombardier_Challenger_300,ok,,68.63 ft (20.92 m)
+aircraft,CL35,manufacturer,Bombardier,https://en.wikipedia.org/wiki/Bombardier_Challenger_300,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,CL35,model,Challenger 350 / 3500,https://en.wikipedia.org/wiki/Bombardier_Challenger_300,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,CL35,engine_type,turbofan,https://en.wikipedia.org/wiki/Bombardier_Challenger_300,ok,,"Turbofans (2x), Honeywell HTF7350"
+aircraft,CL60,wake_category,ICAO:M RECAT-EU:E,https://www.eurocontrol.int/archive_download/all/node/13669,ok,,CL60 M CAT-E
+aircraft,CL60,wingspan_m,19.61,https://en.wikipedia.org/wiki/Bombardier_Challenger_600_series,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,CL60,faa_adg,II,derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md,ok,,re-derived: span 64.3 ft -> II
+aircraft,DA42,variant_notes,values for DA42 NG (Austro AE300 diesel engines; Wikipedia citing TCDS/Flying/manufacturer),https://en.wikipedia.org/wiki/Diamond_DA42_Twin_Star,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,DA42,cruise_ktas,176,https://en.wikipedia.org/wiki/Diamond_DA42_Twin_Star,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,DA62,pax_max_cert,6,https://en.wikipedia.org/wiki/Diamond_DA62,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,E550,max_payload_kg,1815,https://www.embraer.com/media/gjunfh2i/praetor-600-eletronic.pdf,ok,,"Maximum payload 4,001 lb / 1,815 kg"
+aircraft,E550,range_published_km,7441,https://www.embraer.com/media/gjunfh2i/praetor-600-eletronic.pdf,ok,,"4,018 nm / 7,441 km (4 passengers, LRC, NBAA IFR reserves)"
+aircraft,E55P,engines,2,https://www.embraer.com/media/kvajetsu/114-2025-brochure-phenom-300e-17-fb-eletronic-low.pdf,wrong,blank (not stated in cited brochure),"re-asked: brochure names PW535E1 only, no engine count anywhere (2 is plausible but unsupported by this source; FAA JO 7360 would support it)"
+aircraft,E55P,pax_max_cert,10,https://www.embraer.com/media/kvajetsu/114-2025-brochure-phenom-300e-17-fb-eletronic-low.pdf,ok,,seating 1-2 + 6 / 9-10 (max 10 pax; 11 occupants)
+aircraft,E55P,cruise_ktas,464,https://www.embraer.com/media/kvajetsu/114-2025-brochure-phenom-300e-17-fb-eletronic-low.pdf,ok,,High Speed Cruise 464 kt
+aircraft,E55P,max_ceiling_ft,45000,https://www.embraer.com/media/kvajetsu/114-2025-brochure-phenom-300e-17-fb-eletronic-low.pdf,ok,,"Maximum Operating Altitude 45,000 ft"
+aircraft,E55P,in_production,Y,https://www.embraer.com/media/kvajetsu/114-2025-brochure-phenom-300e-17-fb-eletronic-low.pdf,ok,,"fastest, furthest flying light jet in production"
+aircraft,F2TH,variant_notes,"values for Falcon 2000LXS; Dassault quotes unfactored landing distance 2,260 ft and Vref 105 KIAS at typical (not max) landing weight; left out of MLW-based columns",https://www.dassaultfalcon.com/businessjets/falcon-2000lxs/,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,F2TH,engines,2,https://www.dassaultfalcon.com/businessjets/falcon-2000lxs/,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,F2TH,faa_adg,II,derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md,ok,,re-derived: span 70.1 ft -> II
+aircraft,F900,wingspan_m,19.33,https://en.wikipedia.org/wiki/Dassault_Falcon_900,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,FA50,cruise_mach,0.85,https://en.wikipedia.org/wiki/Dassault_Falcon_50,ok,,"488 kn / M0.85 at 49,000 ft"
+aircraft,FA50,wingspan_m,18.86,https://en.wikipedia.org/wiki/Dassault_Falcon_50,ok,,18.86 m
+aircraft,FA50,in_production,N,https://en.wikipedia.org/wiki/Dassault_Falcon_50,ok,,end of the production line for the Falcon 50/50EX
+aircraft,FA6X,engine_type,turbofan,https://www.dassaultfalcon.com/businessjets/falcon-6x/,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,FA6X,faa_adg,III,"wake_category(ICAO part),icao_aerodrome_ref_code,faa_adg=derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md",ok,,re-derived: span 85.1 ft -> III
+aircraft,FA7X,wake_category,ICAO:M RECAT-EU:E,https://www.eurocontrol.int/archive_download/all/node/13669,ok,,FA7X M CAT-E
+aircraft,FA7X,range_published_km,11019,https://en.wikipedia.org/wiki/Dassault_Falcon_7X,ok,,"5,950 nmi (11,019 km), 8 passengers"
+aircraft,FA8X,engines,3,https://www.dassaultfalcon.com/aircraft/falcon-8x/,ok,,3 Pratt & Whitney Canada PW307D
+aircraft,FA8X,engine_type,turbofan,https://www.dassaultfalcon.com/aircraft/falcon-8x/,ok,,PW307D (turbofan model)
+aircraft,FA8X,pax_max_cert,16,https://www.dassaultfalcon.com/aircraft/falcon-8x/,ok,,Maximum number of passengers 12-16
+aircraft,FA8X,first_flight_year,2015,https://en.wikipedia.org/wiki/Dassault_Falcon_7X,ok,,Falcon 8X first flew 6 February 2015
+aircraft,FA8X,in_production,Y,https://www.dassaultfalcon.com/aircraft/falcon-8x/,ok,,current product page with sales contact (no explicit production statement)
+aircraft,G280,mtow_kg,18030,https://www.gulfstream.com/en/aircraft/gulfstream-g300/,ok,,"Takeoff weight limit 18,030 kg"
+aircraft,G280,mlw_kg,14832,https://www.gulfstream.com/en/aircraft/gulfstream-g300/,ok,,"Landing weight limit 14,832 kg"
+aircraft,G280,faa_adg,II,"wake_category(ICAO part),icao_aerodrome_ref_code,faa_adg=derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md",ok,,re-derived: span 63.0 ft -> II
+aircraft,GA5C,mtow_kg,36106,https://www.gulfstream.com/en/aircraft/gulfstream-g500/,ok,,"Maximum Takeoff 36,106 kg"
+aircraft,GA5C,mzfw_kg,23632,https://www.gulfstream.com/en/aircraft/gulfstream-g500/,ok,,"Maximum Zero Fuel 23,632 kg"
+aircraft,GA5C,max_payload_kg,2381,https://www.gulfstream.com/en/aircraft/gulfstream-g500/,ok,,"Maximum Payload 2,381 kg"
+aircraft,GA5C,cruise_mach,0.85,https://www.gulfstream.com/en/aircraft/gulfstream-g500/,ok,,Long-Range Cruise Mach 0.85
+aircraft,GA5C,icao_aerodrome_ref_code,3C,"wake_category(ICAO part),icao_aerodrome_ref_code,faa_adg=derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md",ok,,re-derived: TOFL 1615 m -> 3; span 26.31 m -> C
+aircraft,GA5C,in_production,Y,https://www.gulfstream.com/en/aircraft/gulfstream-g500/,ok,,current Gulfstream product page with information request (no explicit production statement)
+aircraft,GA6C,max_payload_kg,2966,https://www.gulfstream.com/en/aircraft/gulfstream-g600/,ok,,"Maximum Payload 2,966 kg"
+aircraft,GA6C,cruise_mach,0.85,https://www.gulfstream.com/en/aircraft/gulfstream-g600/,ok,,Long-Range Cruise Mach 0.85
+aircraft,GA6C,length_m,29.29,https://www.gulfstream.com/en/aircraft/gulfstream-g600/,ok,,Exterior Length 29.29 m
+aircraft,GL5T,engines,2,https://en.wikipedia.org/wiki/Bombardier_Global_Express,ok,,Initially powered by two BMW/Rolls-Royce BR710s (family); Global 5000 BR700-710A2-20
+aircraft,GL5T,engine_type,turbofan,https://en.wikipedia.org/wiki/Bombardier_Global_Express,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,GL5T,cruise_mach,0.85,https://en.wikipedia.org/wiki/Bombardier_Global_Express,ok,,Mach 0.85 typical (row shared across variants)
+aircraft,GL7T,icao_aerodrome_ref_code,3C,"wake_category(ICAO part),icao_aerodrome_ref_code,faa_adg=derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md",ok,,re-derived: TOFL 1756 m -> 3; span 31.70 m -> C
+aircraft,GL7T,in_production,Y,https://en.wikipedia.org/wiki/Bombardier_Global_7500,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,GLEX,manufacturer,Bombardier,https://en.wikipedia.org/wiki/Bombardier_Global_Express,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,GLEX,engine_type,turbofan,https://en.wikipedia.org/wiki/Bombardier_Global_Express,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,GLEX,length_m,30.30,https://en.wikipedia.org/wiki/Bombardier_Global_Express,ok,,Global 6000 length 99 ft 10 in (30.30 m)
+aircraft,GLF4,manufacturer,Gulfstream Aerospace,https://en.wikipedia.org/wiki/Gulfstream_IV,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,GLF4,engine_type,turbofan,https://en.wikipedia.org/wiki/Gulfstream_IV,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,GLF5,variant_notes,"values for GV (Wikipedia, citing HIAPER GV brochure / Airliners.net); GV built 1995-2002; G550 (GV-SP) specs not taken",https://en.wikipedia.org/wiki/Gulfstream_V,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,GLF5,engines,2,https://en.wikipedia.org/wiki/Gulfstream_V,ok,,2 x Rolls-Royce BR710A1-10 turbofan
+aircraft,GLF5,mlw_kg,34156,https://en.wikipedia.org/wiki/Gulfstream_V,ok,,"75,300 lb (34,200 kg); 75,300 lb = 34,156 kg"
+aircraft,GLF5,range_published_km,12038,https://en.wikipedia.org/wiki/Gulfstream_V,ok,,"6,500 nmi = 12,038 km (page rounds to 12,000 km)"
+aircraft,GLF5,wingspan_m,28.48,https://en.wikipedia.org/wiki/Gulfstream_V,ok,,93.45 ft (28.48 m)
+aircraft,GLF5,icao_aerodrome_ref_code,4C,derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md,ok,,re-derived: TOFL 1859 m -> 4; span 28.48 m -> C
+aircraft,GLF6,oew_kg,24494,https://en.wikipedia.org/wiki/Gulfstream_G650,ok,,"G650 BOW 54,000 lb (= 24,494 kg; page rounds 24,000 kg)"
+aircraft,GLF6,pax_max_cert,19,https://en.wikipedia.org/wiki/Gulfstream_G650,ok,,Capacity 19
+aircraft,GLF6,max_ceiling_ft,51000,https://en.wikipedia.org/wiki/Gulfstream_G650,ok,,"51,000 ft"
+aircraft,GLF6,first_flight_year,2009,https://en.wikipedia.org/wiki/Gulfstream_G650,ok,,"first flight November 25, 2009"
+aircraft,H25B,variant_notes,values for Hawker 800 (Wikipedia citing Jane's 1995-96); built 1983-2013 per Wikipedia; cruise is economical cruise FL390-430,https://en.wikipedia.org/wiki/Hawker_800,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,HDJT,variant_notes,"values for HondaJet Elite II; Honda landing distance 2,717 ft is at a 4-occupant landing weight, not MLW; mapping of HA-420 to HDJT taken from the request list",https://www.hondajet.com/en/Products/HondaJet-Elite-II,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,HDJT,engine_type,turbofan,https://www.hondajet.com/en/Products/HondaJet-Elite-II,ok,,GE Honda HF120 (turbofan model)
+aircraft,HDJT,cruise_ktas,422,https://www.hondajet.com/en/Products/HondaJet-Elite-II,ok,,Maximum Cruise Speed 422 KTAS
+aircraft,HDJT,takeoff_field_length_m,1127,https://www.hondajet.com/en/Products/HondaJet-Elite-II,ok,,"3,699 ft (1,128 m); 3,699 ft = 1,127.5 m"
+aircraft,HDJT,in_production,Y,https://www.hondajet.com/en/Products/HondaJet-Elite-II,ok,,current model page (no explicit production statement)
+aircraft,LJ35,engines,2,https://en.wikipedia.org/wiki/Learjet_35,ok,,2 x Garrett TFE731-2-2B turbofans
+aircraft,LJ35,wingspan_m,12.04,https://en.wikipedia.org/wiki/Learjet_35,ok,,39 ft 6 in (12.04 m) over tip tanks
+aircraft,LJ35,in_production,N,https://en.wikipedia.org/wiki/Learjet_35,ok,,production on the 35/36 series ceased in 1994
+aircraft,LJ45,manufacturer,Learjet (Bombardier),https://en.wikipedia.org/wiki/Learjet_45,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,LJ45,max_ceiling_ft,51000,https://en.wikipedia.org/wiki/Learjet_45,ok,,"Learjet 45 service ceiling 51,000 ft"
+aircraft,LJ60,pax_max_cert,8,https://en.wikipedia.org/wiki/Learjet_60,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,LJ60,max_ceiling_ft,51000,https://en.wikipedia.org/wiki/Learjet_60,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,LJ75,range_published_km,3334,https://en.wikipedia.org/wiki/Learjet_45,ok,,"Learjet 75 1,800 nautical miles = 3,334 km (converted)"
+aircraft,P46T,manufacturer,Piper Aircraft,https://en.wikipedia.org/wiki/Piper_PA-46,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,PA31,model,PA-31 Navajo,https://en.wikipedia.org/wiki/Piper_PA-31_Navajo,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,PA31,engine_type,piston,https://en.wikipedia.org/wiki/Piper_PA-31_Navajo,ok,,2 x Lycoming TIO-540-A piston engine
+aircraft,PA31,wake_category,ICAO:L(derived from MTOW),"wake_category(ICAO part),faa_adg=derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md",ok,,re-derived: MTOW 2948 kg -> L
+aircraft,PA31,max_fuel_l,710,https://en.wikipedia.org/wiki/Piper_PA-31_Navajo,ok,,187 US gal (710 L) useable (total 720 L)
+aircraft,PA31,wingspan_m,12.40,https://en.wikipedia.org/wiki/Piper_PA-31_Navajo,ok,,40 ft 8 in (12.40 m)
+aircraft,PA34,manufacturer,Piper Aircraft,https://en.wikipedia.org/wiki/Piper_PA-34_Seneca,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,PA34,mtow_kg,2155,https://en.wikipedia.org/wiki/Piper_PA-34_Seneca,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,PA34,max_ceiling_ft,25000,https://en.wikipedia.org/wiki/Piper_PA-34_Seneca,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,PC12,mlw_kg,4500,https://en.wikipedia.org/wiki/Pilatus_PC-12,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,PC24,wake_category,ICAO:M(derived from MTOW),"wake_category(ICAO part),icao_aerodrome_ref_code,faa_adg=derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md",ok,,re-derived: MTOW 8500 kg -> M
+aircraft,PC24,max_fuel_l,3363,https://en.wikipedia.org/wiki/Pilatus_PC-24,ok,,"888.5 US gal (3,363 L)"
+aircraft,PC24,max_ceiling_ft,45000,https://en.wikipedia.org/wiki/Pilatus_PC-24,ok,,"Service ceiling 45,000 ft"
+aircraft,PC24,first_flight_year,2015,https://en.wikipedia.org/wiki/Pilatus_PC-24,ok,,First flight 11 May 2015
+aircraft,SR20,manufacturer,Cirrus Aircraft,https://en.wikipedia.org/wiki/Cirrus_SR20,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,SR20,engines,1,https://en.wikipedia.org/wiki/Cirrus_SR20,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,SR20,pax_max_cert,4,https://en.wikipedia.org/wiki/Cirrus_SR20,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,SR22,manufacturer,Cirrus Aircraft,https://en.wikipedia.org/wiki/Cirrus_SR22,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,SR22,max_ceiling_ft,17500,https://en.wikipedia.org/wiki/Cirrus_SR22,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,SW4,engine_type,turboprop,https://en.wikipedia.org/wiki/Fairchild_Swearingen_Metroliner,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,TBM7,model,TBM 700 / 850,https://en.wikipedia.org/wiki/Socata_TBM,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,TBM7,engines,1,https://en.wikipedia.org/wiki/Socata_TBM,unchecked,,time/fetch budget ran out before this source was fetched
+aircraft,TBM7,wake_category,ICAO:L(derived from MTOW),wake_category(ICAO part)=derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md,ok,,re-derived: MTOW 3354 kg -> L
+aircraft,TBM9,manufacturer,Daher,https://www.tbm.aero/page/tbm980,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,TBM9,model,TBM 900 series,https://www.tbm.aero/page/tbm980,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,TBM9,variant_notes,"values for TBM 980 (latest TBM 900-series model on tbm.aero; its mapping to TBM9 is assumed, not checked in Doc 8643); takeoff distance over 50 ft obstacle; Daher landing distance 2,430 ft is at MTOW over 50 ft, MLW not stated",https://www.tbm.aero/page/tbm980,unverifiable,,free-text/identity cell; skipped per lead instruction (not fetched)
+aircraft,TBM9,engine_type,turboprop,https://www.tbm.aero/page/tbm980,ok,,PT6E-66XT TURBOPROP
+aircraft,TBM9,typical_seats_1class,5,https://www.tbm.aero/page/tbm980,ok,,1 pilot + 5 passengers
+aircraft,TBM9,max_ceiling_ft,31000,https://www.tbm.aero/page/tbm980,ok,,"Certified ceiling 31,000 ft"
+aircraft,TBM9,in_production,Y,https://www.tbm.aero/page/tbm980,ok,,listed under NEW PRODUCTION

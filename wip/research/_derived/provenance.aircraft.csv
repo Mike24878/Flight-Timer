@@ -1401,7 +1401,7 @@ aircraft,E75S,in_production,Y,https://en.wikipedia.org/wiki/Embraer_E-Jet_family
 aircraft,E170,manufacturer,Embraer,https://www.embraercommercialaviation.com/wp-content/uploads/2017/06/Embraer_spec_E170_web-EN.pdf,N
 aircraft,E170,model,E170 (ERJ 170-100),https://www.embraercommercialaviation.com/wp-content/uploads/2017/06/Embraer_spec_E170_web-EN.pdf,N
 aircraft,E170,variant_notes,"LR version; AR: MTOW 38600 kg, range 3982 km. approach_speed_kt is SKYbrary Vapp (IAS), not a manufacturer Vref at MLW; faa_aac taken from SKYbrary ICAO approach category (APC)",https://www.embraercommercialaviation.com/wp-content/uploads/2017/06/Embraer_spec_E170_web-EN.pdf,N
-aircraft,E170,engines,2,https://www.embraercommercialaviation.com/wp-content/uploads/2017/06/Embraer_spec_E170_web-EN.pdf,N
+aircraft,E170,engines,,,N
 aircraft,E170,engine_type,turbofan,https://www.embraercommercialaviation.com/wp-content/uploads/2017/06/Embraer_spec_E170_web-EN.pdf,N
 aircraft,E170,wake_category,M; RECAT-EU E,https://www.eurocontrol.int/archive_download/all/node/13669 ; https://www.faa.gov/documentLibrary/media/Order/2024-04-29_FAA_Order_JO_7360.1J_Aircraft_Type_Designators--post.pdf,N
 aircraft,E170,mtow_kg,37200,https://www.embraercommercialaviation.com/wp-content/uploads/2017/06/Embraer_spec_E170_web-EN.pdf,N
@@ -1459,7 +1459,7 @@ aircraft,E190,first_flight_year,2004,https://en.wikipedia.org/wiki/Embraer_E-Jet
 aircraft,E195,manufacturer,Embraer,https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/Embraer_spec_195_web.pdf,N
 aircraft,E195,model,E195 (ERJ 190-200),https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/Embraer_spec_195_web.pdf,N
 aircraft,E195,variant_notes,"LR version; AR: MTOW 52290 kg, range 4260 km",https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/Embraer_spec_195_web.pdf,N
-aircraft,E195,engines,2,https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/Embraer_spec_195_web.pdf,N
+aircraft,E195,engines,,,N
 aircraft,E195,engine_type,turbofan,https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/Embraer_spec_195_web.pdf,N
 aircraft,E195,wake_category,M; RECAT-EU E,https://www.eurocontrol.int/archive_download/all/node/13669 ; https://www.faa.gov/documentLibrary/media/Order/2024-04-29_FAA_Order_JO_7360.1J_Aircraft_Type_Designators--post.pdf,N
 aircraft,E195,mtow_kg,50790,https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/Embraer_spec_195_web.pdf,N
@@ -1536,7 +1536,7 @@ aircraft,E295,in_production,Y,https://en.wikipedia.org/wiki/Embraer_E-Jet_E2_fam
 aircraft,E145,manufacturer,Embraer,https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/APM_ERJ145.pdf,N
 aircraft,E145,model,ERJ 145 (EMB-145),https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/APM_ERJ145.pdf,N
 aircraft,E145,variant_notes,"EMB-145LR shown; ER: MTOW 20600 kg, 5146 l fuel (APM-145 Rev N 2007-01-29). ERJ 145XR is a separate row (E45X)",https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/APM_ERJ145.pdf,N
-aircraft,E145,engines,2,https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/APM_ERJ145.pdf,N
+aircraft,E145,engines,,,N
 aircraft,E145,engine_type,turbofan,https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/APM_ERJ145.pdf,N
 aircraft,E145,wake_category,M; RECAT-EU E,https://www.eurocontrol.int/archive_download/all/node/13669 ; https://www.faa.gov/documentLibrary/media/Order/2024-04-29_FAA_Order_JO_7360.1J_Aircraft_Type_Designators--post.pdf,N
 aircraft,E145,mtow_kg,22000,https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/APM_ERJ145.pdf,N
@@ -1555,7 +1555,7 @@ aircraft,E145,in_production,N,https://en.wikipedia.org/wiki/Embraer_ERJ_family,Y
 aircraft,E135,manufacturer,Embraer,https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/APM_ERJ135.pdf,N
 aircraft,E135,model,ERJ 135 (EMB-135),https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/APM_ERJ135.pdf,N
 aircraft,E135,variant_notes,"EMB-135LR shown; ER: MTOW 19000 kg, 5146 l fuel (APM-135 Rev L 2008-01-28)",https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/APM_ERJ135.pdf,N
-aircraft,E135,engines,2,https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/APM_ERJ135.pdf,N
+aircraft,E135,engines,,,N
 aircraft,E135,engine_type,turbofan,https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/APM_ERJ135.pdf,N
 aircraft,E135,wake_category,M; RECAT-EU E,https://www.eurocontrol.int/archive_download/all/node/13669 ; https://www.faa.gov/documentLibrary/media/Order/2024-04-29_FAA_Order_JO_7360.1J_Aircraft_Type_Designators--post.pdf,N
 aircraft,E135,mtow_kg,20000,https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/APM_ERJ135.pdf,N
@@ -1579,7 +1579,7 @@ aircraft,E135,in_production,N,https://en.wikipedia.org/wiki/Embraer_ERJ_family,Y
 aircraft,CRJ9,manufacturer,Bombardier (now MHI RJ),https://customer.aero.bombardier.com/webd/BAG/CustSite/BRAD/RACSDocument.nsf/51aae8b2b3bfdf6685256c300045ff31/ec63f8639ff3ab9d85257c1500635bd8/$FILE/ATTQF1EY.pdf,N
 aircraft,CRJ9,model,CRJ900 (CL-600-2D24),https://customer.aero.bombardier.com/webd/BAG/CustSite/BRAD/RACSDocument.nsf/51aae8b2b3bfdf6685256c300045ff31/ec63f8639ff3ab9d85257c1500635bd8/$FILE/ATTQF1EY.pdf,N
 aircraft,CRJ9,variant_notes,"A/C 15036-15990 (later build, 24.85 m span); early A/C 15001-15035: MTOW 37421 kg, span 23.24 m. max_fuel_l = max tank capacity 2903 US gal incl. 33.8 gal unusable (APM CSP C-020 Rev 11 2015-12-17)",https://customer.aero.bombardier.com/webd/BAG/CustSite/BRAD/RACSDocument.nsf/51aae8b2b3bfdf6685256c300045ff31/ec63f8639ff3ab9d85257c1500635bd8/$FILE/ATTQF1EY.pdf,N
-aircraft,CRJ9,engines,2,https://customer.aero.bombardier.com/webd/BAG/CustSite/BRAD/RACSDocument.nsf/51aae8b2b3bfdf6685256c300045ff31/ec63f8639ff3ab9d85257c1500635bd8/$FILE/ATTQF1EY.pdf,N
+aircraft,CRJ9,engines,,,N
 aircraft,CRJ9,engine_type,turbofan,https://customer.aero.bombardier.com/webd/BAG/CustSite/BRAD/RACSDocument.nsf/51aae8b2b3bfdf6685256c300045ff31/ec63f8639ff3ab9d85257c1500635bd8/$FILE/ATTQF1EY.pdf,N
 aircraft,CRJ9,wake_category,M; RECAT-EU E,https://www.eurocontrol.int/archive_download/all/node/13669,N
 aircraft,CRJ9,mtow_kg,38329,https://customer.aero.bombardier.com/webd/BAG/CustSite/BRAD/RACSDocument.nsf/51aae8b2b3bfdf6685256c300045ff31/ec63f8639ff3ab9d85257c1500635bd8/$FILE/ATTQF1EY.pdf,N
@@ -1604,7 +1604,7 @@ aircraft,CRJ9,in_production,N,https://en.wikipedia.org/wiki/Bombardier_CRJ700_se
 aircraft,AT76,manufacturer,ATR,https://www.atr-aircraft.com/our-aircraft/atr-72-600/ (ATR 72-600F freighter page linked there),N
 aircraft,AT76,model,ATR 72-600 (ATR 72-212A),https://www.atr-aircraft.com/our-aircraft/atr-72-600/ (ATR 72-600F freighter page linked there),N
 aircraft,AT76,variant_notes,max fuel load 5000 kg (no litre figure published on page); range basis: max pax,https://www.atr-aircraft.com/our-aircraft/atr-72-600/ (ATR 72-600F freighter page linked there),N
-aircraft,AT76,engines,2,https://www.atr-aircraft.com/our-aircraft/atr-72-600/ (ATR 72-600F freighter page linked there),N
+aircraft,AT76,engines,,,N
 aircraft,AT76,engine_type,turboprop,https://www.atr-aircraft.com/our-aircraft/atr-72-600/ (ATR 72-600F freighter page linked there),N
 aircraft,AT76,wake_category,M,https://www.faa.gov/documentLibrary/media/Order/2024-04-29_FAA_Order_JO_7360.1J_Aircraft_Type_Designators--post.pdf,N
 aircraft,AT76,mtow_kg,23000,https://www.atr-aircraft.com/our-aircraft/atr-72-600/ (ATR 72-600F freighter page linked there),N
@@ -1627,7 +1627,7 @@ aircraft,AT76,in_production,Y,https://en.wikipedia.org/wiki/ATR_72,Y
 aircraft,AT75,manufacturer,ATR,https://www.atr-aircraft.com/wp-content/uploads/2020/07/72-500.pdf,N
 aircraft,AT75,model,ATR 72-500 (ATR 72-212A),https://www.atr-aircraft.com/wp-content/uploads/2020/07/72-500.pdf,N
 aircraft,AT75,variant_notes,"basic weights; options: MTOW 22500/22800 kg, MLW 22350 kg, MZFW 20300/20500 kg. OEW = technical spec (typical in-service 13500 kg); max payload at typical in-service OEW; max fuel load 5000 kg (no litres published). Vref = reference landing speed as printed; cruise = max cruise speed at 95% MTOW ISA optimum FL; engines PW127F/M",https://www.atr-aircraft.com/wp-content/uploads/2020/07/72-500.pdf,N
-aircraft,AT75,engines,2,https://www.atr-aircraft.com/wp-content/uploads/2020/07/72-500.pdf,N
+aircraft,AT75,engines,,,N
 aircraft,AT75,engine_type,turboprop,https://www.atr-aircraft.com/wp-content/uploads/2020/07/72-500.pdf,N
 aircraft,AT75,wake_category,M; RECAT-EU E,https://www.eurocontrol.int/archive_download/all/node/13669,N
 aircraft,AT75,mtow_kg,22000,https://www.atr-aircraft.com/wp-content/uploads/2020/07/72-500.pdf,N
@@ -1652,7 +1652,7 @@ aircraft,AT75,in_production,N,https://en.wikipedia.org/wiki/ATR_72,Y
 aircraft,AT45,manufacturer,ATR,https://www.atr-aircraft.com/wp-content/uploads/2020/07/42-500.pdf,N
 aircraft,AT45,model,ATR 42-500,https://www.atr-aircraft.com/wp-content/uploads/2020/07/42-500.pdf,N
 aircraft,AT45,variant_notes,"basic weights; MZFW option 17000 kg. OEW = technical spec (typical in-service 11500 kg); max fuel load 4500 kg (no litres published); cruise = max cruise speed 95% MTOW ISA optimum FL; engines PW127E/M; span/length: the 42-500 sheet prints 24.57 m and 22.67 m unlabelled, identical to the labelled span/length on the ATR 42-600 page",https://www.atr-aircraft.com/wp-content/uploads/2020/07/42-500.pdf,N
-aircraft,AT45,engines,2,https://www.atr-aircraft.com/wp-content/uploads/2020/07/42-500.pdf,N
+aircraft,AT45,engines,,,N
 aircraft,AT45,engine_type,turboprop,https://www.atr-aircraft.com/wp-content/uploads/2020/07/42-500.pdf,N
 aircraft,AT45,wake_category,M; RECAT-EU E,https://www.eurocontrol.int/archive_download/all/node/13669,N
 aircraft,AT45,mtow_kg,18600,https://www.atr-aircraft.com/wp-content/uploads/2020/07/42-500.pdf,N
@@ -1677,7 +1677,7 @@ aircraft,AT45,in_production,N,https://en.wikipedia.org/wiki/ATR_42,Y
 aircraft,AT72,manufacturer,ATR,https://www.atr-aircraft.com/wp-content/uploads/2020/07/72-200.pdf,N
 aircraft,AT72,model,ATR 72-200 (also covers -100/-210 under AT72),https://www.atr-aircraft.com/wp-content/uploads/2020/07/72-200.pdf,N
 aircraft,AT72,variant_notes,"ATR 72-200 basic weights; options MTOW 22000 kg, MZFW 20000 kg. OEW = technical spec (typical in-service 13000 kg); max fuel load 5000 kg (no litres); engines PW124B; 72-200 sheet prints 27.166 m and 27.050 m unlabelled - identical to the labelled length/span on the 72-500 sheet",https://www.atr-aircraft.com/wp-content/uploads/2020/07/72-200.pdf,N
-aircraft,AT72,engines,2,https://www.atr-aircraft.com/wp-content/uploads/2020/07/72-200.pdf,N
+aircraft,AT72,engines,,,N
 aircraft,AT72,engine_type,turboprop,https://www.atr-aircraft.com/wp-content/uploads/2020/07/72-200.pdf,N
 aircraft,AT72,wake_category,M; RECAT-EU E,https://www.eurocontrol.int/archive_download/all/node/13669,N
 aircraft,AT72,mtow_kg,21500,https://www.atr-aircraft.com/wp-content/uploads/2020/07/72-200.pdf,N
@@ -1703,7 +1703,7 @@ aircraft,AT72,in_production,N,https://www.atr-aircraft.com/regional-mobility/reg
 aircraft,AT43,manufacturer,ATR,https://www.atr-aircraft.com/wp-content/uploads/2020/07/42-300.pdf,N
 aircraft,AT43,model,ATR 42-300 (also -320 under AT43),https://www.atr-aircraft.com/wp-content/uploads/2020/07/42-300.pdf,N
 aircraft,AT43,variant_notes,"ATR 42-300 basic weights; options MTOW 16900 kg, MZFW 15540 kg. OEW = technical spec (typical in-service 10900 kg); max fuel load 4500 kg (no litres); engines PW120; span/length: the 42-300 sheet prints 24.57 m and 22.67 m unlabelled, identical to the labelled span/length on the ATR 42-600 page",https://www.atr-aircraft.com/wp-content/uploads/2020/07/42-300.pdf,N
-aircraft,AT43,engines,2,https://www.atr-aircraft.com/wp-content/uploads/2020/07/42-300.pdf,N
+aircraft,AT43,engines,,,N
 aircraft,AT43,engine_type,turboprop,https://www.atr-aircraft.com/wp-content/uploads/2020/07/42-300.pdf,N
 aircraft,AT43,wake_category,M; RECAT-EU E,https://www.eurocontrol.int/archive_download/all/node/13669,N
 aircraft,AT43,mtow_kg,16700,https://www.atr-aircraft.com/wp-content/uploads/2020/07/42-300.pdf,N
@@ -1753,7 +1753,7 @@ aircraft,CRJ2,in_production,N,https://en.wikipedia.org/wiki/Bombardier_CRJ700_se
 aircraft,AT46,manufacturer,ATR,https://www.atr-aircraft.com/regional-mobility/regional-aircraft/atr-42-600/,N
 aircraft,AT46,model,ATR 42-600,https://www.atr-aircraft.com/regional-mobility/regional-aircraft/atr-42-600/,N
 aircraft,AT46,variant_notes,max fuel load 4500 kg (no litres published); range basis max pax,https://www.atr-aircraft.com/regional-mobility/regional-aircraft/atr-42-600/,N
-aircraft,AT46,engines,2,https://www.atr-aircraft.com/regional-mobility/regional-aircraft/atr-42-600/,N
+aircraft,AT46,engines,,,N
 aircraft,AT46,engine_type,turboprop,https://www.atr-aircraft.com/regional-mobility/regional-aircraft/atr-42-600/,N
 aircraft,AT46,wake_category,M,https://www.faa.gov/documentLibrary/media/Order/2024-04-29_FAA_Order_JO_7360.1J_Aircraft_Type_Designators--post.pdf,N
 aircraft,AT46,mtow_kg,18600,https://www.atr-aircraft.com/regional-mobility/regional-aircraft/atr-42-600/,N
@@ -1774,7 +1774,7 @@ aircraft,AT46,in_production,Y,https://en.wikipedia.org/wiki/ATR_42,Y
 aircraft,DH8D,manufacturer,De Havilland Canada (formerly Bombardier),https://dehavilland.com/wp-content/uploads/2026/07/DHC_Dash8_Spec-Sheet_v11_Digital.pdf,N
 aircraft,DH8D,model,Dash 8-400 (DHC-8-402),https://dehavilland.com/wp-content/uploads/2026/07/DHC_Dash8_Spec-Sheet_v11_Digital.pdf,N
 aircraft,DH8D,variant_notes,"spec sheet v11 weights (variant not labelled; airfield figures stated as Basic Gross Weight variant, en-route as EHGW with 82 pax); standard fuel capacity 5318 kg (no litres); max cruise altitude 25000 ft; payload printed with swapped unit label (8424 kg / 18571 lb); engines PW150A; in_production N: Wikipedia says Q400 production suspended since 2022 (type still marketed on dehavilland.com)",https://dehavilland.com/wp-content/uploads/2026/07/DHC_Dash8_Spec-Sheet_v11_Digital.pdf,N
-aircraft,DH8D,engines,2,https://dehavilland.com/wp-content/uploads/2026/07/DHC_Dash8_Spec-Sheet_v11_Digital.pdf,N
+aircraft,DH8D,engines,,,N
 aircraft,DH8D,engine_type,turboprop,https://dehavilland.com/wp-content/uploads/2026/07/DHC_Dash8_Spec-Sheet_v11_Digital.pdf,N
 aircraft,DH8D,wake_category,M; RECAT-EU E,https://www.eurocontrol.int/archive_download/all/node/13669 ; https://www.faa.gov/documentLibrary/media/Order/2024-04-29_FAA_Order_JO_7360.1J_Aircraft_Type_Designators--post.pdf,N
 aircraft,DH8D,mtow_kg,29574,https://dehavilland.com/wp-content/uploads/2026/07/DHC_Dash8_Spec-Sheet_v11_Digital.pdf,N
@@ -2290,7 +2290,7 @@ aircraft,AN12,in_production,N,https://en.wikipedia.org/wiki/Antonov_An-12,Y
 aircraft,E45X,manufacturer,Embraer,https://www.embraercommercialaviation.com/wp-content/uploads/2017/06/Embraer_Spec_E145XR_EN.pdf,N
 aircraft,E45X,model,ERJ 145XR,https://www.embraercommercialaviation.com/wp-content/uploads/2017/06/Embraer_Spec_E145XR_EN.pdf,N
 aircraft,E45X,variant_notes,designator E45X taken from SKYbrary page name (secondary); range basis printed oddly on spec sheet; spec gives service ceiling 37000 ft,https://www.embraercommercialaviation.com/wp-content/uploads/2017/06/Embraer_Spec_E145XR_EN.pdf,N
-aircraft,E45X,engines,2,https://www.embraercommercialaviation.com/wp-content/uploads/2017/06/Embraer_Spec_E145XR_EN.pdf,N
+aircraft,E45X,engines,,,N
 aircraft,E45X,engine_type,turbofan,https://www.embraercommercialaviation.com/wp-content/uploads/2017/06/Embraer_Spec_E145XR_EN.pdf,N
 aircraft,E45X,wake_category,M; RECAT-EU E,https://www.easa.europa.eu/en/downloads/117238/en,N
 aircraft,E45X,mtow_kg,24100,https://www.embraercommercialaviation.com/wp-content/uploads/2017/06/Embraer_Spec_E145XR_EN.pdf,N
@@ -3088,7 +3088,7 @@ aircraft,DA62,in_production,Y,https://en.wikipedia.org/wiki/Diamond_DA62,Y
 aircraft,E50P,manufacturer,Embraer,https://www.embraer.com/media/rkym1sp4/phenom-100ex-brochure-final.pdf,N
 aircraft,E50P,model,Phenom 100/100EX,https://www.embraer.com/media/rkym1sp4/phenom-100ex-brochure-final.pdf,N
 aircraft,E50P,variant_notes,"EMB-500; values for Phenom 100EX brochure; Embraer landing distance 2,430 ft is at a 4-occupant landing weight, not MLW",https://www.embraer.com/media/rkym1sp4/phenom-100ex-brochure-final.pdf,N
-aircraft,E50P,engines,2,https://www.embraer.com/media/rkym1sp4/phenom-100ex-brochure-final.pdf,N
+aircraft,E50P,engines,,,N
 aircraft,E50P,engine_type,turbofan,https://www.embraer.com/media/rkym1sp4/phenom-100ex-brochure-final.pdf,N
 aircraft,E50P,max_payload_kg,805,https://www.embraer.com/media/rkym1sp4/phenom-100ex-brochure-final.pdf,N
 aircraft,E50P,pax_max_cert,7,https://www.embraer.com/media/rkym1sp4/phenom-100ex-brochure-final.pdf,N
@@ -3114,7 +3114,7 @@ aircraft,E545,in_production,Y,https://www.embraer.com/media/asbhvchi/praetor-500
 aircraft,E550,manufacturer,Embraer,https://www.embraer.com/media/gjunfh2i/praetor-600-eletronic.pdf,N
 aircraft,E550,model,Legacy 500 / Praetor 600,https://www.embraer.com/media/gjunfh2i/praetor-600-eletronic.pdf,N
 aircraft,E550,variant_notes,"EMB-550; values for Praetor 600 brochure (June 2020); landing distance 2,165 ft is at a 4-pax landing weight, not MLW",https://www.embraer.com/media/gjunfh2i/praetor-600-eletronic.pdf,N
-aircraft,E550,engines,2,https://www.embraer.com/media/gjunfh2i/praetor-600-eletronic.pdf,N
+aircraft,E550,engines,,,N
 aircraft,E550,engine_type,turbofan,https://www.embraer.com/media/gjunfh2i/praetor-600-eletronic.pdf,N
 aircraft,E550,max_payload_kg,1815,https://www.embraer.com/media/gjunfh2i/praetor-600-eletronic.pdf,N
 aircraft,E550,pax_max_cert,12,https://www.embraer.com/media/gjunfh2i/praetor-600-eletronic.pdf,N
@@ -3128,7 +3128,7 @@ aircraft,E550,in_production,Y,https://www.embraer.com/media/gjunfh2i/praetor-600
 aircraft,E55P,manufacturer,Embraer,https://www.embraer.com/media/kvajetsu/114-2025-brochure-phenom-300e-17-fb-eletronic-low.pdf,N
 aircraft,E55P,model,Phenom 300/300E,https://www.embraer.com/media/kvajetsu/114-2025-brochure-phenom-300e-17-fb-eletronic-low.pdf,N
 aircraft,E55P,variant_notes,"EMB-505; values for Phenom 300E (2025 brochure); Embraer landing distance 2,212 ft is at a 5-occupant landing weight, not MLW",https://www.embraer.com/media/kvajetsu/114-2025-brochure-phenom-300e-17-fb-eletronic-low.pdf,N
-aircraft,E55P,engines,2,https://www.embraer.com/media/kvajetsu/114-2025-brochure-phenom-300e-17-fb-eletronic-low.pdf,N
+aircraft,E55P,engines,,,N
 aircraft,E55P,engine_type,turbofan,https://www.embraer.com/media/kvajetsu/114-2025-brochure-phenom-300e-17-fb-eletronic-low.pdf,N
 aircraft,E55P,max_payload_kg,1196,https://www.embraer.com/media/kvajetsu/114-2025-brochure-phenom-300e-17-fb-eletronic-low.pdf,N
 aircraft,E55P,pax_max_cert,10,https://www.embraer.com/media/kvajetsu/114-2025-brochure-phenom-300e-17-fb-eletronic-low.pdf,N
@@ -3142,7 +3142,7 @@ aircraft,E55P,in_production,Y,https://www.embraer.com/media/kvajetsu/114-2025-br
 aircraft,F2TH,manufacturer,Dassault Aviation,https://www.dassaultfalcon.com/businessjets/falcon-2000lxs/,N
 aircraft,F2TH,model,Falcon 2000 family,https://www.dassaultfalcon.com/businessjets/falcon-2000lxs/,N
 aircraft,F2TH,variant_notes,"values for Falcon 2000LXS; Dassault quotes unfactored landing distance 2,260 ft and Vref 105 KIAS at typical (not max) landing weight; left out of MLW-based columns",https://www.dassaultfalcon.com/businessjets/falcon-2000lxs/,N
-aircraft,F2TH,engines,2,https://www.dassaultfalcon.com/businessjets/falcon-2000lxs/,N
+aircraft,F2TH,engines,,,N
 aircraft,F2TH,engine_type,turbofan,https://www.dassaultfalcon.com/businessjets/falcon-2000lxs/,N
 aircraft,F2TH,wake_category,ICAO:M RECAT-EU:E,https://www.eurocontrol.int/archive_download/all/node/13669,N
 aircraft,F2TH,mtow_kg,19414,https://www.dassaultfalcon.com/businessjets/falcon-2000lxs/,N
@@ -3195,7 +3195,7 @@ aircraft,FA50,in_production,N,https://en.wikipedia.org/wiki/Dassault_Falcon_50,Y
 aircraft,FA6X,manufacturer,Dassault Aviation,https://www.dassaultfalcon.com/businessjets/falcon-6x/,N
 aircraft,FA6X,model,Falcon 6X,https://www.dassaultfalcon.com/businessjets/falcon-6x/,N
 aircraft,FA6X,variant_notes,"Dassault quotes unfactored landing distance 2,440 ft and Vref 110 KIAS at typical (not max) landing weight; left out of MLW-based columns",https://www.dassaultfalcon.com/businessjets/falcon-6x/,N
-aircraft,FA6X,engines,2,https://www.dassaultfalcon.com/businessjets/falcon-6x/,N
+aircraft,FA6X,engines,,,N
 aircraft,FA6X,engine_type,turbofan,https://www.dassaultfalcon.com/businessjets/falcon-6x/,N
 aircraft,FA6X,wake_category,ICAO:M(derived from MTOW),"wake_category(ICAO part),icao_aerodrome_ref_code,faa_adg=derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md",N
 aircraft,FA6X,mtow_kg,35153,https://www.dassaultfalcon.com/businessjets/falcon-6x/,N
@@ -3256,7 +3256,7 @@ aircraft,FA8X,in_production,Y,https://www.dassaultfalcon.com/aircraft/falcon-8x/
 aircraft,G280,manufacturer,Gulfstream Aerospace,https://www.gulfstream.com/en/aircraft/gulfstream-g300/,N
 aircraft,G280,model,G280 (marketed as G300),https://www.gulfstream.com/en/aircraft/gulfstream-g300/,N
 aircraft,G280,variant_notes,https://www.gulfstream.com/en/aircraft/gulfstream-g280/ redirects to the G300 page; values for G300,https://www.gulfstream.com/en/aircraft/gulfstream-g300/,N
-aircraft,G280,engines,2,https://www.gulfstream.com/en/aircraft/gulfstream-g300/,N
+aircraft,G280,engines,,,N
 aircraft,G280,engine_type,turbofan,https://www.gulfstream.com/en/aircraft/gulfstream-g300/,N
 aircraft,G280,wake_category,ICAO:M(derived from MTOW),"wake_category(ICAO part),icao_aerodrome_ref_code,faa_adg=derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md",N
 aircraft,G280,mtow_kg,18030,https://www.gulfstream.com/en/aircraft/gulfstream-g300/,N
@@ -3277,7 +3277,7 @@ aircraft,G280,faa_adg,II,"wake_category(ICAO part),icao_aerodrome_ref_code,faa_a
 aircraft,G280,in_production,Y,https://www.gulfstream.com/en/aircraft/gulfstream-g300/,N
 aircraft,GA5C,manufacturer,Gulfstream Aerospace,https://www.gulfstream.com/en/aircraft/gulfstream-g500/,N
 aircraft,GA5C,model,G500 (G-VII),https://www.gulfstream.com/en/aircraft/gulfstream-g500/,N
-aircraft,GA5C,engines,2,https://www.gulfstream.com/en/aircraft/gulfstream-g500/,N
+aircraft,GA5C,engines,,,N
 aircraft,GA5C,engine_type,turbofan,https://www.gulfstream.com/en/aircraft/gulfstream-g500/,N
 aircraft,GA5C,wake_category,ICAO:M(derived from MTOW),"wake_category(ICAO part),icao_aerodrome_ref_code,faa_adg=derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md",N
 aircraft,GA5C,mtow_kg,36106,https://www.gulfstream.com/en/aircraft/gulfstream-g500/,N
@@ -3298,7 +3298,7 @@ aircraft,GA5C,faa_adg,III,"wake_category(ICAO part),icao_aerodrome_ref_code,faa_
 aircraft,GA5C,in_production,Y,https://www.gulfstream.com/en/aircraft/gulfstream-g500/,N
 aircraft,GA6C,manufacturer,Gulfstream Aerospace,https://www.gulfstream.com/en/aircraft/gulfstream-g600/,N
 aircraft,GA6C,model,G600 (G-VII),https://www.gulfstream.com/en/aircraft/gulfstream-g600/,N
-aircraft,GA6C,engines,2,https://www.gulfstream.com/en/aircraft/gulfstream-g600/,N
+aircraft,GA6C,engines,,,N
 aircraft,GA6C,engine_type,turbofan,https://www.gulfstream.com/en/aircraft/gulfstream-g600/,N
 aircraft,GA6C,wake_category,ICAO:M(derived from MTOW),"wake_category(ICAO part),icao_aerodrome_ref_code,faa_adg=derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md",N
 aircraft,GA6C,mtow_kg,42910,https://www.gulfstream.com/en/aircraft/gulfstream-g600/,N
@@ -3525,7 +3525,7 @@ aircraft,LJ75,takeoff_field_length_m,1353,https://en.wikipedia.org/wiki/Learjet_
 aircraft,P28A,manufacturer,Piper Aircraft,https://www.piper.com/model/archer-lx/,N
 aircraft,P28A,model,PA-28 Cherokee/Archer family,https://www.piper.com/model/archer-lx/,N
 aircraft,P28A,variant_notes,"values for current Archer LX page (four-place, 180 hp Lycoming); ceiling is Piper max approved altitude; PA-28 to P28A mapping taken from the request list",https://www.piper.com/model/archer-lx/,N
-aircraft,P28A,engines,1,https://www.piper.com/model/archer-lx/,N
+aircraft,P28A,engines,,,N
 aircraft,P28A,engine_type,piston,https://www.piper.com/model/archer-lx/,N
 aircraft,P28A,range_published_km,967,https://www.piper.com/model/archer-lx/,N
 aircraft,P28A,cruise_ktas,128,https://www.piper.com/model/archer-lx/,N
@@ -3585,7 +3585,7 @@ aircraft,PA34,in_production,N,https://en.wikipedia.org/wiki/Piper_PA-34_Seneca,Y
 aircraft,PC12,manufacturer,Pilatus Aircraft,https://www.pilatus-aircraft.com/en/pc-12,N
 aircraft,PC12,model,PC-12,https://www.pilatus-aircraft.com/en/pc-12,N
 aircraft,PC12,variant_notes,"performance (range, speed, take-off distance, pax) from Pilatus PC-12 PRO page, conditions not stated; weights/dimensions from Wikipedia citing Pilatus PC-12 NG brochure (2015)",https://www.pilatus-aircraft.com/en/pc-12,N
-aircraft,PC12,engines,1,https://www.pilatus-aircraft.com/en/pc-12,N
+aircraft,PC12,engines,,,N
 aircraft,PC12,engine_type,turboprop,https://www.pilatus-aircraft.com/en/pc-12,N
 aircraft,PC12,wake_category,ICAO:L RECAT-EU:F,https://www.eurocontrol.int/archive_download/all/node/13669,N
 aircraft,PC12,mtow_kg,4740,https://en.wikipedia.org/wiki/Pilatus_PC-12,Y
@@ -3682,7 +3682,7 @@ aircraft,TBM7,first_flight_year,1988,https://en.wikipedia.org/wiki/Socata_TBM,Y
 aircraft,TBM9,manufacturer,Daher,https://www.tbm.aero/page/tbm980,N
 aircraft,TBM9,model,TBM 900 series,https://www.tbm.aero/page/tbm980,N
 aircraft,TBM9,variant_notes,"values for TBM 980 (latest TBM 900-series model on tbm.aero; its mapping to TBM9 is assumed, not checked in Doc 8643); takeoff distance over 50 ft obstacle; Daher landing distance 2,430 ft is at MTOW over 50 ft, MLW not stated",https://www.tbm.aero/page/tbm980,N
-aircraft,TBM9,engines,1,https://www.tbm.aero/page/tbm980,N
+aircraft,TBM9,engines,,,N
 aircraft,TBM9,engine_type,turboprop,https://www.tbm.aero/page/tbm980,N
 aircraft,TBM9,wake_category,ICAO:L(derived from MTOW),"wake_category(ICAO part),icao_aerodrome_ref_code,faa_adg=derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md",N
 aircraft,TBM9,mtow_kg,3454,https://www.tbm.aero/page/tbm980,N

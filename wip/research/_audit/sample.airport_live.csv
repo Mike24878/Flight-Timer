@@ -1,0 +1,32 @@
+table,key,column,value,source_url
+airport_live,ATL#2,channel_id,UC7WAqB7dyv1t8jKunD-8krA,https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=0IA3JF6xT9w&format=json
+airport_live,HNL#0,channel_id,UCKcDyXwWIlVRa_7XNWXyYFQ,https://www.youtube.com/@ReverseOps
+airport_live,JFK#1,channel_id,UCZpB0MKAHs4k_TTpHllCLSQ,https://www.youtube.com/@AIRLINEVIDEOS | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=VxAJT0kQ2kU&format=json
+airport_live,ATL#1,channel_id,UCzyIH7UxW2uGOAhWwzZhscA,https://www.youtube.com/@CarolinaAviation | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=oDCCZFcu6_M&format=json
+airport_live,SFO#2,channel_id,UClONWXOnZqm8lPKTNqvi2og,https://www.youtube.com/@LuftraAI/streams
+airport_live,AMS#2,channel_id,UCnmbG6HblWF_hkIu-ki6xAQ,https://www.youtube.com/@Airflybest | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=h-Sn_tWUsp8&format=json
+airport_live,FRA#0,channel_id,UCwCtFkNek40kZdKesRHKuIA,https://www.youtube.com/@Planespotter-Rhein-Main/streams | https://airportwebcams.net/frankfurt-international-airport-webcam/
+airport_live,DFW#0,channel_id,UCxEfOZF4qEwygVVxlpPBObw,https://www.youtube.com/@RunwayDFW | https://airportwebcams.net/dallas-fort-worth-international-airport-webcam/
+airport_live,MSY#0,channel_id,UCcGI_kXwKl_QhyW9jK_8gIA,https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=iZRbml7fnXI&format=json
+airport_live,YVR#0,channel_id,UC-GDtKOILM3Mg_NyHJO6u8A,https://www.youtube.com/@JetFlix | https://airportwebcams.net/vancouver-international-airport-webcam/
+airport_live,MAN#0,example_url,https://www.youtube.com/watch?v=Kach3kLoRUg,https://www.youtube.com/@AirlinersLive | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=Kach3kLoRUg&format=json
+airport_live,ATL#0,example_url,https://www.youtube.com/watch?v=wr9vMYwBBLk,https://www.youtube.com/@CenterofAviation | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=wr9vMYwBBLk&format=json
+airport_live,AMS#1,example_url,https://www.youtube.com/watch?v=RAS-CFkN-JM,https://www.youtube.com/@EuroAviationTV | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=RAS-CFkN-JM&format=json
+airport_live,DUS#0,example_url,https://www.dus.com/de-de/erleben/webcams,https://www.dus.com/de-de/erleben/webcams | https://airportwebcams.net/dusseldorf-airport-webcam/
+airport_live,AMS#2,example_url,https://www.youtube.com/watch?v=h-Sn_tWUsp8,https://www.youtube.com/@Airflybest | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=h-Sn_tWUsp8&format=json
+airport_live,RNO#0,embeddable,true,https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=fFl0qD108sk&format=json
+airport_live,JFK#1,embeddable,true,https://www.youtube.com/@AIRLINEVIDEOS | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=VxAJT0kQ2kU&format=json
+airport_live,ATL#1,embeddable,true,https://www.youtube.com/@CarolinaAviation | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=oDCCZFcu6_M&format=json
+airport_live,JFK#0,embeddable,true,https://www.youtube.com/@PlanesAndFriends | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=VJ0vntHrink&format=json | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=tqufVZvS1ME&format=json
+airport_live,CGN#0,embeddable,false,https://www.koeln-bonn-airport.de/fluggaeste/flughafen-erleben/webcams.html | https://airportwebcams.net/cologne-bonn-airport-webcam/
+airport_live,JFK#0,title,"PLANES & FRIENDS - JFK Airport LIVESTREAM, nonstop aviation action from New York",https://www.youtube.com/@PlanesAndFriends | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=VJ0vntHrink&format=json | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=tqufVZvS1ME&format=json
+airport_live,ATL#0,title,Center of Aviation - LIVE Evening Plane Spotting at Atlanta Airport (ATL/KATL),https://www.youtube.com/@CenterofAviation | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=wr9vMYwBBLk&format=json
+airport_live,BOS#1,title,Logan in Flight - Boston Logan plane spotting from nearby spots (live streams per airportwebcams.net),https://www.youtube.com/@loganinflight | https://airportwebcams.net/boston-logan-international-airport-webcam/
+airport_live,LAS#1,title,LAS Vegas Airport LIVE - runways 26R/26L with the Strip in the background,https://www.youtube.com/@LASVEGASAIRPORTLIVE
+airport_live,JFK#2,title,Reverse Ops - LIVE TWA Hotel plane spotting at JFK (occasional; channel home base HNL),https://www.youtube.com/@ReverseOps | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=GC7J40yoYkE&format=json
+airport_live,LHR#1,title,Little & Great Adventures - LIVE 24/7 PTZ CCTV Heathrow Airport Plane Spotting,https://www.youtube.com/@LittleGreatAdventures | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=SgpSqiMGPiQ&format=json
+airport_live,MAN#1,title,"Simon Lowe Aviation - Manchester Airport Live, runway 23R arrivals",https://www.youtube.com/@SimonLoweAviation | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=or4OrWU0S00&format=json
+airport_live,YVR#0,title,"JetFlix - weekly live stream from Vancouver International (Thursdays, ~9:00 AM Pacific)",https://www.youtube.com/@JetFlix | https://airportwebcams.net/vancouver-international-airport-webcam/
+airport_live,HEL#0,title,Helsinki Spotting - aviation at Helsinki-Vantaa (live streams per airportwebcams.net),https://www.youtube.com/@HELSINKIspotting | https://airportwebcams.net/helsinki-vantaa-airport-webcam/
+airport_live,LAX#0,title,AIRLINE VIDEOS - LIVE Los Angeles (LAX) Airport Plane Spotting,https://www.youtube.com/@AIRLINEVIDEOS | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=n5cf3hi3Slc&format=json
+airport_live,SFO#0,title,AIRLINE VIDEOS - LIVE San Francisco (SFO) Airport Plane Spotting (some days; same channel also streams LAX),https://www.youtube.com/@AIRLINEVIDEOS | https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=1BXVRuzhXZ0&format=json

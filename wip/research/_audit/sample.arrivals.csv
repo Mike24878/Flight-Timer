@@ -1,0 +1,843 @@
+table,key,column,value,source_url
+arrivals,EGSS,name,London Stansted,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,KHPN,name,Westchester County,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KLGB,name,Long Beach (Daugherty Field),https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,EGKK,name,London Gatwick,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,EDDS,name,Stuttgart,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,KCOS,name,City of Colorado Springs Municipal,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,GCTS,name,Tenerife Sur,https://www.aena.es/es/prensa/los-aeropuertos-canarios-cierran-2025-con-mas-de-54-millones-de---pasajeros.html
+arrivals,LIRN,name,Naples,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,EGNT,name,Newcastle,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,KGSP,name,Greenville Spartanburg International,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,LEBB,name,Bilbao,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,EGGD,name,Bristol,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,LICJ,name,Palermo,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,LEAL,name,Alicante-Elche,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,EDDK,name,Cologne Bonn,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,ENGM,name,Oslo Gardermoen,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe | https://www.eurocontrol.int/sites/default/files/2026-10/eurocontrol-point-merge-catalogue-july-2026.pdf | https://www.eurocontrol.int/concept/point-merge
+arrivals,ENBR,name,Bergen Flesland,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe | https://www.eurocontrol.int/sites/default/files/2026-10/eurocontrol-point-merge-catalogue-july-2026.pdf
+arrivals,LFRS,name,Nantes Atlantique,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,LPPR,name,Porto,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,LEPA,name,Palma de Mallorca,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,EDDM,name,Munich,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,KTPA,name,Tampa International,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KPDX,name,Portland International,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KAUS,name,Austin-Bergstrom International,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,EGGP,name,Liverpool John Lennon,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,GCXO,name,Tenerife Norte,https://www.aena.es/es/prensa/los-aeropuertos-canarios-cierran-2025-con-mas-de-54-millones-de---pasajeros.html
+arrivals,EKCH,name,Copenhagen,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,LIRP,name,Pisa,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,EDDL,name,Dusseldorf,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,KTUL,name,Tulsa International,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,LIRF,pax_2025,51306744,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,EDDL,pax_2025,21000000,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,LTBS,pax_2025,5638025,https://dhmi.gov.tr/Lists/Istatislikler/Attachments/416/YOLCU.pdf
+arrivals,EKCH,pax_2025,32433694,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,LMML,pax_2025,10061969,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,EHEH,pax_2025,6956486,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,LICJ,pax_2025,9118922,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,LIRN,pax_2025,13271094,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,EGCC,pax_2025,32072136,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,GCLP,pax_2025,15826553,https://www.aena.es/es/prensa/los-aeropuertos-canarios-cierran-2025-con-mas-de-54-millones-de---pasajeros.html
+arrivals,LFLL,pax_2025,10666333,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,LPPR,pax_2025,16939000,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,LIPE,pax_2025,11138013,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,LTAI,pax_2025,39160491,https://dhmi.gov.tr/Lists/Istatislikler/Attachments/416/YOLCU.pdf
+arrivals,EGSS,pax_2025,29758490,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,LIRP,pax_rank_2025,88,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,EVRA,pax_rank_2025,80,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,EDDK,pax_rank_2025,60,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,EYVI,pax_rank_2025,98,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,LEBL,pax_rank_2025,7,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,EIDW,pax_rank_2025,13,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,LPFR,pax_rank_2025,59,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,LPPR,pax_rank_2025,39,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,LIPE,pax_rank_2025,55,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,GCXO,pax_rank_2025,79,https://www.aena.es/es/prensa/los-aeropuertos-canarios-cierran-2025-con-mas-de-54-millones-de---pasajeros.html
+arrivals,LIPZ,pax_rank_2025,51,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,EGPH,pax_rank_2025,38,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,EHEH,pax_rank_2025,83,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,LSZH,pax_rank_2025,18,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,LPPT,pax_rank_2025,14,https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Europe
+arrivals,LICJ,typical_altitudes/n_flights,10,wip/research/_derived/arrival_profiles.csv
+arrivals,KTPA,typical_altitudes/n_flights,21,wip/research/_derived/arrival_profiles.csv
+arrivals,ESGG,typical_altitudes/n_flights,11,wip/research/_derived/arrival_profiles.csv
+arrivals,LIRF,typical_altitudes/n_flights,111,wip/research/_derived/arrival_profiles.csv
+arrivals,KLGB,typical_altitudes/n_flights,10,wip/research/_derived/arrival_profiles.csv
+arrivals,KAUS,typical_altitudes/n_flights,33,wip/research/_derived/arrival_profiles.csv
+arrivals,KSAT,typical_altitudes/n_flights,19,wip/research/_derived/arrival_profiles.csv
+arrivals,KRIC,typical_altitudes/n_flights,9,wip/research/_derived/arrival_profiles.csv
+arrivals,EGGP,typical_altitudes/n_flights,6,wip/research/_derived/arrival_profiles.csv
+arrivals,KDSM,typical_altitudes/n_flights,9,wip/research/_derived/arrival_profiles.csv
+arrivals,LIPZ,typical_altitudes/n_flights,18,wip/research/_derived/arrival_profiles.csv
+arrivals,KPIT,typical_altitudes/n_flights,11,wip/research/_derived/arrival_profiles.csv
+arrivals,KCLE,typical_altitudes/n_flights,11,wip/research/_derived/arrival_profiles.csv
+arrivals,LPPT,typical_altitudes/n_flights,46,wip/research/_derived/arrival_profiles.csv
+arrivals,EIDW,typical_altitudes/n_flights,49,wip/research/_derived/arrival_profiles.csv
+arrivals,KCMH,typical_altitudes/n_flights,11,wip/research/_derived/arrival_profiles.csv
+arrivals,EBCI,typical_altitudes/n_flights,20,wip/research/_derived/arrival_profiles.csv
+arrivals,LTFM,typical_altitudes/n_flights,68,wip/research/_derived/arrival_profiles.csv
+arrivals,KPDX,typical_altitudes/n_flights,48,wip/research/_derived/arrival_profiles.csv
+arrivals,KSDF,typical_altitudes/n_flights,105,wip/research/_derived/arrival_profiles.csv
+arrivals,LSGG,typical_altitudes/n_flights,54,wip/research/_derived/arrival_profiles.csv
+arrivals,LIEE,typical_altitudes/n_flights,10,wip/research/_derived/arrival_profiles.csv
+arrivals,KSTL,typical_altitudes/n_flights,21,wip/research/_derived/arrival_profiles.csv
+arrivals,KBNA,typical_altitudes/100nm/p25,26425,wip/research/_derived/arrival_profiles.csv
+arrivals,KDJT,typical_altitudes/20nm/p25,3250,wip/research/_derived/arrival_profiles.csv
+arrivals,LHBP,typical_altitudes/20nm/p25,6200,wip/research/_derived/arrival_profiles.csv
+arrivals,KSNA,typical_altitudes/20nm/p25,5500,wip/research/_derived/arrival_profiles.csv
+arrivals,KBOI,typical_altitudes/20nm/p25,8600,wip/research/_derived/arrival_profiles.csv
+arrivals,LIML,typical_altitudes/50nm/p25,14125,wip/research/_derived/arrival_profiles.csv
+arrivals,LEAL,typical_altitudes/20nm/p25,6700,wip/research/_derived/arrival_profiles.csv
+arrivals,EGGW,typical_altitudes/50nm/p25,14000,wip/research/_derived/arrival_profiles.csv
+arrivals,KIAH,typical_altitudes/20nm/p25,3850,wip/research/_derived/arrival_profiles.csv
+arrivals,LEBL,typical_altitudes/100nm/p25,26700,wip/research/_derived/arrival_profiles.csv
+arrivals,KTUL,typical_altitudes/100nm/p25,23300,wip/research/_derived/arrival_profiles.csv
+arrivals,KCLE,typical_altitudes/50nm/p25,15200,wip/research/_derived/arrival_profiles.csv
+arrivals,KBWI,typical_altitudes/50nm/p25,5550,wip/research/_derived/arrival_profiles.csv
+arrivals,KTUL,typical_altitudes/50nm/p25,13800,wip/research/_derived/arrival_profiles.csv
+arrivals,LOWW,typical_altitudes/50nm/p25,16050,wip/research/_derived/arrival_profiles.csv
+arrivals,KMCI,typical_altitudes/50nm/p25,13775,wip/research/_derived/arrival_profiles.csv
+arrivals,LPPR,typical_altitudes/50nm/p25,16000,wip/research/_derived/arrival_profiles.csv
+arrivals,LFRS,typical_altitudes/50nm/p25,18025,wip/research/_derived/arrival_profiles.csv
+arrivals,KXNA,typical_altitudes/50nm/p25,13200,wip/research/_derived/arrival_profiles.csv
+arrivals,KMDW,typical_altitudes/20nm/p25,3500,wip/research/_derived/arrival_profiles.csv
+arrivals,LFPG,typical_altitudes/50nm/p25,11300,wip/research/_derived/arrival_profiles.csv
+arrivals,EPKT,typical_altitudes/20nm/p25,7400,wip/research/_derived/arrival_profiles.csv
+arrivals,KORD,typical_altitudes/100nm/p25,24125,wip/research/_derived/arrival_profiles.csv
+arrivals,EGPF,typical_altitudes/20nm/p25,6400,wip/research/_derived/arrival_profiles.csv
+arrivals,KOMA,typical_altitudes/50nm/p25,15800,wip/research/_derived/arrival_profiles.csv
+arrivals,KMKE,typical_altitudes/50nm/p25,13900,wip/research/_derived/arrival_profiles.csv
+arrivals,KBOS,typical_altitudes/100nm/p25,26850,wip/research/_derived/arrival_profiles.csv
+arrivals,EDDM,typical_altitudes/50nm/p25,13400,wip/research/_derived/arrival_profiles.csv
+arrivals,KDFW,typical_altitudes/100nm/p25,26800,wip/research/_derived/arrival_profiles.csv
+arrivals,LGTS,typical_altitudes/20nm/p25,6825,wip/research/_derived/arrival_profiles.csv
+arrivals,KLGA,typical_altitudes/100nm/p25,20800,wip/research/_derived/arrival_profiles.csv
+arrivals,ENBR,typical_altitudes/20nm/p25,6725,wip/research/_derived/arrival_profiles.csv
+arrivals,ENGM,typical_altitudes/50nm/p25,16675,wip/research/_derived/arrival_profiles.csv
+arrivals,KCVG,typical_altitudes/100nm/p25,22000,wip/research/_derived/arrival_profiles.csv
+arrivals,LIPE,typical_altitudes/20nm/p25,5550,wip/research/_derived/arrival_profiles.csv
+arrivals,KOKC,typical_altitudes/100nm/p25,24000,wip/research/_derived/arrival_profiles.csv
+arrivals,KMCO,typical_altitudes/50nm/p25,13400,wip/research/_derived/arrival_profiles.csv
+arrivals,KMSP,typical_altitudes/20nm/p25,6250,wip/research/_derived/arrival_profiles.csv
+arrivals,KSTL,typical_altitudes/100nm/p25,28000,wip/research/_derived/arrival_profiles.csv
+arrivals,KSLC,typical_altitudes/20nm/p25,10300,wip/research/_derived/arrival_profiles.csv
+arrivals,KCMH,typical_altitudes/50nm/p25,13400,wip/research/_derived/arrival_profiles.csv
+arrivals,KTUS,typical_altitudes/100nm/p25,7400,wip/research/_derived/arrival_profiles.csv
+arrivals,LROP,typical_altitudes/50nm/p25,17400,wip/research/_derived/arrival_profiles.csv
+arrivals,KDSM,typical_altitudes/100nm/p25,30150,wip/research/_derived/arrival_profiles.csv
+arrivals,KBWI,typical_altitudes/20nm/p25,5000,wip/research/_derived/arrival_profiles.csv
+arrivals,KJAX,typical_altitudes/50nm/p25,13800,wip/research/_derived/arrival_profiles.csv
+arrivals,KSTL,typical_altitudes/50nm/p25,15400,wip/research/_derived/arrival_profiles.csv
+arrivals,KLAS,typical_altitudes/50nm/p25,15225,wip/research/_derived/arrival_profiles.csv
+arrivals,KMSN,typical_altitudes/50nm/p25,14475,wip/research/_derived/arrival_profiles.csv
+arrivals,LTFM,typical_altitudes/100nm/p25,27725,wip/research/_derived/arrival_profiles.csv
+arrivals,EGSS,typical_altitudes/20nm/p25,7000,wip/research/_derived/arrival_profiles.csv
+arrivals,KHOU,typical_altitudes/50nm/p25,13100,wip/research/_derived/arrival_profiles.csv
+arrivals,KIAD,typical_altitudes/20nm/p25,4050,wip/research/_derived/arrival_profiles.csv
+arrivals,KMKE,typical_altitudes/100nm/p25,27300,wip/research/_derived/arrival_profiles.csv
+arrivals,KSAT,typical_altitudes/20nm/p25,6375,wip/research/_derived/arrival_profiles.csv
+arrivals,EPKK,typical_altitudes/20nm/p25,8500,wip/research/_derived/arrival_profiles.csv
+arrivals,KBOS,typical_altitudes/50nm/p25,13325,wip/research/_derived/arrival_profiles.csv
+arrivals,ESSA,typical_altitudes/50nm/p25,15400,wip/research/_derived/arrival_profiles.csv
+arrivals,LFMN,typical_altitudes/100nm/p25,25900,wip/research/_derived/arrival_profiles.csv
+arrivals,KSAT,typical_altitudes/100nm/p25,26100,wip/research/_derived/arrival_profiles.csv
+arrivals,EDDH,typical_altitudes/100nm/p25,31925,wip/research/_derived/arrival_profiles.csv
+arrivals,LFBD,typical_altitudes/50nm/p25,14275,wip/research/_derived/arrival_profiles.csv
+arrivals,ESGG,typical_altitudes/100nm/p25,22700,wip/research/_derived/arrival_profiles.csv
+arrivals,LEVC,typical_altitudes/50nm/p25,17600,wip/research/_derived/arrival_profiles.csv
+arrivals,LGAV,typical_altitudes/50nm/p25,14000,wip/research/_derived/arrival_profiles.csv
+arrivals,KBUR,typical_altitudes/100nm/p25,23225,wip/research/_derived/arrival_profiles.csv
+arrivals,KBUR,typical_altitudes/50nm/p25,14000,wip/research/_derived/arrival_profiles.csv
+arrivals,KSFB,typical_altitudes/20nm/p25,4125,wip/research/_derived/arrival_profiles.csv
+arrivals,KRSW,typical_altitudes/100nm/p25,20925,wip/research/_derived/arrival_profiles.csv
+arrivals,KAUS,typical_altitudes/50nm/p50,15650,wip/research/_derived/arrival_profiles.csv
+arrivals,KORF,typical_altitudes/50nm/p50,14600,wip/research/_derived/arrival_profiles.csv
+arrivals,KBNA,typical_altitudes/100nm/p50,28300,wip/research/_derived/arrival_profiles.csv
+arrivals,LTFM,typical_altitudes/50nm/p50,15900,wip/research/_derived/arrival_profiles.csv
+arrivals,ESSA,typical_altitudes/100nm/p50,32850,wip/research/_derived/arrival_profiles.csv
+arrivals,LIEE,typical_altitudes/50nm/p50,20800,wip/research/_derived/arrival_profiles.csv
+arrivals,LIPE,typical_altitudes/100nm/p50,31100,wip/research/_derived/arrival_profiles.csv
+arrivals,EYVI,typical_altitudes/100nm/p50,30400,wip/research/_derived/arrival_profiles.csv
+arrivals,ENGM,typical_altitudes/100nm/p50,31300,wip/research/_derived/arrival_profiles.csv
+arrivals,KMIA,typical_altitudes/50nm/p50,15600,wip/research/_derived/arrival_profiles.csv
+arrivals,KORF,typical_altitudes/100nm/p50,16700,wip/research/_derived/arrival_profiles.csv
+arrivals,KFLL,typical_altitudes/20nm/p50,6800,wip/research/_derived/arrival_profiles.csv
+arrivals,KCVG,typical_altitudes/100nm/p50,24700,wip/research/_derived/arrival_profiles.csv
+arrivals,KSAN,typical_altitudes/50nm/p50,16200,wip/research/_derived/arrival_profiles.csv
+arrivals,KSAT,typical_altitudes/100nm/p50,28300,wip/research/_derived/arrival_profiles.csv
+arrivals,LSGG,typical_altitudes/50nm/p50,22000,wip/research/_derived/arrival_profiles.csv
+arrivals,LEBL,typical_altitudes/100nm/p50,28100,wip/research/_derived/arrival_profiles.csv
+arrivals,LIPZ,typical_altitudes/50nm/p50,17400,wip/research/_derived/arrival_profiles.csv
+arrivals,KRDU,typical_altitudes/100nm/p50,25000,wip/research/_derived/arrival_profiles.csv
+arrivals,LIEE,typical_altitudes/20nm/p50,6700,wip/research/_derived/arrival_profiles.csv
+arrivals,KBWI,typical_altitudes/100nm/p50,22700,wip/research/_derived/arrival_profiles.csv
+arrivals,KOKC,typical_altitudes/50nm/p50,17000,wip/research/_derived/arrival_profiles.csv
+arrivals,KSAN,typical_altitudes/20nm/p50,6400,wip/research/_derived/arrival_profiles.csv
+arrivals,EDDK,typical_altitudes/50nm/p50,17100,wip/research/_derived/arrival_profiles.csv
+arrivals,LEIB,typical_altitudes/50nm/p50,11100,wip/research/_derived/arrival_profiles.csv
+arrivals,KTUL,typical_altitudes/50nm/p50,15300,wip/research/_derived/arrival_profiles.csv
+arrivals,KPDX,typical_altitudes/100nm/p50,31700,wip/research/_derived/arrival_profiles.csv
+arrivals,LEMG,typical_altitudes/20nm/p50,9700,wip/research/_derived/arrival_profiles.csv
+arrivals,KSLC,typical_altitudes/20nm/p50,11100,wip/research/_derived/arrival_profiles.csv
+arrivals,LEIB,typical_altitudes/100nm/p50,30400,wip/research/_derived/arrival_profiles.csv
+arrivals,EDDF,typical_altitudes/20nm/p50,5100,wip/research/_derived/arrival_profiles.csv
+arrivals,KMEM,typical_altitudes/20nm/p50,4500,wip/research/_derived/arrival_profiles.csv
+arrivals,EGPF,typical_altitudes/50nm/p50,16400,wip/research/_derived/arrival_profiles.csv
+arrivals,KSNA,typical_altitudes/100nm/p50,29600,wip/research/_derived/arrival_profiles.csv
+arrivals,LIBD,typical_altitudes/20nm/p50,6250,wip/research/_derived/arrival_profiles.csv
+arrivals,EGPH,typical_altitudes/50nm/p50,18300,wip/research/_derived/arrival_profiles.csv
+arrivals,EDDB,typical_altitudes/50nm/p50,19500,wip/research/_derived/arrival_profiles.csv
+arrivals,KPDX,typical_altitudes/20nm/p50,6150,wip/research/_derived/arrival_profiles.csv
+arrivals,KSFB,typical_altitudes/50nm/p50,11900,wip/research/_derived/arrival_profiles.csv
+arrivals,LIRP,typical_altitudes/20nm/p50,7650,wip/research/_derived/arrival_profiles.csv
+arrivals,LFML,typical_altitudes/50nm/p50,18700,wip/research/_derived/arrival_profiles.csv
+arrivals,LIMF,typical_altitudes/100nm/p50,33000,wip/research/_derived/arrival_profiles.csv
+arrivals,EGBB,typical_altitudes/20nm/p50,9850,wip/research/_derived/arrival_profiles.csv
+arrivals,LMML,typical_altitudes/20nm/p50,10200,wip/research/_derived/arrival_profiles.csv
+arrivals,EIDW,typical_altitudes/100nm/p50,30200,wip/research/_derived/arrival_profiles.csv
+arrivals,KIAD,typical_altitudes/100nm/p50,27550,wip/research/_derived/arrival_profiles.csv
+arrivals,LEAL,typical_altitudes/100nm/p50,29000,wip/research/_derived/arrival_profiles.csv
+arrivals,LHBP,typical_altitudes/20nm/p50,8300,wip/research/_derived/arrival_profiles.csv
+arrivals,LEBL,typical_altitudes/20nm/p50,6650,wip/research/_derived/arrival_profiles.csv
+arrivals,KIAH,typical_altitudes/20nm/p50,4900,wip/research/_derived/arrival_profiles.csv
+arrivals,KRSW,typical_altitudes/50nm/p50,16200,wip/research/_derived/arrival_profiles.csv
+arrivals,KIAH,typical_altitudes/50nm/p50,15000,wip/research/_derived/arrival_profiles.csv
+arrivals,LOWW,typical_altitudes/20nm/p50,6000,wip/research/_derived/arrival_profiles.csv
+arrivals,ELLX,typical_altitudes/50nm/p50,16750,wip/research/_derived/arrival_profiles.csv
+arrivals,EGBB,typical_altitudes/100nm/p50,27000,wip/research/_derived/arrival_profiles.csv
+arrivals,KSNA,typical_altitudes/50nm/p50,14600,wip/research/_derived/arrival_profiles.csv
+arrivals,LEBL,typical_altitudes/50nm/p50,16200,wip/research/_derived/arrival_profiles.csv
+arrivals,KRIC,typical_altitudes/50nm/p50,13300,wip/research/_derived/arrival_profiles.csv
+arrivals,LIML,typical_altitudes/50nm/p50,16150,wip/research/_derived/arrival_profiles.csv
+arrivals,KOAK,typical_altitudes/100nm/p50,29300,wip/research/_derived/arrival_profiles.csv
+arrivals,KDTW,typical_altitudes/20nm/p50,6200,wip/research/_derived/arrival_profiles.csv
+arrivals,LEPA,typical_altitudes/50nm/p50,10000,wip/research/_derived/arrival_profiles.csv
+arrivals,KPHL,typical_altitudes/100nm/p50,29900,wip/research/_derived/arrival_profiles.csv
+arrivals,KLAX,typical_altitudes/50nm/p50,14600,wip/research/_derived/arrival_profiles.csv
+arrivals,EDDS,typical_altitudes/100nm/p50,27500,wip/research/_derived/arrival_profiles.csv
+arrivals,ESGG,typical_altitudes/20nm/p50,6500,wip/research/_derived/arrival_profiles.csv
+arrivals,KSMF,typical_altitudes/100nm/p50,28000,wip/research/_derived/arrival_profiles.csv
+arrivals,KMKE,typical_altitudes/20nm/p50,6550,wip/research/_derived/arrival_profiles.csv
+arrivals,LFSB,typical_altitudes/20nm/p50,8450,wip/research/_derived/arrival_profiles.csv
+arrivals,KSNA,typical_altitudes/50nm/p75,16525,wip/research/_derived/arrival_profiles.csv
+arrivals,KLGB,typical_altitudes/20nm/p75,6900,wip/research/_derived/arrival_profiles.csv
+arrivals,EPKK,typical_altitudes/100nm/p75,34225,wip/research/_derived/arrival_profiles.csv
+arrivals,LIME,typical_altitudes/50nm/p75,21900,wip/research/_derived/arrival_profiles.csv
+arrivals,KSDF,typical_altitudes/50nm/p75,16800,wip/research/_derived/arrival_profiles.csv
+arrivals,KBDL,typical_altitudes/50nm/p75,16000,wip/research/_derived/arrival_profiles.csv
+arrivals,KSEA,typical_altitudes/100nm/p75,36000,wip/research/_derived/arrival_profiles.csv
+arrivals,EGLL,typical_altitudes/50nm/p75,17700,wip/research/_derived/arrival_profiles.csv
+arrivals,KBOI,typical_altitudes/20nm/p75,11350,wip/research/_derived/arrival_profiles.csv
+arrivals,EHEH,typical_altitudes/20nm/p75,8800,wip/research/_derived/arrival_profiles.csv
+arrivals,KJFK,typical_altitudes/100nm/p75,30450,wip/research/_derived/arrival_profiles.csv
+arrivals,LICC,typical_altitudes/100nm/p75,36975,wip/research/_derived/arrival_profiles.csv
+arrivals,LIRN,typical_altitudes/50nm/p75,21125,wip/research/_derived/arrival_profiles.csv
+arrivals,KMKE,typical_altitudes/100nm/p75,35350,wip/research/_derived/arrival_profiles.csv
+arrivals,EGGW,typical_altitudes/50nm/p75,15400,wip/research/_derived/arrival_profiles.csv
+arrivals,LICC,typical_altitudes/20nm/p75,5875,wip/research/_derived/arrival_profiles.csv
+arrivals,KDSM,typical_altitudes/50nm/p75,16150,wip/research/_derived/arrival_profiles.csv
+arrivals,KTUL,typical_altitudes/20nm/p75,7700,wip/research/_derived/arrival_profiles.csv
+arrivals,EDDB,typical_altitudes/50nm/p75,21000,wip/research/_derived/arrival_profiles.csv
+arrivals,KIND,typical_altitudes/50nm/p75,18600,wip/research/_derived/arrival_profiles.csv
+arrivals,EGCC,typical_altitudes/20nm/p75,8900,wip/research/_derived/arrival_profiles.csv
+arrivals,EGGW,typical_altitudes/100nm/p75,24275,wip/research/_derived/arrival_profiles.csv
+arrivals,LROP,typical_altitudes/50nm/p75,20800,wip/research/_derived/arrival_profiles.csv
+arrivals,EKCH,typical_altitudes/100nm/p75,33350,wip/research/_derived/arrival_profiles.csv
+arrivals,EGBB,typical_altitudes/20nm/p75,10475,wip/research/_derived/arrival_profiles.csv
+arrivals,EHAM,typical_altitudes/50nm/p75,15900,wip/research/_derived/arrival_profiles.csv
+arrivals,LTFJ,typical_altitudes/20nm/p75,6100,wip/research/_derived/arrival_profiles.csv
+arrivals,KCVG,typical_altitudes/100nm/p75,28100,wip/research/_derived/arrival_profiles.csv
+arrivals,EPKT,typical_altitudes/50nm/p75,16800,wip/research/_derived/arrival_profiles.csv
+arrivals,KCLT,typical_altitudes/100nm/p75,27650,wip/research/_derived/arrival_profiles.csv
+arrivals,LFMN,typical_altitudes/20nm/p75,7700,wip/research/_derived/arrival_profiles.csv
+arrivals,KMDW,typical_altitudes/20nm/p75,5600,wip/research/_derived/arrival_profiles.csv
+arrivals,KIAD,typical_altitudes/50nm/p75,13100,wip/research/_derived/arrival_profiles.csv
+arrivals,EDDM,typical_altitudes/50nm/p75,18000,wip/research/_derived/arrival_profiles.csv
+arrivals,LEVC,typical_altitudes/100nm/p75,34000,wip/research/_derived/arrival_profiles.csv
+arrivals,KOAK,typical_altitudes/100nm/p75,30600,wip/research/_derived/arrival_profiles.csv
+arrivals,KBWI,typical_altitudes/20nm/p75,6200,wip/research/_derived/arrival_profiles.csv
+arrivals,EGAA,typical_altitudes/20nm/p75,7400,wip/research/_derived/arrival_profiles.csv
+arrivals,KATL,typical_altitudes/100nm/p75,30850,wip/research/_derived/arrival_profiles.csv
+arrivals,EGKK,typical_altitudes/100nm/p75,31750,wip/research/_derived/arrival_profiles.csv
+arrivals,LFPO,typical_altitudes/100nm/p75,29800,wip/research/_derived/arrival_profiles.csv
+arrivals,KMDW,typical_altitudes/100nm/p75,26225,wip/research/_derived/arrival_profiles.csv
+arrivals,KJAX,typical_altitudes/20nm/p75,8275,wip/research/_derived/arrival_profiles.csv
+arrivals,LEBL,typical_altitudes/50nm/p75,18350,wip/research/_derived/arrival_profiles.csv
+arrivals,KORF,typical_altitudes/20nm/p75,6500,wip/research/_derived/arrival_profiles.csv
+arrivals,LTAC,typical_altitudes/20nm/p75,11800,wip/research/_derived/arrival_profiles.csv
+arrivals,KHOU,typical_altitudes/50nm/p75,15300,wip/research/_derived/arrival_profiles.csv
+arrivals,KORF,typical_altitudes/50nm/p75,15700,wip/research/_derived/arrival_profiles.csv
+arrivals,LEBL,typical_altitudes/20nm/p75,9325,wip/research/_derived/arrival_profiles.csv
+arrivals,EYVI,typical_altitudes/20nm/p75,10300,wip/research/_derived/arrival_profiles.csv
+arrivals,EBCI,typical_altitudes/50nm/p75,16300,wip/research/_derived/arrival_profiles.csv
+arrivals,EDDS,typical_altitudes/100nm/p75,29025,wip/research/_derived/arrival_profiles.csv
+arrivals,KDTW,typical_altitudes/50nm/p75,18900,wip/research/_derived/arrival_profiles.csv
+arrivals,LTFM,typical_altitudes/50nm/p75,19400,wip/research/_derived/arrival_profiles.csv
+arrivals,KSJC,typical_altitudes/50nm/p75,17900,wip/research/_derived/arrival_profiles.csv
+arrivals,LOWW,typical_altitudes/20nm/p75,9925,wip/research/_derived/arrival_profiles.csv
+arrivals,KSFB,typical_altitudes/50nm/p75,14100,wip/research/_derived/arrival_profiles.csv
+arrivals,KJAX,typical_altitudes/50nm/p75,15400,wip/research/_derived/arrival_profiles.csv
+arrivals,LEBB,typical_altitudes/50nm/p75,19400,wip/research/_derived/arrival_profiles.csv
+arrivals,KDSM,typical_altitudes/100nm/p75,32600,wip/research/_derived/arrival_profiles.csv
+arrivals,EIDW,typical_altitudes/20nm/p75,7475,wip/research/_derived/arrival_profiles.csv
+arrivals,LIPZ,typical_altitudes/50nm/p75,18300,wip/research/_derived/arrival_profiles.csv
+arrivals,KMIA,typical_altitudes/20nm/p75,10500,wip/research/_derived/arrival_profiles.csv
+arrivals,KOAK,typical_altitudes/20nm/p75,6400,wip/research/_derived/arrival_profiles.csv
+arrivals,LIRN,typical_altitudes/100nm/p75,34000,wip/research/_derived/arrival_profiles.csv
+arrivals,LIPE,typical_altitudes/20nm/p75,14350,wip/research/_derived/arrival_profiles.csv
+arrivals,LFSB,typical_altitudes/20nm/p75,10375,wip/research/_derived/arrival_profiles.csv
+arrivals,EGGP,typical_altitudes/100nm/p75,21675,wip/research/_derived/arrival_profiles.csv
+arrivals,KCMH,typical_altitudes/20nm/p75,6500,wip/research/_derived/arrival_profiles.csv
+arrivals,LFLL,typical_altitudes/main_arrival_bearings,NW:0.27;W:0.18;NE:0.18,wip/research/_derived/arrival_profiles.csv
+arrivals,LPPT,typical_altitudes/main_arrival_bearings,E:0.21;NE:0.17;SW:0.14,wip/research/_derived/arrival_profiles.csv
+arrivals,LFBO,typical_altitudes/main_arrival_bearings,NE:0.36;N:0.21;SW:0.21,wip/research/_derived/arrival_profiles.csv
+arrivals,EVRA,typical_altitudes/main_arrival_bearings,NW:0.40;N:0.40;W:0.20,wip/research/_derived/arrival_profiles.csv
+arrivals,KSEA,typical_altitudes/main_arrival_bearings,E:0.40;S:0.39;SE:0.19,wip/research/_derived/arrival_profiles.csv
+arrivals,KGEG,typical_altitudes/main_arrival_bearings,S:0.31;W:0.25;SW:0.19,wip/research/_derived/arrival_profiles.csv
+arrivals,ENBR,typical_altitudes/main_arrival_bearings,SE:1.00,wip/research/_derived/arrival_profiles.csv
+arrivals,KPSP,typical_altitudes/main_arrival_bearings,NW:0.50;E:0.25;NE:0.25,wip/research/_derived/arrival_profiles.csv
+arrivals,EGKK,typical_altitudes/main_arrival_bearings,E:0.37;SW:0.17;SE:0.14,wip/research/_derived/arrival_profiles.csv
+arrivals,KDTW,typical_altitudes/main_arrival_bearings,NW:1.00,wip/research/_derived/arrival_profiles.csv
+arrivals,LEBB,typical_altitudes/main_arrival_bearings,S:0.56;SE:0.33;E:0.11,wip/research/_derived/arrival_profiles.csv
+arrivals,ESGG,typical_altitudes/main_arrival_bearings,SW:0.25;NE:0.25;SE:0.25,wip/research/_derived/arrival_profiles.csv
+arrivals,LMML,typical_altitudes/main_arrival_bearings,NW:0.56;NE:0.22;N:0.22,wip/research/_derived/arrival_profiles.csv
+arrivals,KMEM,typical_altitudes/main_arrival_bearings,NW:0.28;NE:0.21;SE:0.19,wip/research/_derived/arrival_profiles.csv
+arrivals,ELLX,typical_altitudes/main_arrival_bearings,NW:0.30;S:0.20;W:0.20,wip/research/_derived/arrival_profiles.csv
+arrivals,LIRF,typical_altitudes/main_arrival_bearings,NW:0.29;N:0.19;E:0.15,wip/research/_derived/arrival_profiles.csv
+arrivals,LOWW,typical_altitudes/main_arrival_bearings,NW:0.31;SE:0.25;S:0.12,wip/research/_derived/arrival_profiles.csv
+arrivals,LGTS,typical_altitudes/main_arrival_bearings,S:0.71;SW:0.14;NW:0.14,wip/research/_derived/arrival_profiles.csv
+arrivals,KRIC,typical_altitudes/main_arrival_bearings,SW:0.75;W:0.25,wip/research/_derived/arrival_profiles.csv
+arrivals,KLGB,typical_altitudes/main_arrival_bearings,NE:0.50;SE:0.50,wip/research/_derived/arrival_profiles.csv
+arrivals,LSGG,typical_altitudes/main_arrival_bearings,NW:0.31;E:0.14;NE:0.14,wip/research/_derived/arrival_profiles.csv
+arrivals,KLAX,typical_altitudes/main_arrival_bearings,E:0.51;NW:0.30;SE:0.09,wip/research/_derived/arrival_profiles.csv
+arrivals,KMSY,typical_altitudes/main_arrival_bearings,W:0.38;NE:0.38;SE:0.12,wip/research/_derived/arrival_profiles.csv
+arrivals,KFLL,as_of,2026-11-26,
+arrivals,ENGM,as_of,2026-07,
+arrivals,KBOS,as_of,2026-11-26,
+arrivals,KJFK,as_of,2026-11-26,
+arrivals,KMIA,as_of,2026-11-26,
+arrivals,KLGA,stars/0/name,APPLE THREE (RNAV),https://aeronav.faa.gov/d-tpp/2612/00289apple.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLGA
+arrivals,KEWR,stars/0/name,BRAND ONE (RNAV),https://aeronav.faa.gov/d-tpp/2612/00285brand.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KEWR
+arrivals,KSFO,stars/11/name,WWAVS TWO (RNAV),https://aeronav.faa.gov/d-tpp/2612/00375wwavs.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KSFO
+arrivals,KATL,stars/6/name,OZZZI TWO (RNAV),https://aeronav.faa.gov/d-tpp/2612/00026ozzzi.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KATL
+arrivals,KSEA,stars/2/name,HAWKZ EIGHT (RNAV),https://aeronav.faa.gov/d-tpp/2612/00582hawkz.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KSEA
+arrivals,KLAX,stars/2/name,BAYST ONE (RNAV),https://aeronav.faa.gov/d-tpp/2612/00237bayst.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,EHAM,stars/2/name,REDFA 1A,https://eaip.lvnl.nl/web/eaip/AIRAC%20AMDT%2004-2026_2026_04_16/documents/Root_WePub/Charts/AD/EHAM/EHAM-STAR.pdf
+arrivals,KPHX,stars/1/name,BLYTHE FIVE,https://aeronav.faa.gov/d-tpp/2612/00322blythe.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KPHX
+arrivals,KMIA,stars/2/name,DVALL FOUR,https://aeronav.faa.gov/d-tpp/2612/00257dvall.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KMIA
+arrivals,KPHX,stars/0/name,ARLIN FOUR,https://aeronav.faa.gov/d-tpp/2612/00322arlin.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KPHX
+arrivals,KFLL,stars/6/name,OLAHS THREE (RNAV),https://aeronav.faa.gov/d-tpp/2612/00744olahs.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KFLL
+arrivals,LOWW,stars/13/name,VENEN 3 W,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf
+arrivals,KJFK,stars/0/name,CAMRN FIVE,https://aeronav.faa.gov/d-tpp/2612/00610camrn.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KJFK
+arrivals,KLAX,stars/8/name,HLYWD ONE (RNAV),https://aeronav.faa.gov/d-tpp/2612/00237hlywd.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,KLAX,stars/11/name,KIMMO THREE,https://aeronav.faa.gov/d-tpp/2612/00237kimmo.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,KORD,stars/3/name,FYTTE SEVEN (RNAV),https://aeronav.faa.gov/d-tpp/2612/00166fytte.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KORD
+arrivals,KORD,stars/10/name,WYNDE THREE (RNAV),https://aeronav.faa.gov/d-tpp/2612/00166wynde.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KORD
+arrivals,KDFW,stars/16/name,SOCKK FOUR (RNAV),https://aeronav.faa.gov/d-tpp/2612/06039sockk.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDFW
+arrivals,KDFW,stars/8/name,FINGR ONE,https://aeronav.faa.gov/d-tpp/2612/00106fingr.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDFW
+arrivals,KLGA,stars/3/name,PROUD TWO (RNAV),https://aeronav.faa.gov/d-tpp/2612/00289proud.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLGA
+arrivals,KDEN,stars/1/name,CLASH FIVE (RNAV),https://aeronav.faa.gov/d-tpp/2612/09077clash.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDEN
+arrivals,KIAH,stars/14/name,SKNRD FIVE (RNAV),https://aeronav.faa.gov/d-tpp/2612/05461sknrd.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KIAH
+arrivals,KDFW,stars/12/name,PAWLZ THREE (RNAV),https://aeronav.faa.gov/d-tpp/2612/06039pawlz.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDFW
+arrivals,KEWR,stars/5/name,WILLIAMSPORT THREE,https://aeronav.faa.gov/d-tpp/2612/00285williamsport.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KEWR
+arrivals,EHAM,stars/0/name,MOLIX 2A,https://eaip.lvnl.nl/web/eaip/AIRAC%20AMDT%2004-2026_2026_04_16/documents/Root_WePub/Charts/AD/EHAM/EHAM-STAR.pdf
+arrivals,KMCO,stars/2/name,GRNCH FIVE (RNAV),https://aeronav.faa.gov/d-tpp/2612/00571grnch.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KMCO
+arrivals,KLAX,stars/21/name,VISTA THREE,https://aeronav.faa.gov/d-tpp/2612/00237vista.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,KLAX,stars/19/name,SEAVU TWO,https://aeronav.faa.gov/d-tpp/2612/00237seavu.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,KDEN,stars/11/name,RAMMS EIGHT,https://aeronav.faa.gov/d-tpp/2612/09077ramms.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDEN
+arrivals,KATL,stars/4/name,JJEDI FOUR (RNAV),https://aeronav.faa.gov/d-tpp/2612/00026jjedi.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KATL
+arrivals,LOWW,stars/10/name,OBUTI 2 W,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf
+arrivals,KPHX,stars/3/name,BUNTR THREE,https://aeronav.faa.gov/d-tpp/2612/00322buntr.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KPHX
+arrivals,KMCO,stars/8/name,MUNGI ONE (RNAV),https://aeronav.faa.gov/d-tpp/2612/00571mungi.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KMCO
+arrivals,EHAM,stars/3/name,NORKU 2A,https://eaip.lvnl.nl/web/eaip/AIRAC%20AMDT%2004-2026_2026_04_16/documents/Root_WePub/Charts/AD/EHAM/EHAM-STAR.pdf
+arrivals,KLAX,stars/9/name,HUULL TWO (RNAV),https://aeronav.faa.gov/d-tpp/2612/00237huull.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,KSEA,stars/4/name,MARNR EIGHT (RNAV),https://aeronav.faa.gov/d-tpp/2612/00582marnr.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KSEA
+arrivals,KMIA,stars/1/name,CSTAL THREE (RNAV),https://aeronav.faa.gov/d-tpp/2612/00257cstal.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KMIA
+arrivals,KDFW,stars/21/name,YEAGR FOUR,https://aeronav.faa.gov/d-tpp/2612/06039yeagr.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDFW
+arrivals,KMSP,stars/3/entry_fixes/1/fix,MCW,https://aeronav.faa.gov/d-tpp/2612/00264kaspr.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KMSP
+arrivals,KDFW,stars/6/entry_fixes/1/fix,MLU,https://aeronav.faa.gov/d-tpp/2612/06039cedarcreek.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDFW
+arrivals,EHAM,stars/4/entry_fixes/0/fix,LAMSO,https://eaip.lvnl.nl/web/eaip/AIRAC%20AMDT%2004-2026_2026_04_16/documents/Root_WePub/Charts/AD/EHAM/EHAM-STAR.pdf
+arrivals,KFLL,stars/2/entry_fixes/1/fix,ZFP,https://aeronav.faa.gov/d-tpp/2612/00744dekal.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KFLL
+arrivals,LOWW,stars/11/entry_fixes/0/fix,REKLU,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf
+arrivals,KDFW,stars/6/entry_fixes/2/fix,SQS,https://aeronav.faa.gov/d-tpp/2612/06039cedarcreek.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDFW
+arrivals,LOWW,stars/10/entry_fixes/0/fix,OBUTI,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf
+arrivals,EHAM,stars/5/entry_fixes/0/fix,DENUT,https://eaip.lvnl.nl/web/eaip/AIRAC%20AMDT%2004-2026_2026_04_16/documents/Root_WePub/Charts/AD/EHAM/EHAM-STAR.pdf
+arrivals,KDFW,stars/20/entry_fixes/4/fix,HAKIN,https://aeronav.faa.gov/d-tpp/2612/06039wilbr.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDFW
+arrivals,KIAH,stars/13/entry_fixes/5/fix,LEONA,https://aeronav.faa.gov/d-tpp/2612/05461riice.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KIAH
+arrivals,KLAX,stars/2/entry_fixes/4/fix,MUPTT,https://aeronav.faa.gov/d-tpp/2612/00237bayst.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,KLAX,stars/12/entry_fixes/1/fix,MCKEY,https://aeronav.faa.gov/d-tpp/2612/00237leena.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,KFLL,stars/3/entry_fixes/0/fix,EYW,https://aeronav.faa.gov/d-tpp/2612/00257dvall.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KFLL
+arrivals,EHAM,stars/1/entry_fixes/0/fix,TOPPA,https://eaip.lvnl.nl/web/eaip/AIRAC%20AMDT%2004-2026_2026_04_16/documents/Root_WePub/Charts/AD/EHAM/EHAM-STAR.pdf
+arrivals,KATL,stars/6/entry_fixes/2/fix,LEAVI,https://aeronav.faa.gov/d-tpp/2612/00026ozzzi.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KATL
+arrivals,KBOS,stars/3/entry_fixes/0/fix,ORW,https://aeronav.faa.gov/d-tpp/2612/00058woons.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KBOS
+arrivals,LOWW,stars/3/entry_fixes/0/fix,LANUX,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf
+arrivals,KIAH,stars/13/entry_fixes/6/fix,ILEXY,https://aeronav.faa.gov/d-tpp/2612/05461riice.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KIAH
+arrivals,KLAX,stars/3/entry_fixes/2/fix,HAKMN,https://aeronav.faa.gov/d-tpp/2612/00237bigbr.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,KATL,stars/5/entry_fixes/1/fix,PUPDG,https://aeronav.faa.gov/d-tpp/2612/00026ondre.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KATL
+arrivals,KATL,stars/6/entry_fixes/1/fix,FLASK,https://aeronav.faa.gov/d-tpp/2612/00026ozzzi.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KATL
+arrivals,KATL,stars/2/entry_fixes/1/fix,KHMYA,https://aeronav.faa.gov/d-tpp/2612/00026gndlf.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KATL
+arrivals,KMIA,stars/3/entry_fixes/0/fix,ZQA,https://aeronav.faa.gov/d-tpp/2612/00257fowee.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KMIA
+arrivals,KLAX,stars/3/entry_fixes/0/fix,CGNEY,https://aeronav.faa.gov/d-tpp/2612/00237bigbr.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,KLAS,stars/0/entry_fixes/3/fix,ENOCH,https://aeronav.faa.gov/d-tpp/2612/00662blaid.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAS
+arrivals,KDEN,stars/10/entry_fixes/3/fix,TODDE,https://aeronav.faa.gov/d-tpp/2612/09077quail.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDEN
+arrivals,KDFW,stars/20/entry_fixes/6/fix,ROBEY,https://aeronav.faa.gov/d-tpp/2612/06039wilbr.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDFW
+arrivals,KDFW,stars/6/entry_fixes/0/fix,FZT,https://aeronav.faa.gov/d-tpp/2612/06039cedarcreek.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDFW
+arrivals,KLAX,stars/2/entry_fixes/6/fix,RYDRR,https://aeronav.faa.gov/d-tpp/2612/00237bayst.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,KMIA,stars/2/entry_fixes/0/fix,EYW,https://aeronav.faa.gov/d-tpp/2612/00257dvall.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KMIA
+arrivals,KATL,stars/5/chart,FAA d-TPP STAR chart 'ONDRE ONE (RNAV)',https://aeronav.faa.gov/d-tpp/2612/00026ondre.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KATL
+arrivals,KFLL,stars/2/chart,FAA d-TPP STAR chart 'DEKAL NINE',https://aeronav.faa.gov/d-tpp/2612/00744dekal.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KFLL
+arrivals,KLAS,stars/0/chart,FAA d-TPP STAR chart 'BLAID TWO',https://aeronav.faa.gov/d-tpp/2612/00662blaid.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAS
+arrivals,KDEN,stars/12/chart,FAA d-TPP STAR chart 'SSKII FOUR (RNAV)',https://aeronav.faa.gov/d-tpp/2612/09077sskii.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDEN
+arrivals,KPHX,stars/8/chart,FAA d-TPP STAR chart 'JESSE THREE',https://aeronav.faa.gov/d-tpp/2612/00322jesse.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KPHX
+arrivals,KDFW,stars/0/chart,FAA d-TPP STAR chart 'BEREE THREE (RNAV)',https://aeronav.faa.gov/d-tpp/2612/06039beree.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDFW
+arrivals,KDTW,stars/14/chart,FAA d-TPP STAR chart 'VCTRZ TWO (RNAV)',https://aeronav.faa.gov/d-tpp/2612/00119vctrz.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDTW
+arrivals,KDEN,stars/7/chart,FAA d-TPP STAR chart 'LONGZ FOUR (RNAV)',https://aeronav.faa.gov/d-tpp/2612/09077longz.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDEN
+arrivals,KCLT,stars/7/chart,FAA d-TPP STAR chart 'MAJIC ONE (RNAV)',https://aeronav.faa.gov/d-tpp/2612/00078majic.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KCLT
+arrivals,KJFK,stars/2/chart,FAA d-TPP STAR chart 'PAWLN ONE (RNAV)',https://aeronav.faa.gov/d-tpp/2612/00610pawln.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KJFK
+arrivals,KORD,stars/8/chart,FAA d-TPP STAR chart 'VEECK FIVE (RNAV)',https://aeronav.faa.gov/d-tpp/2612/00166veeck.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KORD
+arrivals,KORD,stars/2/chart,FAA d-TPP STAR chart 'ESSPO FIVE (RNAV)',https://aeronav.faa.gov/d-tpp/2612/00166esspo.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KORD
+arrivals,KFLL,stars/4/chart,FAA d-TPP STAR chart 'FORTL NINE',https://aeronav.faa.gov/d-tpp/2612/00744fortl.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KFLL
+arrivals,LOWW,stars/6/chart,"AD 2 LOWW 11-1 Standard Arrival Chart - Instrument (STAR), Austro Control eAIP edition valid 2026-11-27 to 2026-12-23",https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf
+arrivals,KIAH,stars/9/chart,FAA d-TPP STAR chart 'LINKK ONE (RNAV)',https://aeronav.faa.gov/d-tpp/2612/05461linkk.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KIAH
+arrivals,KLAS,stars/9/chart,FAA d-TPP STAR chart 'RKSTR FOUR (RNAV)',https://aeronav.faa.gov/d-tpp/2612/00662rkstr.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAS
+arrivals,KFLL,stars/6/chart,FAA d-TPP STAR chart 'OLAHS THREE (RNAV)',https://aeronav.faa.gov/d-tpp/2612/00744olahs.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KFLL
+arrivals,EHAM,stars/6/chart,"AD 2 EHAM STAR (EHAM-STAR.pdf), LVNL AIRAC AMDT 03/2026",https://eaip.lvnl.nl/web/eaip/AIRAC%20AMDT%2004-2026_2026_04_16/documents/Root_WePub/Charts/AD/EHAM/EHAM-STAR.pdf
+arrivals,KFLL,stars/0/chart,FAA d-TPP STAR chart 'BHHIA THREE (RNAV)',https://aeronav.faa.gov/d-tpp/2612/00744bhhia.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KFLL
+arrivals,KIAH,stars/11/chart,FAA d-TPP STAR chart 'NNCEE TWO (RNAV)',https://aeronav.faa.gov/d-tpp/2612/05461nncee.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KIAH
+arrivals,KDFW,stars/18/chart,FAA d-TPP STAR chart 'VKTRY TWO (RNAV)',https://aeronav.faa.gov/d-tpp/2612/06039vktry.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDFW
+arrivals,KORD,stars/10/chart,FAA d-TPP STAR chart 'WYNDE THREE (RNAV)',https://aeronav.faa.gov/d-tpp/2612/00166wynde.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KORD
+arrivals,KLAX,stars/23/chart,FAA d-TPP STAR chart 'ZUUMA FOUR (RNAV)',https://aeronav.faa.gov/d-tpp/2612/00237zuuma.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,KJFK,stars/0/chart,FAA d-TPP STAR chart 'CAMRN FIVE',https://aeronav.faa.gov/d-tpp/2612/00610camrn.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KJFK
+arrivals,KBOS,stars/0/chart,FAA d-TPP STAR chart 'JFUND TWO (RNAV)',https://aeronav.faa.gov/d-tpp/2612/00058jfund.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KBOS
+arrivals,KSFO,stars/0/chart,FAA d-TPP STAR chart 'ALWYS THREE (RNAV)',https://aeronav.faa.gov/d-tpp/2612/00375alwys.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KSFO
+arrivals,KLAX,stars/13/chart,FAA d-TPP STAR chart 'MDNYT TWO (RNAV)',https://aeronav.faa.gov/d-tpp/2612/00237mdnyt.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,KATL,stars/3/chart,FAA d-TPP STAR chart 'HOBTT THREE (RNAV)',https://aeronav.faa.gov/d-tpp/2612/00026hobtt.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KATL
+arrivals,KCLT,stars/5/chart,FAA d-TPP STAR chart 'JOOLS FOUR (RNAV)',https://aeronav.faa.gov/d-tpp/2612/00078jools.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KCLT
+arrivals,KSEA,stars/6/chart,FAA d-TPP STAR chart 'SKYKO ONE',https://aeronav.faa.gov/d-tpp/2612/00582skyko.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KSEA
+arrivals,KSEA,stars/0/chart,FAA d-TPP STAR chart 'CHINS FIVE',https://aeronav.faa.gov/d-tpp/2612/00582chins.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KSEA
+arrivals,KDEN,stars/8/chart,FAA d-TPP STAR chart 'NIIXX FOUR (RNAV)',https://aeronav.faa.gov/d-tpp/2612/09077niixx.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDEN
+arrivals,KDFW,stars/12/chart,FAA d-TPP STAR chart 'PAWLZ THREE (RNAV)',https://aeronav.faa.gov/d-tpp/2612/06039pawlz.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDFW
+arrivals,KPHX,stars/6/chart,FAA d-TPP STAR chart 'EAGUL SIX (RNAV)',https://aeronav.faa.gov/d-tpp/2612/00322eagul.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KPHX
+arrivals,KLAS,stars/7/chart,FAA d-TPP STAR chart 'LARKK ONE',https://aeronav.faa.gov/d-tpp/2612/00662larkk.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAS
+arrivals,EHAM,stars/9/chart,"AD 2 EHAM STAR (EHAM-STAR.pdf), LVNL AIRAC AMDT 03/2026",https://eaip.lvnl.nl/web/eaip/AIRAC%20AMDT%2004-2026_2026_04_16/documents/Root_WePub/Charts/AD/EHAM/EHAM-STAR.pdf
+arrivals,KDEN,stars/11/chart,FAA d-TPP STAR chart 'RAMMS EIGHT',https://aeronav.faa.gov/d-tpp/2612/09077ramms.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDEN
+arrivals,EHAM,stars/5/chart,"AD 2 EHAM STAR (EHAM-STAR.pdf), LVNL AIRAC AMDT 03/2026",https://eaip.lvnl.nl/web/eaip/AIRAC%20AMDT%2004-2026_2026_04_16/documents/Root_WePub/Charts/AD/EHAM/EHAM-STAR.pdf
+arrivals,LOWW,stars/9/chart_date,2022-10-06,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf
+arrivals,LOWW,stars/3/chart_date,2022-10-06,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf
+arrivals,LOWW,stars/11/chart_date,2022-10-06,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf
+arrivals,LOWW,stars/6/chart_date,2022-10-06,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf
+arrivals,LOWW,holding_fixes/5/fix,NIGSI,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf
+arrivals,KLAS,holding_fixes/0/fix,BLD,https://aeronav.faa.gov/d-tpp/2612/00662blaid.pdf | https://aeronav.faa.gov/d-tpp/2612/00662ishee.pdf | https://aeronav.faa.gov/d-tpp/2612/00662larkk.pdf | https://aeronav.faa.gov/d-tpp/2612/00662pumle.pdf
+arrivals,EHAM,holding_fixes/1/fix,RIVER,https://eaip.lvnl.nl/web/2025-04-03-AIRAC/html/eAIP/EH-AD-2.EHAM-en-GB.html | https://eaip.lvnl.nl/web/eaip/AIRAC%20AMDT%2004-2026_2026_04_16/documents/Root_WePub/Charts/AD/EHAM/EHAM-STAR.pdf
+arrivals,EHAM,holding_fixes/3/alt_ft,min FL200,https://eaip.lvnl.nl/web/eaip/AIRAC%20AMDT%2004-2026_2026_04_16/documents/Root_WePub/Charts/AD/EHAM/EHAM-STAR.pdf
+arrivals,LOWW,holding_fixes/4/alt_ft,A6000,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf
+arrivals,KPHX,corridors/5/star,SUNSS EIGHT,https://aeronav.faa.gov/d-tpp/2612/00322sunss.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KJFK,corridors/0/star,CAMRN FIVE,https://aeronav.faa.gov/d-tpp/2612/00610camrn.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KMCO,corridors/0/star,BITHO SEVEN,https://aeronav.faa.gov/d-tpp/2612/00571bitho.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KLAX,corridors/5/star,SADDE EIGHT,https://aeronav.faa.gov/d-tpp/2612/00237sadde.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDFW,corridors/1/star,CEDAR CREEK THREE,https://aeronav.faa.gov/d-tpp/2612/06039cedarcreek.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KEWR,corridors/1/star,SHAFF SEVEN,https://aeronav.faa.gov/d-tpp/2612/00285shaff.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KLGA,corridors/0/star,MILTON FOUR,https://aeronav.faa.gov/d-tpp/2612/00289milton.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KLAX,corridors/7/star,VISTA THREE,https://aeronav.faa.gov/d-tpp/2612/00237vista.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KPHX,corridors/1/star,BLYTHE FIVE,https://aeronav.faa.gov/d-tpp/2612/00322blythe.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KIAH,corridors/1/star,GILCO FIVE,https://aeronav.faa.gov/d-tpp/2612/05461gilco.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KLAX,corridors/4/star,OCEAN THREE,https://aeronav.faa.gov/d-tpp/2612/00237ocean.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KLAX,corridors/6/star,SEAVU TWO,https://aeronav.faa.gov/d-tpp/2612/00237seavu.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KSFO,corridors/3/bearing_from_deg,334,https://aeronav.faa.gov/d-tpp/2612/00375stins.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KLAS,corridors/3/bearing_from_deg,181,https://aeronav.faa.gov/d-tpp/2612/00662larkk.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,EHAM,corridors/0/bearing_from_deg,97,https://eaip.lvnl.nl/web/eaip/AIRAC%20AMDT%2004-2026_2026_04_16/documents/Root_WePub/Charts/AD/EHAM/EHAM-STAR.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KLAS,corridors/2/bearing_from_deg,109,https://aeronav.faa.gov/d-tpp/2612/00662ishee.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KLAS,corridors/4/bearing_from_deg,300,https://aeronav.faa.gov/d-tpp/2612/00662pumle.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDEN,corridors/6/bearing_from_deg,276,https://aeronav.faa.gov/d-tpp/2612/09077tomsn.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDEN,corridors/3/bearing_from_deg,233,https://aeronav.faa.gov/d-tpp/2612/09077powdr.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KJFK,corridors/0/bearing_from_deg,207,https://aeronav.faa.gov/d-tpp/2612/00610camrn.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,LOWW,corridors/13/bearing_from_deg,289,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv
+arrivals,KDFW,corridors/0/bearing_from_deg,258,https://aeronav.faa.gov/d-tpp/2612/06039bowie.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KMSP,corridors/1/bearing_from_deg,165,https://aeronav.faa.gov/d-tpp/2612/00264kaspr.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KPHX,corridors/0/bearing_from_deg,275,https://aeronav.faa.gov/d-tpp/2612/00322arlin.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,LOWW,corridors/8/bearing_to_deg,266,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv
+arrivals,KSEA,corridors/2/bearing_to_deg,300,https://aeronav.faa.gov/d-tpp/2612/00582jawbn.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KFLL,corridors/1/bearing_to_deg,225,https://aeronav.faa.gov/d-tpp/2612/00257dvall.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,LOWW,corridors/1/bearing_to_deg,256,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv
+arrivals,KMSP,corridors/0/bearing_to_deg,308,https://aeronav.faa.gov/d-tpp/2612/00264gopher.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,LOWW,corridors/12/bearing_to_deg,56,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv
+arrivals,LOWW,corridors/10/bearing_to_deg,187,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv
+arrivals,KLAS,corridors/2/bearing_to_deg,122,https://aeronav.faa.gov/d-tpp/2612/00662ishee.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KEWR,corridors/0/bearing_to_deg,298,https://aeronav.faa.gov/d-tpp/2612/00285penns.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,LOWW,corridors/9/bearing_to_deg,206,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv
+arrivals,KLAX,corridors/5/bearing_to_deg,22,https://aeronav.faa.gov/d-tpp/2612/00237sadde.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDEN,corridors/4/bearing_to_deg,142,https://aeronav.faa.gov/d-tpp/2612/09077quail.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDFW,corridors/4/fixes/4/fix,MLU,https://aeronav.faa.gov/d-tpp/2612/06039yeagr.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KLAS,corridors/1/fixes/0/fix,DAG,https://aeronav.faa.gov/d-tpp/2612/00662creso.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KEWR,corridors/0/fixes/1/fix,LVZ,https://aeronav.faa.gov/d-tpp/2612/00285penns.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KFLL,corridors/1/fixes/0/fix,EYW,https://aeronav.faa.gov/d-tpp/2612/00257dvall.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDFW,corridors/0/fixes/4/fix,IRW,https://aeronav.faa.gov/d-tpp/2612/06039bowie.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KBOS,corridors/0/fixes/0/fix,ORW,https://aeronav.faa.gov/d-tpp/2612/00058woons.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDFW,corridors/3/fixes/2/fix,ELD,https://aeronav.faa.gov/d-tpp/2612/06039wilbr.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KEWR,corridors/1/fixes/7/fix,ROC,https://aeronav.faa.gov/d-tpp/2612/00285shaff.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KSFO,corridors/1/fixes/1/fix,MVA,https://aeronav.faa.gov/d-tpp/2612/00375modesto.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDFW,corridors/0/fixes/3/fix,UKW,https://aeronav.faa.gov/d-tpp/2612/06039bowie.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDFW,corridors/1/fixes/1/fix,MLU,https://aeronav.faa.gov/d-tpp/2612/06039cedarcreek.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KIAH,corridors/2/fixes/2/fix,LFK,https://aeronav.faa.gov/d-tpp/2612/00198hudzy.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,LOWW,corridors/10/fixes/0/fix,OBUTI,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv
+arrivals,KDEN,corridors/0/fixes/0/fix,GLD,https://aeronav.faa.gov/d-tpp/2612/09077dandd.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KORD,corridors/0/fixes/0/fix,MCW,https://aeronav.faa.gov/d-tpp/2612/00166janesville.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDFW,corridors/3/fixes/6/fix,TUL,https://aeronav.faa.gov/d-tpp/2612/06039wilbr.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDEN,corridors/5/fixes/0/fix,OCS,https://aeronav.faa.gov/d-tpp/2612/09077ramms.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KSEA,corridors/0/fixes/0/fix,YKM,https://aeronav.faa.gov/d-tpp/2612/00582chins.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KEWR,corridors/1/fixes/6/fix,RKA,https://aeronav.faa.gov/d-tpp/2612/00285shaff.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDFW,corridors/0/fixes/1/fix,PNH,https://aeronav.faa.gov/d-tpp/2612/06039bowie.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KMIA,corridors/2/fixes/0/fix,RSW,https://aeronav.faa.gov/d-tpp/2612/00257palmz.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDEN,corridors/3/fixes/1/fix,DBL,https://aeronav.faa.gov/d-tpp/2612/09077powdr.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDEN,corridors/6/fixes/2/fix,RLG,https://aeronav.faa.gov/d-tpp/2612/09077tomsn.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KMCO,corridors/1/fixes/2/fix,OCF,https://aeronav.faa.gov/d-tpp/2612/00571leese.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDEN,corridors/2/fixes/5/fix,BRK,https://aeronav.faa.gov/d-tpp/2612/09077larks.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KLAS,corridors/2/fixes/1/fix,PGS,https://aeronav.faa.gov/d-tpp/2612/00662ishee.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDEN,corridors/2/fixes/4/fix,DBL,https://aeronav.faa.gov/d-tpp/2612/09077larks.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KIAH,corridors/0/fixes/2/fix,SAT,https://aeronav.faa.gov/d-tpp/2612/05461duuuk.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDFW,corridors/4/fixes/11/fix,GGG,https://aeronav.faa.gov/d-tpp/2612/06039yeagr.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDEN,corridors/6/fixes/0/fix,CHE,https://aeronav.faa.gov/d-tpp/2612/09077tomsn.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KFLL,corridors/2/fixes/0/fix,SRQ,https://aeronav.faa.gov/d-tpp/2612/00744fortl.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KLGA,corridors/0/fixes/0/fix,ETG,https://aeronav.faa.gov/d-tpp/2612/00289milton.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDFW,corridors/3/fixes/9/fix,ADM,https://aeronav.faa.gov/d-tpp/2612/06039wilbr.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KEWR,corridors/1/fixes/2/fix,ALB,https://aeronav.faa.gov/d-tpp/2612/00285shaff.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,LOWW,corridors/13/fixes/0/lat,48.566553,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv
+arrivals,LOWW,corridors/10/fixes/0/lat,46.378303,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv
+arrivals,LOWW,corridors/1/fixes/0/lat,47.896825,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv
+arrivals,LOWW,corridors/7/fixes/0/lon,17.5,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv
+arrivals,LOWW,corridors/1/fixes/0/lon,15.355536,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv
+arrivals,LOWW,corridors/0/fixes/0/lon,14.495556,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv
+arrivals,KDFW,corridors/3/fixes/1/bearing_deg,41.8,https://aeronav.faa.gov/d-tpp/2612/06039wilbr.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KLGA,corridors/0/fixes/2/bearing_deg,290.2,https://aeronav.faa.gov/d-tpp/2612/00289milton.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDEN,corridors/0/fixes/5/bearing_deg,173.0,https://aeronav.faa.gov/d-tpp/2612/09077dandd.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KSEA,corridors/0/fixes/2/bearing_deg,95.6,https://aeronav.faa.gov/d-tpp/2612/00582chins.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KSEA,corridors/1/fixes/1/bearing_deg,60.6,https://aeronav.faa.gov/d-tpp/2612/00582glasr.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KLAX,corridors/6/fixes/0/bearing_deg,84.8,https://aeronav.faa.gov/d-tpp/2612/00237seavu.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KIAH,corridors/4/fixes/0/bearing_deg,321.1,https://aeronav.faa.gov/d-tpp/2612/05461riice.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KMIA,corridors/2/fixes/2/bearing_deg,315.2,https://aeronav.faa.gov/d-tpp/2612/00257palmz.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDEN,corridors/1/fixes/4/bearing_deg,45.6,https://aeronav.faa.gov/d-tpp/2612/09077landr.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KSEA,corridors/1/fixes/0/bearing_deg,107.9,https://aeronav.faa.gov/d-tpp/2612/00582glasr.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDEN,corridors/2/fixes/1/bearing_deg,199.9,https://aeronav.faa.gov/d-tpp/2612/09077larks.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KIAH,corridors/0/fixes/0/bearing_deg,222.0,https://aeronav.faa.gov/d-tpp/2612/05461duuuk.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDFW,corridors/4/fixes/9/bearing_deg,142.4,https://aeronav.faa.gov/d-tpp/2612/06039yeagr.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KIAH,corridors/2/fixes/2/bearing_deg,24.4,https://aeronav.faa.gov/d-tpp/2612/00198hudzy.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDEN,corridors/6/fixes/4/bearing_deg,356.8,https://aeronav.faa.gov/d-tpp/2612/09077tomsn.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KLAS,corridors/1/fixes/0/bearing_deg,226.4,https://aeronav.faa.gov/d-tpp/2612/00662creso.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KLGA,corridors/0/fixes/1/bearing_deg,273.9,https://aeronav.faa.gov/d-tpp/2612/00289milton.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDFW,corridors/0/fixes/6/bearing_deg,258.3,https://aeronav.faa.gov/d-tpp/2612/06039bowie.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KLAX,corridors/1/fixes/0/bearing_deg,349.4,https://aeronav.faa.gov/d-tpp/2612/00237kimmo.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDEN,corridors/6/fixes/3/bearing_deg,332.1,https://aeronav.faa.gov/d-tpp/2612/09077tomsn.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KLAX,corridors/0/fixes/2/bearing_deg,65.8,https://aeronav.faa.gov/d-tpp/2612/00237baset.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KPHX,corridors/5/fixes/0/bearing_deg,116.1,https://aeronav.faa.gov/d-tpp/2612/00322sunss.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDEN,corridors/6/fixes/0/bearing_deg,289.0,https://aeronav.faa.gov/d-tpp/2612/09077tomsn.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,LOWW,corridors/3/fixes/0/bearing_deg,321.3,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv
+arrivals,KDFW,corridors/1/fixes/0/bearing_deg,122.5,https://aeronav.faa.gov/d-tpp/2612/06039cedarcreek.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KIAH,corridors/2/fixes/4/bearing_deg,130.2,https://aeronav.faa.gov/d-tpp/2612/00198hudzy.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KMCO,corridors/1/fixes/2/bearing_deg,313.2,https://aeronav.faa.gov/d-tpp/2612/00571leese.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KLAX,corridors/0/fixes/4/bearing_deg,91.7,https://aeronav.faa.gov/d-tpp/2612/00237baset.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KEWR,corridors/1/fixes/1/bearing_deg,328.3,https://aeronav.faa.gov/d-tpp/2612/00285shaff.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KSFO,corridors/1/fixes/2/bearing_deg,47.2,https://aeronav.faa.gov/d-tpp/2612/00375modesto.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KPHX,corridors/4/fixes/0/bearing_deg,50.8,https://aeronav.faa.gov/d-tpp/2612/00322jesse.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KSEA,corridors/2/fixes/0/bearing_deg,299.6,https://aeronav.faa.gov/d-tpp/2612/00582jawbn.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KLAS,corridors/0/fixes/0/bearing_deg,54.0,https://aeronav.faa.gov/d-tpp/2612/00662blaid.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KPHX,corridors/3/fixes/0/bearing_deg,342.9,https://aeronav.faa.gov/d-tpp/2612/00322coyot.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KMCO,corridors/1/fixes/3/dist_nm,223.2,https://aeronav.faa.gov/d-tpp/2612/00571leese.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KIAH,corridors/1/fixes/0/dist_nm,70.2,https://aeronav.faa.gov/d-tpp/2612/05461gilco.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KSEA,corridors/1/fixes/0/dist_nm,79.7,https://aeronav.faa.gov/d-tpp/2612/00582glasr.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KLAX,corridors/0/fixes/3/dist_nm,109.2,https://aeronav.faa.gov/d-tpp/2612/00237baset.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDEN,corridors/1/fixes/4/dist_nm,107.1,https://aeronav.faa.gov/d-tpp/2612/09077landr.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KEWR,corridors/2/fixes/0/dist_nm,178.9,https://aeronav.faa.gov/d-tpp/2612/00285williamsport.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,LOWW,corridors/13/fixes/0/dist_nm,85.5,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv
+arrivals,KSEA,corridors/0/fixes/1/dist_nm,174.3,https://aeronav.faa.gov/d-tpp/2612/00582chins.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDFW,corridors/2/fixes/0/dist_nm,203.1,https://aeronav.faa.gov/d-tpp/2612/00106fingr.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDFW,corridors/4/fixes/4/dist_nm,253.7,https://aeronav.faa.gov/d-tpp/2612/06039yeagr.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KMIA,corridors/2/fixes/2/dist_nm,180.3,https://aeronav.faa.gov/d-tpp/2612/00257palmz.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KLAX,corridors/0/fixes/1/dist_nm,131.7,https://aeronav.faa.gov/d-tpp/2612/00237baset.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KIAH,corridors/0/fixes/1/dist_nm,89.0,https://aeronav.faa.gov/d-tpp/2612/05461duuuk.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDEN,corridors/6/fixes/0/dist_nm,127.0,https://aeronav.faa.gov/d-tpp/2612/09077tomsn.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KEWR,corridors/1/fixes/2/dist_nm,124.6,https://aeronav.faa.gov/d-tpp/2612/00285shaff.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KPHX,corridors/5/fixes/1/dist_nm,97.5,https://aeronav.faa.gov/d-tpp/2612/00322sunss.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KMSP,corridors/0/fixes/0/dist_nm,106.6,https://aeronav.faa.gov/d-tpp/2612/00264gopher.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDEN,corridors/6/fixes/3/dist_nm,100.8,https://aeronav.faa.gov/d-tpp/2612/09077tomsn.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KLAX,corridors/2/fixes/0/dist_nm,34.1,https://aeronav.faa.gov/d-tpp/2612/00237leena.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDFW,corridors/2/fixes/1/dist_nm,269.3,https://aeronav.faa.gov/d-tpp/2612/00106fingr.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,LOWW,corridors/6/fixes/0/dist_nm,40.5,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv
+arrivals,LOWW,corridors/7/fixes/0/dist_nm,43.3,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv
+arrivals,KDFW,corridors/3/fixes/8/dist_nm,55.8,https://aeronav.faa.gov/d-tpp/2612/06039wilbr.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDFW,corridors/1/fixes/1/dist_nm,253.7,https://aeronav.faa.gov/d-tpp/2612/06039cedarcreek.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KPHX,corridors/3/fixes/4/dist_nm,187.3,https://aeronav.faa.gov/d-tpp/2612/00322coyot.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDEN,corridors/2/fixes/3/dist_nm,138.8,https://aeronav.faa.gov/d-tpp/2612/09077larks.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,EHAM,corridors/0/fixes/0/dist_nm,74.3,https://eaip.lvnl.nl/web/eaip/AIRAC%20AMDT%2004-2026_2026_04_16/documents/Root_WePub/Charts/AD/EHAM/EHAM-STAR.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,LOWW,corridors/4/fixes/0/dist_nm,103.7,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv
+arrivals,KDFW,corridors/0/fixes/8/dist_nm,305.2,https://aeronav.faa.gov/d-tpp/2612/06039bowie.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KFLL,corridors/1/fixes/0/dist_nm,126.3,https://aeronav.faa.gov/d-tpp/2612/00257dvall.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDEN,corridors/3/fixes/0/dist_nm,196.9,https://aeronav.faa.gov/d-tpp/2612/09077powdr.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDFW,corridors/2/fixes/4/dist_nm,217.1,https://aeronav.faa.gov/d-tpp/2612/00106fingr.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDFW,corridors/2/fixes/3/dist_nm,207.5,https://aeronav.faa.gov/d-tpp/2612/00106fingr.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KEWR,corridors/1/fixes/4/dist_nm,205.0,https://aeronav.faa.gov/d-tpp/2612/00285shaff.pdf | https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv
+arrivals,KDFW,systems/0/type,flow_dependent_star_pair,https://aeronav.faa.gov/d-tpp/2612/06039cedarcreek.pdf | https://aeronav.faa.gov/d-tpp/2612/06039yeagr.pdf
+arrivals,GCRR,systems/0/type,point_merge,https://www.eurocontrol.int/sites/default/files/2026-10/eurocontrol-point-merge-catalogue-july-2026.pdf
+arrivals,ENGM,systems/0/type,point_merge,https://www.eurocontrol.int/sites/default/files/2026-10/eurocontrol-point-merge-catalogue-july-2026.pdf | https://www.eurocontrol.int/concept/point-merge
+arrivals,GCFV,systems/0/name,Fuerteventura Point Merge,https://www.eurocontrol.int/sites/default/files/2026-10/eurocontrol-point-merge-catalogue-july-2026.pdf
+arrivals,EHAM,systems/0/name,ARTIP,https://eaip.lvnl.nl/web/2025-04-03-AIRAC/html/eAIP/EH-AD-2.EHAM-en-GB.html | https://eaip.lvnl.nl/web/eaip/AIRAC%20AMDT%2004-2026_2026_04_16/documents/Root_WePub/Charts/AD/EHAM/EHAM-STAR.pdf
+arrivals,LTFM,systems/0/name,Istanbul Airport Point Merge,https://www.eurocontrol.int/sites/default/files/2026-10/eurocontrol-point-merge-catalogue-july-2026.pdf
+arrivals,ENBR,airport_ref/lat,60.2934,https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv
+arrivals,KFLL,airport_ref/lat,26.072599,https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv
+arrivals,KDFW,airport_ref/lat,32.896801,https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv
+arrivals,KLAS,airport_ref/lat,36.083361,https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv
+arrivals,LPPT,airport_ref/lat,38.7813,https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv
+arrivals,KMIA,airport_ref/lon,-80.289751,https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv
+arrivals,KJFK,airport_ref/lon,-73.779317,https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv
+arrivals,LTFM,airport_ref/lon,28.732136,https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv
+arrivals,KLAX,airport_ref/lon,-118.407997,https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv
+arrivals,KEWR,airport_ref/lon,-74.170545,https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv
+arrivals,GCFV,systems/0/year,2014,https://www.eurocontrol.int/sites/default/files/2026-10/eurocontrol-point-merge-catalogue-july-2026.pdf
+arrivals,EIDW,systems/0/year,2012,https://www.eurocontrol.int/sites/default/files/2026-10/eurocontrol-point-merge-catalogue-july-2026.pdf | https://www.eurocontrol.int/concept/point-merge
+arrivals,GCFV,systems/0/as_of,2026-07,https://www.eurocontrol.int/sites/default/files/2026-10/eurocontrol-point-merge-catalogue-july-2026.pdf
+arrivals,ENBR,systems/0/as_of,2026-07,https://www.eurocontrol.int/sites/default/files/2026-10/eurocontrol-point-merge-catalogue-july-2026.pdf
+arrivals,KOAK,faa_locid,OAK,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KPIT,faa_locid,PIT,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KBUF,faa_locid,BUF,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KSRQ,faa_locid,SRQ,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KMDW,faa_locid,MDW,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KALB,faa_locid,ALB,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,PHOG,faa_locid,OGG,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KSYR,faa_locid,SYR,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KDFW,faa_locid,DFW,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KIAD,faa_locid,IAD,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KSNA,faa_locid,SNA,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KROC,faa_locid,ROC,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KAUS,faa_locid,AUS,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KSJC,faa_locid,SJC,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KSEA,faa_locid,SEA,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KJAX,enplanements_cy2025,3719723,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KSJC,enplanements_cy2025,5257421,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KDFW,enplanements_cy2025,41297009,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KCLE,enplanements_cy2025,4855943,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KATL,enplanements_cy2025,51459786,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KSTL,enplanements_cy2025,7483526,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KGSP,enplanements_cy2025,1499920,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,TJSJ,enplanements_cy2025,6658037,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KORD,enplanements_cy2025,40680735,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KORF,enplanements_cy2025,2466474,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KBWI,enplanements_cy2025,12274134,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KPDX,enplanements_cy2025,9054394,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KROC,enplanements_cy2025,1385078,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KRIC,enplanements_cy2025,2481863,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KXNA,enplanements_cy2025,1234923,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KSAN,enplanement_rank_cy2025,24,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KLAS,enplanement_rank_cy2025,8,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KSFO,enplanement_rank_cy2025,10,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KBDL,enplanement_rank_cy2025,55,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KFAT,enplanement_rank_cy2025,93,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KRSW,enplanement_rank_cy2025,42,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KMCO,enplanement_rank_cy2025,7,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KDAL,enplanement_rank_cy2025,33,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KSMF,enplanement_rank_cy2025,36,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KLAX,enplanement_rank_cy2025,5,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KIND,enplanement_rank_cy2025,45,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KXNA,enplanement_rank_cy2025,96,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KMCI,enplanement_rank_cy2025,40,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KATL,enplanement_rank_cy2025,1,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KSLC,enplanement_rank_cy2025,23,https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.pdf
+arrivals,KLAX,stars/18/rnav,false,https://aeronav.faa.gov/d-tpp/2612/00237sadde.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,KORD,stars/8/rnav,true,https://aeronav.faa.gov/d-tpp/2612/00166veeck.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KORD
+arrivals,KMCO,stars/10/rnav,true,https://aeronav.faa.gov/d-tpp/2612/00305shrek.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KMCO
+arrivals,KMCO,stars/7/rnav,false,https://aeronav.faa.gov/d-tpp/2612/00571minee.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KMCO
+arrivals,KFLL,stars/8/rnav,true,https://aeronav.faa.gov/d-tpp/2612/00744teeky.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KFLL
+arrivals,KSEA,stars/6/rnav,false,https://aeronav.faa.gov/d-tpp/2612/00582skyko.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KSEA
+arrivals,KSEA,stars/2/rnav,true,https://aeronav.faa.gov/d-tpp/2612/00582hawkz.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KSEA
+arrivals,KCLT,stars/6/rnav,true,https://aeronav.faa.gov/d-tpp/2612/00078liinn.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KCLT
+arrivals,KPHX,stars/3/rnav,false,https://aeronav.faa.gov/d-tpp/2612/00322buntr.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KPHX
+arrivals,KLAX,stars/19/rnav,false,https://aeronav.faa.gov/d-tpp/2612/00237seavu.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,KIAH,stars/14/rnav,true,https://aeronav.faa.gov/d-tpp/2612/05461sknrd.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KIAH
+arrivals,KDFW,stars/6/rnav,false,https://aeronav.faa.gov/d-tpp/2612/06039cedarcreek.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDFW
+arrivals,KDFW,stars/19/rnav,true,https://aeronav.faa.gov/d-tpp/2612/06039whiny.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDFW
+arrivals,KJFK,stars/0/rnav,false,https://aeronav.faa.gov/d-tpp/2612/00610camrn.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KJFK
+arrivals,KLAS,stars/2/rnav,true,https://aeronav.faa.gov/d-tpp/2612/00662coktl.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAS
+arrivals,KLAX,stars/17/rnav,true,https://aeronav.faa.gov/d-tpp/2612/00237rydrr.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,KDFW,stars/3/rnav,true,https://aeronav.faa.gov/d-tpp/2612/06039brdje.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDFW
+arrivals,KDEN,stars/3/rnav,true,https://aeronav.faa.gov/d-tpp/2612/09077flati.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDEN
+arrivals,KDFW,stars/15/rnav,true,https://aeronav.faa.gov/d-tpp/2612/06039shmpp.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDFW
+arrivals,KIAH,stars/10/rnav,true,https://aeronav.faa.gov/d-tpp/2612/05461mscot.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KIAH
+arrivals,KDFW,stars/5/rnav,true,https://aeronav.faa.gov/d-tpp/2612/06039caine.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDFW
+arrivals,KJFK,stars/2/rnav,true,https://aeronav.faa.gov/d-tpp/2612/00610pawln.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KJFK
+arrivals,KDTW,stars/7/rnav,true,https://aeronav.faa.gov/d-tpp/2612/00119htrod.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDTW
+arrivals,KATL,stars/5/rnav,true,https://aeronav.faa.gov/d-tpp/2612/00026ondre.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KATL
+arrivals,KDTW,stars/8/rnav,true,https://aeronav.faa.gov/d-tpp/2612/00119kkiss.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDTW
+arrivals,KMIA,stars/8/rnav,true,https://aeronav.faa.gov/d-tpp/2612/00257viice.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KMIA
+arrivals,KDFW,stars/11/rnav,true,https://aeronav.faa.gov/d-tpp/2612/06039jovem.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDFW
+arrivals,KLAX,stars/6/rnav,true,https://aeronav.faa.gov/d-tpp/2612/00237dirby.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,KLAX,stars/15/rnav,false,https://aeronav.faa.gov/d-tpp/2612/00237ocean.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,KDEN,stars/4/rnav,false,https://aeronav.faa.gov/d-tpp/2612/09077landr.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDEN
+arrivals,KLAX,stars/20/rnav,true,https://aeronav.faa.gov/d-tpp/2612/00237snstt.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,KJFK,stars/3/rnav,true,https://aeronav.faa.gov/d-tpp/2612/00610pucky.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KJFK
+arrivals,KLAX,stars/2/rnav,true,https://aeronav.faa.gov/d-tpp/2612/00237bayst.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,KSEA,stars/1/rnav,false,https://aeronav.faa.gov/d-tpp/2612/00582glasr.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KSEA
+arrivals,KMSP,stars/0/rnav,true,https://aeronav.faa.gov/d-tpp/2612/00264bainy.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KMSP
+arrivals,KDFW,stars/20/transitions/0,MAMEE,https://aeronav.faa.gov/d-tpp/2612/06039wilbr.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDFW
+arrivals,KDFW,stars/6/transitions/5,MONROE,https://aeronav.faa.gov/d-tpp/2612/06039cedarcreek.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDFW
+arrivals,KDFW,stars/20/transitions/10,GLOVE,https://aeronav.faa.gov/d-tpp/2612/06039wilbr.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDFW
+arrivals,KLAX,stars/2/transitions/4,MUPTT,https://aeronav.faa.gov/d-tpp/2612/00237bayst.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,KATL,stars/0/transitions/1,LEMKE,https://aeronav.faa.gov/d-tpp/2612/00026chppr.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KATL
+arrivals,KLAX,stars/2/transitions/7,SNAXX,https://aeronav.faa.gov/d-tpp/2612/00237bayst.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,KIAH,stars/5/transitions/0,SBI,https://aeronav.faa.gov/d-tpp/2612/05461gilco.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KIAH
+arrivals,KATL,stars/6/transitions/1,FLASK,https://aeronav.faa.gov/d-tpp/2612/00026ozzzi.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KATL
+arrivals,KEWR,stars/2/transitions/1,WILKES-BARRE,https://aeronav.faa.gov/d-tpp/2612/00285penns.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KEWR
+arrivals,KDFW,stars/20/transitions/6,ROBEY,https://aeronav.faa.gov/d-tpp/2612/06039wilbr.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDFW
+arrivals,KMCO,stars/1/transitions/0,OMN,https://aeronav.faa.gov/d-tpp/2612/00571bitho.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KMCO
+arrivals,KLAX,stars/14/transitions/0,AVENAL,https://aeronav.faa.gov/d-tpp/2612/00237moorpark.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,KPHX,stars/1/transitions/0,BLYTHE,https://aeronav.faa.gov/d-tpp/2612/00322blythe.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KPHX
+arrivals,KLGA,stars/1/transitions/2,STONYFORK,https://aeronav.faa.gov/d-tpp/2612/00289milton.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLGA
+arrivals,KSFO,stars/6/transitions/0,MENDOCINO,https://aeronav.faa.gov/d-tpp/2612/00375pointreyes.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KSFO
+arrivals,KSFO,stars/6/transitions/1,SACRAMENTO,https://aeronav.faa.gov/d-tpp/2612/00375pointreyes.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KSFO
+arrivals,KLAS,stars/3/transitions/1,HECTOR,https://aeronav.faa.gov/d-tpp/2612/00662creso.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAS
+arrivals,KLAS,stars/7/transitions/1,DAGGETT,https://aeronav.faa.gov/d-tpp/2612/00662larkk.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAS
+arrivals,KATL,stars/3/transitions/0,COOUP,https://aeronav.faa.gov/d-tpp/2612/00026hobtt.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KATL
+arrivals,KLAX,stars/3/transitions/3,OTOOL,https://aeronav.faa.gov/d-tpp/2612/00237bigbr.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,KDFW,stars/2/transitions/9,MASTY,https://aeronav.faa.gov/d-tpp/2612/06039bowie.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDFW
+arrivals,KLGA,stars/1/transitions/0,KEATING,https://aeronav.faa.gov/d-tpp/2612/00289milton.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLGA
+arrivals,KFLL,stars/2/transitions/2,BORDO,https://aeronav.faa.gov/d-tpp/2612/00744dekal.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KFLL
+arrivals,KLAX,stars/21/transitions/0,JULIAN,https://aeronav.faa.gov/d-tpp/2612/00237vista.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,KMIA,stars/5/transitions/0,LEE COUNTY,https://aeronav.faa.gov/d-tpp/2612/00257palmz.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KMIA
+arrivals,KLGA,stars/1/transitions/1,PHILIPSBURG,https://aeronav.faa.gov/d-tpp/2612/00289milton.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLGA
+arrivals,KIAH,stars/15/cycle,"d-TPP cycle 2612, effective 2026-11-26 to 2026-12-24 (charts print '26 NOV 2026 to 24 DEC 2026')",https://aeronav.faa.gov/d-tpp/2612/05461soull.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KIAH
+arrivals,KSEA,stars/4/cycle,"d-TPP cycle 2612, effective 2026-11-26 to 2026-12-24 (charts print '26 NOV 2026 to 24 DEC 2026')",https://aeronav.faa.gov/d-tpp/2612/00582marnr.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KSEA
+arrivals,KDFW,stars/13/cycle,"d-TPP cycle 2612, effective 2026-11-26 to 2026-12-24 (charts print '26 NOV 2026 to 24 DEC 2026')",https://aeronav.faa.gov/d-tpp/2612/06039seevr.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDFW
+arrivals,KIAH,stars/8/cycle,"d-TPP cycle 2612, effective 2026-11-26 to 2026-12-24 (charts print '26 NOV 2026 to 24 DEC 2026')",https://aeronav.faa.gov/d-tpp/2612/00198hudzy.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KIAH
+arrivals,KDEN,stars/12/cycle,"d-TPP cycle 2612, effective 2026-11-26 to 2026-12-24 (charts print '26 NOV 2026 to 24 DEC 2026')",https://aeronav.faa.gov/d-tpp/2612/09077sskii.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDEN
+arrivals,KDEN,stars/5/cycle,"d-TPP cycle 2612, effective 2026-11-26 to 2026-12-24 (charts print '26 NOV 2026 to 24 DEC 2026')",https://aeronav.faa.gov/d-tpp/2612/09077larks.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDEN
+arrivals,KLAS,stars/10/cycle,"d-TPP cycle 2612, effective 2026-11-26 to 2026-12-24 (charts print '26 NOV 2026 to 24 DEC 2026')",https://aeronav.faa.gov/d-tpp/2612/00662rndrz.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAS
+arrivals,KATL,stars/4/cycle,"d-TPP cycle 2612, effective 2026-11-26 to 2026-12-24 (charts print '26 NOV 2026 to 24 DEC 2026')",https://aeronav.faa.gov/d-tpp/2612/00026jjedi.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KATL
+arrivals,KDFW,stars/15/cycle,"d-TPP cycle 2612, effective 2026-11-26 to 2026-12-24 (charts print '26 NOV 2026 to 24 DEC 2026')",https://aeronav.faa.gov/d-tpp/2612/06039shmpp.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDFW
+arrivals,KMCO,stars/11/cycle,"d-TPP cycle 2612, effective 2026-11-26 to 2026-12-24 (charts print '26 NOV 2026 to 24 DEC 2026')",https://aeronav.faa.gov/d-tpp/2612/00571sloao.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KMCO
+arrivals,KIAH,stars/2/cycle,"d-TPP cycle 2612, effective 2026-11-26 to 2026-12-24 (charts print '26 NOV 2026 to 24 DEC 2026')",https://aeronav.faa.gov/d-tpp/2612/05461drllr.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KIAH
+arrivals,KMCO,stars/1/cycle,"d-TPP cycle 2612, effective 2026-11-26 to 2026-12-24 (charts print '26 NOV 2026 to 24 DEC 2026')",https://aeronav.faa.gov/d-tpp/2612/00571bitho.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KMCO
+arrivals,KPHX,stars/2/cycle,"d-TPP cycle 2612, effective 2026-11-26 to 2026-12-24 (charts print '26 NOV 2026 to 24 DEC 2026')",https://aeronav.faa.gov/d-tpp/2612/00322brusr.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KPHX
+arrivals,KIAH,stars/0/cycle,"d-TPP cycle 2612, effective 2026-11-26 to 2026-12-24 (charts print '26 NOV 2026 to 24 DEC 2026')",https://aeronav.faa.gov/d-tpp/2612/05461bazbl.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KIAH
+arrivals,KLAX,stars/21/cycle,"d-TPP cycle 2612, effective 2026-11-26 to 2026-12-24 (charts print '26 NOV 2026 to 24 DEC 2026')",https://aeronav.faa.gov/d-tpp/2612/00237vista.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,KDEN,stars/0/cycle,"d-TPP cycle 2612, effective 2026-11-26 to 2026-12-24 (charts print '26 NOV 2026 to 24 DEC 2026')",https://aeronav.faa.gov/d-tpp/2612/09077aalle.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDEN
+arrivals,KORD,stars/2/cycle,"d-TPP cycle 2612, effective 2026-11-26 to 2026-12-24 (charts print '26 NOV 2026 to 24 DEC 2026')",https://aeronav.faa.gov/d-tpp/2612/00166esspo.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KORD
+arrivals,KDEN,stars/4/cycle,"d-TPP cycle 2612, effective 2026-11-26 to 2026-12-24 (charts print '26 NOV 2026 to 24 DEC 2026')",https://aeronav.faa.gov/d-tpp/2612/09077landr.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDEN
+arrivals,KCLT,stars/5/cycle,"d-TPP cycle 2612, effective 2026-11-26 to 2026-12-24 (charts print '26 NOV 2026 to 24 DEC 2026')",https://aeronav.faa.gov/d-tpp/2612/00078jools.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KCLT
+arrivals,KFLL,stars/2/cycle,"d-TPP cycle 2612, effective 2026-11-26 to 2026-12-24 (charts print '26 NOV 2026 to 24 DEC 2026')",https://aeronav.faa.gov/d-tpp/2612/00744dekal.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KFLL
+arrivals,KLAS,stars/2/cycle,"d-TPP cycle 2612, effective 2026-11-26 to 2026-12-24 (charts print '26 NOV 2026 to 24 DEC 2026')",https://aeronav.faa.gov/d-tpp/2612/00662coktl.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAS
+arrivals,KDFW,stars/22/cycle,"d-TPP cycle 2612, effective 2026-11-26 to 2026-12-24 (charts print '26 NOV 2026 to 24 DEC 2026')",https://aeronav.faa.gov/d-tpp/2612/06039zroba.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDFW
+arrivals,KFLL,stars/9/cycle,"d-TPP cycle 2612, effective 2026-11-26 to 2026-12-24 (charts print '26 NOV 2026 to 24 DEC 2026')",https://aeronav.faa.gov/d-tpp/2612/00256torez.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KFLL
+arrivals,KATL,stars/7/cycle,"d-TPP cycle 2612, effective 2026-11-26 to 2026-12-24 (charts print '26 NOV 2026 to 24 DEC 2026')",https://aeronav.faa.gov/d-tpp/2612/00026sitth.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KATL
+arrivals,KMIA,stars/7/cycle,"d-TPP cycle 2612, effective 2026-11-26 to 2026-12-24 (charts print '26 NOV 2026 to 24 DEC 2026')",https://aeronav.faa.gov/d-tpp/2612/00744tarpn.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KMIA
+arrivals,KLAS,stars/0/cycle,"d-TPP cycle 2612, effective 2026-11-26 to 2026-12-24 (charts print '26 NOV 2026 to 24 DEC 2026')",https://aeronav.faa.gov/d-tpp/2612/00662blaid.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAS
+arrivals,KFLL,stars/3/cycle,"d-TPP cycle 2612, effective 2026-11-26 to 2026-12-24 (charts print '26 NOV 2026 to 24 DEC 2026')",https://aeronav.faa.gov/d-tpp/2612/00257dvall.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KFLL
+arrivals,KFLL,stars/8/cycle,"d-TPP cycle 2612, effective 2026-11-26 to 2026-12-24 (charts print '26 NOV 2026 to 24 DEC 2026')",https://aeronav.faa.gov/d-tpp/2612/00744teeky.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KFLL
+arrivals,KLAX,stars/10/cycle,"d-TPP cycle 2612, effective 2026-11-26 to 2026-12-24 (charts print '26 NOV 2026 to 24 DEC 2026')",https://aeronav.faa.gov/d-tpp/2612/00237irnmn.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,KMCO,stars/9/cycle,"d-TPP cycle 2612, effective 2026-11-26 to 2026-12-24 (charts print '26 NOV 2026 to 24 DEC 2026')",https://aeronav.faa.gov/d-tpp/2612/00571pricy.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KMCO
+arrivals,KDFW,stars/5/cycle,"d-TPP cycle 2612, effective 2026-11-26 to 2026-12-24 (charts print '26 NOV 2026 to 24 DEC 2026')",https://aeronav.faa.gov/d-tpp/2612/06039caine.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDFW
+arrivals,KMCO,stars/2/cycle,"d-TPP cycle 2612, effective 2026-11-26 to 2026-12-24 (charts print '26 NOV 2026 to 24 DEC 2026')",https://aeronav.faa.gov/d-tpp/2612/00571grnch.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KMCO
+arrivals,KEWR,stars/5/cycle,"d-TPP cycle 2612, effective 2026-11-26 to 2026-12-24 (charts print '26 NOV 2026 to 24 DEC 2026')",https://aeronav.faa.gov/d-tpp/2612/00285williamsport.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KEWR
+arrivals,KMCO,stars/10/cycle,"d-TPP cycle 2612, effective 2026-11-26 to 2026-12-24 (charts print '26 NOV 2026 to 24 DEC 2026')",https://aeronav.faa.gov/d-tpp/2612/00305shrek.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KMCO
+arrivals,KDTW,stars/11/cycle,"d-TPP cycle 2612, effective 2026-11-26 to 2026-12-24 (charts print '26 NOV 2026 to 24 DEC 2026')",https://aeronav.faa.gov/d-tpp/2612/00119lectr.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDTW
+arrivals,KSFO,stars/9/entry_fixes/3/navaid_name,Red Bluff,https://aeronav.faa.gov/d-tpp/2612/00375stins.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KSFO
+arrivals,KMIA,stars/2/entry_fixes/0/navaid_name,Key West,https://aeronav.faa.gov/d-tpp/2612/00257dvall.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KMIA
+arrivals,KIAH,stars/3/entry_fixes/0/navaid_name,Corpus Christi,https://aeronav.faa.gov/d-tpp/2612/05461duuuk.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KIAH
+arrivals,KFLL,stars/4/entry_fixes/0/navaid_name,Sarasota,https://aeronav.faa.gov/d-tpp/2612/00744fortl.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KFLL
+arrivals,KSEA,stars/3/entry_fixes/0/navaid_name,Tatoosh,https://aeronav.faa.gov/d-tpp/2612/00582jawbn.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KSEA
+arrivals,KDFW,stars/6/entry_fixes/0/navaid_name,Frankston,https://aeronav.faa.gov/d-tpp/2612/06039cedarcreek.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDFW
+arrivals,KMIA,stars/3/entry_fixes/0/navaid_name,Nassau,https://aeronav.faa.gov/d-tpp/2612/00257fowee.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KMIA
+arrivals,KSFO,stars/6/entry_fixes/1/navaid_name,Sacramento,https://aeronav.faa.gov/d-tpp/2612/00375pointreyes.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KSFO
+arrivals,KFLL,stars/2/entry_fixes/1/navaid_name,Freeport,https://aeronav.faa.gov/d-tpp/2612/00744dekal.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KFLL
+arrivals,KEWR,stars/5/entry_fixes/0/navaid_name,Slate Run,https://aeronav.faa.gov/d-tpp/2612/00285williamsport.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KEWR
+arrivals,KLAS,stars/3/entry_fixes/0/navaid_name,Daggett,https://aeronav.faa.gov/d-tpp/2612/00662creso.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAS
+arrivals,KJFK,stars/0/entry_fixes/0/navaid_name,Sea Isle,https://aeronav.faa.gov/d-tpp/2612/00610camrn.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KJFK
+arrivals,KSEA,stars/6/entry_fixes/0/navaid_name,Ephrata,https://aeronav.faa.gov/d-tpp/2612/00582skyko.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KSEA
+arrivals,KPHX,stars/3/entry_fixes/2/navaid_type,VORTAC,https://aeronav.faa.gov/d-tpp/2612/00322buntr.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KPHX
+arrivals,KFLL,stars/2/entry_fixes/0/navaid_type,VOR-DME,https://aeronav.faa.gov/d-tpp/2612/00744dekal.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KFLL
+arrivals,KMSP,stars/2/entry_fixes/1/navaid_type,VORTAC,https://aeronav.faa.gov/d-tpp/2612/00264gopher.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KMSP
+arrivals,KSFO,stars/9/entry_fixes/4/navaid_type,VORTAC,https://aeronav.faa.gov/d-tpp/2612/00375stins.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KSFO
+arrivals,KMIA,stars/2/entry_fixes/0/navaid_type,VORTAC,https://aeronav.faa.gov/d-tpp/2612/00257dvall.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KMIA
+arrivals,KLAX,stars/11/entry_fixes/3/navaid_type,VORTAC,https://aeronav.faa.gov/d-tpp/2612/00237kimmo.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,KLAS,stars/0/entry_fixes/2/navaid_type,VOR-DME,https://aeronav.faa.gov/d-tpp/2612/00662blaid.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAS
+arrivals,KSFO,stars/4/entry_fixes/0/navaid_type,VORTAC,https://aeronav.faa.gov/d-tpp/2612/00375modesto.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KSFO
+arrivals,KMSP,stars/3/entry_fixes/1/navaid_type,VORTAC,https://aeronav.faa.gov/d-tpp/2612/00264kaspr.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KMSP
+arrivals,KIAH,stars/13/entry_fixes/1/navaid_type,VORTAC,https://aeronav.faa.gov/d-tpp/2612/05461riice.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KIAH
+arrivals,KLAX,stars/14/entry_fixes/0/navaid_type,VORTAC,https://aeronav.faa.gov/d-tpp/2612/00237moorpark.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,KSFO,stars/9/entry_fixes/2/navaid_type,VORTAC,https://aeronav.faa.gov/d-tpp/2612/00375stins.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KSFO
+arrivals,KFLL,stars/3/entry_fixes/0/navaid_type,VORTAC,https://aeronav.faa.gov/d-tpp/2612/00257dvall.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KFLL
+arrivals,KSFO,stars/9/entry_fixes/3/lat,40.0989,https://aeronav.faa.gov/d-tpp/2612/00375stins.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KSFO
+arrivals,KIAH,stars/13/entry_fixes/3/lat,30.605,https://aeronav.faa.gov/d-tpp/2612/05461riice.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KIAH
+arrivals,KLAS,stars/0/entry_fixes/0/lat,37.6892,https://aeronav.faa.gov/d-tpp/2612/00662blaid.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAS
+arrivals,KSFO,stars/6/entry_fixes/0/lat,39.0532,https://aeronav.faa.gov/d-tpp/2612/00375pointreyes.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KSFO
+arrivals,LOWW,stars/10/entry_fixes/0/lat,46.378303,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf
+arrivals,KSEA,stars/6/entry_fixes/0/lat,47.3779,https://aeronav.faa.gov/d-tpp/2612/00582skyko.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KSEA
+arrivals,KPHX,stars/8/entry_fixes/0/lat,35.476,https://aeronav.faa.gov/d-tpp/2612/00322jesse.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KPHX
+arrivals,KPHX,stars/1/entry_fixes/0/lat,33.5961,https://aeronav.faa.gov/d-tpp/2612/00322blythe.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KPHX
+arrivals,KLGA,stars/1/entry_fixes/0/lat,41.215,https://aeronav.faa.gov/d-tpp/2612/00289milton.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLGA
+arrivals,KLAX,stars/21/entry_fixes/0/lat,33.1405,https://aeronav.faa.gov/d-tpp/2612/00237vista.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,KLAX,stars/15/entry_fixes/0/lat,33.1405,https://aeronav.faa.gov/d-tpp/2612/00237ocean.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,LOWW,stars/12/entry_fixes/0/lat,48.270156,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf
+arrivals,KSFO,stars/4/entry_fixes/1/lat,38.5653,https://aeronav.faa.gov/d-tpp/2612/00375modesto.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KSFO
+arrivals,KLAX,stars/11/entry_fixes/3/lat,33.9183,https://aeronav.faa.gov/d-tpp/2612/00237kimmo.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,LOWW,stars/5/entry_fixes/0/lat,48.520097,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf
+arrivals,KDEN,stars/10/entry_fixes/0/lon,-102.688,https://aeronav.faa.gov/d-tpp/2612/09077quail.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDEN
+arrivals,KIAH,stars/5/entry_fixes/0/lon,-94.038,https://aeronav.faa.gov/d-tpp/2612/05461gilco.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KIAH
+arrivals,KIAH,stars/12/entry_fixes/1/lon,-94.717,https://aeronav.faa.gov/d-tpp/2612/05461ohiio.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KIAH
+arrivals,KLAX,stars/12/entry_fixes/0/lon,-118.42,https://aeronav.faa.gov/d-tpp/2612/00237leena.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,KIAH,stars/13/entry_fixes/3/lon,-96.4207,https://aeronav.faa.gov/d-tpp/2612/05461riice.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KIAH
+arrivals,KLAX,stars/11/entry_fixes/0/lon,-118.577,https://aeronav.faa.gov/d-tpp/2612/00237kimmo.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,KMIA,stars/3/entry_fixes/0/lon,-77.4464,https://aeronav.faa.gov/d-tpp/2612/00257fowee.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KMIA
+arrivals,KMIA,stars/5/entry_fixes/0/lon,-81.7758,https://aeronav.faa.gov/d-tpp/2612/00257palmz.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KMIA
+arrivals,LOWW,stars/12/entry_fixes/0/lon,16.926322,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf
+arrivals,KSFO,stars/9/entry_fixes/3/lon,-122.236,https://aeronav.faa.gov/d-tpp/2612/00375stins.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KSFO
+arrivals,KMSP,stars/3/entry_fixes/1/lon,-93.3299,https://aeronav.faa.gov/d-tpp/2612/00264kaspr.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KMSP
+arrivals,KLAX,stars/19/entry_fixes/0/lon,-115.77,https://aeronav.faa.gov/d-tpp/2612/00237seavu.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,LOWW,stars/5/entry_fixes/0/lon,15.439292,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf
+arrivals,KLAX,stars/11/entry_fixes/3/lon,-117.53,https://aeronav.faa.gov/d-tpp/2612/00237kimmo.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,KPHX,stars/8/entry_fixes/0/lon,-108.873,https://aeronav.faa.gov/d-tpp/2612/00322jesse.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KPHX
+arrivals,KLAS,stars/5/entry_fixes/0/bearing_from_airport_deg,121.6,https://aeronav.faa.gov/d-tpp/2612/00662ishee.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAS
+arrivals,KMSP,stars/2/entry_fixes/0/bearing_from_airport_deg,308.1,https://aeronav.faa.gov/d-tpp/2612/00264gopher.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KMSP
+arrivals,KLGA,stars/1/entry_fixes/1/bearing_from_airport_deg,273.9,https://aeronav.faa.gov/d-tpp/2612/00289milton.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLGA
+arrivals,LOWW,stars/12/entry_fixes/0/bearing_from_airport_deg,56.0,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf
+arrivals,KPHX,stars/10/entry_fixes/0/bearing_from_airport_deg,116.1,https://aeronav.faa.gov/d-tpp/2612/00322sunss.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KPHX
+arrivals,LOWW,stars/5/entry_fixes/0/bearing_from_airport_deg,299.0,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf
+arrivals,KPHX,stars/10/entry_fixes/1/bearing_from_airport_deg,145.3,https://aeronav.faa.gov/d-tpp/2612/00322sunss.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KPHX
+arrivals,KEWR,stars/2/entry_fixes/1/bearing_from_airport_deg,297.5,https://aeronav.faa.gov/d-tpp/2612/00285penns.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KEWR
+arrivals,KIAH,stars/13/entry_fixes/2/bearing_from_airport_deg,335.8,https://aeronav.faa.gov/d-tpp/2612/05461riice.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KIAH
+arrivals,LOWW,stars/1/entry_fixes/0/bearing_from_airport_deg,255.7,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf
+arrivals,KMSP,stars/3/entry_fixes/1/bearing_from_airport_deg,182.5,https://aeronav.faa.gov/d-tpp/2612/00264kaspr.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KMSP
+arrivals,KSFO,stars/9/entry_fixes/3/bearing_from_airport_deg,2.5,https://aeronav.faa.gov/d-tpp/2612/00375stins.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KSFO
+arrivals,LOWW,stars/11/entry_fixes/0/bearing_from_airport_deg,27.0,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf
+arrivals,KLAS,stars/7/entry_fixes/0/bearing_from_airport_deg,194.6,https://aeronav.faa.gov/d-tpp/2612/00662larkk.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAS
+arrivals,LOWW,stars/13/entry_fixes/0/bearing_from_airport_deg,289.5,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf
+arrivals,LOWW,stars/6/entry_fixes/0/dist_nm,40.5,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf
+arrivals,KLAX,stars/11/entry_fixes/3/dist_nm,43.8,https://aeronav.faa.gov/d-tpp/2612/00237kimmo.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,KBOS,stars/3/entry_fixes/0/dist_nm,65.6,https://aeronav.faa.gov/d-tpp/2612/00058woons.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KBOS
+arrivals,KLAS,stars/7/entry_fixes/2/dist_nm,57.2,https://aeronav.faa.gov/d-tpp/2612/00662larkk.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAS
+arrivals,KLAS,stars/7/entry_fixes/0/dist_nm,122.2,https://aeronav.faa.gov/d-tpp/2612/00662larkk.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAS
+arrivals,KSFO,stars/9/entry_fixes/1/dist_nm,336.9,https://aeronav.faa.gov/d-tpp/2612/00375stins.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KSFO
+arrivals,KDFW,stars/6/entry_fixes/1/dist_nm,253.7,https://aeronav.faa.gov/d-tpp/2612/06039cedarcreek.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDFW
+arrivals,KMSP,stars/2/entry_fixes/0/dist_nm,106.6,https://aeronav.faa.gov/d-tpp/2612/00264gopher.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KMSP
+arrivals,KPHX,stars/3/entry_fixes/0/dist_nm,114.7,https://aeronav.faa.gov/d-tpp/2612/00322buntr.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KPHX
+arrivals,KJFK,stars/0/entry_fixes/0/dist_nm,104.0,https://aeronav.faa.gov/d-tpp/2612/00610camrn.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KJFK
+arrivals,KFLL,stars/3/entry_fixes/0/dist_nm,126.3,https://aeronav.faa.gov/d-tpp/2612/00257dvall.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KFLL
+arrivals,KLAX,stars/14/entry_fixes/0/dist_nm,128.3,https://aeronav.faa.gov/d-tpp/2612/00237moorpark.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,KDEN,stars/10/entry_fixes/1/dist_nm,79.4,https://aeronav.faa.gov/d-tpp/2612/09077quail.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KDEN
+arrivals,KLAX,stars/14/entry_fixes/1/dist_nm,34.2,https://aeronav.faa.gov/d-tpp/2612/00237moorpark.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAX
+arrivals,KLAS,stars/7/entry_fixes/1/dist_nm,96.9,https://aeronav.faa.gov/d-tpp/2612/00662larkk.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KLAS
+arrivals,KLAS,holding_fixes/0/lat,35.9958,https://aeronav.faa.gov/d-tpp/2612/00662blaid.pdf | https://aeronav.faa.gov/d-tpp/2612/00662ishee.pdf | https://aeronav.faa.gov/d-tpp/2612/00662larkk.pdf | https://aeronav.faa.gov/d-tpp/2612/00662pumle.pdf
+arrivals,LOWW,holding_fixes/2/lat,48.574558,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf
+arrivals,KSEA,holding_fixes/0/lon,-122.31,https://aeronav.faa.gov/d-tpp/2612/00582skyko.pdf
+arrivals,LOWW,holding_fixes/1/lon,15.355536,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf
+arrivals,KSFO,stars/6/common_route/1,HADLY,https://aeronav.faa.gov/d-tpp/2612/00375pointreyes.pdf | https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/results/?cycle=2612&ident=KSFO
+arrivals,LFPG,systems/0/fixes/1,KOLIV,https://www.eurocontrol.int/sites/default/files/2026-10/eurocontrol-point-merge-catalogue-july-2026.pdf
+arrivals,LOWW,holding_fixes/6/inbound_course_deg,273.9,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf
+arrivals,LOWW,holding_fixes/0/inbound_course_deg,38.6,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf
+arrivals,LOWW,holding_fixes/4/inbound_course_mag_deg,103.0,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf
+arrivals,LOWW,holding_fixes/0/inbound_course_mag_deg,34.0,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf
+arrivals,LOWW,holding_fixes/3/turn,R,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf
+arrivals,LOWW,holding_fixes/2/turn,R,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf
+arrivals,LOWW,holding_fixes/0/leg,1 MIN,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf
+arrivals,LOWW,holding_fixes/5/leg,1 MIN,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf
+arrivals,LOWW,holding_fixes/5/bearing_from_airport_deg,206.0,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf
+arrivals,LOWW,holding_fixes/6/bearing_from_airport_deg,140.5,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf
+arrivals,LOWW,holding_fixes/1/dist_nm,50.4,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf
+arrivals,LOWW,holding_fixes/2/dist_nm,28.3,https://eaip.austrocontrol.at/lo/261127/Charts/LOWW/LO_AD_2_LOWW_11-1_en.pdf

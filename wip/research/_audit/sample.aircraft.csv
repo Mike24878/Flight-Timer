@@ -1,0 +1,557 @@
+table,key,column,value,source_url,secondary
+aircraft,A19N,variant_notes,A319neo WV054 (highest non-ACJ MTOW); ACJ319neo WV120 MTOW 78200 excluded,,N
+aircraft,A19N,mlw_kg,62800,https://aircraft.airbus.com/sites/g/files/jlcbta126/files/2023-12/ac_a319_1223.pdf,N
+aircraft,A20N,model,A320neo,,N
+aircraft,A20N,engines,2,https://www.faa.gov/documentLibrary/media/Order/JO_7360.1G_Aircraft_Type_Designators_FINAL.pdf,N
+aircraft,A20N,wake_category,M; RECAT-EU D,https://www.easa.europa.eu/en/downloads/117238/en,N
+aircraft,A20N,mlw_kg,68400,https://aircraft.airbus.com/sites/g/files/jlcbta126/files/2024-06/AC_A320_0624.pdf,N
+aircraft,A20N,oew_kg,44300,https://en.wikipedia.org/wiki/Airbus_A320neo_family,Y
+aircraft,A20N,max_fuel_l,23740,https://aircraft.airbus.com/sites/g/files/jlcbta126/files/2024-06/AC_A320_0624.pdf,N
+aircraft,A21N,manufacturer,Airbus,,N
+aircraft,A21N,mzfw_kg,75600,https://aircraft.airbus.com/sites/g/files/jlcbta126/files/2024-06/AC_A321_0624.pdf,N
+aircraft,A21N,range_published_km,8700,https://www.airbus.com/sites/g/files/jlcbta136/files/2025-11/Airbus-A320-Family-Facts-and-Figures-November-2025.pdf,N
+aircraft,A21N,range_payload_basis,A321XLR (101 t) as printed in Airbus A320 Family Facts & Figures; A321LR (97 t) 7400 km,https://www.airbus.com/sites/g/files/jlcbta136/files/2025-11/Airbus-A320-Family-Facts-and-Figures-November-2025.pdf,N
+aircraft,A21N,wingspan_m,35.8,https://www.airbus.com/sites/g/files/jlcbta136/files/2025-11/Airbus-A320-Family-Facts-and-Figures-November-2025.pdf,N
+aircraft,A318,mzfw_kg,54500,https://aircraft.airbus.com/sites/g/files/jlcbta126/files/2024-06/AC_A318_0624.pdf,N
+aircraft,A318,cruise_mach,0.78,https://en.wikipedia.org/wiki/Airbus_A318,Y
+aircraft,A318,length_m,31.44,https://en.wikipedia.org/wiki/Airbus_A320_family,Y
+aircraft,A318,takeoff_field_length_m,1780,https://en.wikipedia.org/wiki/Airbus_A320_family,Y
+aircraft,A318,in_production,N,https://en.wikipedia.org/wiki/Airbus_A320_family,Y
+aircraft,A319,model,A319,,N
+aircraft,A319,mzfw_kg,58500,https://aircraft.airbus.com/sites/g/files/jlcbta126/files/2023-12/ac_a319_1223.pdf,N
+aircraft,A319,typical_seats_2class,124,https://www.airbus.com/sites/g/files/jlcbta136/files/2025-11/Airbus-A320-Family-Facts-and-Figures-November-2025.pdf,N
+aircraft,A319,cruise_mach,0.78,https://en.wikipedia.org/wiki/Airbus_A319,Y
+aircraft,A320,model,A320,,N
+aircraft,A320,wingspan_m,35.8,https://www.airbus.com/sites/g/files/jlcbta136/files/2025-11/Airbus-A320-Family-Facts-and-Figures-November-2025.pdf,N
+aircraft,A320,in_production,N,https://en.wikipedia.org/wiki/Airbus_A320_family,Y
+aircraft,A321,mtow_kg,93500,https://aircraft.airbus.com/sites/g/files/jlcbta126/files/2024-06/AC_A321_0624.pdf,N
+aircraft,A321,wingspan_m,35.8,https://www.airbus.com/sites/g/files/jlcbta136/files/2025-11/Airbus-A320-Family-Facts-and-Figures-November-2025.pdf,N
+aircraft,A321,first_flight_year,1993,https://en.wikipedia.org/wiki/Airbus_A320_family,Y
+aircraft,A332,wake_category,H; RECAT-EU B,https://www.easa.europa.eu/en/downloads/117238/en,N
+aircraft,A332,mlw_kg,182000,https://aircraft.airbus.com/sites/g/files/jlcbta126/files/2023-08/ac_a330_jul2023_0.pdf,N
+aircraft,A332,max_fuel_l,139090,https://aircraft.airbus.com/sites/g/files/jlcbta126/files/2023-08/ac_a330_jul2023_0.pdf,N
+aircraft,A332,typical_seats_2class,210-250,https://www.airbus.com/sites/g/files/jlcbta136/files/2023-06/Airbus-A330-Facts-and-Figures-June%202023.pdf,N
+aircraft,A332,cruise_mach,0.81,https://skybrary.aero/aircraft/a332,Y
+aircraft,A332,takeoff_field_length_m,2300,https://skybrary.aero/aircraft/a332,Y
+aircraft,A332,approach_speed_kt,140,https://skybrary.aero/aircraft/a332,Y
+aircraft,A333,mlw_kg,187000,https://aircraft.airbus.com/sites/g/files/jlcbta126/files/2023-08/ac_a330_jul2023_0.pdf,N
+aircraft,A333,max_fuel_l,97530,https://aircraft.airbus.com/sites/g/files/jlcbta126/files/2023-08/ac_a330_jul2023_0.pdf,N
+aircraft,A333,cruise_mach,0.81,https://skybrary.aero/aircraft/a333,Y
+aircraft,A333,wingspan_m,60.3,https://www.airbus.com/sites/g/files/jlcbta136/files/2023-06/Airbus-A330-Facts-and-Figures-June%202023.pdf,N
+aircraft,A333,icao_aerodrome_ref_code,4E,https://skybrary.aero/aircraft/a333,Y
+aircraft,A338,pax_max_cert,406,https://www.airbus.com/sites/g/files/jlcbta136/files/2023-06/Airbus-A330-Facts-and-Figures-June%202023.pdf,N
+aircraft,A339,wake_category,H; RECAT-EU B,https://www.easa.europa.eu/en/downloads/117238/en,N
+aircraft,A342,mzfw_kg,173000,https://aircraft.airbus.com/sites/g/files/jlcbta126/files/2023-08/ac_a340-200_300_jul2023.pdf,N
+aircraft,A342,typical_seats_2class,303,https://en.wikipedia.org/wiki/Airbus_A340,Y
+aircraft,A342,length_m,59.4,https://en.wikipedia.org/wiki/Airbus_A340,Y
+aircraft,A342,takeoff_field_length_m,2900,https://en.wikipedia.org/wiki/Airbus_A340,Y
+aircraft,A342,faa_adg,V,https://en.wikipedia.org/wiki/Airbus_A340 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y
+aircraft,A343,manufacturer,Airbus,,N
+aircraft,A343,oew_kg,131000,https://en.wikipedia.org/wiki/Airbus_A340,Y
+aircraft,A345,variant_notes,A340-500 WV101; fuel 214066 L (production) to 222036 L (option) - column mapping in AC table was ambiguous in extraction; AC standard seating 313,,N
+aircraft,A345,engine_type,turbofan,https://www.faa.gov/air_traffic/publications/media/aircraft_characteristics.pdf,N
+aircraft,A345,mtow_kg,380000,https://www.airbus.com/sites/default/files/2022-08/Airbus-Commercial-Aircraft-AC-A340-500_600.pdf,N
+aircraft,A346,engines,4,https://www.faa.gov/air_traffic/publications/media/aircraft_characteristics.pdf,N
+aircraft,A359,mtow_kg,283000,https://aircraft.airbus.com/en/aircraft/a350/a350-900,N
+aircraft,A359,max_fuel_l,166488,https://aircraft.airbus.com/en/aircraft/a350/a350-900,N
+aircraft,A359,cruise_mach,0.85,https://aircraft.airbus.com/en/aircraft/a350/a350-900,N
+aircraft,A35K,manufacturer,Airbus,,N
+aircraft,A35K,in_production,Y,https://en.wikipedia.org/wiki/Airbus_A350,Y
+aircraft,A388,length_m,73,https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a380,N
+aircraft,A388,in_production,N,https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a380,N
+aircraft,A306,model,A300-600,,N
+aircraft,A306,mtow_kg,171700,https://www.aircraft.airbus.com/sites/default/files/2023-02/Airbus-Commercial-Aircraft-AC-A300-600-Dec-2009.pdf,N
+aircraft,A30B,oew_kg,88505,https://en.wikipedia.org/wiki/Airbus_A300,Y
+aircraft,A30B,range_published_km,5375,https://en.wikipedia.org/wiki/Airbus_A300,Y
+aircraft,A30B,length_m,53.61,https://en.wikipedia.org/wiki/Airbus_A300,Y
+aircraft,A30B,takeoff_field_length_m,2300,https://en.wikipedia.org/wiki/Airbus_A300,Y
+aircraft,A310,typical_seats_1class,243,https://www.aircraft.airbus.com/sites/default/files/2023-02/Airbus-Commercial-Aircraft-AC-A310-Dec-2009.pdf,N
+aircraft,A310,range_published_km,9540,https://en.wikipedia.org/wiki/Airbus_A310,Y
+aircraft,A310,wingspan_m,43.90,https://en.wikipedia.org/wiki/Airbus_A310,Y
+aircraft,A400,manufacturer,Airbus,,N
+aircraft,A400,wake_category,H; RECAT-EU C,https://www.easa.europa.eu/en/downloads/117238/en,N
+aircraft,A400,cruise_ktas,422,https://en.wikipedia.org/wiki/Airbus_A400M_Atlas,Y
+aircraft,A400,wingspan_m,42.4,https://en.wikipedia.org/wiki/Airbus_A400M_Atlas,Y
+aircraft,A3ST,length_m,56.15,https://en.wikipedia.org/wiki/Airbus_Beluga,Y
+aircraft,A337,model,A330-700 Beluga XL,,N
+aircraft,A337,variant_notes,"BelugaXL (A330-743L) WV000; usable fuel given as 73000 kg at 0.785 kg/l, converted to litres; engines RR Trent 700",,N
+aircraft,A337,engines,2,https://www.faa.gov/documentLibrary/media/Order/JO_7360.1G_Aircraft_Type_Designators_FINAL.pdf,N
+aircraft,A337,oew_kg,127500,https://en.wikipedia.org/wiki/Airbus_BelugaXL,Y
+aircraft,A337,range_published_km,4300,https://en.wikipedia.org/wiki/Airbus_BelugaXL,Y
+aircraft,A337,length_m,63.1,https://en.wikipedia.org/wiki/Airbus_BelugaXL,Y
+aircraft,B712,manufacturer,Boeing,,N
+aircraft,B712,cruise_ktas,438,https://en.wikipedia.org/wiki/Boeing_717,Y
+aircraft,B712,max_ceiling_ft,37000,https://en.wikipedia.org/wiki/Boeing_717,Y
+aircraft,B712,wingspan_m,28.45,https://en.wikipedia.org/wiki/Boeing_717,Y
+aircraft,B733,mlw_kg,52889,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,N
+aircraft,B733,max_payload_kg,15404,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,N
+aircraft,B733,typical_seats_1class,134,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,N
+aircraft,B734,mzfw_kg,53070,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,N
+aircraft,B734,length_m,36.45,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,N
+aircraft,B735,mtow_kg,61689,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,N
+aircraft,B735,pax_max_cert,149,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf,N
+aircraft,B735,cruise_ktas,427,https://en.wikipedia.org/wiki/Boeing_737_Classic,Y
+aircraft,B735,takeoff_field_length_m,2630,https://en.wikipedia.org/wiki/Boeing_737_Classic,Y
+aircraft,B735,in_production,N,https://en.wikipedia.org/wiki/Boeing_737_Classic,Y
+aircraft,B736,model,737-600,,N
+aircraft,B736,engine_type,turbofan,https://www.faa.gov/air_traffic/publications/media/aircraft_characteristics.pdf,N
+aircraft,B736,mlw_kg,55111,https://www.boeing.com/content/dam/boeing/boeingdotcom/commercial/airports/acaps/737.pdf,N
+aircraft,B736,range_published_km,5991,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation,Y
+aircraft,B737,model,737-700,,N
+aircraft,B737,mtow_kg,70080,https://www.boeing.com/content/dam/boeing/boeingdotcom/commercial/airports/acaps/737.pdf,N
+aircraft,B737,in_production,N,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation,Y
+aircraft,B738,max_fuel_l,26022,https://www.boeing.com/content/dam/boeing/boeingdotcom/commercial/airports/acaps/737.pdf,N
+aircraft,B738,typical_seats_2class,160,https://www.boeing.com/content/dam/boeing/boeingdotcom/commercial/airports/acaps/737.pdf,N
+aircraft,B738,cruise_mach,0.785,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation,Y
+aircraft,B739,variant_notes,"737-900ER with winglets (187,700 lb), highest MTOW under B739; fuel 26025 L base (27974 / 29666 L with 1 / 2 aux tanks); 737-900 (non-ER): MTOW 79016 MLW 66814 MZFW 63639 OEW 42901; 1-class 186 with mid exit door",,N
+aircraft,B739,engine_type,turbofan,https://www.faa.gov/air_traffic/publications/media/aircraft_characteristics.pdf,N
+aircraft,B739,wingspan_m,35.79,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation,Y
+aircraft,B739,faa_adg,III,https://en.wikipedia.org/wiki/Boeing_737_Next_Generation ; https://www.boeing.com/content/dam/boeing/boeingdotcom/commercial/airports/acaps/737.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y
+aircraft,B37M,model,737 MAX 7,,N
+aircraft,B37M,range_published_km,7040,https://www.boeing.com/commercial/737max,N
+aircraft,B37M,length_m,35.56,https://www.boeing.com/commercial/737max,N
+aircraft,B37M,first_flight_year,2018,https://en.wikipedia.org/wiki/Boeing_737_MAX,Y
+aircraft,B38M,max_ceiling_ft,41000,https://en.wikipedia.org/wiki/Boeing_737_MAX,Y
+aircraft,B39M,max_fuel_l,25817,https://www.boeing.com/content/dam/boeing/boeingdotcom/commercial/airports/acaps/737MAX.pdf,N
+aircraft,B39M,range_published_km,6110,https://www.boeing.com/commercial/737max,N
+aircraft,B39M,max_ceiling_ft,41000,https://en.wikipedia.org/wiki/Boeing_737_MAX,Y
+aircraft,B39M,length_m,42.11,https://www.boeing.com/commercial/737max,N
+aircraft,B39M,in_production,Y,https://en.wikipedia.org/wiki/Boeing_737_MAX,Y
+aircraft,B3XM,manufacturer,Boeing,,N
+aircraft,B3XM,max_fuel_l,25816,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737MAX_RevK.pdf,N
+aircraft,B3XM,typical_seats_2class,204,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737MAX_RevK.pdf,N
+aircraft,B742,model,747-200,,N
+aircraft,B742,engines,4,https://www.faa.gov/air_traffic/publications/media/aircraft_characteristics.pdf,N
+aircraft,B744,oew_kg,184566,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/747-400_Rev_F.pdf,N
+aircraft,B744,range_published_km,14045,https://en.wikipedia.org/wiki/Boeing_747-400,Y
+aircraft,B744,cruise_mach,0.855,https://en.wikipedia.org/wiki/Boeing_747,Y
+aircraft,B744,length_m,70.66,https://en.wikipedia.org/wiki/Boeing_747-400,Y
+aircraft,B748,range_published_km,14320,https://en.wikipedia.org/wiki/Boeing_747-8,Y
+aircraft,B748,in_production,N,https://en.wikipedia.org/wiki/Boeing_747,Y
+aircraft,BLCF,range_published_km,7800,https://en.wikipedia.org/wiki/Boeing_Dreamlifter,Y
+aircraft,B752,mtow_kg,115666,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/757_Rev_H.pdf,N
+aircraft,B752,mlw_kg,95254,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/757_Rev_H.pdf,N
+aircraft,B752,max_fuel_l,42684,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/757_Rev_H.pdf,N
+aircraft,B752,pax_max_cert,239,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/757_Rev_H.pdf ; https://en.wikipedia.org/wiki/Boeing_757,N
+aircraft,B753,mtow_kg,122449,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/757_Rev_H.pdf,N
+aircraft,B753,max_payload_kg,30935,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/757_Rev_H.pdf,N
+aircraft,B753,max_ceiling_ft,42000,https://en.wikipedia.org/wiki/Boeing_757,Y
+aircraft,B753,first_flight_year,1998,https://en.wikipedia.org/wiki/Boeing_757,Y
+aircraft,B762,wake_category,H; RECAT-EU C,https://www.easa.europa.eu/en/downloads/117238/en,N
+aircraft,B762,takeoff_field_length_m,2480,https://en.wikipedia.org/wiki/Boeing_767,Y
+aircraft,B763,engines,2,https://www.faa.gov/air_traffic/publications/media/aircraft_characteristics.pdf,N
+aircraft,B763,engine_type,turbofan,https://www.faa.gov/air_traffic/publications/media/aircraft_characteristics.pdf,N
+aircraft,B763,max_payload_kg,43798,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf,N
+aircraft,B763,max_ceiling_ft,43100,https://en.wikipedia.org/wiki/Boeing_767,Y
+aircraft,B763,length_m,54.94,https://www.boeing.com/commercial/767,N
+aircraft,B763,faa_adg,IV,https://www.boeing.com/commercial/767 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N
+aircraft,B763,first_flight_year,1986,https://en.wikipedia.org/wiki/Boeing_767,Y
+aircraft,B764,max_fuel_l,91379,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf,N
+aircraft,B764,typical_seats_2class,296,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf,N
+aircraft,B764,faa_adg,IV,https://en.wikipedia.org/wiki/Boeing_767 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y
+aircraft,B772,engines,2,https://www.faa.gov/air_traffic/publications/media/aircraft_characteristics.pdf,N
+aircraft,B772,mtow_kg,297550,https://www.boeing.com/commercial/777,N
+aircraft,B772,max_payload_kg,56948,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200-200ER-300_Rev_E.pdf,N
+aircraft,B772,length_m,63.73,https://www.boeing.com/commercial/777,N
+aircraft,B773,engine_type,turbofan,https://www.faa.gov/air_traffic/publications/media/aircraft_characteristics.pdf,N
+aircraft,B773,wingspan_m,60.93,https://en.wikipedia.org/wiki/Boeing_777,Y
+aircraft,B773,first_flight_year,1997,https://en.wikipedia.org/wiki/Boeing_777,Y
+aircraft,B77L,max_fuel_l,181283,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200LR-300ER-F_Rev_G.pdf,N
+aircraft,B77L,range_published_km,15740,https://www.boeing.com/commercial/777,N
+aircraft,B77L,wingspan_m,64.80,https://www.boeing.com/commercial/777,N
+aircraft,B77L,faa_adg,V,https://www.boeing.com/commercial/777 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N
+aircraft,B77W,model,777-300ER,,N
+aircraft,B77W,mtow_kg,351534,https://skybrary.aero/aircraft/b77w | https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200LR-300ER-F_Rev_G.pdf,N
+aircraft,B77W,landing_field_length_m,1800,https://skybrary.aero/aircraft/b77w,Y
+aircraft,B77W,first_flight_year,2003,https://en.wikipedia.org/wiki/Boeing_777,Y
+aircraft,B779,model,777-9,,N
+aircraft,B779,engine_type,turbofan,https://www.faa.gov/documentLibrary/media/Order/JO_7360.1G_Aircraft_Type_Designators_FINAL.pdf,N
+aircraft,B779,wake_category,H; RECAT-EU B,https://www.easa.europa.eu/en/downloads/117238/en,N
+aircraft,B779,oew_kg,181437,https://en.wikipedia.org/wiki/Boeing_777X,Y
+aircraft,B779,typical_seats_2class,426,https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777X_Rev_G.pdf,N
+aircraft,B788,manufacturer,Boeing,,N
+aircraft,B788,engines,2,https://www.faa.gov/air_traffic/publications/media/aircraft_characteristics.pdf,N
+aircraft,B788,wake_category,H; RECAT-EU B,https://www.easa.europa.eu/en/downloads/117238/en,N
+aircraft,B789,engine_type,turbofan,https://www.faa.gov/air_traffic/publications/media/aircraft_characteristics.pdf,N
+aircraft,B789,wake_category,H; RECAT-EU B,https://www.easa.europa.eu/en/downloads/117238/en,N
+aircraft,B78X,takeoff_field_length_m,2800,https://en.wikipedia.org/wiki/Boeing_787_Dreamliner,Y
+aircraft,MD11,engine_type,turbofan,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11,Y
+aircraft,MD11,wake_category,H; RECAT-EU C,https://www.easa.europa.eu/en/downloads/117238/en,N
+aircraft,MD11,cruise_ktas,479,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11,Y
+aircraft,MD82,wake_category,M; RECAT-EU D,https://www.easa.europa.eu/en/downloads/117238/en,N
+aircraft,MD82,first_flight_year,1981,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y
+aircraft,MD87,engines,2,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y
+aircraft,MD87,length_m,39.75,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y
+aircraft,MD88,typical_seats_1class,155,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80,Y
+aircraft,MD90,oew_kg,40007,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-90,Y
+aircraft,MD90,cruise_ktas,439,https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-90,Y
+aircraft,DC10,model,DC-10,,N
+aircraft,DC10,engines,3,https://en.wikipedia.org/wiki/McDonnell_Douglas_DC-10,Y
+aircraft,DC10,mtow_kg,251744,https://en.wikipedia.org/wiki/McDonnell_Douglas_DC-10,Y
+aircraft,KC35,model,KC-135,,N
+aircraft,KC35,length_m,41.53,https://en.wikipedia.org/wiki/Boeing_KC-135_Stratotanker,Y
+aircraft,K35R,wake_category,H; RECAT-EU C,https://www.easa.europa.eu/en/downloads/117238/en,N
+aircraft,K35R,first_flight_year,1956,https://en.wikipedia.org/wiki/Boeing_KC-135_Stratotanker,Y
+aircraft,C17,manufacturer,McDonnell Douglas/Boeing,,N
+aircraft,C17,first_flight_year,1991,https://en.wikipedia.org/wiki/Boeing_C-17_Globemaster_III,Y
+aircraft,E75L,wake_category,M; RECAT-EU E,https://www.easa.europa.eu/en/downloads/117238/en,N
+aircraft,E75L,typical_seats_1class,78,https://www.embraer.com/media/5hun3qcb/e175_spec.pdf,N
+aircraft,E75L,cruise_ktas,430,https://en.wikipedia.org/wiki/Embraer_E-Jet_family,Y
+aircraft,E75S,oew_kg,21886,https://www.embraer.com/media/5hun3qcb/e175_spec.pdf,N
+aircraft,E75S,typical_seats_1class,78,https://www.embraer.com/media/5hun3qcb/e175_spec.pdf,N
+aircraft,E75S,cruise_ktas,430,https://en.wikipedia.org/wiki/Embraer_E-Jet_family,Y
+aircraft,E75S,wingspan_m,26.0,https://www.embraercommercialaviation.com/wp-content/uploads/2017/06/E175-APM_APM_175-1.pdf (APM Rev 22 2024-11-29),N
+aircraft,E75S,faa_adg,III,https://www.embraercommercialaviation.com/wp-content/uploads/2017/06/E175-APM_APM_175-1.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N
+aircraft,E75S,first_flight_year,2003,https://en.wikipedia.org/wiki/Embraer_E-Jet_family,Y
+aircraft,E170,engines,2,https://www.embraercommercialaviation.com/wp-content/uploads/2017/06/Embraer_spec_E170_web-EN.pdf,N
+aircraft,E170,mtow_kg,37200,https://www.embraercommercialaviation.com/wp-content/uploads/2017/06/Embraer_spec_E170_web-EN.pdf,N
+aircraft,E170,oew_kg,21137,https://www.embraercommercialaviation.com/wp-content/uploads/2017/06/Embraer_spec_E170_web-EN.pdf,N
+aircraft,E170,range_payload_basis,"full pax, LRC, typical mission reserves (LR)",https://www.embraercommercialaviation.com/wp-content/uploads/2017/06/Embraer_spec_E170_web-EN.pdf,N
+aircraft,E170,approach_speed_kt,124,https://skybrary.aero/aircraft/e170,Y
+aircraft,E170,faa_aac,C,https://skybrary.aero/aircraft/e170,Y
+aircraft,E170,first_flight_year,2002,https://skybrary.aero/aircraft/e170,Y
+aircraft,E190,engine_type,turbofan,,N
+aircraft,E190,wake_category,M; RECAT-EU E,https://www.eurocontrol.int/archive_download/all/node/13669 ; https://www.faa.gov/documentLibrary/media/Order/2024-04-29_FAA_Order_JO_7360.1J_Aircraft_Type_Designators--post.pdf,N
+aircraft,E190,range_published_km,4445,https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/Embraer_spec_190_web.pdf,N
+aircraft,E190,length_m,36.24,https://embraer.com/media/jwsj1u1u/e190apm_apm_190-1.pdf (APM Rev 24 2024-11-29),N
+aircraft,E190,takeoff_field_length_m,1830,https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/Embraer_spec_190_web.pdf,N
+aircraft,E195,manufacturer,Embraer,https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/Embraer_spec_195_web.pdf,N
+aircraft,E195,variant_notes,"LR version; AR: MTOW 52290 kg, range 4260 km",https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/Embraer_spec_195_web.pdf,N
+aircraft,E195,mzfw_kg,42500,https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/Embraer_spec_195_web.pdf,N
+aircraft,E195,max_payload_kg,13917,https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/Embraer_spec_195_web.pdf,N
+aircraft,E290,typical_seats_1class,106,https://www.embraer.com/media/e5whgknk/e190-e2_spec.pdf,N
+aircraft,E290,max_ceiling_ft,41000,https://www.embraer.com/media/e5whgknk/e190-e2_spec.pdf,N
+aircraft,E290,faa_adg,III,https://www.embraer.com/media/vmsjxvk5/e-jets-e2_apm_e-jetse2.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N
+aircraft,E290,first_flight_year,2016,https://en.wikipedia.org/wiki/Embraer_E-Jet_E2_family,Y
+aircraft,E295,range_published_km,5556,https://www.embraer.com/media/q5sll1p5/e195-e2-spec.pdf,N
+aircraft,E295,length_m,41.6,https://www.embraer.com/media/vmsjxvk5/e-jets-e2_apm_e-jetse2.pdf (APM Rev 25 2024-11-29),N
+aircraft,E295,takeoff_field_length_m,1840,https://www.embraer.com/media/q5sll1p5/e195-e2-spec.pdf,N
+aircraft,E295,faa_adg,III,https://www.embraer.com/media/vmsjxvk5/e-jets-e2_apm_e-jetse2.pdf ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,N
+aircraft,E295,freighter_variant,N,,N
+aircraft,E145,model,ERJ 145 (EMB-145),https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/APM_ERJ145.pdf,N
+aircraft,E145,variant_notes,"EMB-145LR shown; ER: MTOW 20600 kg, 5146 l fuel (APM-145 Rev N 2007-01-29). ERJ 145XR is a separate row (E45X)",https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/APM_ERJ145.pdf,N
+aircraft,E145,mzfw_kg,17900,https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/APM_ERJ145.pdf,N
+aircraft,E145,oew_kg,12114,https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/APM_ERJ145.pdf,N
+aircraft,E135,max_payload_kg,4499,https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/APM_ERJ135.pdf,N
+aircraft,E135,cruise_mach,0.78,https://en.wikipedia.org/wiki/Embraer_ERJ_family,Y
+aircraft,E135,wingspan_m,20.04,https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/APM_ERJ135.pdf,N
+aircraft,CRJ9,model,CRJ900 (CL-600-2D24),https://customer.aero.bombardier.com/webd/BAG/CustSite/BRAD/RACSDocument.nsf/51aae8b2b3bfdf6685256c300045ff31/ec63f8639ff3ab9d85257c1500635bd8/$FILE/ATTQF1EY.pdf,N
+aircraft,CRJ9,pax_max_cert,86,https://customer.aero.bombardier.com/webd/BAG/CustSite/BRAD/RACSDocument.nsf/51aae8b2b3bfdf6685256c300045ff31/ec63f8639ff3ab9d85257c1500635bd8/$FILE/ATTQF1EY.pdf,N
+aircraft,CRJ9,landing_field_length_m,1630,https://en.wikipedia.org/wiki/Bombardier_CRJ700_series,Y
+aircraft,CRJ9,freighter_variant,N,https://customer.aero.bombardier.com/webd/BAG/CustSite/BRAD/RACSDocument.nsf/51aae8b2b3bfdf6685256c300045ff31/ec63f8639ff3ab9d85257c1500635bd8/$FILE/ATTQF1EY.pdf,N
+aircraft,AT76,variant_notes,max fuel load 5000 kg (no litre figure published on page); range basis: max pax,https://www.atr-aircraft.com/our-aircraft/atr-72-600/ (ATR 72-600F freighter page linked there),N
+aircraft,AT76,mzfw_kg,21000,https://www.atr-aircraft.com/our-aircraft/atr-72-600/ (ATR 72-600F freighter page linked there),N
+aircraft,AT76,max_ceiling_ft,25000,https://en.wikipedia.org/wiki/ATR_72,Y
+aircraft,AT76,takeoff_field_length_m,1304,https://www.atr-aircraft.com/our-aircraft/atr-72-600/ (ATR 72-600F freighter page linked there),N
+aircraft,AT76,faa_adg,III,https://en.wikipedia.org/wiki/ATR_72 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y
+aircraft,AT76,freighter_variant,both,https://www.atr-aircraft.com/our-aircraft/atr-72-600/ (ATR 72-600F freighter page linked there),N
+aircraft,AT75,manufacturer,ATR,https://www.atr-aircraft.com/wp-content/uploads/2020/07/72-500.pdf,N
+aircraft,AT75,engine_type,turboprop,https://www.atr-aircraft.com/wp-content/uploads/2020/07/72-500.pdf,N
+aircraft,AT75,range_payload_basis,max pax,https://www.atr-aircraft.com/wp-content/uploads/2020/07/72-500.pdf,N
+aircraft,AT75,cruise_ktas,275,https://www.atr-aircraft.com/wp-content/uploads/2020/07/72-500.pdf,N
+aircraft,AT45,engines,2,https://www.atr-aircraft.com/wp-content/uploads/2020/07/42-500.pdf,N
+aircraft,AT45,mzfw_kg,16700,https://www.atr-aircraft.com/wp-content/uploads/2020/07/42-500.pdf,N
+aircraft,AT72,manufacturer,ATR,https://www.atr-aircraft.com/wp-content/uploads/2020/07/72-200.pdf,N
+aircraft,AT72,engine_type,turboprop,https://www.atr-aircraft.com/wp-content/uploads/2020/07/72-200.pdf,N
+aircraft,AT72,wingspan_m,27.05,https://www.atr-aircraft.com/wp-content/uploads/2020/07/72-500.pdf,N
+aircraft,AT72,freighter_variant,both,https://en.wikipedia.org/wiki/ATR_72,Y
+aircraft,AT43,length_m,22.67,https://www.atr-aircraft.com/regional-mobility/regional-aircraft/atr-42-600/,N
+aircraft,AT43,freighter_variant,both,https://en.wikipedia.org/wiki/ATR_42,Y
+aircraft,CRJ2,faa_adg,II,https://en.wikipedia.org/wiki/Bombardier_CRJ100/200 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y
+aircraft,CRJ2,faa_aac,C,https://skybrary.aero/aircraft/crj2,Y
+aircraft,AT46,engine_type,turboprop,https://www.atr-aircraft.com/regional-mobility/regional-aircraft/atr-42-600/,N
+aircraft,AT46,wake_category,M,https://www.faa.gov/documentLibrary/media/Order/2024-04-29_FAA_Order_JO_7360.1J_Aircraft_Type_Designators--post.pdf,N
+aircraft,AT46,freighter_variant,both,https://en.wikipedia.org/wiki/ATR_42,Y
+aircraft,AT46,first_flight_year,2010,https://en.wikipedia.org/wiki/ATR_42,Y
+aircraft,DH8D,oew_kg,17885,https://dehavilland.com/wp-content/uploads/2026/07/DHC_Dash8_Spec-Sheet_v11_Digital.pdf,N
+aircraft,DH8D,max_fuel_l,6526,https://en.wikipedia.org/wiki/De_Havilland_Canada_Dash_8,Y
+aircraft,DH8D,pax_max_cert,90,https://dehavilland.com/wp-content/uploads/2026/07/DHC_Dash8_Spec-Sheet_v11_Digital.pdf,N
+aircraft,DH8D,typical_seats_2class,74,https://dehavilland.com/wp-content/uploads/2026/07/DHC_Dash8_Spec-Sheet_v11_Digital.pdf,N
+aircraft,DH8D,typical_seats_1class,82,https://dehavilland.com/wp-content/uploads/2026/07/DHC_Dash8_Spec-Sheet_v11_Digital.pdf,N
+aircraft,DH8D,range_payload_basis,full passengers at 102 kg each,https://dehavilland.com/wp-content/uploads/2026/07/DHC_Dash8_Spec-Sheet_v11_Digital.pdf,N
+aircraft,DH8D,wingspan_m,28.4,https://en.wikipedia.org/wiki/De_Havilland_Canada_Dash_8,Y
+aircraft,DH8D,faa_adg,III,https://en.wikipedia.org/wiki/De_Havilland_Canada_Dash_8 ; https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC-150-5300-13B-Airport-Design-Chg1-w-errata.pdf,Y
+aircraft,CRJ7,engines,2,,N
+aircraft,CRJ7,wake_category,M; RECAT-EU E,https://www.eurocontrol.int/archive_download/all/node/13669,N
+aircraft,CRJ7,max_payload_kg,8190,https://en.wikipedia.org/wiki/Bombardier_CRJ700_series,Y
+aircraft,CRJ7,freighter_variant,N,,N
+aircraft,CRJX,oew_kg,23188,https://en.wikipedia.org/wiki/Bombardier_CRJ700_series,Y
+aircraft,CRJX,range_published_km,2698,https://en.wikipedia.org/wiki/Bombardier_CRJ700_series,Y
+aircraft,CRJX,freighter_variant,N,,N
+aircraft,BCS1,variant_notes,Wikipedia spec table values (latest MTOW option); typical 2-class seats 100-120; cruise = typical M0.78 / 447 kn (max M0.82); engines PW1500G,,N
+aircraft,BCS1,wake_category,M; RECAT-EU D,https://www.eurocontrol.int/archive_download/all/node/13669,N
+aircraft,BCS1,max_payload_kg,15100,https://en.wikipedia.org/wiki/Airbus_A220,Y
+aircraft,BCS1,in_production,Y,https://en.wikipedia.org/wiki/Airbus_A220,Y
+aircraft,BCS3,manufacturer,Airbus Canada (ex-Bombardier CSeries),,N
+aircraft,BCS3,engines,2,,N
+aircraft,BCS3,mtow_kg,70900,https://en.wikipedia.org/wiki/Airbus_A220,Y
+aircraft,BCS3,typical_seats_2class,120-150,https://aircraft.airbus.com/en/aircraft/a220/a220-300,N
+aircraft,DH8A,variant_notes,Wikipedia spec table; engines PW120 (or PW121); manufactured 1983-2005; range basis not stated,,N
+aircraft,DH8A,engine_type,turboprop,,N
+aircraft,DH8A,oew_kg,10477,https://en.wikipedia.org/wiki/De_Havilland_Canada_Dash_8,Y
+aircraft,DH8A,landing_field_length_m,780,https://en.wikipedia.org/wiki/De_Havilland_Canada_Dash_8,Y
+aircraft,DH8B,variant_notes,Wikipedia spec table; engines PW123C/D; manufactured 1995-2009; range basis not stated,,N
+aircraft,DH8B,wake_category,M,https://www.faa.gov/documentLibrary/media/Order/2024-04-29_FAA_Order_JO_7360.1J_Aircraft_Type_Designators--post.pdf,N
+aircraft,DH8B,cruise_ktas,289,https://en.wikipedia.org/wiki/De_Havilland_Canada_Dash_8,Y
+aircraft,DH8B,landing_field_length_m,780,https://en.wikipedia.org/wiki/De_Havilland_Canada_Dash_8,Y
+aircraft,DH8B,freighter_variant,N,,N
+aircraft,DH8C,model,Dash 8-300 (DHC-8-300),,N
+aircraft,DH8C,engines,2,,N
+aircraft,DH8C,oew_kg,11793,https://en.wikipedia.org/wiki/De_Havilland_Canada_Dash_8,Y
+aircraft,DH8C,range_published_km,1711,https://en.wikipedia.org/wiki/De_Havilland_Canada_Dash_8,Y
+aircraft,DH8C,length_m,25.7,https://en.wikipedia.org/wiki/De_Havilland_Canada_Dash_8,Y
+aircraft,B461,model,BAe 146-100,,N
+aircraft,B461,pax_max_cert,82,https://en.wikipedia.org/wiki/British_Aerospace_146,Y
+aircraft,B461,range_payload_basis,82 pax,,N
+aircraft,B461,max_ceiling_ft,35000,https://en.wikipedia.org/wiki/British_Aerospace_146,Y
+aircraft,B461,landing_field_length_m,1180,https://en.wikipedia.org/wiki/British_Aerospace_146,Y
+aircraft,B462,oew_kg,24600,https://en.wikipedia.org/wiki/British_Aerospace_146,Y
+aircraft,B463,manufacturer,British Aerospace / Avro International,,N
+aircraft,B463,engines,4,,N
+aircraft,B463,oew_kg,25640,https://en.wikipedia.org/wiki/British_Aerospace_146,Y
+aircraft,B463,length_m,30.99,https://en.wikipedia.org/wiki/British_Aerospace_146,Y
+aircraft,B463,takeoff_field_length_m,1535,https://en.wikipedia.org/wiki/British_Aerospace_146,Y
+aircraft,RJ85,engines,4,,N
+aircraft,RJ85,range_published_km,3650,https://en.wikipedia.org/wiki/British_Aerospace_146,Y
+aircraft,RJ85,range_payload_basis,100 pax,,N
+aircraft,RJ85,in_production,N,https://en.wikipedia.org/wiki/British_Aerospace_146,Y
+aircraft,RJ1H,mtow_kg,44225,https://en.wikipedia.org/wiki/British_Aerospace_146,Y
+aircraft,RJ1H,range_published_km,3340,https://en.wikipedia.org/wiki/British_Aerospace_146,Y
+aircraft,RJ1H,max_ceiling_ft,35000,https://en.wikipedia.org/wiki/British_Aerospace_146,Y
+aircraft,RJ1H,wingspan_m,26.34,https://en.wikipedia.org/wiki/British_Aerospace_146,Y
+aircraft,RJ1H,takeoff_field_length_m,1535,https://en.wikipedia.org/wiki/British_Aerospace_146,Y
+aircraft,F70,length_m,30.91,https://en.wikipedia.org/wiki/Fokker_70,Y
+aircraft,F70,in_production,N,https://en.wikipedia.org/wiki/Fokker_70,Y
+aircraft,F100,model,Fokker 100,,N
+aircraft,F100,mtow_kg,43090,https://en.wikipedia.org/wiki/Fokker_100,Y
+aircraft,F100,pax_max_cert,122,https://en.wikipedia.org/wiki/Fokker_100,Y
+aircraft,F100,cruise_ktas,456,https://en.wikipedia.org/wiki/Fokker_100,Y
+aircraft,SF34,engine_type,turboprop,,N
+aircraft,SF34,takeoff_field_length_m,1285,https://en.wikipedia.org/wiki/Saab_340,Y
+aircraft,SF34,first_flight_year,1983,https://en.wikipedia.org/wiki/Saab_340,Y
+aircraft,SB20,mtow_kg,22800,https://en.wikipedia.org/wiki/Saab_2000,Y
+aircraft,SB20,max_payload_kg,5900,https://en.wikipedia.org/wiki/Saab_2000,Y
+aircraft,SB20,range_published_km,2869,https://en.wikipedia.org/wiki/Saab_2000,Y
+aircraft,SB20,range_payload_basis,Wikipedia (basis not stated),,N
+aircraft,D328,max_fuel_l,4268,https://en.wikipedia.org/wiki/Dornier_328,Y
+aircraft,D328,range_published_km,1852,https://en.wikipedia.org/wiki/Dornier_328,Y
+aircraft,D328,range_payload_basis,at FL310 with 100 nm diversion + 45 min hold reserves (payload not stated),,N
+aircraft,D328,first_flight_year,1991,https://en.wikipedia.org/wiki/Dornier_328,Y
+aircraft,J328,mtow_kg,15660,https://en.wikipedia.org/wiki/Fairchild_Dornier_328JET,Y
+aircraft,J328,max_payload_kg,3266,https://en.wikipedia.org/wiki/Fairchild_Dornier_328JET,Y
+aircraft,C130,engines,4,,N
+aircraft,C130,cruise_ktas,292,https://en.wikipedia.org/wiki/Lockheed_C-130_Hercules,Y
+aircraft,IL76,manufacturer,Ilyushin,,N
+aircraft,IL76,range_published_km,5000,https://en.wikipedia.org/wiki/Ilyushin_Il-76,Y
+aircraft,IL76,range_payload_basis,Il-76MD-90A with 52 t payload,,N
+aircraft,IL76,first_flight_year,1971,https://en.wikipedia.org/wiki/Ilyushin_Il-76,Y
+aircraft,A124,engine_type,turbofan,,N
+aircraft,E45X,variant_notes,designator E45X taken from SKYbrary page name (secondary); range basis printed oddly on spec sheet; spec gives service ceiling 37000 ft,https://www.embraercommercialaviation.com/wp-content/uploads/2017/06/Embraer_Spec_E145XR_EN.pdf,N
+aircraft,E45X,mzfw_kg,18500,https://www.embraercommercialaviation.com/wp-content/uploads/2017/06/Embraer_Spec_E145XR_EN.pdf,N
+aircraft,E45X,length_m,29.87,https://www.embraercommercialaviation.com/wp-content/uploads/2017/02/APM_ERJ145.pdf,N
+aircraft,E120,manufacturer,Embraer,,N
+aircraft,E120,range_published_km,1750,https://en.wikipedia.org/wiki/Embraer_EMB_120_Brasilia,Y
+aircraft,E120,first_flight_year,1983,https://en.wikipedia.org/wiki/Embraer_EMB_120_Brasilia,Y
+aircraft,F50,wake_category,M; RECAT-EU E,https://www.eurocontrol.int/archive_download/all/node/13669,N
+aircraft,F50,max_payload_kg,5500,https://en.wikipedia.org/wiki/Fokker_50,Y
+aircraft,F50,range_payload_basis,Wikipedia (basis not stated),,N
+aircraft,B190,pax_max_cert,19,https://en.wikipedia.org/wiki/Beechcraft_1900,Y
+aircraft,B190,range_payload_basis,19 passengers,,N
+aircraft,DHC6,max_ceiling_ft,25000,https://en.wikipedia.org/wiki/De_Havilland_Canada_DHC-6_Twin_Otter,Y
+aircraft,DHC6,wingspan_m,19.81,https://en.wikipedia.org/wiki/De_Havilland_Canada_DHC-6_Twin_Otter,Y
+aircraft,DHC6,length_m,15.77,https://en.wikipedia.org/wiki/De_Havilland_Canada_DHC-6_Twin_Otter,Y
+aircraft,L410,variant_notes,"Wikipedia UVP-E20 spec; fuel 1300 kg (no litres); cruise = max cruise; take-off run 510 m and landing run 500 m are runs, not field lengths; engines 2x GE H80-200",,N
+aircraft,L410,max_ceiling_ft,27500,https://en.wikipedia.org/wiki/Let_L-410_Turbolet,Y
+aircraft,L410,in_production,Y,https://en.wikipedia.org/wiki/Let_L-410_Turbolet,Y
+aircraft,SU95,mtow_kg,49450,https://en.wikipedia.org/wiki/Sukhoi_Superjet_100,Y
+aircraft,SU95,max_fuel_l,15805,https://en.wikipedia.org/wiki/Sukhoi_Superjet_100,Y
+aircraft,SU95,max_payload_kg,12245,https://en.wikipedia.org/wiki/Sukhoi_Superjet_100,Y
+aircraft,SU95,cruise_mach,0.78,https://en.wikipedia.org/wiki/Sukhoi_Superjet_100,Y
+aircraft,SU95,freighter_variant,N,,N
+aircraft,C919,manufacturer,COMAC,,N
+aircraft,C919,oew_kg,45700,https://en.wikipedia.org/wiki/Comac_C919,Y
+aircraft,C919,takeoff_field_length_m,2052,https://en.wikipedia.org/wiki/Comac_C919,Y
+aircraft,AJ27,manufacturer,COMAC,,N
+aircraft,AJ27,mtow_kg,40500,https://en.wikipedia.org/wiki/Comac_ARJ21,Y
+aircraft,A225,model,An-225 Mriya,,N
+aircraft,A225,engine_type,turbofan,,N
+aircraft,A225,wake_category,H,https://www.faa.gov/documentLibrary/media/Order/2024-04-29_FAA_Order_JO_7360.1J_Aircraft_Type_Designators--post.pdf,N
+aircraft,C27J,max_ceiling_ft,30000,https://en.wikipedia.org/wiki/Alenia_C-27J_Spartan,Y
+aircraft,A748,model,HS 748 (Series 2B spec),,N
+aircraft,A748,max_fuel_l,6500,https://en.wikipedia.org/wiki/Hawker_Siddeley_HS_748,Y
+aircraft,A748,pax_max_cert,58,https://en.wikipedia.org/wiki/Hawker_Siddeley_HS_748,Y
+aircraft,E35L,range_payload_basis,Wikipedia (basis not stated),,N
+aircraft,B350,model,King Air 350/360,https://beechcraft.txtav.com/en/king-air-360,N
+aircraft,B350,range_payload_basis,"minimum crew, ferry mission, LRC, NBAA IFR reserves",https://beechcraft.txtav.com/en/king-air-c90gtx,N
+aircraft,B350,wingspan_m,17.65,https://beechcraft.txtav.com/en/king-air-360,N
+aircraft,B350,faa_adg,II,derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md,N
+aircraft,B350,in_production,Y,https://beechcraft.txtav.com/en/king-air-360,N
+aircraft,BE20,landing_field_length_m,867,https://beechcraft.txtav.com/en/king-air-260,N
+aircraft,BE30,manufacturer,Beechcraft,https://en.wikipedia.org/wiki/Beechcraft_Super_King_Air,Y
+aircraft,BE30,model,Super King Air 300,https://en.wikipedia.org/wiki/Beechcraft_Super_King_Air,Y
+aircraft,BE30,wake_category,ICAO:L(derived from MTOW),wake_category(ICAO part)=derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md,Y
+aircraft,BE30,first_flight_year,1983,https://en.wikipedia.org/wiki/Beechcraft_Super_King_Air,Y
+aircraft,BE40,mtow_kg,7394,https://en.wikipedia.org/wiki/Beechjet_400,Y
+aircraft,BE40,range_published_km,4000,https://en.wikipedia.org/wiki/Beechjet_400,Y
+aircraft,BE40,wingspan_m,13.36,https://en.wikipedia.org/wiki/Beechjet_400,Y
+aircraft,BE9L,variant_notes,"values for C90GTi (Wikipedia table); C90GTx MTOW 10,485 lb; Model 90 production ended March 2021 per Wikipedia",https://en.wikipedia.org/wiki/Beechcraft_King_Air,Y
+aircraft,BE9L,wingspan_m,15.32,https://en.wikipedia.org/wiki/Beechcraft_King_Air,Y
+aircraft,BE9L,first_flight_year,1964,https://en.wikipedia.org/wiki/Beechcraft_King_Air,Y
+aircraft,C172,mtow_kg,1157,https://cessna.txtav.com/en/piston/cessna-skyhawk,N
+aircraft,C172,landing_field_length_m,407,https://cessna.txtav.com/en/piston/cessna-skyhawk,N
+aircraft,C208,wake_category,ICAO:L(derived from MTOW),"wake_category(ICAO part),icao_aerodrome_ref_code,faa_adg=derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md",N
+aircraft,C208,mtow_kg,3995,https://cessna.txtav.com/en/turboprop/grand-caravan-ex,N
+aircraft,C208,mlw_kg,3856,https://cessna.txtav.com/en/turboprop/grand-caravan-ex,N
+aircraft,C25A,engines,2,https://www.faa.gov/air_traffic/publications/media/aircraft_characteristics.pdf,N
+aircraft,C25B,engine_type,turbofan,https://www.faa.gov/air_traffic/publications/media/aircraft_characteristics.pdf,N
+aircraft,C25B,mzfw_kg,4842,https://cessna.txtav.com/en/citation/cj3-gen3,N
+aircraft,C25B,max_fuel_l,2661,https://cessna.txtav.com/en/citation/cj3-gen3,N
+aircraft,C25B,icao_aerodrome_ref_code,2B,derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md,N
+aircraft,C25B,faa_adg,II,derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md,N
+aircraft,C25C,model,Citation CJ4 Gen2,https://cessna.txtav.com/en/citation/cj4-gen2,N
+aircraft,C25C,variant_notes,Model 525C; values for CJ4 Gen2,https://cessna.txtav.com/en/citation/cj4-gen2,N
+aircraft,C25C,oew_kg,4672,https://cessna.txtav.com/en/citation/cj4-gen2,N
+aircraft,C25C,max_payload_kg,998,https://cessna.txtav.com/en/citation/cj4-gen2,N
+aircraft,C25C,in_production,Y,https://cessna.txtav.com/en/citation/cj4-gen2,N
+aircraft,C25M,pax_max_cert,7,https://en.wikipedia.org/wiki/Cessna_CitationJet/M2,Y
+aircraft,C25M,max_ceiling_ft,41000,https://cessna.txtav.com/en/citation/m2-gen3,N
+aircraft,C25M,in_production,Y,https://cessna.txtav.com/en/citation/m2-gen3,N
+aircraft,C406,pax_max_cert,12,https://en.wikipedia.org/wiki/Reims-Cessna_F406_Caravan_II,Y
+aircraft,C510,pax_max_cert,5,https://en.wikipedia.org/wiki/Cessna_Citation_Mustang,Y
+aircraft,C510,cruise_ktas,340,https://en.wikipedia.org/wiki/Cessna_Citation_Mustang,Y
+aircraft,C510,wingspan_m,13.16,https://en.wikipedia.org/wiki/Cessna_Citation_Mustang,Y
+aircraft,C510,faa_adg,I,derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md,Y
+aircraft,C550,engines,2,https://www.faa.gov/air_traffic/publications/media/aircraft_characteristics.pdf,N
+aircraft,C550,faa_adg,II,derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md,Y
+aircraft,C560,takeoff_field_length_m,969,https://en.wikipedia.org/wiki/Cessna_Citation_V,Y
+aircraft,C560,icao_aerodrome_ref_code,2B,derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md,Y
+aircraft,C56X,variant_notes,Model 560XL family; values for Citation Ascend,https://cessna.txtav.com/en/citation/ascend,N
+aircraft,C56X,engine_type,turbofan,https://www.faa.gov/air_traffic/publications/media/aircraft_characteristics.pdf,N
+aircraft,C56X,mlw_kg,8482,https://cessna.txtav.com/en/citation/ascend,N
+aircraft,C56X,takeoff_field_length_m,1158,https://cessna.txtav.com/en/citation/ascend,N
+aircraft,C56X,faa_adg,II,derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md,N
+aircraft,C650,range_payload_basis,"2 crew, 4 passengers",https://en.wikipedia.org/wiki/Cessna_Citation_III,Y
+aircraft,C680,variant_notes,"Model 680; values for Sovereign+ (Wikipedia, citing Cessna Sovereign+ spec page); production ended March 2021 per Wikipedia",https://en.wikipedia.org/wiki/Cessna_Citation_Sovereign,Y
+aircraft,C680,mtow_kg,13959,https://en.wikipedia.org/wiki/Cessna_Citation_Sovereign,Y
+aircraft,C680,takeoff_field_length_m,1076,https://en.wikipedia.org/wiki/Cessna_Citation_Sovereign,Y
+aircraft,C68A,mlw_kg,12508,https://cessna.txtav.com/en/citation/latitude,N
+aircraft,C68A,in_production,Y,https://cessna.txtav.com/en/citation/latitude,N
+aircraft,C700,manufacturer,Textron Aviation (Cessna),https://cessna.txtav.com/en/citation/longitude,N
+aircraft,C700,mlw_kg,15195,https://cessna.txtav.com/en/citation/longitude,N
+aircraft,C700,max_ceiling_ft,45000,https://cessna.txtav.com/en/citation/longitude,N
+aircraft,C700,faa_adg,II,"wake_category(ICAO part),icao_aerodrome_ref_code,faa_adg=derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md",N
+aircraft,C750,pax_max_cert,12,https://en.wikipedia.org/wiki/Cessna_Citation_X,Y
+aircraft,C750,length_m,22.43,https://en.wikipedia.org/wiki/Cessna_Citation_X,Y
+aircraft,C750,first_flight_year,1993,https://en.wikipedia.org/wiki/Cessna_Citation_X,Y
+aircraft,C750,in_production,N,https://en.wikipedia.org/wiki/Cessna_Citation_X,Y
+aircraft,CL30,model,Challenger 300,https://en.wikipedia.org/wiki/Bombardier_Challenger_300,Y
+aircraft,CL30,max_ceiling_ft,45000,https://en.wikipedia.org/wiki/Bombardier_Challenger_300,Y
+aircraft,CL30,length_m,20.92,https://en.wikipedia.org/wiki/Bombardier_Challenger_300,Y
+aircraft,CL35,manufacturer,Bombardier,https://en.wikipedia.org/wiki/Bombardier_Challenger_300,Y
+aircraft,CL35,model,Challenger 350 / 3500,https://en.wikipedia.org/wiki/Bombardier_Challenger_300,Y
+aircraft,CL35,engine_type,turbofan,https://en.wikipedia.org/wiki/Bombardier_Challenger_300,Y
+aircraft,CL60,wake_category,ICAO:M RECAT-EU:E,https://www.eurocontrol.int/archive_download/all/node/13669,N
+aircraft,CL60,wingspan_m,19.61,https://en.wikipedia.org/wiki/Bombardier_Challenger_600_series,Y
+aircraft,CL60,faa_adg,II,derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md,Y
+aircraft,DA42,variant_notes,values for DA42 NG (Austro AE300 diesel engines; Wikipedia citing TCDS/Flying/manufacturer),https://en.wikipedia.org/wiki/Diamond_DA42_Twin_Star,Y
+aircraft,DA42,cruise_ktas,176,https://en.wikipedia.org/wiki/Diamond_DA42_Twin_Star,Y
+aircraft,DA62,pax_max_cert,6,https://en.wikipedia.org/wiki/Diamond_DA62,Y
+aircraft,E550,max_payload_kg,1815,https://www.embraer.com/media/gjunfh2i/praetor-600-eletronic.pdf,N
+aircraft,E550,range_published_km,7441,https://www.embraer.com/media/gjunfh2i/praetor-600-eletronic.pdf,N
+aircraft,E55P,engines,2,https://www.embraer.com/media/kvajetsu/114-2025-brochure-phenom-300e-17-fb-eletronic-low.pdf,N
+aircraft,E55P,pax_max_cert,10,https://www.embraer.com/media/kvajetsu/114-2025-brochure-phenom-300e-17-fb-eletronic-low.pdf,N
+aircraft,E55P,cruise_ktas,464,https://www.embraer.com/media/kvajetsu/114-2025-brochure-phenom-300e-17-fb-eletronic-low.pdf,N
+aircraft,E55P,max_ceiling_ft,45000,https://www.embraer.com/media/kvajetsu/114-2025-brochure-phenom-300e-17-fb-eletronic-low.pdf,N
+aircraft,E55P,in_production,Y,https://www.embraer.com/media/kvajetsu/114-2025-brochure-phenom-300e-17-fb-eletronic-low.pdf,N
+aircraft,F2TH,variant_notes,"values for Falcon 2000LXS; Dassault quotes unfactored landing distance 2,260 ft and Vref 105 KIAS at typical (not max) landing weight; left out of MLW-based columns",https://www.dassaultfalcon.com/businessjets/falcon-2000lxs/,N
+aircraft,F2TH,engines,2,https://www.dassaultfalcon.com/businessjets/falcon-2000lxs/,N
+aircraft,F2TH,faa_adg,II,derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md,N
+aircraft,F900,wingspan_m,19.33,https://en.wikipedia.org/wiki/Dassault_Falcon_900,Y
+aircraft,FA50,cruise_mach,0.85,https://en.wikipedia.org/wiki/Dassault_Falcon_50,Y
+aircraft,FA50,wingspan_m,18.86,https://en.wikipedia.org/wiki/Dassault_Falcon_50,Y
+aircraft,FA50,in_production,N,https://en.wikipedia.org/wiki/Dassault_Falcon_50,Y
+aircraft,FA6X,engine_type,turbofan,https://www.dassaultfalcon.com/businessjets/falcon-6x/,N
+aircraft,FA6X,faa_adg,III,"wake_category(ICAO part),icao_aerodrome_ref_code,faa_adg=derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md",N
+aircraft,FA7X,wake_category,ICAO:M RECAT-EU:E,https://www.eurocontrol.int/archive_download/all/node/13669,N
+aircraft,FA7X,range_published_km,11019,https://en.wikipedia.org/wiki/Dassault_Falcon_7X,Y
+aircraft,FA8X,engines,3,https://www.dassaultfalcon.com/aircraft/falcon-8x/,N
+aircraft,FA8X,engine_type,turbofan,https://www.dassaultfalcon.com/aircraft/falcon-8x/,N
+aircraft,FA8X,pax_max_cert,16,https://www.dassaultfalcon.com/aircraft/falcon-8x/,N
+aircraft,FA8X,first_flight_year,2015,https://en.wikipedia.org/wiki/Dassault_Falcon_7X,Y
+aircraft,FA8X,in_production,Y,https://www.dassaultfalcon.com/aircraft/falcon-8x/,N
+aircraft,G280,mtow_kg,18030,https://www.gulfstream.com/en/aircraft/gulfstream-g300/,N
+aircraft,G280,mlw_kg,14832,https://www.gulfstream.com/en/aircraft/gulfstream-g300/,N
+aircraft,G280,faa_adg,II,"wake_category(ICAO part),icao_aerodrome_ref_code,faa_adg=derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md",N
+aircraft,GA5C,mtow_kg,36106,https://www.gulfstream.com/en/aircraft/gulfstream-g500/,N
+aircraft,GA5C,mzfw_kg,23632,https://www.gulfstream.com/en/aircraft/gulfstream-g500/,N
+aircraft,GA5C,max_payload_kg,2381,https://www.gulfstream.com/en/aircraft/gulfstream-g500/,N
+aircraft,GA5C,cruise_mach,0.85,https://www.gulfstream.com/en/aircraft/gulfstream-g500/,N
+aircraft,GA5C,icao_aerodrome_ref_code,3C,"wake_category(ICAO part),icao_aerodrome_ref_code,faa_adg=derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md",N
+aircraft,GA5C,in_production,Y,https://www.gulfstream.com/en/aircraft/gulfstream-g500/,N
+aircraft,GA6C,max_payload_kg,2966,https://www.gulfstream.com/en/aircraft/gulfstream-g600/,N
+aircraft,GA6C,cruise_mach,0.85,https://www.gulfstream.com/en/aircraft/gulfstream-g600/,N
+aircraft,GA6C,length_m,29.29,https://www.gulfstream.com/en/aircraft/gulfstream-g600/,N
+aircraft,GL5T,engines,2,https://en.wikipedia.org/wiki/Bombardier_Global_Express,Y
+aircraft,GL5T,engine_type,turbofan,https://en.wikipedia.org/wiki/Bombardier_Global_Express,Y
+aircraft,GL5T,cruise_mach,0.85,https://en.wikipedia.org/wiki/Bombardier_Global_Express,Y
+aircraft,GL7T,icao_aerodrome_ref_code,3C,"wake_category(ICAO part),icao_aerodrome_ref_code,faa_adg=derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md",Y
+aircraft,GL7T,in_production,Y,https://en.wikipedia.org/wiki/Bombardier_Global_7500,Y
+aircraft,GLEX,manufacturer,Bombardier,https://en.wikipedia.org/wiki/Bombardier_Global_Express,Y
+aircraft,GLEX,engine_type,turbofan,https://en.wikipedia.org/wiki/Bombardier_Global_Express,Y
+aircraft,GLEX,length_m,30.30,https://en.wikipedia.org/wiki/Bombardier_Global_Express,Y
+aircraft,GLF4,manufacturer,Gulfstream Aerospace,https://en.wikipedia.org/wiki/Gulfstream_IV,Y
+aircraft,GLF4,engine_type,turbofan,https://en.wikipedia.org/wiki/Gulfstream_IV,Y
+aircraft,GLF5,variant_notes,"values for GV (Wikipedia, citing HIAPER GV brochure / Airliners.net); GV built 1995-2002; G550 (GV-SP) specs not taken",https://en.wikipedia.org/wiki/Gulfstream_V,Y
+aircraft,GLF5,engines,2,https://en.wikipedia.org/wiki/Gulfstream_V,Y
+aircraft,GLF5,mlw_kg,34156,https://en.wikipedia.org/wiki/Gulfstream_V,Y
+aircraft,GLF5,range_published_km,12038,https://en.wikipedia.org/wiki/Gulfstream_V,Y
+aircraft,GLF5,wingspan_m,28.48,https://en.wikipedia.org/wiki/Gulfstream_V,Y
+aircraft,GLF5,icao_aerodrome_ref_code,4C,derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md,Y
+aircraft,GLF6,oew_kg,24494,https://en.wikipedia.org/wiki/Gulfstream_G650,Y
+aircraft,GLF6,pax_max_cert,19,https://en.wikipedia.org/wiki/Gulfstream_G650,Y
+aircraft,GLF6,max_ceiling_ft,51000,https://en.wikipedia.org/wiki/Gulfstream_G650,Y
+aircraft,GLF6,first_flight_year,2009,https://en.wikipedia.org/wiki/Gulfstream_G650,Y
+aircraft,H25B,variant_notes,values for Hawker 800 (Wikipedia citing Jane's 1995-96); built 1983-2013 per Wikipedia; cruise is economical cruise FL390-430,https://en.wikipedia.org/wiki/Hawker_800,Y
+aircraft,HDJT,variant_notes,"values for HondaJet Elite II; Honda landing distance 2,717 ft is at a 4-occupant landing weight, not MLW; mapping of HA-420 to HDJT taken from the request list",https://www.hondajet.com/en/Products/HondaJet-Elite-II,N
+aircraft,HDJT,engine_type,turbofan,https://www.hondajet.com/en/Products/HondaJet-Elite-II,N
+aircraft,HDJT,cruise_ktas,422,https://www.hondajet.com/en/Products/HondaJet-Elite-II,N
+aircraft,HDJT,takeoff_field_length_m,1127,https://www.hondajet.com/en/Products/HondaJet-Elite-II,N
+aircraft,HDJT,in_production,Y,https://www.hondajet.com/en/Products/HondaJet-Elite-II,N
+aircraft,LJ35,engines,2,https://en.wikipedia.org/wiki/Learjet_35,Y
+aircraft,LJ35,wingspan_m,12.04,https://en.wikipedia.org/wiki/Learjet_35,Y
+aircraft,LJ35,in_production,N,https://en.wikipedia.org/wiki/Learjet_35,Y
+aircraft,LJ45,manufacturer,Learjet (Bombardier),https://en.wikipedia.org/wiki/Learjet_45,Y
+aircraft,LJ45,max_ceiling_ft,51000,https://en.wikipedia.org/wiki/Learjet_45,Y
+aircraft,LJ60,pax_max_cert,8,https://en.wikipedia.org/wiki/Learjet_60,Y
+aircraft,LJ60,max_ceiling_ft,51000,https://en.wikipedia.org/wiki/Learjet_60,Y
+aircraft,LJ75,range_published_km,3334,https://en.wikipedia.org/wiki/Learjet_45,Y
+aircraft,P46T,manufacturer,Piper Aircraft,https://en.wikipedia.org/wiki/Piper_PA-46,Y
+aircraft,PA31,model,PA-31 Navajo,https://en.wikipedia.org/wiki/Piper_PA-31_Navajo,Y
+aircraft,PA31,engine_type,piston,https://en.wikipedia.org/wiki/Piper_PA-31_Navajo,Y
+aircraft,PA31,wake_category,ICAO:L(derived from MTOW),"wake_category(ICAO part),faa_adg=derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md",Y
+aircraft,PA31,max_fuel_l,710,https://en.wikipedia.org/wiki/Piper_PA-31_Navajo,Y
+aircraft,PA31,wingspan_m,12.40,https://en.wikipedia.org/wiki/Piper_PA-31_Navajo,Y
+aircraft,PA34,manufacturer,Piper Aircraft,https://en.wikipedia.org/wiki/Piper_PA-34_Seneca,Y
+aircraft,PA34,mtow_kg,2155,https://en.wikipedia.org/wiki/Piper_PA-34_Seneca,Y
+aircraft,PA34,max_ceiling_ft,25000,https://en.wikipedia.org/wiki/Piper_PA-34_Seneca,Y
+aircraft,PC12,mlw_kg,4500,https://en.wikipedia.org/wiki/Pilatus_PC-12,Y
+aircraft,PC24,wake_category,ICAO:M(derived from MTOW),"wake_category(ICAO part),icao_aerodrome_ref_code,faa_adg=derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md",Y
+aircraft,PC24,max_fuel_l,3363,https://en.wikipedia.org/wiki/Pilatus_PC-24,Y
+aircraft,PC24,max_ceiling_ft,45000,https://en.wikipedia.org/wiki/Pilatus_PC-24,Y
+aircraft,PC24,first_flight_year,2015,https://en.wikipedia.org/wiki/Pilatus_PC-24,Y
+aircraft,SR20,manufacturer,Cirrus Aircraft,https://en.wikipedia.org/wiki/Cirrus_SR20,Y
+aircraft,SR20,engines,1,https://en.wikipedia.org/wiki/Cirrus_SR20,Y
+aircraft,SR20,pax_max_cert,4,https://en.wikipedia.org/wiki/Cirrus_SR20,Y
+aircraft,SR22,manufacturer,Cirrus Aircraft,https://en.wikipedia.org/wiki/Cirrus_SR22,Y
+aircraft,SR22,max_ceiling_ft,17500,https://en.wikipedia.org/wiki/Cirrus_SR22,Y
+aircraft,SW4,engine_type,turboprop,https://en.wikipedia.org/wiki/Fairchild_Swearingen_Metroliner,Y
+aircraft,TBM7,model,TBM 700 / 850,https://en.wikipedia.org/wiki/Socata_TBM,Y
+aircraft,TBM7,engines,1,https://en.wikipedia.org/wiki/Socata_TBM,Y
+aircraft,TBM7,wake_category,ICAO:L(derived from MTOW),wake_category(ICAO part)=derived from sourced values in this row (ICAO Doc 4444 WTC mass limits; ICAO Annex 14 code number/letter; FAA AC 150/5300-13B ADG/AAC tables); see _notes/aircraft-3.md,Y
+aircraft,TBM9,manufacturer,Daher,https://www.tbm.aero/page/tbm980,N
+aircraft,TBM9,model,TBM 900 series,https://www.tbm.aero/page/tbm980,N
+aircraft,TBM9,variant_notes,"values for TBM 980 (latest TBM 900-series model on tbm.aero; its mapping to TBM9 is assumed, not checked in Doc 8643); takeoff distance over 50 ft obstacle; Daher landing distance 2,430 ft is at MTOW over 50 ft, MLW not stated",https://www.tbm.aero/page/tbm980,N
+aircraft,TBM9,engine_type,turboprop,https://www.tbm.aero/page/tbm980,N
+aircraft,TBM9,typical_seats_1class,5,https://www.tbm.aero/page/tbm980,N
+aircraft,TBM9,max_ceiling_ft,31000,https://www.tbm.aero/page/tbm980,N
+aircraft,TBM9,in_production,Y,https://www.tbm.aero/page/tbm980,N

@@ -1,0 +1,63 @@
+table,key,column,old,new,why
+aircraft,E170,engines,2,,audit: cited sheet names the engine model but not the count; re-cite to FAA JO 7360.1J to refill
+aircraft,E195,engines,2,,audit: cited sheet names the engine model but not the count; re-cite to FAA JO 7360.1J to refill
+aircraft,E145,engines,2,,audit: cited sheet names the engine model but not the count; re-cite to FAA JO 7360.1J to refill
+aircraft,E135,engines,2,,audit: cited sheet names the engine model but not the count; re-cite to FAA JO 7360.1J to refill
+aircraft,CRJ9,engines,2,,audit: cited sheet names the engine model but not the count; re-cite to FAA JO 7360.1J to refill
+aircraft,AT76,engines,2,,audit: cited sheet names the engine model but not the count; re-cite to FAA JO 7360.1J to refill
+aircraft,AT75,engines,2,,audit: cited sheet names the engine model but not the count; re-cite to FAA JO 7360.1J to refill
+aircraft,AT45,engines,2,,audit: cited sheet names the engine model but not the count; re-cite to FAA JO 7360.1J to refill
+aircraft,AT72,engines,2,,audit: cited sheet names the engine model but not the count; re-cite to FAA JO 7360.1J to refill
+aircraft,AT43,engines,2,,audit: cited sheet names the engine model but not the count; re-cite to FAA JO 7360.1J to refill
+aircraft,AT46,engines,2,,audit: cited sheet names the engine model but not the count; re-cite to FAA JO 7360.1J to refill
+aircraft,DH8D,engines,2,,audit: cited sheet names the engine model but not the count; re-cite to FAA JO 7360.1J to refill
+aircraft,E45X,engines,2,,audit: cited sheet names the engine model but not the count; re-cite to FAA JO 7360.1J to refill
+aircraft,E50P,engines,2,,audit: cited sheet names the engine model but not the count; re-cite to FAA JO 7360.1J to refill
+aircraft,E550,engines,2,,audit: cited sheet names the engine model but not the count; re-cite to FAA JO 7360.1J to refill
+aircraft,E55P,engines,2,,audit: cited sheet names the engine model but not the count; re-cite to FAA JO 7360.1J to refill
+aircraft,F2TH,engines,2,,audit: cited sheet names the engine model but not the count; re-cite to FAA JO 7360.1J to refill
+aircraft,FA6X,engines,2,,audit: cited sheet names the engine model but not the count; re-cite to FAA JO 7360.1J to refill
+aircraft,G280,engines,2,,audit: cited sheet names the engine model but not the count; re-cite to FAA JO 7360.1J to refill
+aircraft,GA5C,engines,2,,audit: cited sheet names the engine model but not the count; re-cite to FAA JO 7360.1J to refill
+aircraft,GA6C,engines,2,,audit: cited sheet names the engine model but not the count; re-cite to FAA JO 7360.1J to refill
+aircraft,P28A,engines,1,,audit: cited sheet names the engine model but not the count; re-cite to FAA JO 7360.1J to refill
+aircraft,PC12,engines,1,,audit: cited sheet names the engine model but not the count; re-cite to FAA JO 7360.1J to refill
+aircraft,TBM9,engines,1,,audit: cited sheet names the engine model but not the count; re-cite to FAA JO 7360.1J to refill
+airlines,CFE,bases,LCY; STN,LCY; STN; EDI,audit: cited page lists Edinburgh too
+airlines,ARE,name,AIRES S.A. d/b/a LATAM Airlines Colombia,AIRES S.A. (AEROVIAS DE INTEGRACION REGIONAL S.A.) D/B/A LAN COLOMBIA AIRLINES,audit: FAA legal name as cited
+airports,CYKF,is_hub_for,FLE,,"audit: operating base only, not a hub"
+airports,CYVR,is_hub_for,ACA; FLE; JZA; PCO; ROU; WJA,ACA; JZA; PCO; ROU; WJA,"audit: operating base only, not a hub"
+airports,CYWG,is_hub_for,FLE; PAG,PAG,"audit: operating base only, not a hub"
+airports,CYYC,is_hub_for,FLE; JZA; KBA; WEN; WJA,JZA; KBA; WEN; WJA,"audit: operating base only, not a hub"
+airports,CYYZ,is_hub_for,ACA; FLE; GGN; JZA; POE; PTR; ROU; TSC; WJA,ACA; GGN; JZA; POE; PTR; ROU; TSC; WJA,"audit: operating base only, not a hub"
+airports,KATL,is_hub_for,DAL; EDV; FFT; NKS; SKW; SWA,DAL; EDV; FFT; SKW; SWA,audit: Spirit (NKS) ceased operations 2026-05-02
+airports,KAUS,is_hub_for,SWA,,"audit: operating base only, not a hub"
+airports,KDFW,is_hub_for,AAL; BTQ; ENY; FDY; JIA; NKS; SCX; SKW,AAL; BTQ; ENY; FDY; JIA; SCX; SKW,audit: Spirit (NKS) ceased operations 2026-05-02
+airports,KDTW,is_hub_for,DAL; EDV; NKS; SKW,DAL; EDV; SKW,audit: Spirit (NKS) ceased operations 2026-05-02
+airports,KEWR,is_hub_for,GJS; NKS; RPA; UAL,GJS; RPA; UAL,audit: Spirit (NKS) ceased operations 2026-05-02
+airports,KFLL,is_hub_for,AAY; CSQ; NKS; SIL,AAY; CSQ; SIL,audit: Spirit (NKS) ceased operations 2026-05-02
+airports,KIAH,is_hub_for,ASH; NKS; SKW; UAL; UCA,ASH; SKW; UAL; UCA,audit: Spirit (NKS) ceased operations 2026-05-02
+airports,KIWA,is_hub_for,AAY; SWQ,AAY,audit: iAero ceased operations 2024-04-06
+airports,KLAS,is_hub_for,AAY; FFT; GXA; JSX; NKS; SCX; SWA,AAY; FFT; GXA; JSX; SCX; SWA,audit: Spirit (NKS) ceased operations 2026-05-02
+airports,KLAX,is_hub_for,AAL; ASA; DAL; FDY; NKS; SKW; SWA; UAL; WGN,AAL; ASA; DAL; FDY; SKW; SWA; UAL; WGN,audit: Spirit (NKS) ceased operations 2026-05-02
+airports,KMCO,is_hub_for,FFT; MXY; NKS; SWA,FFT; MXY; SWA,audit: Spirit (NKS) ceased operations 2026-05-02
+airports,KMIA,is_hub_for,AAL; ENY; FFT; GXA; NKS; RPA; SWQ; WAL; WGN,AAL; ENY; FFT; GXA; RPA; WAL; WGN,audit: Spirit (NKS) ceased operations 2026-05-02; iAero ceased operations 2024-04-06
+airports,KORD,is_hub_for,AAL; AWI; ENY; FFT; GJS; NKS; RPA; SKW; UAL,AAL; AWI; ENY; FFT; GJS; RPA; SKW; UAL,audit: Spirit (NKS) ceased operations 2026-05-02
+airports,SABE,is_hub_for,ARG; FBZ; JAT,ARG; FBZ,"audit: JetSmart lists operating bases, no hubs"
+airports,SCEL,is_hub_for,JAT; LAN; SKU,LAN; SKU,"audit: JetSmart lists operating bases, no hubs"
+airports,SCIE,is_hub_for,JAT,,"audit: JetSmart lists operating bases, no hubs"
+airports,SKBO,is_hub_for,AVA; LAN; RPB,AVA; LAN,"audit: Wingo lists operating bases, no hubs"
+airports,SKBQ,is_hub_for,RPB,,"audit: Wingo lists operating bases, no hubs"
+airports,SKCG,is_hub_for,AVA; RPB,AVA,"audit: Wingo lists operating bases, no hubs"
+airports,SKCL,is_hub_for,AVA; RPB,AVA,"audit: Wingo lists operating bases, no hubs"
+airports,SKSP,is_hub_for,RPB,,"audit: Wingo lists operating bases, no hubs"
+airports,MPPA,is_hub_for,RPB,,"audit: Wingo lists operating bases, no hubs"
+cities,"Tokyo, JP",main_airport,NRT,HND,audit: main airport re-derived as busiest serving airport by pax in airports_sourced.csv
+cities,"Mexico City, MX",main_airport,NLU,MEX,audit: main airport re-derived as busiest serving airport by pax in airports_sourced.csv
+cities,"Mumbai, IN",main_airport,NMI,BOM,audit: main airport re-derived as busiest serving airport by pax in airports_sourced.csv
+cities,"Moscow, RU",main_airport,ZIA,SVO,audit: main airport re-derived as busiest serving airport by pax in airports_sourced.csv
+cities,"Dubai, AE",main_airport,DWC,DXB,audit: main airport re-derived as busiest serving airport by pax in airports_sourced.csv
+cities,"Panaji, IN",main_airport,GOX,GOI,audit: main airport re-derived as busiest serving airport by pax in airports_sourced.csv
+cities,"Horta, PT",main_airport,PIX,HOR,audit: main airport re-derived as busiest serving airport by pax in airports_sourced.csv
+arrivals,KLAS,stars/BLAID TWO/entry_fixes,ENOCH,,"audit: transition name, its first fix is already listed"
+arrivals,KIAH,stars/RIICE ONE/entry_fixes,LEONA,,"audit: transition name, its first fix is already listed"

@@ -5665,12 +5665,6 @@
       "basis": "transition name on chart (transition begins at this RNAV waypoint/fix); coordinates not collected: waypoints are not in OurAirports navaids and FAA NASR/CIFP could not be downloaded"
      },
      {
-      "fix": "LEONA",
-      "lat": null,
-      "lon": null,
-      "basis": "transition name on chart (transition begins at this RNAV waypoint/fix); coordinates not collected: waypoints are not in OurAirports navaids and FAA NASR/CIFP could not be downloaded"
-     },
-     {
       "fix": "ILEXY",
       "lat": null,
       "lon": null,
@@ -6161,12 +6155,6 @@
       "bearing_from_airport_deg": 73.0,
       "dist_nm": 185.9,
       "basis": "transition begins over this navaid (chart); coordinates from OurAirports navaids.csv, ident and navaid name match the chart, but OurAirports frequency 117.6 MHz differs from the chart's 116.45 MHz (OurAirports frequency looks out of date; position not cross-checked with FAA data)"
-     },
-     {
-      "fix": "ENOCH",
-      "lat": null,
-      "lon": null,
-      "basis": "transition name on chart (transition begins at this RNAV waypoint/fix); coordinates not collected: waypoints are not in OurAirports navaids and FAA NASR/CIFP could not be downloaded"
      }
     ],
     "transitions": [
