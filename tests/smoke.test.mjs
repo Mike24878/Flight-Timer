@@ -1,0 +1,2 @@
+// Smoke test shared by every branch: the app starts with all network mocked and throws no page errors.
+export const tests=[{name:'app starts with no page errors',fn:async({openApp,assert})=>{const a=await openApp();try{await a.page.waitForTimeout(1500);const ok=await a.page.evaluate(()=>!!(window.__ft&&window.__ft.S));assert.ok(ok,'window.__ft.S missing');assert.deepEqual(a.errors,[])}finally{await a.close()}}}];
