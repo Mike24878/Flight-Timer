@@ -1,101 +1,101 @@
 {
- "N": 688435,
+ "N": 791598,
  "cr": [
   {
    "t": "aircraft",
    "label": "type present in table",
-   "before": 634171,
-   "after": 668215
+   "before": 731466,
+   "after": 768265
   },
   {
    "t": "aircraft",
    "label": "has mtow_kg",
-   "before": 612519,
-   "after": 653422
+   "before": 708189,
+   "after": 753043
   },
   {
    "t": "aircraft",
    "label": "has range_published_km",
-   "before": 226335,
-   "after": 645926
+   "before": 257278,
+   "after": 743768
   },
   {
    "t": "aircraft",
    "label": "has wake_category",
    "before": 0,
-   "after": 657329
+   "after": 757113
   },
   {
    "t": "aircraft",
    "label": "exact numbers (not copied from a base type)",
-   "before": 608218,
-   "after": 668215
+   "before": 700713,
+   "after": 768265
   },
   {
    "t": "airports",
    "label": "label airport present in table",
-   "before": 688435,
-   "after": 688435
+   "before": 791598,
+   "after": 791598
   },
   {
    "t": "airports",
    "label": "has longest_runway_ft",
-   "before": 688435,
-   "after": 688435
+   "before": 791598,
+   "after": 791598
   },
   {
    "t": "airports",
    "label": "has timezone",
    "before": 0,
-   "after": 687757
+   "after": 790831
   },
   {
    "t": "airports",
    "label": "has pax_annual",
    "before": 0,
-   "after": 596673
+   "after": 678178
   },
   {
    "t": "airports",
    "label": "has movements_annual",
    "before": 0,
-   "after": 510885
+   "after": 578254
   },
   {
    "t": "airlines",
    "label": "airline present in table",
-   "before": 688435,
-   "after": 688435
+   "before": 791598,
+   "after": 791598
   },
   {
    "t": "airlines",
    "label": "has name",
-   "before": 612047,
-   "after": 666939
+   "before": 707171,
+   "after": 768399
   },
   {
    "t": "airlines",
    "label": "has hub1 (route-derived)",
-   "before": 650663,
-   "after": 650663
+   "before": 750119,
+   "after": 750119
   },
   {
    "t": "airlines",
    "label": "has official_hubs",
    "before": 0,
-   "after": 514942
+   "after": 607712
   },
   {
    "t": "airlines",
    "label": "has fleet_size",
    "before": 0,
-   "after": 614410
+   "after": 710234
   },
   {
    "t": "airlines",
    "label": "has alliance or business_model",
    "before": 0,
-   "after": 625167
+   "after": 722487
   }
  ],
  "top": [
@@ -281,10 +281,10 @@
    "newCols": 26
   },
   "airlines": {
-   "before": 823,
-   "after": 1025,
-   "added": 202,
-   "gained": 285,
+   "before": 839,
+   "after": 1035,
+   "added": 196,
+   "gained": 291,
    "newCols": 17
   }
  }

@@ -30,14 +30,14 @@ function origAt(f) { if (!(f.rate > 500 && f.alt > 0 && f.alt < 10000 && f.trk !
 // ---- read sweeps into tracks (as conv.mjs: key hex+callsign, airline-style callsigns only, fixes >=20 s apart) ----
 const AL = /^[A-Z]{3}\d/
 const tr = new Map()
-for (const f of ['sweeps.jsonl.gz', 'sweeps2.jsonl.gz', 'sweeps3.jsonl.gz', 'sweeps4.jsonl.gz', 'sweeps5.jsonl.gz', 'sweeps6.jsonl.gz']) {
+for (const f of ['sweeps.jsonl.gz', 'sweeps2.jsonl.gz', 'sweeps3.jsonl.gz', 'sweeps4.jsonl.gz', 'sweeps5.jsonl.gz', 'sweeps6.jsonl.gz', 'sweeps7.jsonl.gz']) {
   for await (const l of readline.createInterface({ input: fs.createReadStream(D + f).pipe(zlib.createGunzip()) })) {
     if (!l) continue
     for (const a of JSON.parse(l).ac) {
       const [t, hex, cs0, lat, lon, alt, gs, trk, rate, type] = a, cs = (cs0 || '').trim()
       if (!hex || lat == null || !AL.test(cs)) continue
       const T = t * 1000
-      let s = tr.get(hex + cs); if (s && T - s.fx[s.fx.length - 1].t > 3 * 3600e3) { tr.set(hex + cs + '#' + T, s); s = null } // a gap >3 h (the two recording sessions) = a different flight
+      let s = tr.get(hex + cs); if (s && T - s.fx[s.fx.length - 1].t > 45 * 60e3) { tr.set(hex + cs + '#' + T, s); s = null } // a gap >45 min = a different flight: within a recording a plane is seen every ~75 s, and between recordings (as little as 1 h 46 min apart) it may have landed and flown another leg unseen
       if (!s) tr.set(hex + cs, s = { hex, cs, type, fx: [] })
       if (!s.fx.length || s.fx[s.fx.length - 1].t < T - 20e3) s.fx.push({ t: T, lon, lat, alt, gs, trk, rate: rate || 0 })
     }

@@ -67,6 +67,8 @@ airlines,RFD,radio_callsign,RAFHILER,RAFILHER,https://en.wikipedia.org/wiki/List
 airlines,ROU,radio_callsign,ROBINSON CRUSOE,ROUGE,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_1.html
 airlines,ROU,country,Chile,Canada,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada
 airlines,RPA,iata,RW,YX,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States
+airlines,SDM,radio_callsign,PULKOVO,RUSSIA,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-S.htm
+airlines,SDM,country,Russia,Russian Federation,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-S.htm
 airlines,SEH,iata,G3,GQ,https://en.wikipedia.org/wiki/Sky_Express_(Greece)
 airlines,THY,radio_callsign,TURKAIR,TURKISH,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-T.htm
 airlines,TIN,radio_callsign,TAINO,TINDI,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada

@@ -1,6 +1,6 @@
 # Lesson 06 – Your first neural network (PyTorch)
 
-> Scores, recalls and row counts measured by this lesson's solutions are marked as: (measured on an older, smaller version of the data; rerun to get current numbers). Dataset sizes quoted in the text (rows, planes, destinations) are current: train 521,113 rows / 8,453 planes / 579 destinations; val 86,687 / 1,804 / 372; test 80,635 / 1,804 / 325.
+> Scores, recalls and row counts measured by this lesson's solutions are marked as: (measured on an older, smaller version of the data; rerun to get current numbers). Dataset sizes quoted in the text (rows, planes, destinations) are current: train 627,177 rows / 9,054 planes / 590 destinations; val 89,331 / 1,935 / 369; test 75,090 / 1,892 / 308.
 > The score tables and the numbers in the text below are all (measured on an older, smaller version of the data; rerun to get current numbers).
 
 **Goal.** Train a neural network that reads one snapshot of a plane (one row) and gives a probability for every destination airport. You will build it in two steps:

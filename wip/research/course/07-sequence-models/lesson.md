@@ -1,6 +1,6 @@
 # Lesson 07 – Sequence models: using the last minutes of the track
 
-> Scores, recalls and row counts measured by this lesson's solutions are marked as: (measured on an older, smaller version of the data; rerun to get current numbers). Dataset sizes quoted in the text (rows, planes, destinations) are current: train 521,113 rows / 8,453 planes / 579 destinations; val 86,687 / 1,804 / 372; test 80,635 / 1,804 / 325.
+> Scores, recalls and row counts measured by this lesson's solutions are marked as: (measured on an older, smaller version of the data; rerun to get current numbers). Dataset sizes quoted in the text (rows, planes, destinations) are current: train 627,177 rows / 9,054 planes / 590 destinations; val 89,331 / 1,935 / 369; test 75,090 / 1,892 / 308.
 > The score tables and the numbers in the text below are all (measured on an older, smaller version of the data; rerun to get current numbers).
 
 **Question.** Each row only has a short summary of the past (`track_avg5`, `turn_rate`). Would the network do better if it saw the actual last few fixes: the path the plane drew, how its altitude and speed changed? You will rebuild short sequences from the rows, feed them to a small **GRU** (a recurrent network) or a **1-D convolution**, and compare with lesson 06 using the same script and the same settings.

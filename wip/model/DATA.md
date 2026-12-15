@@ -32,16 +32,16 @@ Every row is a snapshot of a plane in the air. The **label** is the airport wher
 Angles are degrees; headings wrap around (359 is next to 0), so think about how to feed them (e.g. sin/cos). Features only use fixes from the row's moment and the 5 minutes before it, never later ones. Rows closer than 2 minutes to landing are dropped (they would make the answer too obvious). Fixes arrive every ~75 s, so one plane gives many similar rows.
 
 ## Size
-(Everything is kept; no subsampling. train.csv.gz is 11.7 MB, val 1.9 MB, test 1.8 MB.)
+(Everything is kept; no subsampling. train.csv.gz is 14.0 MB, val 2.0 MB, test 1.7 MB.)
 
 | split | rows | planes | distinct destinations |
 |---|---|---|---|
-| train | 521,113 | 8,453 | 579 |
-| val | 86,687 | 1,804 | 372 |
-| test | 80,635 | 1,804 | 325 |
-| all | 688,435 | 12,061 | 610 |
+| train | 627,177 | 9,054 | 590 |
+| val | 89,331 | 1,935 | 369 |
+| test | 75,090 | 1,892 | 308 |
+| all | 791,598 | 12,881 | 617 |
 
-(20,510 flights with an observed landing; some had no row left after dropping the last 2 minutes.) `t_to_land_min` has median 32, 90th percentile 72, max 114 minutes.
+(23,482 flights with an observed landing; some had no row left after dropping the last 2 minutes.) `t_to_land_min` has median 32, 90th percentile 72, max 114 minutes.
 
 ## Class balance
 Top 20 destinations (all splits, rows / planes):
@@ -77,9 +77,9 @@ Each plane gives dozens of nearly identical rows (a minute apart). If rows were 
 ## Known noise and limits
 - **Nearby airports.** The landing detector picks the airport the plane heads to while low and descending. Close neighbours get mixed up (e.g. CVG vs LUK near Cincinnati, or the London / New York / LA airports). Some labels are simply wrong by a few miles; a perfect score is not possible.
 - **Only planes seen landing are included.** Flights that were still flying when recording stopped, or that left radio coverage (oceans), have no label and are excluded. That means rows far from landing are under-represented, and long flights over the sea are rare.
-- **US and Europe only (about half and half).** Little of Asia, Africa, South America. Recording: about 17 minutes on 2026-12-10, about 2 hours on 2026-12-11 and on 2026-12-12 (night in the US, morning in Europe), and about 2 hours on 2026-12-13 from 18:05 UTC (daytime in the US, evening in Europe). That is about 6.5 hours, so many hours of the day and weekdays are still missing. The test block is mostly the last part of the 2026-12-13 recording, so test scores are a bit optimistic compared to real life.
+- **US and Europe only.** Destinations by rows: US 58%, Europe 37%, Canada/Mexico 4%, everything else 0.2%. Recordings (UTC): 2026-12-10 16:26-16:42; 12-11 05:09-07:02; 12-12 06:18-08:12; 12-13 18:05-19:59; 12-14 15:34-17:28; 12-15 01:00-02:53; 12-15 04:39-06:33. That is about 11.5 hours over 6 days, so many hours of the day and all weekends are still missing. The test block is the latest landers: about half from each 12-15 recording (US evening and US night), so its mix of routes differs from train, which is mostly US and Europe daytime.
 - **Only airline-style callsigns** (3 letters + digit); private planes and military are left out.
-- Altitude of 0 / on-ground fixes are dropped. Small tracking gaps are normal.
+- Altitude of 0 / on-ground fixes are dropped. Small tracking gaps are normal. A gap of more than 45 minutes in one plane's track starts a new flight, so a plane seen at the end of one recording is never labeled with a landing from the next one (it may have flown another leg in between).
 - `origin` is only known when we happened to see the takeoff.
 
 ## Extra lookup tables
@@ -110,7 +110,7 @@ Join: candidate code -> `code` (IATA). Still 3,245 airports (no row added). Old 
 - Coverage of label rows: `timezone` 99.9%, `pax_annual` 87.9%, `movements_annual` 76.9% (all 0% before). Small airports are mostly empty on traffic columns. Empty means unknown, not zero.
 
 ### `airlines.csv` - one row per airline (first 3 letters of `callsign`)
-Join: `airline` (dataset) -> `icao`. 1,025 airlines (823 seen in our recordings; 202 added from research, most are not in our recordings). Every dataset row's airline is in the table (100%).
+Join: `airline` (dataset) -> `icao`. 1,035 airlines (839 seen in our recordings; 196 added from research, most are not in our recordings). Every dataset row's airline is in the table (100%).
 - Old columns as before: `name`, `iata`, `radio_callsign`, `country`, `active`, `n_routes`, `hubs_source`, `hub1..hub3` with `_share`, `fleet_seen`, `fleet_seen_types`. **Our route-based hubs are kept unchanged.** `hub1` is filled for 95.2% of rows.
 - `name` is filled from the research where it was empty: rows with a name went from 88.1% to 97.0%. A name that was already there is kept. `name_legal` is the research name (often the legal/FAA style, e.g. "DEUTSCHE LUFTHANSA, AG, KOELN").
 - `iata`, `radio_callsign`, `country` take the sourced research value when it differs; the old one is in `iata_prev` etc. (72 differences in total, listed in the merge report).
@@ -119,11 +119,11 @@ Join: `airline` (dataset) -> `icao`. 1,025 airlines (823 seen in our recordings;
 - **Leakage note (unchanged):** the old hubs use only published route lookups, never our landings or labels, but for an airline with few routes a hub can be one flight's destination; use `n_routes`, and compute `fleet_seen` from train only. The research columns do not use our recordings.
 
 ### `conditions.csv.gz` - airport weather and FAA delays over time (experimental)
-Built by `wip/model/make_conditions.mjs` from polls of the app's `/api/conditions`. One row per poll of one airport: the 80 most common destinations, each polled about every 15 minutes during the sweeps5 recording (115 minutes, 2026-12-14 from 15:34 UTC, US morning) and the sweeps6 recording (115 minutes, 2026-12-15 from 00:59 UTC, US evening). 1,273 rows; 1,209 have a METAR (687 VFR, 304 MVFR, 166 IFR, 52 LIFR); 23 ground-stop, 40 ground-delay-program and 92 departure-delay polls.
+Built by `wip/model/make_conditions.mjs` from polls of the app's `/api/conditions`. One row per poll of one airport: the 80 most common destinations, each polled about every 15 minutes during the sweeps5 recording (115 minutes, 2026-12-14 from 15:34 UTC, US morning) the sweeps6 recording (115 minutes, 2026-12-15 from 00:59 UTC, US evening) and the sweeps7 recording (115 minutes, 2026-12-15 from 04:39 UTC, US night). 1,916 rows; 1,827 have a METAR (1,016 VFR, 470 MVFR, 251 IFR, 90 LIFR); 23 ground-stop, 46 ground-delay-program and 124 departure-delay polls.
 
 Columns: `t` (ms, poll time), `code` (IATA), `icao`, `metar_age_min`, `cat` (VFR / MVFR / IFR / LIFR), `ceil_ft`, `vis_sm`, `wind_dir`, `wind_kt`, `gust_kt`, `temp_c`, `wx`; FAA programs for US airports (empty elsewhere): `gs` (ground stop), `gdp` (ground delay program) with `gdp_avg_min` / `gdp_max_min`, `dep_delay` with `dep_min` / `dep_max`, `arr_delay_avg_min`, `closed`, `n_programs`; `err` (what failed in that poll).
 
-Join: by airport code and time. For a row at time T, use the latest poll with `t <= T`, and ignore polls more than about 1 hour older. Only sweeps5 and sweeps6 rows fall inside the recorded windows, so treat every conditions column as "missing" for the other recordings.
+Join: by airport code and time. For a row at time T, use the latest poll with `t <= T`, and ignore polls more than about 1 hour older. Only sweeps5, sweeps6 and sweeps7 rows fall inside the recorded windows, so treat every conditions column as "missing" for the other recordings.
 
 **Leakage warning.** Never look up the conditions of the row's `label`: that column would only be filled for the true answer, and the model would learn to read it. Give conditions to every candidate airport the same way (for example, in the candidate-scoring setup of course lesson 05, as features of each candidate), so the true destination is not special.
 
