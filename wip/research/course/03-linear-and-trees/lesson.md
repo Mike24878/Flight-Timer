@@ -1,6 +1,6 @@
 # Lesson 03 - Logistic regression and gradient-boosted trees
 
-> Scores, recalls and row counts measured by this lesson's solutions are marked as: (measured on an older, smaller version of the data; rerun to get current numbers). Dataset sizes quoted in the text (rows, planes, destinations) are current: train 412,118 rows / 7,633 planes / 567 destinations; val 96,952 / 1,627 / 359; test 68,096 / 1,688 / 329.
+> Scores, recalls and row counts measured by this lesson's solutions are marked as: (measured on an older, smaller version of the data; rerun to get current numbers). Dataset sizes quoted in the text (rows, planes, destinations) are current: train 521,113 rows / 8,453 planes / 579 destinations; val 86,687 / 1,804 / 372; test 80,635 / 1,804 / 325.
 > The score tables and the numbers in the text below are all (measured on an older, smaller version of the data; rerun to get current numbers).
 
 **Time:** 2 evenings. **Goal:** let scikit-learn learn the rules. Meet the two workhorse models, learn how to feed them angles and categories, and see what class imbalance does.
@@ -9,7 +9,7 @@ Numbers come from `solutions/lesson03_models.py` (5-15 minutes; `--full` adds on
 
 **Setup used everywhere in this lesson** (copy it, or your numbers will not compare):
 
-- Train is **thinned** to every 4th row of each plane: about 103,000 of the 412,118 rows. Rows of one plane 75 s apart are near-copies; thinning makes the fits about 4x faster. Exercise 7 checks what it costs.
+- Train is **thinned** to every 4th row of each plane: about 130,000 of the 521,113 rows. Rows of one plane 75 s apart are near-copies; thinning makes the fits about 4x faster. Exercise 7 checks what it costs.
 - Target = the **100 most common train destinations + "OTHER"**. Logistic regression on all 508 classes and full train took about 5 minutes per fit, and trees grow one tree per class per round, so fewer classes = much faster. 78.7% of val rows have a label in the top 100: that is the best top-1 any model in this lesson can reach.
 - "OTHER" is not an airport, so when ranking guesses we **skip it** and take the best 3 real airports.
 - Scored on all 48,915 val rows.

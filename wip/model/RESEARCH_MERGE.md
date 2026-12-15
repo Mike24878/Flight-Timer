@@ -22,7 +22,7 @@ Rules: a research value replaces an old one only if it has a source web address.
 - has fleet_size: 0.0% -> 89.5%
 - has alliance or business_model: 0.0% -> 90.9%
 
-Rows: aircraft 70 -> 188 types, airports 3,245 (no change), airlines 787 -> 1,000 (787 seen in our recordings after sweeps5).
+Rows: aircraft 70 -> 188 types, airports 3,245 (no change), airlines 823 -> 1,025 (823 seen in our recordings after sweeps6).
 
 ## Audit fixes applied
 - A306 range_published_km: used research 7500 over old 4850.
@@ -39,7 +39,7 @@ Rows: aircraft 70 -> 188 types, airports 3,245 (no change), airlines 787 -> 1,00
 - F2TH range_published_km: research 7408 (7408, same as CL60 = copy across three types) blanked. Old table value blank.
 - F900 range_published_km: research 7408 (7408, same as CL60 = copy across three types) blanked. Old table value blank.
 - Airports: research `is_hub_for` kept only as `is_hub_for_raw` (mixes bases and regionals; do not use as a hub feature).
-- Airlines: our route-derived `hub1..hub3` kept; research hubs added as `official_hubs` (only 287/1,000 rows filled; research hub list is ~59% filled).
+- Airlines: our route-derived `hub1..hub3` kept; research hubs added as `official_hubs` (only 287/1,025 rows filled; research hub list is ~59% filled).
 
 ## Top disagreements (old vs research, aircraft; no airport or airline number differs by more than 10%)
 | table | key | field | old | new | diff | source |

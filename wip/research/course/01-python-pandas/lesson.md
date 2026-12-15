@@ -1,6 +1,6 @@
 # Lesson 01 - Python, pandas and plots on your own flight data
 
-> Scores, recalls and row counts measured by this lesson's solutions are marked as: (measured on an older, smaller version of the data; rerun to get current numbers). Dataset sizes quoted in the text (rows, planes, destinations) are current: train 412,118 rows / 7,633 planes / 567 destinations; val 96,952 / 1,627 / 359; test 68,096 / 1,688 / 329.
+> Scores, recalls and row counts measured by this lesson's solutions are marked as: (measured on an older, smaller version of the data; rerun to get current numbers). Dataset sizes quoted in the text (rows, planes, destinations) are current: train 521,113 rows / 8,453 planes / 579 destinations; val 86,687 / 1,804 / 372; test 80,635 / 1,804 / 325.
 > The score tables and the numbers in the text below are all (measured on an older, smaller version of the data; rerun to get current numbers).
 
 **Time:** 2 evenings. **You need:** Python 3, pandas, numpy, matplotlib, scikit-learn (see the course README).
@@ -56,9 +56,9 @@ The helper `common/fdata.py` does both for you: `fdata.load_split("train")`, `fd
 
 | split | rows | planes | destinations |
 |---|---|---|---|
-| train | 412,118 | 7,633 | 567 |
-| val | 96,952 | 1,627 | 359 |
-| test | 68,096 | 1,688 | 329 |
+| train | 521,113 | 8,453 | 579 |
+| val | 86,687 | 1,804 | 372 |
+| test | 80,635 | 1,804 | 325 |
 
 Empty cells in train:
 

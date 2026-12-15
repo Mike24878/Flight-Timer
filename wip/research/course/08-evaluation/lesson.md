@@ -1,6 +1,6 @@
 # Lesson 08 – Evaluation: is the model really good, and where does it fail?
 
-> Scores, recalls and row counts measured by this lesson's solutions are marked as: (measured on an older, smaller version of the data; rerun to get current numbers). Dataset sizes quoted in the text (rows, planes, destinations) are current: train 412,118 rows / 7,633 planes / 567 destinations; val 96,952 / 1,627 / 359; test 68,096 / 1,688 / 329.
+> Scores, recalls and row counts measured by this lesson's solutions are marked as: (measured on an older, smaller version of the data; rerun to get current numbers). Dataset sizes quoted in the text (rows, planes, destinations) are current: train 521,113 rows / 8,453 planes / 579 destinations; val 86,687 / 1,804 / 372; test 80,635 / 1,804 / 325.
 > The score tables and the numbers in the text below are all (measured on an older, smaller version of the data; rerun to get current numbers).
 
 One number ("val top-1 = 0.71") hides most of what you need to know. This lesson builds a full report for a saved model and three experiments that show how leakage would fool you.

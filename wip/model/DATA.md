@@ -32,16 +32,16 @@ Every row is a snapshot of a plane in the air. The **label** is the airport wher
 Angles are degrees; headings wrap around (359 is next to 0), so think about how to feed them (e.g. sin/cos). Features only use fixes from the row's moment and the 5 minutes before it, never later ones. Rows closer than 2 minutes to landing are dropped (they would make the answer too obvious). Fixes arrive every ~75 s, so one plane gives many similar rows.
 
 ## Size
-(Everything is kept; no subsampling. train.csv.gz is 9.2 MB, val 2.1 MB, test 1.5 MB.)
+(Everything is kept; no subsampling. train.csv.gz is 11.7 MB, val 1.9 MB, test 1.8 MB.)
 
 | split | rows | planes | distinct destinations |
 |---|---|---|---|
-| train | 412,118 | 7,633 | 567 |
-| val | 96,952 | 1,627 | 359 |
-| test | 68,096 | 1,688 | 329 |
-| all | 577,166 | 10,948 | 597 |
+| train | 521,113 | 8,453 | 579 |
+| val | 86,687 | 1,804 | 372 |
+| test | 80,635 | 1,804 | 325 |
+| all | 688,435 | 12,061 | 610 |
 
-(17,245 flights with an observed landing; some had no row left after dropping the last 2 minutes.) `t_to_land_min` has median 31.5, 90th percentile 72, max 114 minutes.
+(20,510 flights with an observed landing; some had no row left after dropping the last 2 minutes.) `t_to_land_min` has median 32, 90th percentile 72, max 114 minutes.
 
 ## Class balance
 Top 20 destinations (all splits, rows / planes):
@@ -110,7 +110,7 @@ Join: candidate code -> `code` (IATA). Still 3,245 airports (no row added). Old 
 - Coverage of label rows: `timezone` 99.9%, `pax_annual` 87.9%, `movements_annual` 76.9% (all 0% before). Small airports are mostly empty on traffic columns. Empty means unknown, not zero.
 
 ### `airlines.csv` - one row per airline (first 3 letters of `callsign`)
-Join: `airline` (dataset) -> `icao`. 1,000 airlines (787 seen in our recordings; 213 added from research, most are not in our recordings). Every dataset row's airline is in the table (100%).
+Join: `airline` (dataset) -> `icao`. 1,025 airlines (823 seen in our recordings; 202 added from research, most are not in our recordings). Every dataset row's airline is in the table (100%).
 - Old columns as before: `name`, `iata`, `radio_callsign`, `country`, `active`, `n_routes`, `hubs_source`, `hub1..hub3` with `_share`, `fleet_seen`, `fleet_seen_types`. **Our route-based hubs are kept unchanged.** `hub1` is filled for 95.2% of rows.
 - `name` is filled from the research where it was empty: rows with a name went from 88.1% to 97.0%. A name that was already there is kept. `name_legal` is the research name (often the legal/FAA style, e.g. "DEUTSCHE LUFTHANSA, AG, KOELN").
 - `iata`, `radio_callsign`, `country` take the sourced research value when it differs; the old one is in `iata_prev` etc. (72 differences in total, listed in the merge report).
@@ -119,11 +119,11 @@ Join: `airline` (dataset) -> `icao`. 1,000 airlines (787 seen in our recordings;
 - **Leakage note (unchanged):** the old hubs use only published route lookups, never our landings or labels, but for an airline with few routes a hub can be one flight's destination; use `n_routes`, and compute `fleet_seen` from train only. The research columns do not use our recordings.
 
 ### `conditions.csv.gz` - airport weather and FAA delays over time (experimental)
-Built by `wip/model/make_conditions.mjs` from polls of the app's `/api/conditions`. One row per poll of one airport: the 80 most common destinations, each polled about every 15 minutes during the sweeps5 recording (115 minutes on 2026-12-14, US morning). 632 rows; 587 have a METAR.
+Built by `wip/model/make_conditions.mjs` from polls of the app's `/api/conditions`. One row per poll of one airport: the 80 most common destinations, each polled about every 15 minutes during the sweeps5 recording (115 minutes, 2026-12-14 from 15:34 UTC, US morning) and the sweeps6 recording (115 minutes, 2026-12-15 from 00:59 UTC, US evening). 1,273 rows; 1,209 have a METAR (687 VFR, 304 MVFR, 166 IFR, 52 LIFR); 23 ground-stop, 40 ground-delay-program and 92 departure-delay polls.
 
 Columns: `t` (ms, poll time), `code` (IATA), `icao`, `metar_age_min`, `cat` (VFR / MVFR / IFR / LIFR), `ceil_ft`, `vis_sm`, `wind_dir`, `wind_kt`, `gust_kt`, `temp_c`, `wx`; FAA programs for US airports (empty elsewhere): `gs` (ground stop), `gdp` (ground delay program) with `gdp_avg_min` / `gdp_max_min`, `dep_delay` with `dep_min` / `dep_max`, `arr_delay_avg_min`, `closed`, `n_programs`; `err` (what failed in that poll).
 
-Join: by airport code and time. For a row at time T, use the latest poll with `t <= T`, and ignore polls more than about 1 hour older. Only sweeps5 rows fall inside the recorded window, so treat every conditions column as "missing" for the other recordings.
+Join: by airport code and time. For a row at time T, use the latest poll with `t <= T`, and ignore polls more than about 1 hour older. Only sweeps5 and sweeps6 rows fall inside the recorded windows, so treat every conditions column as "missing" for the other recordings.
 
 **Leakage warning.** Never look up the conditions of the row's `label`: that column would only be filled for the true answer, and the model would learn to read it. Give conditions to every candidate airport the same way (for example, in the candidate-scoring setup of course lesson 05, as features of each candidate), so the true destination is not special.
 
