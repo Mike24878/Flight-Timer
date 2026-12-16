@@ -1,6 +1,7 @@
 // Idea 1: top-of-descent recall round. A mocked real plane cruises at FL350, then descends; the app offers the due
 // flashcards as a quiet card in the focus view (never over the timer), reviews them with the SM-2 engine, and logs the score.
 import {MIN,deck,until,tap,text,freeze,realTraffic,poll,sleep} from './ideas-common.mjs';
+import {fakeClockErrors} from './lib.mjs';
 
 // open the app on a restored session with the mocked plane, freeze the clock and fly until `stop` (minutes after T)
 async function fly(openApp,{storage={},level=6,stop=12}={}){
@@ -48,7 +49,7 @@ export const tests=[
     await page.evaluate(()=>window.__ft.endFocus());
     const e=await page.evaluate(()=>window.__ft.S.log[0]);assert.deepEqual(e.dq,[4,5]);
     await page.evaluate(()=>window.__ft.show('logbook'));await until(page,()=>/Descent review: 4\/5/.test(document.getElementById('logbook').textContent),null,3000,'logbook row');
-    assert.deepEqual(a.errors,[]);
+    assert.deepEqual(fakeClockErrors(a.errors),[]);
   }finally{await a.close()}}},
 
 {name:'descent review: nothing shows when no cards are due',timeout:120000,fn:async({openApp,assert})=>{
@@ -59,7 +60,7 @@ export const tests=[
     assert.equal(await page.evaluate(()=>document.getElementById('xCab').hidden),true);
     assert.equal(await page.evaluate(()=>!document.getElementById('cabDq')||document.getElementById('cabDq').hidden),true);
     await page.evaluate(()=>window.__ft.endFocus());assert.equal(await page.evaluate(()=>'dq' in window.__ft.S.log[0]),false,'no score without a review');
-    assert.deepEqual(a.errors,[]);
+    assert.deepEqual(fakeClockErrors(a.errors),[]);
   }finally{await a.close()}}},
 
 {name:'descent review: off in settings never offers; the settings card turns it back on',timeout:120000,fn:async({openApp,assert})=>{
@@ -75,7 +76,7 @@ export const tests=[
     await tap(page,'#cabSet [data-cset="descentQuizN"][data-v="10"]');await tap(page,'#cabSet [data-cset="descentQuizDeck"][data-v="all"]');
     await until(page,()=>localStorage.getItem('ft2.descentQuizN')==='10'&&localStorage.getItem('ft2.descentQuizDeck')==='"all"',null,3000,'saved');
     assert.ok(await page.evaluate(()=>window.__ft.KEEP.includes('descentQuiz')&&window.__ft.SETTING_OK.descentQuizN(10)&&!window.__ft.SETTING_OK.descentQuizN(7)));
-    assert.deepEqual(a.errors,[]);
+    assert.deepEqual(fakeClockErrors(a.errors),[]);
   }finally{await a.close()}}},
 
 {name:'descent review: trigger logic on edge-case tracks, ETA fallback, deck choice and mixing',fn:async({openApp,assert})=>{

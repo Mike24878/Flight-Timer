@@ -3,7 +3,7 @@
 // (visible, then hidden for 30 minutes, then visible to landing) and counts the work the page does: timers fired,
 // rAF callbacks, map repaints, network requests and CDP Performance metrics. scripts/battery-compare.mjs runs the same
 // function against the live app's site/ (baseline) and this branch's site/.
-import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
+import {fakeClockErrors} from './lib.mjs';import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
 const HERE=path.dirname(fileURLToPath(import.meta.url));
 const NM=3440.065,rad=x=>x*Math.PI/180,deg=x=>x*180/Math.PI,MIN=60e3;
 function gcd(a,b){const[l1,p1]=[rad(a[0]),rad(a[1])],[l2,p2]=[rad(b[0]),rad(b[1])];return 2*Math.asin(Math.min(1,Math.sqrt(Math.sin((p2-p1)/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin((l2-l1)/2)**2)))*NM}
@@ -126,6 +126,6 @@ export const tests=[
       assert.deepEqual(sr.map(t=>+t.split(' ')[0]),[30,10,5,1],'countdown announcements: '+JSON.stringify(sr));
       assert.ok(sr.every(t=>/ to landing in Boston\.$/.test(t)));
       assert.ok(r.state.ann.some(x=>x[2]==='toast'&&/has landed/.test(x[1])),'landing is announced');
-      assert.deepEqual(a.errors,[]);
+      assert.deepEqual(fakeClockErrors(a.errors),[]);
     }finally{await a.close()}}},
 ];

@@ -40,3 +40,8 @@ export async function openApp(browser,base,opts={}){
 export async function shot(page,name){fs.mkdirSync(OUT,{recursive:true});await page.screenshot({path:path.join(OUT,name+'.png')});return path.join(OUT,name+'.png')}
 // Take the 4 screenshots a UI change needs: phone/desktop x light/dark. setup(page) puts the UI in the state to show.
 export async function shots4(browser,base,name,opts,setup){for(const viewport of['phone','desktop'])for(const scheme of['light','dark']){const a=await openApp(browser,base,{...opts,viewport,scheme,storage:{...(opts&&opts.storage||{}),...(scheme==='dark'?{'ft2.theme':'dark'}:{})}});try{if(setup)await setup(a.page);await shot(a.page,`${name}-${viewport}-${scheme}`)}finally{await a.close()}}}
+// Page errors minus one MapLibre error that only happens under Playwright's fake clock (page.clock): fast-forwarding
+// time mid-animation makes MapLibre's camera easing interpolate padding with a non-number and throw
+// "Invalid value for edge-insets". The app's own padding values were checked (always numbers); use this only in
+// tests that install the fake clock.
+export const fakeClockErrors=errors=>errors.filter(e=>!/Invalid value for edge-insets/.test(e));
