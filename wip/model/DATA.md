@@ -129,6 +129,15 @@ Join: by airport code and time. For a row at time T, use the latest poll with `t
 
 Small for now: it is a start for the "does bad weather or a ground stop change where planes go?" question, not enough to train on alone. To record more, run `node wip/model/record_conditions.mjs <out.jsonl> <minutes>` alongside a sweep recording, then rebuild with `make_conditions.mjs`.
 
+## Reading your scores (leakage audit)
+A full check for leakage is in `LEAKAGE_AUDIT.md`. No feature gives away the answer. Things to know before trusting a number:
+- **Report scores split by "flight number seen in train" vs "not seen".** Many flights repeat daily. On test, 26.5% of rows have a callsign that is also in train, and "predict that callsign's usual train destination" is right 89.4% of the time for them (23.7 points of top-1 for free). On val it is 16.8% of rows and about 12 points. So test is roughly 10 points easier than val for this reason alone, and a model that is good at new flights can look worse than one that only memorises.
+- **The split is by plane, not strictly by time.** A plane goes to the split of its first landing, and many planes fly several legs, so 36.5% of train rows are timestamped after the test block starts. No plane is in two splits, so no flight leaks; but "train on the past, test on the future" is only roughly true.
+- **Do not use `airports_in_labels.csv` or `airports.csv: in_labels` as a candidate filter or feature.** They are counted over all splits. 27 of the 617 airports never appear as a train label. The measured effect is about zero, but a train-only list is the clean choice.
+- **Research columns are mostly filled for busy airports** (e.g. `pax_annual` is filled for 79% of test labels but 22% of all airports), so "has data" says "big airport". Fine as a feature, but know that it is one.
+- **Route lookups** (adsbdb/routeset/flights.json) cover 19% of train rows, 33% of val and 5% of test. If you use them, add a `route_known` flag and compare scores with and without it.
+- **Conditions** (above) cover 36% of train rows, 97% of val and nearly all of test, only for 88 airports. Do not train on them as if they were always there.
+
 ## Suggested first steps
 1. **Look first.** Plot lat/lon of the rows coloured by label for 5 big airports; plot `t_to_land_min` vs `alt_ft`. Check which columns are empty.
 2. **Dumbest baseline.** Always predict the most common destination. Then: "the biggest airport roughly ahead" - take the airports from `airports_in_labels.csv`, keep those within about 20 degrees of `track_avg5` from the plane, pick the nearest big one. Score it by top-1 and top-5 accuracy on val. Any neural network has to beat these.
