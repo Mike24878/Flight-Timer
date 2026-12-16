@@ -30,7 +30,10 @@ function origAt(f) { if (!(f.rate > 500 && f.alt > 0 && f.alt < 10000 && f.trk !
 // ---- read sweeps into tracks (as conv.mjs: key hex+callsign, airline-style callsigns only, fixes >=20 s apart) ----
 const AL = /^[A-Z]{3}\d/
 const tr = new Map()
-for (const f of ['sweeps.jsonl.gz', 'sweeps2.jsonl.gz', 'sweeps3.jsonl.gz', 'sweeps4.jsonl.gz', 'sweeps5.jsonl.gz', 'sweeps6.jsonl.gz', 'sweeps7.jsonl.gz']) {
+// every recording in data/: sweeps.jsonl.gz, sweeps2.jsonl.gz, ... (in number order, so tracks are read oldest first)
+const SWEEPS = fs.readdirSync(D).filter(f => /^sweeps\d*\.jsonl\.gz$/.test(f)).sort((a, b) => (+a.match(/\d+/)?.[0] || 1) - (+b.match(/\d+/)?.[0] || 1))
+console.error('recordings:', SWEEPS.join(' '))
+for (const f of SWEEPS) {
   for await (const l of readline.createInterface({ input: fs.createReadStream(D + f).pipe(zlib.createGunzip()) })) {
     if (!l) continue
     for (const a of JSON.parse(l).ac) {
