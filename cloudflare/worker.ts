@@ -10,6 +10,7 @@ import GRID from "../site/grid.json"
 import routeset from "../netlify/functions/routeset.mts"
 import conditions from "../netlify/functions/conditions.mts"
 import live from "../netlify/functions/live.mts"
+import { cacheKey, methodNotAllowed } from "./cachekey.ts"
 import { handlePush, runCron, adsbdbRoute } from "./push.ts"
 import type { PushEnv, Budget } from "./push.ts"
 
@@ -41,7 +42,8 @@ const MEM_MAX = 500
 
 async function cached(req: Request, ctx: Ctx, run: () => Promise<Response>): Promise<Response> {
   if (req.method !== "GET") return run()
-  const url = new URL(req.url).toString()
+  const url = cacheKey(req.url) // canonical: only the parameters the handler reads, folded the way it folds them
+  if (!url) return run()
   const m = mem.get(url)
   if (m && m.exp > Date.now()) return new Response(m.body, { status: m.status, headers: m.headers })
   const cache = (globalThis as any).caches?.default as Cache | undefined
@@ -79,6 +81,9 @@ export default {
   async fetch(req: Request, env: Env, ctx: Ctx): Promise<Response> {
     const url = new URL(req.url)
     try {
+    // read-only endpoints answer other methods with 405 + Allow (OPTIONS is left as it was)
+    const bad = methodNotAllowed(req.method, url.pathname)
+    if (bad) return bad
     switch (url.pathname) {
       case "/api/traffic":
         return cached(req, ctx, () => traffic(req))
