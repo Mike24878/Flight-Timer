@@ -11,7 +11,7 @@ import { fileURLToPath } from 'url'
 const HERE = path.dirname(fileURLToPath(import.meta.url)), D = HERE + '/data/'
 const AIRPORTS = HERE + '/../../site/airports.json'
 const STEP_MIN = Number(process.env.STEP_MIN || 0) // 0 = keep every fix; else at most one row per STEP_MIN per plane
-const MAX_MB = 15, MIN_TO_LAND = 2
+const MAX_MB = 45, MIN_TO_LAND = 2 // largest split file in MB before rows are thinned (GitHub warns at 50 MB per file)
 
 // ---- geo helpers (same as gt.mjs) ----
 const R = x => x * Math.PI / 180
