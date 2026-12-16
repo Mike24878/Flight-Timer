@@ -151,16 +151,18 @@ const UNITS=[{lab:'NM',d:1,dl:'nm',s:1,sl:'kt',a:1,al:'ft'},{lab:'MI',d:1.15078,
 const U=()=>UNITS[S.units]||UNITS[0];
 const fD=nm=>n0(nm*U().d)+' '+U().dl,fS=kt=>n0(kt*U().s)+' '+U().sl,fA=ft=>n0(ft*U().a)+' '+U().al;
 const haulOf=nm=>nm<800?'s':nm<2500?'m':'l';
+// airport elevation in feet (airports.json column 9; 0 if unknown): approach and landing heights are measured above the airport, so DEN (5,431 ft) behaves like a sea-level field
+const apEl=a=>a?(a.el!=null?a.el:(KNOWN.get(a.code)||{}).el||0):0;
 function phaseOf(p){if(p.simPh)return p.simPh;if(p.alt===-1)return 'On ground';if(holdOn(p))return holdTxt();
   // climbing close to the destination is a level-off or go-around on approach, not the climb-out
   if(p.rate>500)return p.hex===S.sel&&S.route&&p.alt<10000&&gcd([p.lon,p.lat],S.route.d.ll)<40&&gcd([p.lon,p.lat],S.route.o.ll)>60?'Approach':'Climbing';
   if(p.rate<-500){// a short step-down at cruise height, far from the destination, is not the descent
     if(p.alt>24000&&p.hex===S.sel&&S.route&&gcd([p.lon,p.lat],S.route.d.ll)>250)return 'Cruising';
-    return p.alt!=null&&p.alt<4000?'Final approach':'Descending'}
+    return p.alt!=null&&p.alt-(p.hex===S.sel&&S.route?apEl(S.route.d):0)<4000?'Final approach':'Descending'}
   // level below cruise height: near which end of the trip? (only known for the selected plane)
   const r=p.hex===S.sel&&S.route;
   if(r&&p.alt!=null&&p.alt<18000){const q=[p.lon,p.lat],toD=gcd(q,r.d.ll),toO=gcd(q,r.o.ll);
-    if(toD<80&&toD<toO)return p.alt<4000?'Final approach':'Approach';if(toO<60)return 'Departing'}
+    if(toD<80&&toD<toO)return p.alt-apEl(r.d)<4000?'Final approach':'Approach';if(toO<60)return 'Departing'}
   return p.alt!=null&&p.alt<10000?'Low level':'Cruising'}
 // airport time zones: built-in table first, then looked up once per airport and remembered
 const TZC=store.get('tz',{});let tzQ=[],tzBusy=0,tzSave=0;
@@ -713,7 +715,7 @@ let apLoad=0,apP=null;
 const CITY_FIX={RFD:'Rockford',RDU:'Raleigh-Durham',DFW:'Dallas-Fort Worth',MSP:'Minneapolis',HHN:'Frankfurt-Hahn',CGN:'Cologne',ABE:'Allentown',AVP:'Scranton',BMI:'Bloomington',GSP:'Greenville',PVD:'Providence',SRQ:'Sarasota',NBJ:'Luanda',PLZ:'Gqeberha',VST:'Västerås'};
 const cityName=(c,code)=>CITY_FIX[code]||String(c||'').replace(/\s*\([^)]*\)\s*/g,' ').split(/\s*\/\s*/)[0].trim().replace(/ (De|Da|Do|Dos|Das|Del|La|Le) /g,m=>m.toLowerCase())||c;
 function loadAirports(){if(apLoad)return apP;apLoad=1;return apP=fetch('/airports.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(rows=>{knownAps();
-  for(const [c,i,la,lo,city,name,t,tz] of rows){const a=KNOWN.get(c);if(a){a.big=t==='l';if(!a.icao)a.icao=i;if(tz)a.tz=tz}else KNOWN.set(c,{code:c,icao:i,city:cityName(city||name,c),name,ll:[lo,la],big:t==='l',tz})}
+  for(const [c,i,la,lo,city,name,t,tz,el] of rows){const a=KNOWN.get(c);if(a){a.big=t==='l';if(!a.icao)a.icao=i;if(tz)a.tz=tz;if(el)a.el=el}else KNOWN.set(c,{code:c,icao:i,city:cityName(city||name,c),name,ll:[lo,la],big:t==='l',tz,el:el||0})}
   apLoad=2}).then(()=>{try{if($('q').value.trim())search();if(S.view==='flight')renderFlight();else if(S.view==='focus')renderFocus();renderList()}catch(e){console.error(e)}},()=>{apLoad=3;setTimeout(()=>{if(apLoad===3)apLoad=0},60e3)})}
 setTimeout(loadAirports,4000);
 // Airports a phrase names: an exact IATA/ICAO code, else every airport whose city or name starts with it (up to 6).
@@ -992,7 +994,7 @@ function onFix(p){mdlFix(p);
     if(S.bad>=3){if(!S.focus){S.routeMismatch=r;S.mismatchWhy=why;S.route=null;S.eta=null;S.etaB=null;S.guess=guessDest(p);setRouteLayers();renderFlight();return}
       if(!S.warned){S.warned=1;toast('This plane no longer matches its listed route, so the landing time may be off.')}}}
   // flying again: it had not landed after all (go-around or a coverage gap)
-  if(S.landedAt&&Date.now()-(S.landSeen||S.landedAt)<10*MIN&&p.alt>2500&&p.hex!=='sim'&&gcd([p.lon,p.lat],r.d.ll)>3){S.landedAt=null;S.landSeen=0;S.diverted=null;const f=S.focus;
+  if(S.landedAt&&Date.now()-(S.landSeen||S.landedAt)<10*MIN&&p.alt-apEl(r.d)>2500&&p.hex!=='sim'&&gcd([p.lon,p.lat],r.d.ll)>3){S.landedAt=null;S.landSeen=0;S.diverted=null;const f=S.focus;
     if(f){f.landedAt=null;f.diverted=null;f.chimed=false;if(f.logged){f.logged=false;S.log=S.log.filter(x=>x.id!==f.start);store.set('log',S.log);S.lastLog=null;setLogLayer()}store.set('focus',f)}}// a go-around, not the next leg
   const e=rawEta(p,r,now),hx=e.landed||e.ground?(S.hold=null,0):holdCheck(p,r,now);if(hx&&S.holdEta)e.eta+=hx*MIN;
   if(p.alt>0){S.alts.push([fracAt(r,[p.lon,p.lat]),p.alt]);if(S.alts.length>1500)S.alts.shift();S.maxAlt=Math.max(S.maxAlt,p.alt)}
@@ -1481,7 +1483,8 @@ setInterval(()=>{const now=Date.now();layTick(now);
   if(S.sel&&S.route&&!S.landedAt&&S.sel!=='sim'){const p=S.planes.get(S.sel);
     // only when the plane is (or by extrapolation should be) near the destination, or the feed has been silent a long time; otherwise keep waiting
     if(p&&!p.stub){const near=gcd([p.lon,p.lat],S.route.d.ll),silent=now-p.t,nearX=gcd(selPos(now),S.route.d.ll),close=nearX<60||silent>15*MIN;
-      if((silent>120e3&&p.alt!=null&&p.alt<4000&&near<25)||(S.eta&&now>S.eta+5*MIN&&close&&(silent>120e3||p.alt!=null&&p.alt<300&&p.gs<60&&near<10))){S.landedAt=Math.max(S.focus?S.focus.start:0,near<25?Math.min(S.eta||Infinity,p.t+near/Math.max(p.gs||0,140)*HR):(S.eta||p.t));S.eta=S.landedAt;if(S.focus)S.focus.landGuess=true;saveFocus()}
+      const agl=p.alt!=null&&p.alt!==-1?p.alt-apEl(S.route.d):p.alt;// height above the destination (-1 = on the ground)
+      if((silent>120e3&&agl!=null&&agl<4000&&near<25)||(S.eta&&now>S.eta+5*MIN&&close&&(silent>120e3||agl!=null&&agl<300&&p.gs<60&&near<10))){S.landedAt=Math.max(S.focus?S.focus.start:0,near<25?Math.min(S.eta||Infinity,p.t+near/Math.max(p.gs||0,140)*HR):(S.eta||p.t));S.eta=S.landedAt;if(S.focus)S.focus.landGuess=true;saveFocus()}
       else if(S.eta&&now>S.eta+5*MIN&&silent>120e3&&!close){S.eta=Math.max(S.eta,now+etaMin(p,nearX,1)*MIN);saveFocus()}}// late and out of sight but still far away: push the estimate out
     else if(p&&p.stub&&S.eta&&now>S.eta+15*MIN&&(gcd([p.lon,p.lat],S.route.d.ll)<60||now>S.eta+45*MIN)){S.landedAt=S.eta;if(S.focus)S.focus.landGuess=true;saveFocus()}}
   if(S.focus&&S.sel===S.focus.hex&&!S.focus.logged&&!S.landedAt&&S.eta&&!S.focus.sim){const P=S.focus.preds||(S.focus.preds=[]);if(!P.length||now-P[P.length-1][0]>=5*MIN){P.push(predSnap(now));if(P.length>60)P.shift();saveFocus()}}// prediction scorecard snapshots
