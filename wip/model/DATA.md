@@ -31,52 +31,60 @@ Every row is a snapshot of a plane in the air. The **label** is the airport wher
 
 Angles are degrees; headings wrap around (359 is next to 0), so think about how to feed them (e.g. sin/cos). Features only use fixes from the row's moment and the 5 minutes before it, never later ones. Rows closer than 2 minutes to landing are dropped (they would make the answer too obvious). Fixes arrive every ~75 s, so one plane gives many similar rows.
 
+## How a landing is decided (label rules)
+`destAt` in `make_dataset.mjs` marks a fix as "on approach to airport X" when the plane is descending, under 7,000 ft **above X** and inside a glide-path cone pointed at X. The flight's label is the airport of the last such fix in a 20-minute chain. Three checks (2026-12-16, from a label audit against planes later seen on the ground):
+- **Height is measured above the airport** (`elevation_ft` from `data/airports.csv`). Before, altitude above sea level was used, so high airports were almost never matched: Denver had no correct labels at all, and Salt Lake City, Reno and Colorado Springs went to nearby small fields (OGD, TKF, PUB). Denver is now the 2nd most common destination. Takeoffs (`origAt`, the `origin` column) use the same fix.
+- **The label must be confirmed**: some approach fix matched to the airport must be within 10 nm of it (`CONFIRM_NM`, env var). Flights whose last fix was further out (mostly at the end of a recording) are dropped: 1,529 flights. Labels made 15-35 nm out were wrong about 1 time in 4 or 5.
+- **Landed elsewhere**: if the plane is later seen on the ground (alt -1) more than 3 nm from the labeled airport, it landed at a field that is not in the app's list; the flight is dropped (118 flights).
+Check against planes seen on the ground within 3 nm of a listed airport after their last row: before these rules 105 of 14,360 were labeled with another airport (0.73%); now 0 of 15,076. (The landed-elsewhere rule removes part of the old errors by construction; the elevation fix accounts for most of the rest.)
+Still in the data (true labels, but easy): 88 local or training flights (2,235 rows) whose origin equals the destination, and some low-flying GA/turboprop flights with airline-style callsigns.
+
 ## Size
-(Everything is kept; no subsampling. train.csv.gz is 14.0 MB, val 2.0 MB, test 1.7 MB.)
+(Everything is kept; no subsampling. train.csv.gz is 13.7 MB, val 2.0 MB, test 1.6 MB.)
 
 | split | rows | planes | distinct destinations |
 |---|---|---|---|
-| train | 627,177 | 9,054 | 590 |
-| val | 89,331 | 1,935 | 369 |
-| test | 75,090 | 1,892 | 308 |
-| all | 791,598 | 12,881 | 617 |
+| train | 611,360 | 8,849 | 578 |
+| val | 87,741 | 1,890 | 369 |
+| test | 70,142 | 1,849 | 323 |
+| all | 769,243 | 12,588 | 607 |
 
-(23,482 flights with an observed landing; some had no row left after dropping the last 2 minutes.) `t_to_land_min` has median 32, 90th percentile 72, max 114 minutes.
+(23,273 flights with a confirmed landing; some had no row left after dropping the last 2 minutes.) `t_to_land_min` has median 32, 90th percentile 71, max 114 minutes.
 
 ## Class balance
 Top 20 destinations (all splits, rows / planes):
 
 | # | code | rows | planes | |
 |---|---|---|---|---|
-| 1 | CDG | 11168 | 219 | Charles de Gaulle International Airport |
-| 2 | FRA | 10428 | 196 | Frankfurt Main Airport |
-| 3 | AMS | 10347 | 194 | Amsterdam Airport Schiphol |
-| 4 | LHR | 8240 | 191 | London Heathrow Airport |
-| 5 | LAS | 7742 | 210 | Harry Reid International Airport |
-| 6 | ORD | 7574 | 218 | Chicago O'Hare International Airport |
-| 7 | LAX | 7310 | 220 | Los Angeles International Airport |
-| 8 | MAD | 7174 | 162 | Adolfo Suárez Madrid–Barajas Airport |
-| 9 | ATL | 6637 | 170 | Hartsfield Jackson Atlanta International Airport |
-| 10 | SFO | 6610 | 174 | San Francisco International Airport |
-| 11 | PHX | 6444 | 172 | Phoenix Sky Harbor International Airport |
-| 12 | FCO | 6429 | 142 | Rome–Fiumicino Leonardo da Vinci International Airport |
-| 13 | BCN | 5698 | 127 | Josep Tarradellas Barcelona-El Prat Airport |
-| 14 | DFW | 5621 | 153 | Dallas Fort Worth International Airport |
-| 15 | MUC | 4857 | 112 | Munich Airport |
-| 16 | SEA | 4368 | 153 | Seattle–Tacoma International Airport |
-| 17 | SDF | 4154 | 109 | Louisville Muhammad Ali International Airport |
-| 18 | MEM | 3932 | 119 | Frederick W. Smith International Airport |
-| 19 | MSP | 3788 | 95 | Minneapolis–Saint Paul International Airport / Wold–Chamberlain Field |
-| 20 | ZRH | 3783 | 101 | Zürich Airport |
+| 1 | ORD | 18916 | 542 | Chicago O'Hare International Airport |
+| 2 | DEN | 17335 | 468 | Denver International Airport |
+| 3 | LAX | 17229 | 516 | Los Angeles International Airport |
+| 4 | ATL | 15763 | 438 | Hartsfield Jackson Atlanta International Airport |
+| 5 | CDG | 15131 | 402 | Charles de Gaulle International Airport |
+| 6 | DFW | 14936 | 435 | Dallas Fort Worth International Airport |
+| 7 | LAS | 14285 | 415 | Harry Reid International Airport |
+| 8 | FRA | 13796 | 364 | Frankfurt Main Airport |
+| 9 | AMS | 12774 | 345 | Amsterdam Airport Schiphol |
+| 10 | PHX | 12217 | 355 | Phoenix Sky Harbor International Airport |
+| 11 | LHR | 12135 | 320 | London Heathrow Airport |
+| 12 | SFO | 11977 | 355 | San Francisco International Airport |
+| 13 | MAD | 10242 | 267 | Adolfo Suárez Madrid–Barajas Airport |
+| 14 | SEA | 9911 | 351 | Seattle–Tacoma International Airport |
+| 15 | MEM | 9865 | 266 | Frederick W. Smith International Airport |
+| 16 | IAH | 9613 | 275 | George Bush Intercontinental Airport |
+| 17 | FCO | 8822 | 243 | Rome–Fiumicino Leonardo da Vinci International Airport |
+| 18 | SDF | 8792 | 254 | Louisville Muhammad Ali International Airport |
+| 19 | CLT | 8342 | 278 | Charlotte Douglas International Airport |
+| 20 | BCN | 8234 | 216 | Josep Tarradellas Barcelona-El Prat Airport |
 
-The top 20 cover about 33% of rows, the top 50 about 56%. There is a long tail: 555 destinations, 65 of them have 20 rows or fewer (0.2% of rows together), and the 455 beyond the top 100 are 24% of rows. A model will mostly learn the big ones; expect many tail airports to never be predicted. Many cargo hubs (MEM, SDF, CVG) are on top because of FedEx/UPS night flying.
+The top 20 cover about 33% of rows, the top 50 about 56%. There is a long tail: 607 destinations, 35 of them have 20 rows or fewer (0.1% of rows together), and the 507 beyond the top 100 are 24% of rows. A model will mostly learn the big ones; expect many tail airports to never be predicted. Many cargo hubs (MEM, SDF, CVG) are on top because of FedEx/UPS night flying.
 
 ## Why the split is by plane
 Each plane gives dozens of nearly identical rows (a minute apart). If rows were shuffled, the same flight would be in train AND test, and the model could just remember it - a great score that means nothing. So all rows of one plane (same `hex`) go into one split only. The split is also in **time blocks**: planes are sorted by landing time, the first 70% are train, the next 15% val, the last 15% test. (Rows of a test plane can start earlier than the end of train, but the plane itself is unseen.) Test is for the very end, once.
 
 ## Known noise and limits
 - **Nearby airports.** The landing detector picks the airport the plane heads to while low and descending. Close neighbours get mixed up (e.g. CVG vs LUK near Cincinnati, or the London / New York / LA airports). Some labels are simply wrong by a few miles; a perfect score is not possible.
-- **Only planes seen landing are included.** Flights that were still flying when recording stopped, or that left radio coverage (oceans), have no label and are excluded. That means rows far from landing are under-represented, and long flights over the sea are rare.
+- **Only planes seen on a confirmed approach are included** (see label rules above). Flights that were still flying when recording stopped, or that left radio coverage (oceans), have no label and are excluded. That means rows far from landing are under-represented, and long flights over the sea are rare.
 - **US and Europe only.** Destinations by rows: US 58%, Europe 37%, Canada/Mexico 4%, everything else 0.2%. Recordings (UTC): 2026-12-10 16:26-16:42; 12-11 05:09-07:02; 12-12 06:18-08:12; 12-13 18:05-19:59; 12-14 15:34-17:28; 12-15 01:00-02:53; 12-15 04:39-06:33. That is about 11.5 hours over 6 days, so many hours of the day and all weekends are still missing. The test block is the latest landers: about half from each 12-15 recording (US evening and US night), so its mix of routes differs from train, which is mostly US and Europe daytime.
 - **Only airline-style callsigns** (3 letters + digit); private planes and military are left out.
 - Altitude of 0 / on-ground fixes are dropped. Small tracking gaps are normal. A gap of more than 45 minutes in one plane's track starts a new flight, so a plane seen at the end of one recording is never labeled with a landing from the next one (it may have flown another leg in between).
@@ -110,7 +118,7 @@ Join: candidate code -> `code` (IATA). Still 3,245 airports (no row added). Old 
 - Coverage of label rows: `timezone` 99.9%, `pax_annual` 87.9%, `movements_annual` 76.9% (all 0% before). Small airports are mostly empty on traffic columns. Empty means unknown, not zero.
 
 ### `airlines.csv` - one row per airline (first 3 letters of `callsign`)
-Join: `airline` (dataset) -> `icao`. 1,035 airlines (839 seen in our recordings; 196 added from research, most are not in our recordings). Every dataset row's airline is in the table (100%).
+Join: `airline` (dataset) -> `icao`. 989 airlines (788 seen in our recordings; 201 added from research, most are not in our recordings). Every dataset row's airline is in the table (100%).
 - Old columns as before: `name`, `iata`, `radio_callsign`, `country`, `active`, `n_routes`, `hubs_source`, `hub1..hub3` with `_share`, `fleet_seen`, `fleet_seen_types`. **Our route-based hubs are kept unchanged.** `hub1` is filled for 95.2% of rows.
 - `name` is filled from the research where it was empty: rows with a name went from 88.1% to 97.0%. A name that was already there is kept. `name_legal` is the research name (often the legal/FAA style, e.g. "DEUTSCHE LUFTHANSA, AG, KOELN").
 - `iata`, `radio_callsign`, `country` take the sourced research value when it differs; the old one is in `iata_prev` etc. (72 differences in total, listed in the merge report).

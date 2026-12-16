@@ -20,12 +20,16 @@ const brg = (a, b) => { const y = Math.sin(R(b[0] - a[0])) * Math.cos(R(b[1])), 
 const ang = (a, b) => { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d }
 const sdiff = (a, b) => ((b - a + 540) % 360) - 180 // signed shortest turn a->b
 const APR = JSON.parse(fs.readFileSync(AIRPORTS, 'utf8'))
-const APS = APR.map(([c, icao, la, lo, city, name, t]) => ({ c, icao, city, name, ll: [lo, la], big: t === 'l' }))
+// airport elevation (ft) from data/airports.csv (OurAirports), so landing and takeoff gates use height above the airport, not above sea level
+const csvRow = l => { const o = []; let v = '', q = false; for (let i = 0; i < l.length; i++) { const ch = l[i]; if (q) { if (ch === '"') { if (l[i + 1] === '"') { v += '"'; i++ } else q = false } else v += ch } else if (ch === '"') q = true; else if (ch === ',') { o.push(v); v = '' } else v += ch } o.push(v); return o }
+const ELEV = new Map(); if (!fs.existsSync(D + 'airports.csv')) console.error('WARNING: data/airports.csv missing: airport elevations unknown (run make_features.mjs, then this again)'); else { const L = fs.readFileSync(D + 'airports.csv', 'utf8').split('\n'), H = csvRow(L[0]), ic = H.indexOf('code'), ie = H.indexOf('elevation_ft'); for (const l of L.slice(1)) { if (!l) continue; const r = csvRow(l), e = Number(r[ie]); if (r[ic] && r[ie] !== '' && Number.isFinite(e)) ELEV.set(r[ic], e) } }
+const APS = APR.map(([c, icao, la, lo, city, name, t]) => ({ c, icao, city, name, ll: [lo, la], big: t === 'l', el: ELEV.get(c) || 0 }))
+const EL_MAX = Math.max(0, ...APS.map(a => a.el)) // highest airport: the cheap pre-check before the per-airport gate
 const near = (q, nm) => APS.filter(a => Math.abs(a.ll[1] - q[1]) < nm / 55 && gcd(q, a.ll) < nm)
-function destAt(f) { if (!(f.rate < -300 && f.alt > 0 && f.alt < 7000 && f.gs > 100 && f.trk != null)) return null; const q = [f.lon, f.lat]; let best = null, bs = 1e9
-  for (const a of near(q, Math.min(35, f.alt / 250 + 10))) { const d = gcd(q, a.ll), off = ang(f.trk, brg(q, a.ll)); if (off > (d < 8 ? 60 : 25) || f.alt > d * (a.big ? 500 : 300) + (a.big ? 2500 : 1000)) continue; const s = d * (1 + off / 15) * (a.big ? 1 : 3); if (s < bs) { bs = s; best = a } } return best }
-function origAt(f) { if (!(f.rate > 500 && f.alt > 0 && f.alt < 10000 && f.trk != null)) return null; const q = [f.lon, f.lat]; let best = null, bs = 1e9
-  for (const a of near(q, 25)) { const d = gcd(q, a.ll), off = d < 3 ? 0 : ang(f.trk, brg(a.ll, q)); if (off > 60 || f.alt > d * (a.big ? 700 : 400) + (a.big ? 3000 : 1500)) continue; const s = d * (1 + off / 30) * (a.big ? 1 : 3); if (s < bs) { bs = s; best = a } } return best }
+function destAt(f) { if (!(f.rate < -300 && f.alt > 0 && f.alt < 7000 + EL_MAX && f.gs > 100 && f.trk != null)) return null; const q = [f.lon, f.lat]; let best = null, bs = 1e9
+  for (const a of near(q, Math.min(35, f.alt / 250 + 10))) { const h = f.alt - a.el, d = gcd(q, a.ll), off = ang(f.trk, brg(q, a.ll)); if (!(h < 7000) || off > (d < 8 ? 60 : 25) || h > d * (a.big ? 500 : 300) + (a.big ? 2500 : 1000)) continue; const s = d * (1 + off / 15) * (a.big ? 1 : 3); if (s < bs) { bs = s; best = a } } return best }
+function origAt(f) { if (!(f.rate > 500 && f.alt > 0 && f.alt < 10000 + EL_MAX && f.trk != null)) return null; const q = [f.lon, f.lat]; let best = null, bs = 1e9
+  for (const a of near(q, 25)) { const h = f.alt - a.el, d = gcd(q, a.ll), off = d < 3 ? 0 : ang(f.trk, brg(a.ll, q)); if (!(h < 10000) || off > 60 || h > d * (a.big ? 700 : 400) + (a.big ? 3000 : 1500)) continue; const s = d * (1 + off / 30) * (a.big ? 1 : 3); if (s < bs) { bs = s; best = a } } return best }
 
 // ---- read sweeps into tracks (as conv.mjs: key hex+callsign, airline-style callsigns only, fixes >=20 s apart) ----
 const AL = /^[A-Z]{3}\d/
@@ -49,12 +53,19 @@ for (const f of SWEEPS) {
 for (const s of tr.values()) s.fx.sort((a, b) => a.t - b.t)
 
 // ---- label planes ----
+const CONFIRM_NM = Number(process.env.CONFIRM_NM || 10), drop = { unconfirmed: 0, elsewhere: 0 }
 const planes = []
 for (const s of tr.values()) {
   const F = s.fx; if (F.length < 3) continue
   let j = -1, A = null, j0 = -1
   for (let k = 0; k < F.length; k++) if (destAt(F[k])) { j0 = j = k; for (let m = j + 1; m < F.length && F[m].t - F[j].t < 20 * 60e3; m++) if (destAt(F[m])) j = m; A = destAt(F[j]); break }
   if (!A) continue // never seen landing -> excluded
+  // confirmed: some approach fix matched to this airport came within CONFIRM_NM of it (labels made further out, e.g. when a recording ends, are wrong ~1 in 5)
+  let dmin = 1e9; for (let k = j0; k <= j; k++) { const a = destAt(F[k]); if (a && a.c === A.c) dmin = Math.min(dmin, gcd([F[k].lon, F[k].lat], A.ll)) }
+  if (dmin > CONFIRM_NM) { drop.unconfirmed++; continue }
+  // seen on the ground (alt -1) after the approach but away from the labeled airport: it landed at a field that is not in the list
+  let away = false; for (let k = j + 1; k < F.length; k++) if (F[k].alt === -1) { away = gcd([F[k].lon, F[k].lat], A.ll) > 3; break }
+  if (away) { drop.elsewhere++; continue }
   let i0 = -1, O = null; for (let k = 0; k < j0; k++) { O = origAt(F[k]); if (O) { i0 = k; break } }
   planes.push({ ...s, A, j0, landT: F[j].t, i0, O })
 }
@@ -108,6 +119,6 @@ for (;;) {
   const lines = ['code,icao,name,lat,lon,count_rows,count_planes']
   for (const [c, n] of [...rc.entries()].sort((a, b) => b[1] - a[1])) { const a = byC.get(c); lines.push([c, a.icao, a.name, a.ll[1], a.ll[0], n, pc.get(c) || 0].map(csvEsc).join(',')) }
   fs.writeFileSync(D + 'airports_in_labels.csv', lines.join('\n') + '\n')
-  console.log('planes labeled', planes.length, 'distinct hex', hexes.length, 'distinct destinations', rc.size)
+  console.log('dropped flights: unconfirmed (label never within ' + CONFIRM_NM + ' nm)', drop.unconfirmed, 'landed elsewhere', drop.elsewhere);console.log('planes labeled', planes.length, 'distinct hex', hexes.length, 'distinct destinations', rc.size)
   break
 }

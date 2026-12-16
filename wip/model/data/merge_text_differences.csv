@@ -34,16 +34,11 @@ airlines,DKH,radio_callsign,JUNEYAO AIRLINES,AIR JUNEYAO,https://www.faa.gov/air
 airlines,DLA,radio_callsign,DOLOMOTI,DOLOMITI,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
 airlines,EAI,radio_callsign,ELAIR,GEMSTONE,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
 airlines,EAI,country,Togo,Ireland,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
-airlines,EAL,iata,EA,2D,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States
-airlines,EAL,radio_callsign,STAR WING,EASTERN,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States
-airlines,EAL,country,Germany,United States,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States
 airlines,ENT,radio_callsign,DATENT,ENTERAIR,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
 airlines,ENT,country,United Kingdom,Poland,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
 airlines,EVA,country,Taiwan,CHINA,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
 airlines,EVE,radio_callsign,SUNBEAM,EVELOP,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
 airlines,EVE,country,Germany,Spain,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
-airlines,FAD,radio_callsign,AIR FRONTIER,ADEAL,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_2.html
-airlines,FAD,country,Canada,SAUDI ARABIA,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_2.html
 airlines,FJI,radio_callsign,PACIFIC,FIJI,https://en.wikipedia.org/wiki/Fiji_Airways
 airlines,FLI,country,Faroe Islands,Denmark,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
 airlines,GFA,country,Oman,BAHRAIN,https://www.faa.gov/documentLibrary/media/Order/7340.2N_Basic_dtd_5_16_24.pdf
@@ -51,6 +46,7 @@ airlines,GJS,radio_callsign,GATEWAY,LINDBERGH,https://www.faa.gov/air_traffic/pu
 airlines,GLG,radio_callsign,AEROGAL,GALAPAGOS,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
 airlines,GXA,radio_callsign,GRIXONA,GEMINI,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
 airlines,GXA,country,Moldova,United States,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States
+airlines,IFL,radio_callsign,EIFEL,EIFFEL,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States
 airlines,JUS,iata,U7,UJ,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States
 airlines,KNE,radio_callsign,NAS EXPRESS,FLYNAS,https://en.wikipedia.org/wiki/Flynas
 airlines,LCT,radio_callsign,STELLAIR,TAR,https://en.wikipedia.org/wiki/List_of_airlines_of_Mexico
@@ -63,12 +59,9 @@ airlines,PDT,iata,PI,PT,https://en.wikipedia.org/wiki/List_of_airlines_of_the_Un
 airlines,PVL,radio_callsign,VOLARE,PROVINCIAL,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada
 airlines,PVL,country,Italy,Canada,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada
 airlines,RAM,radio_callsign,ROYALAIR MAROC,ROYAL AIR MAROC,https://en.wikipedia.org/wiki/Royal_Air_Maroc
-airlines,RFD,radio_callsign,RAFHILER,RAFILHER,https://en.wikipedia.org/wiki/List_of_airlines_of_Mexico
 airlines,ROU,radio_callsign,ROBINSON CRUSOE,ROUGE,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_1.html
 airlines,ROU,country,Chile,Canada,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada
 airlines,RPA,iata,RW,YX,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States
-airlines,SDM,radio_callsign,PULKOVO,RUSSIA,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-S.htm
-airlines,SDM,country,Russia,Russian Federation,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-S.htm
 airlines,SEH,iata,G3,GQ,https://en.wikipedia.org/wiki/Sky_Express_(Greece)
 airlines,THY,radio_callsign,TURKAIR,TURKISH,https://www.faa.gov/air_traffic/publications/atpubs/CNT/3-3-T.htm
 airlines,TIN,radio_callsign,TAINO,TINDI,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada
