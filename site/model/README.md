@@ -140,8 +140,8 @@ The browser test `tests/model-runtime.test.mjs` serves the tiny fixture `tests/f
 
 `dest.onnx` (177 KB) + `dest.json` come from `wip/model/nn/train.py` → `export_onnx.py`: a network that scores all 589
 airports from plane-to-airport geometry (distance, bearing vs track, height above the field, glide ratio) plus airline and
-aircraft-type embeddings. Validation (flights not trained on): top-1 67.6 %, top-3 84.2 %; by minutes before landing,
-top-1 92.5 % (2–10), 80.9 % (10–30), 60.1 % (30–60), 39.8 % (60+). The test split has not been scored yet.
+aircraft-type embeddings, kept at the epoch with the best val top-1 (epoch 9 of 12). Validation (flights not trained
+on): top-1 69.0 %, top-3 84.8 %; by minutes before landing, top-1 94.1 % (2–10), 82.7 % (10–30), 59.9 % (30–60), 43 % (60+). The test split has not been scored yet.
 
 ## Landing-time model (optional: `eta.json` + `eta.onnx`)
 
