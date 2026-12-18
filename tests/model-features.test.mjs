@@ -49,6 +49,12 @@ export const tests=[
   assert.deepEqual(Array.from(x),[.5,0,0,-1,1,1,1,2,0,0,0]);
   const x2=M.features({...spec,vocab:undefined},[{t:t0,lat:51,lon:5,alt:30000,gs:450,trk:180,rate:-500}],{cs:'DLH1',type:'A320'});
   assert.equal(x2[7],0,'no vocab: index 0');assert.equal(x2[6],0,'no origin');assert.equal(x2[9],-500);assert.equal(x2[10],1)}},
+{name:'shipped site/model files pass their checks; dest_idx is fed raw from the destination code',fn:async({assert})=>{
+  const M=loadModel(),d=JSON.parse(fs.readFileSync(path.join(REPO,'site/model/dest.json'),'utf8')),e=JSON.parse(fs.readFileSync(path.join(REPO,'site/model/eta.json'),'utf8'));
+  assert.deepEqual([...M.validate(d)],[]);assert.deepEqual([...M.validateEta(e)],[]);assert.deepEqual([...M.validateEta({...e,output:'logits'})],['output must be "minutes"']);
+  const fx=[{t:0,lat:49.3,lon:3.2,alt:7000,gs:260,trk:240,rate:-1000},{t:60e3,lat:49.25,lon:3.05,alt:6000,gs:250,trk:240,rate:-1200}];
+  const x=M.features(e,fx,{cs:'DLH4AB',type:'A320',dest:'CDG'}),y=M.features(e,fx,{cs:'DLH4AB',type:'A320',dest:'ZZZ'});
+  assert.equal(x[x.length-1],e.classes.indexOf('CDG'));assert.equal(y[y.length-1],0)}},
 {name:'dest.json checks: the course export passes, broken files are refused',fn:async({assert})=>{
   const M=loadModel(),course=JSON.parse(fs.readFileSync(path.join(HERE,'fixtures/model-course/dest.json'),'utf8')),dummy=JSON.parse(fs.readFileSync(path.join(HERE,'fixtures/model/dest.json'),'utf8'));
   assert.deepEqual([...M.validate(course)],[]);assert.equal(course.inputs.length,13);assert.equal(course.classes.length,416);assert.deepEqual([...M.validate(dummy)],[]);

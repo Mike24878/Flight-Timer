@@ -3,7 +3,7 @@
  * - cache-first:   MapLibre from unpkg.com, Google Fonts CSS + font files, ONNX Runtime Web (pinned version) from cdn.jsdelivr.net
  * - pass-through:  /api/*, and every other cross-origin request (tiles, adsbdb, spotify, ...)
  */
-var CACHE = 'ft-v44';
+var CACHE = 'ft-v45';
 var PUSH_CACHE = 'ft-push'; // takeoff/landing alerts already shown by push, read by push.js (never cleared on update)
 // MapLibre must match the version in index.html. Precaching it
 // makes the app start offline after the first visit; the runtime cache alone only filled on the second visit, because

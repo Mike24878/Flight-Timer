@@ -142,3 +142,12 @@ The browser test `tests/model-runtime.test.mjs` serves the tiny fixture `tests/f
 airports from plane-to-airport geometry (distance, bearing vs track, height above the field, glide ratio) plus airline and
 aircraft-type embeddings. Validation (flights not trained on): top-1 67.6 %, top-3 84.2 %; by minutes before landing,
 top-1 92.5 % (2–10), 80.9 % (10–30), 60.1 % (30–60), 39.8 % (60+). The test split has not been scored yet.
+
+## Landing-time model (optional: `eta.json` + `eta.onnx`)
+
+Made by `wip/model/nn/eta.py` → `export_eta.py`. Input `x` = the destination model's inputs (same scaling) plus `dest_idx`
+last (index into `eta.json` `classes`, fed raw: mean 0, std 1). Output `minutes` `[batch, 1]`. The app runs it right after
+the destination model, for the listed route's airport, or the model's top guess when no route is listed, and shows the
+minutes in the Model (beta) card beside its own estimate. Trained on flights up to 2 h before landing (`max_minutes` 120).
+Validation mean abs error: 3.3 min with the true destination (1.5 / 2.4 / 3.5 / 5.8 min at 2–10 / 10–30 / 30–60 / 60–120
+min out); the app's own formula, on the same rows, about 5.1 min. With the model's top guess as destination: 7.9 min.

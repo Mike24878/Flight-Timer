@@ -54,6 +54,9 @@ export const tests=[
   try{await a.page.evaluate(([r])=>{window.__ft.ingest([r],Date.now());window.__ft.select(r[0])},[R]);await a.page.waitForSelector('#flight:not([hidden])');
     await a.page.waitForSelector('#fMdl .mr',{timeout:60000});const rows=await cardRows(a.page);
     assert.equal(rows.length,3,JSON.stringify(rows));assert.ok(rows.some(r=>r[0]==='CDG'),'CDG in top 3: '+JSON.stringify(rows));
+    // the landing-time model adds minutes for the listed route (FRA->CDG from the mocked lookup); about 25 nm out at 6,000 ft
+    await a.page.waitForFunction(()=>/Lands in about/.test(document.querySelector('#fMdl')?.textContent||''),null,{timeout:30000});
+    const tx=await a.page.textContent('#fMdl'),mm=tx.match(/Lands in about (\d+) min at CDG/);assert.ok(mm,tx);assert.ok(+mm[1]>=4&&+mm[1]<=25,'minutes '+mm[1]);
     assert.deepEqual(warn.filter(w=>/Model \(beta\)/.test(w)),[]);assert.deepEqual(a.errors,[])}finally{await a.close()}}},
 {name:'setting off (default): model.js, the model files and the runtime are never requested',timeout:60000,fn:async({openApp,assert})=>{
   const a=await openApp(OPTS({}));const L=reqLog(a.page);
