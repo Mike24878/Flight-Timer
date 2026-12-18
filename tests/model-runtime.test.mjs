@@ -43,10 +43,18 @@ export const tests=[
     assert.deepEqual(warn.filter(w=>/Model \(beta\)/.test(w)),[]);assert.deepEqual(a.errors,[])}finally{LIVE.lon=5;await a.close()}}},
 {name:'setting on, no model files: nothing shows and ONNX Runtime is never loaded',timeout:60000,fn:async({openApp,assert})=>{
   const a=await openApp(OPTS({storage:{'ft2.model':true}}));const L=reqLog(a.page);
-  try{await pick(a.page);await a.page.waitForFunction(()=>window.MODEL&&window.MODEL.state()==='absent',null,{timeout:20000});await a.page.waitForTimeout(800);
+  try{await a.page.route('**/model/dest.*',r=>r.fulfill({status:404,body:''}));await pick(a.page);await a.page.waitForFunction(()=>window.MODEL&&window.MODEL.state()==='absent',null,{timeout:20000});await a.page.waitForTimeout(800);
     assert.equal(await a.page.isHidden('#fMdl'),true);assert.ok(L.some(u=>u.endsWith('/model/dest.json')));
     assert.ok(!L.some(u=>u.includes('cdn.jsdelivr.net')),'no runtime download without a model');assert.ok(!L.some(u=>u.endsWith('/model/dest.onnx')),'no onnx fetch when dest.json is missing');
     assert.match(await a.page.textContent('#fBanner'),/./);assert.deepEqual(a.errors,[])}finally{await a.close()}}},
+{name:'the shipped model (site/model) loads and puts CDG in the top 3 for a plane descending toward it',timeout:120000,fn:async({openApp,assert})=>{
+  const R=[HEX,CS,49.25,3.05,6000,250,240,-1200,'A320','D-AIZZ',0,'A3','AIRBUS A-320','Lufthansa','1000'];
+  const o=OPTS({storage:{'ft2.model':true}});o.api['/api/traffic']=u=>({ac:[R],now:Date.now()});
+  const a=await openApp(o);const warn=[];a.page.on('console',m=>{if(m.type()==='warning')warn.push(m.text())});
+  try{await a.page.evaluate(([r])=>{window.__ft.ingest([r],Date.now());window.__ft.select(r[0])},[R]);await a.page.waitForSelector('#flight:not([hidden])');
+    await a.page.waitForSelector('#fMdl .mr',{timeout:60000});const rows=await cardRows(a.page);
+    assert.equal(rows.length,3,JSON.stringify(rows));assert.ok(rows.some(r=>r[0]==='CDG'),'CDG in top 3: '+JSON.stringify(rows));
+    assert.deepEqual(warn.filter(w=>/Model \(beta\)/.test(w)),[]);assert.deepEqual(a.errors,[])}finally{await a.close()}}},
 {name:'setting off (default): model.js, the model files and the runtime are never requested',timeout:60000,fn:async({openApp,assert})=>{
   const a=await openApp(OPTS({}));const L=reqLog(a.page);
   try{await serveModel(a.page);await pick(a.page);await a.page.waitForTimeout(2500);

@@ -135,3 +135,10 @@ input as that checker bit for bit (checked on 20,000 sweep rows with the course 
 
 The browser test `tests/model-runtime.test.mjs` serves the tiny fixture `tests/fixtures/model/` (built by
 `tests/fixtures/model/make_dummy.py`, a 3-class logistic regression) instead of anything in this folder.
+
+## Shipped model (v1, trained with `wip/model/nn/`)
+
+`dest.onnx` (177 KB) + `dest.json` come from `wip/model/nn/train.py` → `export_onnx.py`: a network that scores all 589
+airports from plane-to-airport geometry (distance, bearing vs track, height above the field, glide ratio) plus airline and
+aircraft-type embeddings. Validation (flights not trained on): top-1 67.6 %, top-3 84.2 %; by minutes before landing,
+top-1 92.5 % (2–10), 80.9 % (10–30), 60.1 % (30–60), 39.8 % (60+). The test split has not been scored yet.
