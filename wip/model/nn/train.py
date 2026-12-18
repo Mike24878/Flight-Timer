@@ -12,7 +12,7 @@ def main():
     ap_ = argparse.ArgumentParser()
     ap_.add_argument('--epochs', type=int, default=12); ap_.add_argument('--frac', type=float, default=1.0)
     ap_.add_argument('--batch', type=int, default=1024); ap_.add_argument('--lr', type=float, default=2e-3)
-    ap_.add_argument('--wd', type=float, default=1e-4); ap_.add_argument('--patience', type=int, default=3)
+    ap_.add_argument('--wd', type=float, default=1e-4); ap_.add_argument('--patience', type=int, default=3); ap_.add_argument('--stop_on', default='loss', choices=['loss', 'top1'])
     ap_.add_argument('--seed', type=int, default=0); ap_.add_argument('--final', action='store_true')
     ap_.add_argument('--out', default='params.npz')
     a = ap_.parse_args()
@@ -56,12 +56,13 @@ def main():
             b = perm[i:i + a.batch]; p, st, l = step(p, st, jnp.asarray(Xtr[b]), jnp.asarray(ytr[b])); ls.append(l)
         tl = float(np.mean(jax.device_get(ls)))
         r, _ = evaluate(p, D['Xva'], D['yva'], D['seen_va'], D['ttl_va'], f'epoch {ep + 1} train_loss={tl:.4f} ({time.time() - t0:.0f}s) val')
-        if r['loss'] < best - 1e-4: best, bad, bestp = r['loss'], 0, p
+        score = r['loss'] if a.stop_on == 'loss' else -r['top1']
+        if score < best - 1e-4: best, bad, bestp = score, 0, p
         else:
             bad += 1
             if bad >= a.patience: print('early stop'); break
     np.savez(os.path.join(C_DIR, a.out), **{k: np.asarray(v) for k, v in bestp.items()})
-    print('saved best (val loss %.4f)' % best)
+    print('saved best (%s %.4f)' % (a.stop_on, abs(best)))
     evaluate(bestp, D['Xva'], D['yva'], D['seen_va'], D['ttl_va'], 'BEST val')
     if a.final: evaluate(bestp, D['Xte'], D['yte'], D['seen_te'], D['ttl_te'], 'FINAL test')
 

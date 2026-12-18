@@ -72,7 +72,7 @@ def main():
     np.savez_compressed(os.path.join(OUT, 'data.npz'),
         Xtr=scale(Xtr), ytr=ytr, Xva=scale(Xva), yva=yva, Xte=scale(Xte), yte=yte,
         seen_va=va['callsign'].isin(seen).to_numpy(), seen_te=te['callsign'].isin(seen).to_numpy(),
-        ttl_va=va['t_to_land_min'].to_numpy(np.float32), ttl_te=te['t_to_land_min'].to_numpy(np.float32),
+        ttl_tr=tr['t_to_land_min'].to_numpy(np.float32), ttl_va=va['t_to_land_min'].to_numpy(np.float32), ttl_te=te['t_to_land_min'].to_numpy(np.float32),
         hex_tr=tr['hex'].to_numpy(str))
     json.dump(meta, open(os.path.join(OUT, 'meta.json'), 'w'))
     print(f'train {len(ytr)} val {len(yva)} test {len(yte)}; classes {len(classes)}; '
