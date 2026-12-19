@@ -44,5 +44,5 @@ function html(o){const j=want(o.icao,o.faa);if(!j)return '';const esc=o.esc,m=j.
   return `<div class="card cond"><div class="hd"><h3>Arriving at ${esc(o.code)}</h3>${cat}</div>${lines}
   ${wx.length?`<div class="cmet">${esc(wx.join(' · '))}${m.wx?`<span> · ${esc(m.wx)}</span>`:''}</div>`:''}
   <div class="cft"><span>${[nas?'FAA airport status':'',m?`METAR${age!=null?age<90?`, ${age} min old`:`, ${Math.round(age/60)} h old`:''}`:''].filter(Boolean).join(' · ')}. Shown for information; the landing time doesn’t use it.</span><button class="lnk" data-cond="off">Turn off</button></div></div>`}
-window.COND={html,_cache:C};
+window.COND={html,_cache:C,peek:icao=>{const c=C.get(String(icao||'').toUpperCase());return c&&c.j||null}};// peek: the last good reply for an airport, no fetch
 })();

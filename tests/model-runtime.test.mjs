@@ -2,7 +2,7 @@
 // ONNX Runtime Web (real library from cdn.jsdelivr.net, which the harness lets through). The model files come from
 // tests/fixtures/model/ through a page.route registered after openApp: page routes win over the harness's context route.
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
-const FIX=path.join(path.dirname(fileURLToPath(import.meta.url)),'fixtures','model');
+const FIX=path.join(path.dirname(fileURLToPath(import.meta.url)),'fixtures','model'),FIX2=path.join(path.dirname(fileURLToPath(import.meta.url)),'fixtures','model2');
 const HEX='3c6a4b',CS='DLH4AB';
 // lat 50, lon 5, 10,000 ft: the dummy model says CDG 87 %, FRA 12 %, AMS 2 % (see fixtures/model/make_dummy.py)
 const LIVE={lon:5};// what the mocked feed reports
@@ -90,3 +90,25 @@ export const tests=[
   await shots4('model-switch',OPTS({storage:{'ft2.model':true,'ft2.log':log}}),async page=>{await page.click('#nav [data-v=logbook]');await page.waitForSelector('#mdlOn',{state:'attached'});
     await page.evaluate(()=>document.getElementById('mdlOn').scrollIntoView({block:'center'}));await page.waitForTimeout(400);await check(page,'label:has(#mdlOn)','switch '+tag())})}},
 ];
+
+// contract v2 dummies (fixtures/model2): dest with temperature 2 and v2 inputs, eta with quantile output [10 %, 50 %, 90 %] = 17 / 20 / 24 min (columns stored unsorted)
+async function serveModel2(page,over={}){await page.route('**/model/*',route=>{const u=new URL(route.request().url()),f=u.pathname.split('/').pop();
+  if(!/^(dest|eta)\.(json|onnx)$/.test(f))return route.fulfill({status:404,body:''});if(over[f])return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(over[f])});
+  return route.fulfill({status:200,contentType:f.endsWith('.json')?'application/json':'application/octet-stream',body:fs.readFileSync(path.join(FIX2,f))})})}
+tests.push(
+{name:'v2 model files: temperature softens the top 3, the quantile landing time reads "about 20 min (17–24)", no console warnings',timeout:120000,fn:async({openApp,assert})=>{
+  LIVE.lon=5;const a=await openApp(OPTS({storage:{'ft2.model':true}}));const warn=[];a.page.on('console',m=>{if(m.type()==='warning')warn.push(m.text())});
+  try{await serveModel2(a.page);await pick(a.page);await a.page.waitForSelector('#fMdl .mr',{timeout:60000});
+    assert.deepEqual(await cardRows(a.page),[['CDG','67%'],['FRA','24%'],['AMS','9%']]);
+    await a.page.waitForFunction(()=>/Lands in about/.test(document.querySelector('#fMdl')?.textContent||''),null,{timeout:30000});
+    const tx=(await a.page.textContent('#fMdl')).replace(/\s+/g,' ');assert.match(tx,/Lands in about 20 min \(17–24\) at CDG \((listed route|model’s top guess)\)/,tx);
+    assert.deepEqual(warn.filter(w=>/Model \(beta\)/.test(w)),[]);assert.deepEqual(a.errors,[])}finally{await a.close()}}},
+{name:'a bad v2 eta.json is refused with a console note and the destination card still shows',timeout:120000,fn:async({openApp,assert})=>{
+  const a=await openApp(OPTS({storage:{'ft2.model':true}}));const warn=[];a.page.on('console',m=>{if(m.type()==='warning')warn.push(m.text())});
+  try{const eta=JSON.parse(fs.readFileSync(path.join(FIX2,'eta.json'),'utf8'));eta.quantiles=[.5,.9,.1];await serveModel2(a.page,{'eta.json':eta});await pick(a.page);await a.page.waitForSelector('#fMdl .mr',{timeout:60000});await a.page.waitForTimeout(1500);
+    const tx=(await a.page.textContent('#fMdl')).replace(/\s+/g,' ');assert.ok(!/Lands in about/.test(tx),'refused eta gives no minutes: '+tx);assert.ok(warn.some(w=>/Model \(beta\)/.test(w)&&/ascending/.test(w)),JSON.stringify(warn));assert.match(tx,/CDG/);assert.deepEqual(a.errors,[])}finally{await a.close()}}},
+{name:'a v1 dest.json that uses a v2 input is refused and says it needs version 2',timeout:60000,fn:async({openApp,assert})=>{
+  const a=await openApp(OPTS({storage:{'ft2.model':true}}));const warn=[];a.page.on('console',m=>{if(m.type()==='warning')warn.push(m.text())});
+  try{const d=JSON.parse(fs.readFileSync(path.join(FIX2,'dest.json'),'utf8'));d.version=1;await serveModel2(a.page,{'dest.json':d});await pick(a.page);await a.page.waitForSelector('#fMdl:not([hidden])',{timeout:20000});
+    assert.ok(warn.some(w=>/Model \(beta\)/.test(w)&&/utc_sin|age_h/.test(w)&&/"version": 2/.test(w)),JSON.stringify(warn));assert.deepEqual(a.errors,[])}finally{await a.close()}}},
+);

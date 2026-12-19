@@ -1639,12 +1639,15 @@ let passReq=null;function loadPass(){if(window.PASS||passReq)return passReq;pass
 let mdlReq=null;function loadMdl(){if(window.MODEL)return Promise.resolve();if(!mdlReq)mdlReq=new Promise((ok,no)=>{const s=document.createElement('script');s.src='model.js';s.onload=ok;s.onerror=()=>{mdlReq=null;s.remove();no()};document.head.appendChild(s)});return mdlReq}
 const mdlTog=()=>`<label class="sw"><span>Model (beta)<small class="swsub">Show where your own trained model thinks the plane lands</small></span><input type="checkbox" class="tog" id="mdlOn" ${S.mdl?'checked':''}></label>`;
 // has_origin as in the training set (wip/model/make_dataset.mjs origAt): a fix with climb > 500 ft/min, alt < 10000 ft, within 25 nm of an airport it points away from and is not too high for
-const mdlDeps=new Set();
-function mdlOrig(p){if(!(p.rate>500&&p.alt>0&&p.alt<10000))return false;const t=trkOf(p);if(t==null)return false;for(const [d,a] of apNear([p.lon,p.lat],25)){const bg=a.big!==false,off=d<3?0:angDiff(t,bearing(a.ll,[p.lon,p.lat]));if(off<=60&&p.alt<=d*(bg?700:400)+(bg?3000:1500))return true}return false}
+const mdlDeps=new Map();// hex -> code of the airport it was seen climbing out of (origin_idx; has_origin is just 'has an entry')
+function mdlOrig(p){if(!(p.rate>500&&p.alt>0&&p.alt<10000))return false;const t=trkOf(p);if(t==null)return false;for(const [d,a] of apNear([p.lon,p.lat],25)){const bg=a.big!==false,off=d<3?0:angDiff(t,bearing(a.ll,[p.lon,p.lat]));if(off<=60&&p.alt<=d*(bg?700:400)+(bg?3000:1500))return a.code||true}return false}
 function mdlFix(p){if(!S.mdl||!p||p.stub||p.hex==='sim'||p.hex!==S.sel||S.view!=='flight'||document.hidden)return;if(S.mdlAt&&S.mdlAt[0]===p.hex&&S.mdlAt[1]===p.t)return;S.mdlAt=[p.hex,p.t];
-  if(mdlOrig(p))mdlDeps.add(p.hex);// it was seen climbing out of an airport, like the dataset's origin
-  const fx=(p.h||[]).filter(x=>x[3]<p.t).map(x=>({t:x[3],lat:x[1],lon:x[0],trk:x[2]})).concat([{t:p.t,lat:p.lat,lon:p.lon,alt:p.alt,gs:p.gs,trk:p.trk,rate:p.rate}]),hex=p.hex;
-  const info={cs:p.cs,type:p.type,hasOrigin:mdlDeps.has(hex),dest:S.route&&S.route.d?S.route.d.code:null};
+  const o=mdlOrig(p);if(o&&!mdlDeps.has(p.hex))mdlDeps.set(p.hex,o);// it was seen climbing out of an airport, like the dataset's origin (the first one seen stays)
+  // the fixes the model sees: this session's own log of the selected plane (every >= 10 s, 65 min, with altitude and speed; p.h only keeps 6 min of lon/lat/track), older p.h fixes in front of it
+  let H=S.mdlH;if(!H||H.hex!==p.hex)H=S.mdlH={hex:p.hex,a:[]};const la=H.a[H.a.length-1];if(!la||p.t-la.t>=10e3)H.a.push({t:p.t,lat:p.lat,lon:p.lon,alt:p.alt,gs:p.gs,trk:p.trk,rate:p.rate});while(H.a.length&&p.t-H.a[0].t>65*MIN)H.a.shift();
+  const t0=H.a[0].t,fx=(p.h||[]).filter(x=>x[3]<t0).map(x=>({t:x[3],lat:x[1],lon:x[0],trk:x[2]})).concat(H.a.filter(f=>f.t<p.t),[{t:p.t,lat:p.lat,lon:p.lon,alt:p.alt,gs:p.gs,trk:p.trk,rate:p.rate}]),hex=p.hex;
+  const dc=S.route&&S.route.d?S.route.d.code:null,info={cs:p.cs,type:p.type,hasOrigin:mdlDeps.has(hex),origin:typeof mdlDeps.get(hex)==='string'?mdlDeps.get(hex):null,dest:dc,
+    cond:window.COND&&window.COND.peek&&dc?COND.peek(S.route.d.icao||(KNOWN.get(dc)||{}).icao):null};// cond: the destination's /api/conditions reply when the conditions card already fetched it (else cond_known = 0)
   loadMdl().then(()=>{if(S.mdl)return MODEL.fix(fx,info,res=>{if(!S.mdl||S.sel!==hex)return;S.mdlRes={hex,...res};if(S.view==='flight')renderMdl()})}).catch(()=>{})}
 function mdlSet(on){if(S.mdl===on)return;S.mdl=on;store.set('model',on);S.mdlRes=null;S.mdlAt=null;if(!on)window.MODEL?.stop();else{const p=S.sel&&S.planes.get(S.sel);if(p)mdlFix(p)}if(S.sel&&S.view==='flight')renderMdl()}
 // the card: the model's three likeliest airports beside the app's own rule-based answer
@@ -1656,7 +1659,7 @@ function renderMdl(){const el=$('fMdl');if(!el)return;const m=S.mdlRes,p=S.plane
   el.hidden=false;el.innerHTML=`<div class="card"><div class="hd"><h3>Model (beta)</h3><span>Where it lands</span></div><p class="mrule">Experimental: your own model. The app’s estimate above is unchanged.</p>${body}${mdlEtaHTML(m,p)}<p class="mrule">Rule-based guess: ${rule}</p></div>`}
 // the landing-time model's minutes beside the app's own estimate (same airport when the route is listed)
 function mdlEtaHTML(m,p){const e=m.state==='ok'&&m.eta;if(!e)return '';const r=S.route,app=r&&r.d.code===e.dest?Math.round(minsLeft(p,r,Date.now())):null;
-  return `<p class="mrule meta">Lands in about <b class="num">${e.beyond?'2 h+':Math.round(e.min)+' min'}</b> at ${esc(e.dest)} (${e.from==='route'?'listed route':'model’s top guess'})${app!=null?` · app’s estimate ${app} min`:''}</p>`}
+  return `<p class="mrule meta">Lands in about <b class="num">${e.beyond?'2 h+':Math.round(e.min)+' min'+(e.lo!=null&&(Math.round(e.lo)<Math.round(e.min)||Math.round(e.hi)>Math.round(e.min))?` (${Math.round(e.lo)}–${Math.round(e.hi)})`:'')}</b> at ${esc(e.dest)} (${e.from==='route'?'listed route':'model’s top guess'})${app!=null?` · app’s estimate ${app} min`:''}</p>`}
 async function sharePass(x){if(!x)return;if(!window.PASS){loadPass();toast('Sharing is still loading. Try again in a second.');return}
   try{const res=await PASS.share({from:x.from,fromCity:x.fromCity,to:x.to,toCity:x.toCity,flight:x.flight,airline:x.airline,start:x.start,end:x.end,minutes:x.minutes,distanceNm:x.distanceNm,status:x.status,plan:x.intent||''});
     if(res==='downloaded')toast('Boarding pass saved to Downloads')}catch(e){toast('Couldn’t make the boarding pass.')}}

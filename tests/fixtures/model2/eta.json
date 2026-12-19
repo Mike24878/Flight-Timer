@@ -1,0 +1,1 @@
+{"version": 2, "kind": "minutes_to_land", "inputs": ["alt_ft", "dest_idx", "utc_hour", "cond:known", "hist:known_10"], "classes": ["CDG", "FRA", "AMS"], "output": "quantiles", "quantiles": [0.1, 0.5, 0.9], "point_estimate_column": 1, "mean": [0, 0, 0, 0, 0], "std": [1, 1, 1, 1, 1], "max_minutes": 120}

@@ -136,6 +136,47 @@ input as that checker bit for bit (checked on 20,000 sweep rows with the course 
 The browser test `tests/model-runtime.test.mjs` serves the tiny fixture `tests/fixtures/model/` (built by
 `tests/fixtures/model/make_dummy.py`, a 3-class logistic regression) instead of anything in this folder.
 
+## Contract v2 (optional, `"version": 2`)
+
+Version 1 files work exactly as before. A file that sets `"version": 2` may use the extra input names below; a version 1
+file that uses one is refused (the console says it needs version 2). Everything not named here is refused as before.
+Formulas match `wip/model/nn/prep.py` and `prep_eta.py`. Fixes come from the app's log of the selected plane (one per 10 s or more,
+last 65 min, with altitude and speed), thinned like v1 (more than 20 s apart, walking back from now). A **leg** is the run of fixes back from now
+in which no gap exceeds 15 min (`age.gap_min`); `hist`, `traj` and `age_h` only look at the current leg. Missing numbers are fed as the mean (0 after scaling).
+History exists only from when the app first saw the plane (it starts when the plane is selected with the setting on), so lags and trajectory points older than that are "missing".
+
+| name | value |
+|---|---|
+| `utc_sin`, `utc_cos` | sin/cos of 2π·h/24, h = UTC hour of the fix (hour + minutes/60 + seconds/3600) |
+| `sol_sin`, `sol_cos` | same for h = (UTC hour + lon/15) mod 24 (lon rounded to 4 decimals, result in 0–24) |
+| `h<L>_dist` | great-circle distance in nm / 100 (radius 3437.75 nm) from the plane's fix at now − L min to now; missing if none |
+| `h<L>_sin`, `h<L>_cos` | sin/cos of the initial bearing of that leg (old fix → now); 0 if none |
+| `h<L>_missing` | 1 when no such fix exists. Default mode `"before"`: the latest fix at or before now − L, at most 3 min older (as `prep.py`) |
+| `age_h` | min(minutes since the first fix of the leg, 120) / 60 |
+| `origin_idx` | index of the origin airport code in `vocab.origin` (0 = unknown). The code is the airport the app saw the plane climbing out of; the first one seen stays |
+| `tr<k>_de`, `tr<k>_dn` | the plane's fix at the latest time ≤ now − k·2 min (at most 2 min older), east / north offset from now in nm / 100, clipped to ±5 (east = Δlon·cos(lat now)·60/100, Δlon wrapped across the dateline) |
+| `tr<k>_alt`, `tr<k>_gs` | that fix's altitude / 40000 and ground speed / 500 (0 if the feed had none) |
+| `tr<k>_sin`, `tr<k>_cos` | sin/cos of that fix's track |
+| `tr<k>_mask` | 1 when that fix exists; when it does not, all seven are 0 |
+
+Optional blocks in `dest.json` (defaults shown) let the trainer choose the shapes: `"traj": {"n": 16, "step_min": 2, "tol_min": <step_min>, "fields": ["de","dn","alt","gs","sin","cos","mask"]}`
+(names `tr0_de` … `tr<n-1>_<field>`; the order of columns is the order in `inputs`, point-major if you list it that way),
+`"hist": {"lags": [10,30,60], "tol_min": 3, "mode": "before"}` (`"near"` = closest fix within ±tol_min), `"age": {"gap_min": 15, "max_min": 120}`.
+`vocab.origin` is a list like the other vocabularies. The raw inputs (sin/cos, flags, `tr*`) are meant to be fed with mean 0, std 1.
+
+**Temperature.** `"temperature": T` (a number above 0, only with `"output": "logits"`; allowed in version 1 too) divides the logits before the softmax.
+The shipped `dest.json` has `"temperature": 1.48`: the model was overconfident, and this cuts the held-out calibration error from 0.074 to 0.030 without changing the ranking.
+
+### Landing-time model v2 (`eta.json` with `"version": 2`)
+
+- `inputs`: destination-model names (any of the above) plus `dest_idx` anywhere (once, raw: mean 0, std 1), plus
+  `utc_hour` (raw UTC hours, 0–24), the 14 `cond:<name>` numbers and the 12 `hist:<name>_<L>` numbers (L = 10, 30, 60), exactly as `export_eta2.py` writes them.
+- `cond:*` (`known`, `faa_known`, `arr_delay_avg_min/30`, `gdp`, `gdp_avg_min/60`, `ground_stop`, `closed`, `cat/3`, `cat_ifr_or_worse`, `wind_kt/20`, `gust_kt/20`, `log1p(ceil_ft)/10`, `vis_sm/10`, `metar_age_min/60`)
+  = `prep_eta.cond_features` of the destination's `/api/conditions` reply (the app uses the reply the conditions card already fetched; none, or older than 30 min, or the card never loaded it: all 14 = 0, so `known` = 0).
+- `hist:known_L`, `hist:north_nm_L` = (lat − lat₀)·60/(8L), `hist:east_nm_L` = Δlon·60·cos(mean lat)/(8L) (Δlon wrapped across the dateline), `hist:dalt_ft_L` = (alt − alt₀)/10000, where the fix is the latest at or before now − L, at most 3 min older, **in any leg** (like `prep_eta.hist_features`); all four 0 when there is none.
+- Output `"minutes"` as before, or `"output": "quantiles"` / a `"quantiles": [0.1, 0.5, 0.9]` list (ascending, 1–9 fractions; output shape `[batch, len(quantiles)]`). The app sorts the columns, shows the 0.5 column
+  (`point_estimate_column` if there is no 0.5) and, with two or more quantiles, the range: "Lands in about 20 min (17–24)". `output: "quantiles"` needs a 0.5 entry.
+
 ## Shipped model (v1, trained with `wip/model/nn/`)
 
 `dest.onnx` (177 KB) + `dest.json` come from `wip/model/nn/train.py` → `export_onnx.py`: a network that scores all 589
