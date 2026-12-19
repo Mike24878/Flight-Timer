@@ -1,3 +1,19 @@
+# Tonight's training run
+
+On the Windows laptop, in Ubuntu (WSL2): first-time setup is in [SETUP_WINDOWS.md](SETUP_WINDOWS.md).
+
+```bash
+cd ~/flight-timer && git pull
+SMOKE=1 bash wip/model/nn/run_tonight.sh     # 10-minute test that everything works (do this first)
+bash wip/model/nn/run_tonight.sh             # the real run: about 7 h destination + 2 h landing time
+```
+
+- Re-running the same command continues where it stopped.
+- Progress: `wip/model/nn/cache/tonight.log`. In the morning, send back `wip/model/nn/cache/tonight_report.md`.
+- Hours can be changed: `DEST_HOURS=6 ETA_HOURS=1.5 bash wip/model/nn/run_tonight.sh`.
+- The browser models are exported to `cache/runs/<time>/export/` and `cache/runs_eta/<time>/export/`. Nothing is copied into the app automatically.
+- The callsign prior is off (`--no_prior`): it needs a lookup table the browser doesn't have. The `age` feature was dropped (it leaks the length of the 2 h recordings).
+
 ## Destination model (which airport)
 
 Run from `wip/model/nn/`. `run_tonight.sh` calls the first command; the cache is gitignored, so `auto_dest.py` builds `cache/data_full.npz` from the committed CSVs itself (step 0, ~30 s).
@@ -5,8 +21,8 @@ Time estimates: CPU (this sandbox, 4 cores) measured/extrapolated: baseline abou
 
 | # | Command | What | Time |
 |---|---|---|---|
-| 0 | `python3 prep.py --feats time,hist,age,origin,traj,prior --tag full` | all feature groups into `cache/data_full.npz` + `meta_full.json` (auto_dest does it if missing/stale) | 30 s |
-| 1 | `python3 auto_dest.py --budget_hours 7 --final` | calibration, greedy ablation (baseline, +time, +hist, +age, +origin, +traj, +wide, +ls, +prior; keep if val top-1 > +0.2 pts), final run on full data (epochs/ensemble sized to what is left), temperature fit, test scored once. Output in `cache/runs/<timestamp>/` (`results.md`, `config.json`, `params*.npz`, `meta.json`). Re-running resumes the unfinished run (`--fresh` starts over, `--no_prior` drops the big-model-only prior) | ~7 h hard budget (about 40% ablation, 55% final) |
+| 0 | `python3 prep.py --feats time,hist,age,origin,traj,prior --tag full` (age is built but no longer tried) | all feature groups into `cache/data_full.npz` + `meta_full.json` (auto_dest does it if missing/stale) | 30 s |
+| 1 | `python3 auto_dest.py --budget_hours 7 --final` | calibration, greedy ablation (baseline, +time, +hist, +origin, +traj, +wide, +ls, +prior; keep if val top-1 > +0.2 pts), final run on full data (epochs/ensemble sized to what is left), temperature fit, test scored once. Output in `cache/runs/<timestamp>/` (`results.md`, `config.json`, `params*.npz`, `meta.json`). Re-running resumes the unfinished run (`--fresh` starts over, `--no_prior` drops the big-model-only prior) | ~7 h hard budget (about 40% ablation, 55% final) |
 | 2 | `python3 auto_dest.py --smoke --final --fresh` | plumbing test on 2% of data, 1 epoch | ~4 min CPU |
 | 3 | `python3 export_onnx2.py --cfg runs/<timestamp>/config.json --out <dir>` | ONNX opset 17 export + ONNX Runtime vs JAX check (max logit diff ~1e-5 on the smoke model). Prior models need `--drop_prior` (logits then differ) | 1 min |
 
