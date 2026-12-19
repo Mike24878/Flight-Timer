@@ -53,7 +53,7 @@ for (const f of SWEEPS) {
 for (const s of tr.values()) s.fx.sort((a, b) => a.t - b.t)
 
 // ---- label planes ----
-const CONFIRM_NM = Number(process.env.CONFIRM_NM || 10), drop = { unconfirmed: 0, elsewhere: 0 }
+const CONFIRM_NM = Number(process.env.CONFIRM_NM || 10), drop = { unconfirmed: 0, elsewhere: 0, local: 0 }
 const planes = []
 for (const s of tr.values()) {
   const F = s.fx; if (F.length < 3) continue
@@ -67,6 +67,7 @@ for (const s of tr.values()) {
   let away = false; for (let k = j + 1; k < F.length; k++) if (F[k].alt === -1) { away = gcd([F[k].lon, F[k].lat], A.ll) > 3; break }
   if (away) { drop.elsewhere++; continue }
   let i0 = -1, O = null; for (let k = 0; k < j0; k++) { O = origAt(F[k]); if (O) { i0 = k; break } }
+  if (O && O.c === A.c) { drop.local++; continue } // took off from and landed at the same airport (training/local flights): not a trip
   planes.push({ ...s, A, j0, landT: F[j].t, i0, O })
 }
 
@@ -119,6 +120,6 @@ for (;;) {
   const lines = ['code,icao,name,lat,lon,count_rows,count_planes']
   for (const [c, n] of [...rc.entries()].sort((a, b) => b[1] - a[1])) { const a = byC.get(c); lines.push([c, a.icao, a.name, a.ll[1], a.ll[0], n, pc.get(c) || 0].map(csvEsc).join(',')) }
   fs.writeFileSync(D + 'airports_in_labels.csv', lines.join('\n') + '\n')
-  console.log('dropped flights: unconfirmed (label never within ' + CONFIRM_NM + ' nm)', drop.unconfirmed, 'landed elsewhere', drop.elsewhere);console.log('planes labeled', planes.length, 'distinct hex', hexes.length, 'distinct destinations', rc.size)
+  console.log('dropped flights: unconfirmed (label never within ' + CONFIRM_NM + ' nm)', drop.unconfirmed, 'landed elsewhere', drop.elsewhere, 'local (origin = destination)', drop.local);console.log('planes labeled', planes.length, 'distinct hex', hexes.length, 'distinct destinations', rc.size)
   break
 }

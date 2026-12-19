@@ -30,7 +30,7 @@ Time estimates: CPU (this sandbox, 4 cores) measured/extrapolated: baseline abou
 
 By hand (same settings for every ablation run; `--frac 0.3 --epochs 3 --stop_on top1 --seed 0`, about 4 min per epoch at frac 0.3 on CPU):
 `python3 train.py --data full --use none ...` (baseline), `--use time`, `--use hist`, `--use age`, `--use origin`, `--use traj`, `--use time,hist,origin,traj --width 256 --blocks 2 --ls 0.05`, add `--prior` (big model only), `--ens 3` (average logits of 3 seeds), `--out X.npz --json X.json`. Add `--final` only for the very last run (it scores test).
-GPU memory: peak is the [batch, 589 airports, 64] scorer tensor, about 1.5 GB at batch 1024; on an out-of-memory error train.py halves the batch and redoes the epoch (`--batch`, `--eval_batch` to set by hand). `XLA_PYTHON_CLIENT_PREALLOCATE=false` is set by run_tonight.sh.
+GPU memory: peak is the [batch, 600 airports, 64] scorer tensor, about 1.5 GB at batch 1024; on an out-of-memory error train.py halves the batch and redoes the epoch (`--batch`, `--eval_batch` to set by hand). `XLA_PYTHON_CLIENT_PREALLOCATE=false` is set by run_tonight.sh.
 Other programs: `dest_predict.py` (`load(run_dir).logits('tr'|'va'|'te')` for auto_eta; also `load('cache/params_v2.npz')`).
 
 ## Landing-time model (minutes until landing)
@@ -73,13 +73,13 @@ Item 3 of the original list (top-3 expected minutes) is evaluation only: nothing
 - `x[0:F]` the destination model's inputs, scaled as in `eta.json` mean/std (same as `dest.onnx`).
 - `dest_idx` destination index in `classes` (the app's chosen/guessed destination).
 - `utc_hour` = getUTCHours() + getUTCMinutes()/60 (`--tod` also derives local solar hour = utc_hour + dest_lon/15 inside the network).
-- `cond` (14, `--cond`): from the /api/conditions entry of the destination, only when the poll is at most 30 min old (else all zeros): known=1, faa_known (any of arr_delay_avg_min/gs/gdp/closed present), min(arr_delay_avg_min,90)/30, gdp, gdp_avg_min/60, gs (ground stop), closed, cat/3 (VFR 0, MVFR 1, IFR 2, LIFR 3), cat>=IFR, min(wind_kt,60)/20, min(gust_kt,80)/20, log1p(ceil_ft)/10 (1 if missing), min(vis_sm,10)/10 (1 if missing), min(metar_age_min,120)/60. Reference code: `prep_eta.cond_features`. Training only knows these for the 90 polled airports in 4 recording windows (train 26 %, val 58 %, test 65 % of rows have it known).
+- `cond` (14, `--cond`): from the /api/conditions entry of the destination, only when the poll is at most 30 min old (else all zeros): known=1, faa_known (any of arr_delay_avg_min/gs/gdp/closed present), min(arr_delay_avg_min,90)/30, gdp, gdp_avg_min/60, gs (ground stop), closed, cat/3 (VFR 0, MVFR 1, IFR 2, LIFR 3), cat>=IFR, min(wind_kt,60)/20, min(gust_kt,80)/20, log1p(ceil_ft)/10 (1 if missing), min(vis_sm,10)/10 (1 if missing), min(metar_age_min,120)/60. Reference code: `prep_eta.cond_features`. Training only knows these for the 93 polled airports in 5 recording windows (train about 29 %, val 60 %, test 64 % of rows have it known, recounted 2026-12-19 for the destination with a poll at most 30 min old).
 - `hist` (12, `--hist`): for lag L in 10, 30, 60 min, the plane's latest earlier fix with time <= now-L and at most 3 min older than now-L (same flight): known, north_nm/(8L), east_nm/(8L), dalt_ft/10000, with north_nm=(lat-lat0)*60, east_nm=(lon-lon0)*60*cos(mean lat), dalt=alt-alt0; zeros if no such fix. Reference code: `prep_eta.hist_features`. Known for 77 % / 43 % / 13 % of rows at 10/30/60 min.
 - Output `minutes` [batch, nq]; with `--quantiles 0.1,0.5,0.9` the columns are those quantiles (sort them in the app; column `point_estimate_column` in eta.json is the point estimate).
 
 ### Doubts to check on the results
 - Smoke tests prove only that the code runs and the export matches JAX; no accuracy claim exists for any new part. Expect conditions to help little (few airports/windows, `known` is mostly 0) and the history/capacity/mix_pred/quantile changes to be the ones to watch; read `report.md`.
-- Conditions: joined by the destination candidate and time (latest poll with t <= row time, <= 30 min old), never by the label column. Still, `known` flags "busy airport in a recording window", so it can proxy for time/airport; train coverage (26 %) differs from val/test (58-65 %).
+- Conditions: joined by the destination candidate and time (latest poll with t <= row time, <= 30 min old), never by the label column. Still, `known` flags "busy airport in a recording window", so it can proxy for time/airport; train coverage (about 29 %) differs from val/test (60-64 %).
 - `hist` only uses earlier rows of the same hex+callsign inside the same split, but in the app the plane must have been tracked for 10-60 min; planes just appearing get zeros (13 % known at 60 min in this data).
 - Selection uses val, so val MAE of the winner is slightly optimistic; the test number (`--final`, scored once) is the honest one.
 - Early stopping also uses val.
