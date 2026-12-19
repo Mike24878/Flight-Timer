@@ -157,7 +157,7 @@ async function run1(fx,info){const s=await ensure();if(s!=='ready')return {state
   const ort=G.ort,o=await sess.run({x:new ort.Tensor('float32',x,[1,x.length])}),y=o[sess.outputNames[0]];
   if(!y||y.dims.length!==2||y.dims[1]!==spec.classes.length){say(`refused model/dest.onnx: its output has shape [${y&&y.dims}] but dest.json lists ${spec.classes.length} classes.`);sess.release?.();sess=null;st='bad';return {state:'bad'}}
   const tp=top(spec,y.data,3);let eta=null;try{eta=await eta1(fx,info,info.dest&&eSpec&&eSpec.classes.includes(info.dest)?info.dest:tp[0].code)}catch(e){say('landing-time run failed:',e&&e.message||e)}
-  if(eta)eta.from=eta.dest===info.dest?'route':'model';return {state:'ok',top:tp,eta}}
+  if(eta){eta.from=eta.dest===info.dest?'route':'model';eta.max=eSpec.max_minutes>0?eSpec.max_minutes:120}return {state:'ok',top:tp,eta}}
 // one run at a time; a fix that arrives meanwhile replaces any waiting one (the newest wins)
 function fix(fx,info,cb){next={fx,info,cb};if(busy)return busy;busy=(async()=>{while(next){const j=next;next=null;let r;try{r=await run1(j.fx,j.info)}catch(e){say('run failed:',e&&e.message||e);r={state:'error'}}try{j.cb(r)}catch(e){}}busy=null})();return busy}
 // setting off: drop the session (and look for the files again next time)

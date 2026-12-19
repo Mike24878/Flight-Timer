@@ -192,3 +192,17 @@ the destination model, for the listed route's airport, or the model's top guess 
 minutes in the Model (beta) card beside its own estimate. Trained on flights up to 2 h before landing (`max_minutes` 120).
 Validation mean abs error: 3.3 min with the true destination (1.5 / 2.4 / 3.5 / 5.8 min at 2–10 / 10–30 / 30–60 / 60–120
 min out); the app's own formula, on the same rows, about 5.1 min. With the model's top guess as destination: 7.9 min.
+
+## Using the landing-time model for the countdown (optional)
+
+Logbook → **Use model for landing time (beta)** (under Model (beta); off by default, disabled while Model (beta) is off; stored as `ft2.modelEta`).
+When on, the selected plane's countdown and ETA use the model's minutes instead of the app's formula, and a small "model" tag appears next to the ETA, but only while ALL of these hold:
+
+1. the model produced minutes for the **listed route's** destination (not its own top guess);
+2. the result comes from a position report at most 60 s old (its minutes are counted down by the report's age);
+3. the plane is airborne;
+4. the minutes are within the model's training range (`eta.json` `max_minutes`, else 120) and not flagged "beyond";
+5. if the model gives quantiles, its range (lowest to highest quantile, e.g. 10-90 %) is under 40 min.
+
+Otherwise the formula is used, silently. Changing source blends in over about 30 s and the countdown moves at most 1 min per update (so a big
+difference takes several updates to arrive). Landing detection stays rule-based and never looks at the model. The list rows and the planner keep using the formula.

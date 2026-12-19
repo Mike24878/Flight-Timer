@@ -10,6 +10,7 @@ import GRID from "../site/grid.json"
 import routeset from "../netlify/functions/routeset.mts"
 import conditions from "../netlify/functions/conditions.mts"
 import live from "../netlify/functions/live.mts"
+import ics from "../netlify/functions/ics.mts"
 import { cacheKey, methodNotAllowed } from "./cachekey.ts"
 import { handlePush, runCron, adsbdbRoute } from "./push.ts"
 import type { PushEnv, Budget } from "./push.ts"
@@ -95,6 +96,9 @@ export default {
       case "/api/live":
         // which live airport cameras still exist (YouTube oEmbed, no key); cached 10 minutes like the handler says
         return cached(req, ctx, () => live(req))
+      case "/api/ics":
+        // calendar relay for the Ramp board: allow-listed https hosts only; the address is a secret, so never cached or logged
+        return ics(req)
       case "/api/routeset":
         return req.method === "POST" ? routeset(req) : json({ error: "POST only" }, "no-store", 405)
       case "/api/config":

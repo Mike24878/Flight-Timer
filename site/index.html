@@ -403,7 +403,7 @@ input[type=range]{width:100%;accent-color:var(--blue);margin-top:12px}
 .swsub{display:block;font-size:12.5px;color:var(--ink2);margin-top:2px}
 .mdl{display:grid;gap:7px;margin-top:10px}.mr{display:grid;grid-template-columns:42px minmax(0,1fr) 32% 40px;align-items:center;gap:8px;font-size:14px}
 .mr .mc{font-weight:700}.mr .mn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink2)}.mr .tb{height:6px;border-radius:3px;background:var(--fill)}.mr .tb i{display:block;height:100%;border-radius:3px;background:var(--blue)}
-.mr .mp{text-align:right;font-size:13px;color:var(--ink2)}.card p.mrule{margin-top:10px}
+.mr .mp{text-align:right;font-size:13px;color:var(--ink2)}.card p.mrule{margin-top:10px}.mtag{display:inline-block;margin-left:6px;padding:0 6px;border:1px solid var(--ink2);border-radius:999px;font-size:11px;font-weight:600;color:var(--ink2);vertical-align:middle;line-height:1.5}
 .lgclear{display:flex;justify-content:center;margin-top:18px}
 .lgtools{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin-top:14px}
 .lgempty{text-align:center;padding:34px 16px;color:var(--ink2)}
@@ -674,6 +674,7 @@ dialog::backdrop{background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(4px);ba
     <button class="mb" id="loc" aria-label="Show my location"><svg viewBox="0 0 24 24"><path d="M3 11 21 3l-8 18-2-8z"/></svg></button>
     <button class="mb" id="filt" aria-label="Filters"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg></button>
     <button class="mb" id="units" aria-label="Change units">NM</button>
+    <button class="mb" id="boardBtn" aria-label="Ramp board: your next event" title="Ramp board (B)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h.01M10.5 10h.01M14 10h.01M7 14h.01M10.5 14h.01M14 14h3"/></svg></button>
     <button class="mb" id="thm" aria-label="Switch light or dark"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button>
   </div>
 </div>
@@ -701,7 +702,7 @@ dialog::backdrop{background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(4px);ba
     <h2 id="keysH">Keyboard shortcuts</h2>
     <div class="keys">
       <kbd>/</kbd><span>Search</span><kbd>S</kbd><span>Find a flight</span><kbd>F</kbd><span>Follow the plane</span><kbd>R</kbd><span>Show the whole route</span>
-      <kbd>P</kbd><span>Pop out the timer</span><kbd>G</kbd><span>Filters</span><kbd>L</kbd><span>Logbook</span><kbd>T</kbd><span>Light or dark</span><kbd>Esc</kbd><span>Back (except during a session)</span>
+      <kbd>P</kbd><span>Pop out the timer</span><kbd>G</kbd><span>Filters</span><kbd>L</kbd><span>Logbook</span><kbd>B</kbd><span>Ramp board</span><kbd>T</kbd><span>Light or dark</span><kbd>Esc</kbd><span>Back (except during a session)</span>
     </div>
     <button class="btn big" id="keysOk">Done</button>
   </div>

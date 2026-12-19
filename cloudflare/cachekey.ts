@@ -1,7 +1,7 @@
 // Canonical cache keys and the method guard for the Worker (kept free of other imports so tests can load it alone).
 
 // Read-only endpoints: anything but GET, HEAD (or OPTIONS, which keeps its existing behaviour) is answered 405.
-export const GET_ONLY = new Set(["/api/traffic", "/api/world", "/api/conditions", "/api/live", "/api/config", "/api/geo"])
+export const GET_ONLY = new Set(["/api/traffic", "/api/world", "/api/conditions", "/api/live", "/api/config", "/api/geo", "/api/ics"])
 
 export function methodNotAllowed(method: string, path: string): Response | null {
   if (!GET_ONLY.has(path) || method === "GET" || method === "HEAD" || method === "OPTIONS") return null
