@@ -152,3 +152,33 @@ A full check for leakage is in `LEAKAGE_AUDIT.md`. No feature gives away the ans
 3. **Simple model.** Start with just the numbers (lat, lon, altitude, speed, vertical rate, sin/cos of the headings, turn rate), then add airline and aircraft type as categories. Compare against the baseline; see which features help.
 4. **Think about the output.** There are hundreds of classes, most with few examples. Try predicting only the top 30 destinations plus "other", or predict a location (lat/lon of the destination) instead and pick the nearest airport. Report top-5 accuracy and the distance error in nautical miles as well, since "the wrong airport next door" is a smaller mistake than "the wrong continent".
 5. **Slice the score.** Using `t_to_land_min` (only for analysis), see accuracy for rows 90, 60, 30 and 10 minutes before landing. Also compare rows with and without `origin`. Only touch the test set at the very end.
+
+## Taxi times (gate-to-gate groundwork, experimental)
+Our sweeps only see aircraft far from the ground, so they have almost no taxi data. Two scripts record and measure it.
+
+- `record_ground.mjs <out.jsonl> <minutes> [ATL,ORD,...]` asks adsb.lol and adsb.fi (one request at a time, alternating, 1.5 s apart) for a small circle (7 to 9 nm) around 8 airports (ATL ORD DFW DEN LAX JFK LHR AMS; FRA CDG MIA SEA CLT also known), each airport about every 15 s. One line per answer: `{t, ap, src, ac:[[hex, callsign, lat, lon, alt, gs, track, type, seen_pos, rate]]}`. `alt` is `-1` on the ground. The fix time is `t - seen_pos`; a fix already written is not written again. Run it with `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt` behind the agent proxy.
+- `make_taxi.mjs <rec.jsonl...> [--out data/taxi.csv.gz]` builds `data/taxi.csv.gz` and `data/taxi_summary.txt`.
+
+**How ground aircraft look.** adsb.lol and adsb.fi both send `alt_baro: "ground"` (the app's `/api/traffic` turns that into `alt = -1`) plus `gs` in knots and `true_heading`; `track` is often missing on the ground. Many ground aircraft have no `flight` (callsign), and some are old: `seen_pos` can be 10 to 60 s or more, so we use `t - seen_pos`. airplanes.live (needs a key) and adsb.one (Cloudflare block) and re-api.adsb.lol (key) do not work from here. adsb.lol answers 429 if asked too fast; the recorder waits 20 s and tries the other feed. Also on the ground: service vehicles (callsign like `OPS1`, type `SERV`) and tugs; they are in the recording but never fly, so they make no rows.
+
+**Rows.** One row per taxi-out (`event=out`) or taxi-in (`event=in`) seen. Columns: `airport, event, callsign, hex, type, start_utc, end_utc, taxi_out_min, taxi_in_min, rwy, start_kind, end_kind, n_fixes, max_gap_s, flags`. Use only rows with an empty `flags` column (and, for taxi-out, `start_kind=dwell`) as training targets; the others are kept so you can see why they failed.
+
+**Detection rules.**
+- A "ground run" is consecutive fixes with `alt = -1`. It is split by a gap over 600 s or a change of airport. A run is joined to an airborne run before or after it only if the gap is 150 s or less.
+- A *stop* (dwell) is consecutive fixes with `gs < 1` kt that cover at least 120 s.
+- Taxi-out: run that ends in an airborne fix. Start = first fix with `gs > 3` kt after the last stop (`start_kind=dwell`); if the run has no stop, start = first fix seen (`first_seen`, flag `left_censored`, a lower bound). End = first airborne fix.
+- Taxi-in: run that starts after an airborne fix. Start = first ground fix. End = first fix of the first stop (`end_kind=dwell`). If the plane vanishes (transponder off at the gate) while its last fix had `gs < 1` and the recording went on 120 s or more, End = start of that last still spell (`vanished_at_stop`). Otherwise the row is flagged `censored` (`open_at_end` or `lost_while_moving`) with no time.
+- `rwy`: runway end guessed from the heading at take-off or landing, matched to the runway names in `airports.csv` (tolerance 25 degrees, true heading vs magnetic names). Parallel runways give `26L|26R`. There are no runway coordinates in our data, so left or right is not decided.
+- Flags: `left_censored`, `no_stop_after_landing`, `liftoff_gap` (more than 45 s between last ground and first air fix), `gappy` (a gap over 60 s inside the taxi), `few_fixes` (under 4), `implausible` (out/in under 1 min, out over 90, in over 60), `slow_liftoff` (first air fix under 80 kt: helicopter or small plane), `late_first_fix` (first ground fix under 30 kt, so landing time is late), `vanished_at_stop`, `censored`.
+
+**Failure modes (know these before using the numbers).**
+- A recording starts with planes already taxiing, so the first 10 to 20 minutes give mostly `left_censored` taxi-outs. Trust long recordings, not short ones.
+- Timing error is about one polling cycle (15 s) plus feed delay at each end. The ground-to-air change is seen late, so taxi-out is a little too long and taxi-in a little too short or long depending on when the transponder switches state.
+- Taxi-out starts at the first fix over 3 kt, so a slow pushback (about 2 kt) and engine start are not counted; many planes are first heard only when the transponder goes on, near pushback.
+- A 2-minute stop on a taxiway while waiting for a gate, or a long hold-short on a taxiway, ends a taxi-in early or splits a taxi-out; a queue creeping at 1 to 3 kt is not a stop, so long departure queues are counted correctly.
+- Low coverage on the ramp (terminal shadow, mixed receivers) gives `gappy` rows. Planes that never turn their transponder on until the runway give a very short taxi-out.
+- Touch-and-go and helicopter flights show up as short rows (`implausible`, `slow_liftoff`).
+- Two feeds are mixed; their `seen_pos` clocks differ by a second or so.
+- Taxi times depend strongly on the airport, the runway configuration, the time of day and the weather (use `conditions.csv.gz`); they are not one number per airport.
+
+First 5-minute test (not usable as data): 58 rows, of which only 1 was clean (ATL taxi-out 1.1 min), as expected from a window that short. Long recordings: `/tmp/.../scratchpad/model/data/ground1.jsonl` (110 min).
