@@ -56,6 +56,7 @@ def main():
     ap.add_argument('--budget_hours', type=float, default=7.0); ap.add_argument('--final', action='store_true', help='score the test split once at the very end')
     ap.add_argument('--min_gain', type=float, default=0.2, help='points of val top-1 a candidate must add'); ap.add_argument('--smoke', action='store_true')
     ap.add_argument('--fresh', action='store_true'); ap.add_argument('--no_prior', action='store_true'); ap.add_argument('--batch', type=int, default=1024)
+    ap.add_argument('--hist_drop', type=float, default=0.5, help='history-truncation augmentation: fraction of each training batch with the history cut to a random length (0 = off; only acts when hist/traj are used)')
     a = ap.parse_args()
     B = a.budget_hours * 60.0   # minutes
     os.makedirs(RUNS, exist_ok=True); ensure_data()
@@ -80,7 +81,7 @@ def main():
         batch = a.batch
         for t in range(tries):
             cmd = [sys.executable, 'train.py', '--data', TAG, '--frac', str(frac), '--epochs', str(epochs), '--stop_on', 'top1', '--patience', '3',
-                   '--seed', '0', '--batch', str(batch), '--out', f'{rel}/exp_{name}.npz', '--json', jf] + cfg_args(cfg) + list(extra)
+                   '--seed', '0', '--batch', str(batch), '--hist_drop', str(a.hist_drop), '--out', f'{rel}/exp_{name}.npz', '--json', jf] + cfg_args(cfg) + list(extra)
             say('RUN', ' '.join(cmd[2:])); t0 = time.time()
             rc = sh(cmd, os.path.join(run, f'exp_{name}.log'))
             if rc == 0 and os.path.exists(jf): r = json.load(open(jf)); say(f'  done {name}: top1 {r["val"]["top1"]:.4f} ({r["minutes"]:.1f} min)'); return r
@@ -133,7 +134,7 @@ def main():
         for k, m in enumerate(fin['cfg']['members']):
             shutil.copy(os.path.join(C_DIR, m), os.path.join(run, 'params.npz' if k == 0 else f'params_s{k}.npz'))
         cfg_out = dict(fin['cfg']); cfg_out['members'] = ['params.npz'] + [f'params_s{k}.npz' for k in range(1, len(fin['cfg']['members']))]
-        cfg_out['run'] = os.path.basename(run); cfg_out['val'] = fin['val']; cfg_out['test'] = fin.get('test'); cfg_out['meta'] = 'meta.json'
+        cfg_out['run'] = os.path.basename(run); cfg_out['val'] = fin['val']; cfg_out['val_short'] = fin.get('val_short'); cfg_out['test'] = fin.get('test'); cfg_out['meta'] = 'meta.json'
         cfg_out['big_model_only'] = bool(cur.get('prior'))
         json.dump(cfg_out, open(os.path.join(run, 'config.json'), 'w'), indent=1)
         shutil.copy(os.path.join(C_DIR, f'meta_{TAG}.json'), os.path.join(run, 'meta.json'))
@@ -163,13 +164,16 @@ def main():
     if fin:
         v = fin['val']; L += ['', f'Final (frac {frac}, ensemble {K}, {fin["minutes"]:.0f} min): val top1 {pc(v["top1"])}  top3 {pc(v["top3"])}  (shipped {pc(SHIPPED["top1"])} / {pc(SHIPPED["top3"])})',
               f'buckets top1: 2-10 {pc(v["top1_2-10min"])}  10-30 {pc(v["top1_10-30min"])}  30-60 {pc(v["top1_30-60min"])}  60+ {pc(v["top1_60-200min"])}; seen cs {pc(v["top1_seen_cs"])}  new cs {pc(v["top1_new_cs"])}']
+        if fin.get('val_short'):
+            vsh = fin['val_short']; L.append('Short history (app-like; same val rows, history inputs blanked beyond H min; selection metric above is full history): ' + '; '.join(
+                f'H={h} min: top1 {pc(v["top1"])} top3 {pc(v["top3"])}' for h, v in vsh.items()) + f'  [hist_drop {a.hist_drop}]')
         if fin.get('test'): t = fin['test']; L.append(f'TEST (scored once): top1 {pc(t["top1"])}  top3 {pc(t["top3"])}  buckets {pc(t["top1_2-10min"])}/{pc(t["top1_10-30min"])}/{pc(t["top1_30-60min"])}/{pc(t["top1_60-200min"])}')
         L += ['', 'Files: params.npz (+ params_s*.npz ensemble members; average the logits), config.json, meta.json.']
     if fin and 'temperature' in cfg_out: L += ['', f'Temperature (fitted on val): {cfg_out["temperature"]}  (val log loss {cfg_out["val_nll_T1"]:.4f} -> {cfg_out["val_nll_T"]:.4f}); put it in dest.json as "temperature".']
     if fin: L += ['Scoring convention: val/test rows whose true airport is not one of the train classes (y = -1, ~0.4%) count as top-k misses (denominator = all rows, same as the shipped 69.0/84.8); they are excluded from log loss / temperature fit.']
     if not fin: L += ['', '**Final training failed**, see exp_final*.log']
     open(os.path.join(run, 'results.md'), 'w').write('\n'.join(L) + '\n')
-    json.dump({'results': [(n, c, r and r['val']) for n, c, r, k in results], 'chosen': cur, 'final': fin and {'val': fin['val'], 'test': fin.get('test')}, 'spent_min': spent()},
+    json.dump({'results': [(n, c, r and r['val']) for n, c, r, k in results], 'chosen': cur, 'final': fin and {'val': fin['val'], 'val_short': fin.get('val_short'), 'test': fin.get('test')}, 'spent_min': spent()},
               open(os.path.join(run, 'results.json'), 'w'), indent=1)
     say('done. total', f'{spent() / 60:.2f} h'); print('\n'.join(L))
 

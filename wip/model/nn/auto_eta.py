@@ -12,7 +12,7 @@ os.environ.setdefault('XLA_PYTHON_CLIENT_PREALLOCATE', 'false'); os.environ.setd
 import argparse, glob, json, shutil, subprocess, time, datetime
 import numpy as np, jax
 import eta2
-from eta2 import C_DIR, Data, fit, evaluate, save, load, fmt, DEFAULT, ensure_arrays
+from eta2 import C_DIR, Data, fit, evaluate, evaluate_short, save, load, fmt, DEFAULT, ensure_arrays
 
 BASE = dict(cond=False, tod=False, hist=False, hidden=128, layers=2, res=False, dropout=0.0, wd=1e-4, emb_dim=8, quantiles=[0.5], mix_pred=0.0)
 # (name, change applied on top of the current best config)
@@ -26,6 +26,7 @@ def main():
     a_.add_argument('--budget_hours', type=float, default=2.0); a_.add_argument('--final', action='store_true', help='also score the test split (once, at the end)')
     a_.add_argument('--new', action='store_true'); a_.add_argument('--seeds', type=int, default=3); a_.add_argument('--abl_epochs', type=int, default=10); a_.add_argument('--final_epochs', type=int, default=40)
     a_.add_argument('--batch', type=int, default=0, help='0 = auto (2048 on GPU, 1024 on CPU)'); a_.add_argument('--threshold', type=float, default=0.05)
+    a_.add_argument('--hist_drop', type=float, default=0.5, help='history-truncation augmentation fraction (0 = off; only acts when the hist input is on)')
     a_.add_argument('--smoke', action='store_true', help='tiny test: 20k rows, 1 epoch, 3 candidates'); a_.add_argument('--limit', type=int, default=0)
     a = a_.parse_args()
     gpu = jax.devices()[0].platform != 'cpu'; batch = a.batch or (2048 if gpu else 1024); t_start = time.time(); budget = a.budget_hours * 3600
@@ -50,7 +51,7 @@ def main():
     def trial(name, cfg):
         key = json.dumps({**DEFAULT, **cfg}, sort_keys=True)
         if key in done: log(f'[{name}] cached score {done[key]["score"]:.3f}'); ep_time[0] = max(ep_time[0], done[key].get('epoch_s', 0)); return done[key]
-        t0 = time.time(); log(f'[{name}] {cfg}'); p, hist, dt = fit(D, cfg, a.abl_epochs, 3, 0, batch, log)
+        t0 = time.time(); log(f'[{name}] {cfg}'); p, hist, dt = fit(D, cfg, a.abl_epochs, 3, 0, batch, log, hist_drop=a.hist_drop)
         res = evaluate(D, cfg, [p], 'va'); r = dict(key=key, name=name, cfg=cfg, score=score(res), res=res, epochs=len(hist), epoch_s=dt, seconds=time.time() - t0)
         log(f'[{name}] score {r["score"]:.3f} true {res["true"]["mae"]:.2f}' + (f' top1 {res["top1"]["mae"]:.2f} top3mean {res["topk_mean"]["mae"]:.2f}' if 'topk_mean' in res else '') + f' ({r["seconds"]:.0f}s)')
         open(tf, 'a').write(json.dumps(r) + '\n'); done[key] = r; ep_time[0] = max(ep_time[0], dt); return r
@@ -74,10 +75,11 @@ def main():
     for s in range(seeds):
         fn = os.path.join(rd, f'seed{s}.npz')
         if os.path.exists(fn): plist.append(load(fn)[1][0]); log(f'seed {s} cached'); continue
-        log(f'seed {s}'); p = fit(D, bcfg, ep, 6, 100 + s, batch, log)[0]; save(fn, bcfg, [p]); plist.append(p)
+        log(f'seed {s}'); p = fit(D, bcfg, ep, 6, 100 + s, batch, log, hist_drop=a.hist_drop)[0]; save(fn, bcfg, [p]); plist.append(p)
     save(os.path.join(rd, 'eta_final.npz'), bcfg, plist)
     if not a.smoke: save(os.path.join(C_DIR, 'eta_v2.npz'), bcfg, plist)
     results = {'config': bcfg, 'seeds': len(plist), 'val': evaluate(D, bcfg, plist, 'va'), 'dest_model': D.dest_path, 'device': str(jax.devices()[0]), 'hours': (time.time() - t_start) / 3600}
+    results['val_short'] = evaluate_short(D, bcfg, plist, 'va'); results['hist_drop'] = a.hist_drop
     if a.final: results['test'] = evaluate(D, bcfg, plist, 'te')
     json.dump(results, open(os.path.join(rd, 'results.json'), 'w'), indent=1)
     row = lambda n, r: f'| {n} | {r["score"]:.3f} | {r["res"]["true"]["mae"]:.2f} | ' + (f'{r["res"]["top1"]["mae"]:.2f} | {r["res"]["topk_mean"]["mae"]:.2f} | ' if 'top1' in r['res'] else 'n/a | n/a | ') + \
@@ -85,6 +87,11 @@ def main():
     md = ['# Landing-time model run', '', f'device {results["device"]}, {results["hours"]:.2f} h, destination model: {D.dest_path}', '',
           '## Ablation (single seed, val; score = mean(true, top-3 mean) when a destination model exists)', '', '| trial | score | MAE true dest | MAE top-1 dest | MAE top-3 mean | true dest by bucket 2-10/10-30/30-60/60-120 |', '|---|---|---|---|---|---|']
     md += [row(n, r) for n, r in log_rows] + ['', f'Final config: `{json.dumps(bcfg)}`', '']
+    if results.get('val_short'):
+        md += ['## Short history (val; app-like: history inputs older than H min blanked; selection above uses full history)', '', f'hist_drop (training augmentation) = {a.hist_drop}', '']
+        for H, v in results['val_short'].items():
+            for kk, m in v.items(): md.append(f'- H={H} min, {kk}: {fmt(m)}')
+        md.append('')
     for sp in ['val', 'test']:
         if sp not in results: continue
         R = results[sp]; md += [f'## Final ensemble of {len(plist)}, {sp}', '']

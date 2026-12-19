@@ -15,6 +15,7 @@ import argparse, glob, json, os, time
 import numpy as np, jax, jax.numpy as jnp, optax
 from geo import forward as dest_forward
 from eta import pair_row, BUCKETS
+import histaug
 
 HERE = os.path.dirname(os.path.abspath(__file__)); C_DIR = os.path.join(HERE, 'cache')
 NF, NH = 14, 12
@@ -107,12 +108,14 @@ class Data:
 def _fwd(D, cfg):
     return lambda p, X, d, E, hr, Hh, key=None: forward(p, cfg, X, d, E, hr, Hh, D.ap, D.cols, D.num_idx, D.am, D.asd, D.gm, D.gsd, key)
 
-def predict(D, cfg, plist, k, dest, bs=4096):
+def predict(D, cfg, plist, k, dest, bs=4096, H=None):
     """ensemble-mean quantile matrix [N,nq] (sorted per row) for split k with the given destination array (conditions looked up for that destination)."""
-    s = D.s[k]; E = D.E_of(dest, s['tb']); f = _fwd(D, cfg); jf = jax.jit(lambda p, X, d, E, hr, Hh: f(p, X, d, E, hr, Hh))
+    s = D.s[k]; E = D.E_of(dest, s['tb']); f = _fwd(D, cfg)
+    Hh_all = s['Hh'] if H is None else histaug.trunc_eta(s['Hh'].copy(), H)   # H: simulate only H minutes of history (scoring only)
+    jf = jax.jit(lambda p, X, d, E, hr, Hh: f(p, X, d, E, hr, Hh))
     out = 0
     for p in plist:
-        out = out + np.concatenate([np.asarray(jf(p, jnp.asarray(s['X'][i:i + bs]), jnp.asarray(dest[i:i + bs]), jnp.asarray(E[i:i + bs]), jnp.asarray(s['hr'][i:i + bs]), jnp.asarray(s['Hh'][i:i + bs]))) for i in range(0, len(dest), bs)])
+        out = out + np.concatenate([np.asarray(jf(p, jnp.asarray(s['X'][i:i + bs]), jnp.asarray(dest[i:i + bs]), jnp.asarray(E[i:i + bs]), jnp.asarray(s['hr'][i:i + bs]), jnp.asarray(Hh_all[i:i + bs]))) for i in range(0, len(dest), bs)])
     return np.sort(out / len(plist), 1)
 
 def mets(e, t):
@@ -132,9 +135,21 @@ def evaluate(D, cfg, plist, k='va', topk=3, with_guess=True):
         res['top1'] = mets(ests[:, 0] - t, t); res['topk_mean'] = mets((ests * pr).sum(1) / pr.sum(1) - t, t); res['topk_median'] = mets(wmedian(ests, pr) - t, t)
     return res
 
+def evaluate_short(D, cfg, plist, k='va', Hs=histaug.SHORT_H, with_guess=True):
+    """app-like scores: history inputs older than H minutes blanked (only meaningful when cfg['hist']). {str(H): {'true': mets, 'topk_mean': mets}}"""
+    cfg = {**DEFAULT, **cfg}
+    if not cfg['hist']: return None
+    s = D.s[k]; t = s['t']; mi = cfg['quantiles'].index(0.5); g = D.top_guess(k, 3) if with_guess else None; out = {}
+    for H in Hs:
+        r = {'true': mets(predict(D, cfg, plist, k, s['y'], H=H)[:, mi] - t, t)}
+        if g is not None:
+            top, pr = g; ests = np.stack([predict(D, cfg, plist, k, top[:, j], H=H)[:, mi] for j in range(3)], 1); r['topk_mean'] = mets((ests * pr).sum(1) / pr.sum(1) - t, t)
+        out[str(H)] = r
+    return out
+
 def fmt(r): return ' '.join(f'{a}={b:.2f}' for a, b in r.items())
 
-def fit(D, cfg, epochs=8, patience=2, seed=0, batch=1024, log=print, deadline=None):
+def fit(D, cfg, epochs=8, patience=2, seed=0, batch=1024, log=print, deadline=None, hist_drop=0.5):
     """trains one model; returns (best params, val-MAE history (true destination), seconds of the last epoch)."""
     cfg = {**DEFAULT, **cfg}; tr, va = D.s['tr'], D.s['va']; mi = cfg['quantiles'].index(0.5); qs = jnp.asarray(cfg['quantiles'], jnp.float32)
     p = init(jax.random.PRNGKey(seed), cfg, len(D.num_idx), len(D.meta['vocab']['airline']), len(D.meta['vocab']['aircraft_type']), D.C)
@@ -146,7 +161,7 @@ def fit(D, cfg, epochs=8, patience=2, seed=0, batch=1024, log=print, deadline=No
     @jax.jit
     def step(p, st, X, d, E, hr, Hh, t, key):
         l, g = jax.value_and_grad(loss_fn)(p, X, d, E, hr, Hh, t, key); u, st = opt.update(g, st, p); return optax.apply_updates(p, u), st, l
-    rng = np.random.default_rng(seed); key = jax.random.PRNGKey(seed + 1); best, bad, bp, hist, dt = 1e9, 0, p, [], 0
+    rng = np.random.default_rng(seed); arng = np.random.default_rng(seed + 12345); hd = hist_drop if cfg['hist'] else 0.0; key = jax.random.PRNGKey(seed + 1); best, bad, bp, hist, dt = 1e9, 0, p, [], 0
     g1 = D.top_guess('tr', 1) if cfg['mix_pred'] > 0 else None
     if cfg['mix_pred'] > 0 and g1 is None: log('  (mix_pred ignored: no destination model)')
     guess1 = None if g1 is None else g1[0][:, 0]
@@ -156,7 +171,7 @@ def fit(D, cfg, epochs=8, patience=2, seed=0, batch=1024, log=print, deadline=No
         if guess1 is not None: m = rng.random(len(dest)) < cfg['mix_pred']; dest[m] = guess1[m]
         for i in range(0, nb * batch, batch):
             b = perm[i:i + batch]; key, k = jax.random.split(key); d = dest[b]
-            p, st, l = step(p, st, jnp.asarray(tr['X'][b]), jnp.asarray(d), jnp.asarray(D.E_of(d, tr['tb'][b])), jnp.asarray(tr['hr'][b]), jnp.asarray(tr['Hh'][b]), jnp.asarray(tr['t'][b]), k); ls.append(l)
+            p, st, l = step(p, st, jnp.asarray(tr['X'][b]), jnp.asarray(d), jnp.asarray(D.E_of(d, tr['tb'][b])), jnp.asarray(tr['hr'][b]), jnp.asarray(histaug.augment_eta(tr['Hh'][b], hd, arng)), jnp.asarray(tr['t'][b]), k); ls.append(l)
         dt = time.time() - t0; q = predict(D, cfg, [p], 'va', va['y']); r = mets(q[:, mi] - va['t'], va['t']); hist.append(r['mae'])
         log(f'  epoch {ep + 1} loss={float(np.mean(jax.device_get(ls))):.3f} ({dt:.0f}s) val(true dest) {fmt(r)}')
         if r['mae'] < best - 0.01: best, bad, bp = r['mae'], 0, p
@@ -179,7 +194,7 @@ def load(path):
 def main():
     a_ = argparse.ArgumentParser()
     for k, t, d in [('epochs', int, 8), ('batch', int, 1024), ('lr', float, 2e-3), ('patience', int, 2), ('seed', int, 0), ('seeds', int, 1), ('hidden', int, 128), ('layers', int, 2),
-                    ('emb_dim', int, 8), ('dropout', float, 0.0), ('wd', float, 1e-4), ('limit', int, 0), ('mix_pred', float, 0.0)]:
+                    ('emb_dim', int, 8), ('dropout', float, 0.0), ('wd', float, 1e-4), ('limit', int, 0), ('mix_pred', float, 0.0), ('hist_drop', float, 0.5)]:
         a_.add_argument('--' + k, type=t, default=d)
     for k in ['cond', 'tod', 'hist', 'res', 'smoke', 'final', 'no_guess_eval']: a_.add_argument('--' + k, action='store_true')
     a_.add_argument('--quantiles', default='0.5', help='comma list, must contain 0.5'); a_.add_argument('--dest_params', default='auto', help="file in cache/, or 'auto'"); a_.add_argument('--out', default='eta_v2.npz')
@@ -189,11 +204,14 @@ def main():
     D = Data(a.limit, a.dest_params); print('cfg', cfg, 'train rows', len(D.s['tr']['y']), 'dest model', D.dest_path, 'devices', jax.devices(), flush=True)
     plist = []
     for s in range(a.seeds):
-        print(f'seed {a.seed + s}', flush=True); plist.append(fit(D, cfg, a.epochs, a.patience, a.seed + s, a.batch)[0])
+        print(f'seed {a.seed + s}', flush=True); plist.append(fit(D, cfg, a.epochs, a.patience, a.seed + s, a.batch, hist_drop=a.hist_drop)[0])
     save(os.path.join(C_DIR, a.out), cfg, plist)
     for k, name in [('va', 'VAL')] + ([('te', 'TEST')] if a.final else []):
         r = evaluate(D, cfg, plist, k, with_guess=not a.no_guess_eval)
         for kk, v in r.items(): print(name, kk, fmt(v) if isinstance(v, dict) and 'mae' in v else v)
+        sh = evaluate_short(D, cfg, plist, k, with_guess=not a.no_guess_eval)
+        for H, v in (sh or {}).items():
+            for kk, m in v.items(): print(name, f'short-history H={H}min', kk, fmt(m))
 
 if __name__ == '__main__':
     main()

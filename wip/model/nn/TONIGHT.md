@@ -14,6 +14,8 @@ bash wip/model/nn/run_tonight.sh             # the real run: about 7 h destinati
 - The browser models are exported to `cache/runs/<time>/export/` and `cache/runs_eta/<time>/export/`. Nothing is copied into the app automatically.
 - The callsign prior is off (`--no_prior`): it needs a lookup table the browser doesn't have. The `age` feature was dropped (it leaks the length of the 2 h recordings).
 
+- **Short-history robustness (new):** in the app the history inputs (destination `h*`/`tr*`, landing-time `hist`) are empty for the first 10-60 min after selecting a plane. Both trainers therefore blank the history of a random 50 % of every training batch (available history H drawn from 0,2,..,60,90,120 min; blanked exactly like missing data; `histaug.py`). Flag `--hist_drop 0.5` (0 = off; auto_dest.py/auto_eta.py/train.py/eta2.py; no effect when the history inputs are not used). Reports now also show val with only H = 0, 10, 30 min of history ("Short history" line in `results.md`, section in `report.md`, `val_short` in the JSON). Model selection still uses full-history val.
+
 ## Destination model (which airport)
 
 Run from `wip/model/nn/`. `run_tonight.sh` calls the first command; the cache is gitignored, so `auto_dest.py` builds `cache/data_full.npz` from the committed CSVs itself (step 0, ~30 s).

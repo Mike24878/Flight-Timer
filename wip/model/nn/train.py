@@ -7,6 +7,7 @@ Writes cache/<out> (+ <out>.cfg.json describing the architecture) and prints val
 import argparse, json, os, time
 import numpy as np, jax, jax.numpy as jnp, optax
 from geo import init, forward
+import histaug
 
 HERE = os.path.dirname(os.path.abspath(__file__)); C_DIR = os.path.join(HERE, 'cache')
 PROTECTED = {'params_v1.npz', 'params_v2.npz', 'params.npz.keep'}
@@ -62,6 +63,7 @@ def main(argv=None):
     ap_.add_argument('--prior', action='store_true', help='big model only: add wprior * log P(dest|callsign) (needs data prepped with --feats ...,prior)')
     ap_.add_argument('--ls', type=float, default=0.0, help='label smoothing'); ap_.add_argument('--ens', type=int, default=1, help='train K seeds, average logits')
     ap_.add_argument('--eval_batch', type=int, default=1024); ap_.add_argument('--max_minutes', type=float, default=0, help='stop starting new epochs after this long (0 = no limit)')
+    ap_.add_argument('--hist_drop', type=float, default=0.5, help='fraction of each training batch whose history inputs (hist/traj groups, if used) are truncated to a random available length (0 = off)')
     ap_.add_argument('--json', default='', help='write final scores as JSON here')
     a = ap_.parse_args(argv)
     t_start = time.time()
@@ -76,6 +78,7 @@ def main(argv=None):
     num_names = [n for n in inputs if not n.endswith('_idx') and n not in grouped] + [n for g in use if g not in ('traj', 'origin') for n in groups[g]]
     num_idx = np.array([cols[n] for n in num_names] if not use and not groups else sorted(cols[n] for n in num_names))
     use_traj, use_orig = 'traj' in use, 'origin' in use
+    hinfo = histaug.dest_info(inputs, use)   # None when neither hist nor traj is used -> no augmentation, no short-history scores
     AP = jnp.asarray(np.array(meta['ap'], np.float32)); C = len(meta['classes'])
     alt_mean, alt_std = meta['mean'][cols['alt_ft']], meta['std'][cols['alt_ft']]
     S = {s: dict(X=D['X' + s], y=D['y' + s], seen=D['seen_' + s] if s != 'tr' else None, ttl=D['ttl_' + s]) for s in ('tr', 'va', 'te')}
@@ -90,16 +93,18 @@ def main(argv=None):
         lg = fwd0(p, Z)
         return lg + p['wprior'] * pr if pr is not None else lg
     pred = jax.jit(fwd)
-    def logits(p, split):
+    def logits(p, split, H=None):  # H: simulate an app with only H minutes of history (scoring only; never used for training)
         X = S[split]['X']; L = []
         for i in range(0, len(X), a.eval_batch):
             pr = jnp.asarray(prior(split, np.arange(i, min(i + a.eval_batch, len(X))))) if prior else None
-            L.append(np.asarray(pred(p, jnp.asarray(X[i:i + a.eval_batch]), pr)))
+            Xc = X[i:i + a.eval_batch]
+            if H is not None: Xc = histaug.trunc_dest(Xc.copy(), H, hinfo)
+            L.append(np.asarray(pred(p, jnp.asarray(Xc), pr)))
         return np.concatenate(L)
     def score(lg, split, name): return metrics(lg, S[split]['y'], S[split]['seen'], S[split]['ttl'], name)
 
     def train_one(seed):
-        rng = np.random.default_rng(seed)
+        rng = np.random.default_rng(seed); arng = np.random.default_rng(seed + 12345)   # separate stream: augmentation never changes the shuffling
         batch = a.batch
         p = init(jax.random.PRNGKey(seed), len(num_idx), len(meta['vocab']['airline']), len(meta['vocab']['aircraft_type']), C,
                  n_orig=len(meta['vocab'].get('origin', [])) if use_orig else 0, width=a.width, blocks=a.blocks, traj=use_traj, prior=a.prior)
@@ -122,7 +127,8 @@ def main(argv=None):
                     for i in range(0, len(perm) - batch + 1, batch):
                         b = perm[i:i + batch]
                         pr = jnp.asarray(prior('tr', b, own=True)) if prior else None
-                        p_try, st_try, l = step(p_try, st_try, jnp.asarray(Xtr[b]), jnp.asarray(ytr[b]), pr); ls.append(l)
+                        Xb = histaug.augment_dest(Xtr[b], a.hist_drop, arng, hinfo)   # Xtr[b] is a copy
+                        p_try, st_try, l = step(p_try, st_try, jnp.asarray(Xb), jnp.asarray(ytr[b]), pr); ls.append(l)
                     p, st = p_try, st_try; break
                 except Exception as e:
                     if ('RESOURCE_EXHAUSTED' in str(e) or 'out of memory' in str(e).lower()) and batch > 128:
@@ -140,14 +146,17 @@ def main(argv=None):
         return bestp, dict(best_epoch=best_ep, sec_per_epoch=float(np.mean(ep_secs)), epochs_run=len(ep_secs), batch=batch)
 
     members, info, vl, tl_ = [], [], [], []
+    vs = {h: [] for h in histaug.SHORT_H} if hinfo else {}
     for k in range(a.ens):
         bp, inf = train_one(a.seed + k)
         out = a.out if k == 0 else a.out.replace('.npz', f'_s{k}.npz'); members.append(out); info.append(inf)
         np.savez(os.path.join(C_DIR, out), **{kk: np.asarray(v) for kk, v in bp.items()})
         vl.append(logits(bp, 'va'))
+        for h in vs: vs[h].append(logits(bp, 'va', h))
         if a.final: tl_.append(logits(bp, 'te'))
         if a.ens > 1: score(vl[-1], 'va', f'member {k} val')
     lgv = np.mean(vl, 0); res = {'val': score(lgv, 'va', 'BEST val' if a.ens == 1 else f'ENSEMBLE({a.ens}) val')}
+    if vs: res['val_short'] = {str(h): score(np.mean(v, 0), 'va', f'val with only {h} min of history') for h, v in vs.items()}
     if a.final: res['test'] = score(np.mean(tl_, 0), 'te', 'FINAL test')
     cfg = dict(data=a.data, use=use, num_inputs=[inputs[i] for i in num_idx], width=a.width, blocks=a.blocks, prior=a.prior, ls=a.ls,
                members=members, inputs=inputs, ens=a.ens)
