@@ -1,3 +1,19 @@
+## Destination model (which airport)
+
+Run from `wip/model/nn/`. `run_tonight.sh` calls the first command; the cache is gitignored, so `auto_dest.py` builds `cache/data_full.npz` from the committed CSVs itself (step 0, ~30 s).
+Time estimates: CPU (this sandbox, 4 cores) measured/extrapolated: baseline about 5 min per full-data epoch, traj+wide about 1.7x that; RTX 4050 is a guess (roughly 5-10x faster; unmeasured). The script calibrates itself and fits the plan to `--budget_hours`.
+
+| # | Command | What | Time |
+|---|---|---|---|
+| 0 | `python3 prep.py --feats time,hist,age,origin,traj,prior --tag full` | all feature groups into `cache/data_full.npz` + `meta_full.json` (auto_dest does it if missing/stale) | 30 s |
+| 1 | `python3 auto_dest.py --budget_hours 7 --final` | calibration, greedy ablation (baseline, +time, +hist, +age, +origin, +traj, +wide, +ls, +prior; keep if val top-1 > +0.2 pts), final run on full data (epochs/ensemble sized to what is left), temperature fit, test scored once. Output in `cache/runs/<timestamp>/` (`results.md`, `config.json`, `params*.npz`, `meta.json`). Re-running resumes the unfinished run (`--fresh` starts over, `--no_prior` drops the big-model-only prior) | ~7 h hard budget (about 40% ablation, 55% final) |
+| 2 | `python3 auto_dest.py --smoke --final --fresh` | plumbing test on 2% of data, 1 epoch | ~4 min CPU |
+| 3 | `python3 export_onnx2.py --cfg runs/<timestamp>/config.json --out <dir>` | ONNX opset 17 export + ONNX Runtime vs JAX check (max logit diff ~1e-5 on the smoke model). Prior models need `--drop_prior` (logits then differ) | 1 min |
+
+By hand (same settings for every ablation run; `--frac 0.3 --epochs 3 --stop_on top1 --seed 0`, about 4 min per epoch at frac 0.3 on CPU):
+`python3 train.py --data full --use none ...` (baseline), `--use time`, `--use hist`, `--use age`, `--use origin`, `--use traj`, `--use time,hist,origin,traj --width 256 --blocks 2 --ls 0.05`, add `--prior` (big model only), `--ens 3` (average logits of 3 seeds), `--out X.npz --json X.json`. Add `--final` only for the very last run (it scores test).
+GPU memory: peak is the [batch, 589 airports, 64] scorer tensor, about 1.5 GB at batch 1024; on an out-of-memory error train.py halves the batch and redoes the epoch (`--batch`, `--eval_batch` to set by hand). `XLA_PYTHON_CLIENT_PREALLOCATE=false` is set by run_tonight.sh.
+Other programs: `dest_predict.py` (`load(run_dir).logits('tr'|'va'|'te')` for auto_eta; also `load('cache/params_v2.npz')`).
 
 ## Landing-time model (minutes until landing)
 

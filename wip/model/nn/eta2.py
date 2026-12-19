@@ -28,13 +28,11 @@ def ensure_arrays(log=print):
         log('cache/eta_extra.npz missing: running prep_eta.py'); import prep_eta; prep_eta.main()
 
 def find_dest_params():
-    """path of a destination-model params file: newest cache/runs/*/*.npz that looks like one (keys wg3, bias, A), else cache/params_v2.npz, else None."""
-    cands = sorted(glob.glob(os.path.join(C_DIR, 'runs', '*', '*.npz')), key=os.path.getmtime, reverse=True)
-    for f in cands:
-        try:
-            z = np.load(f)
-            if {'wg3', 'bias', 'A', 'wp'} <= set(z.files): return f
-        except Exception: pass
+    """destination model for top-3 scoring: newest finished cache/runs/<ts>/ written by auto_dest.py (config.json + params.npz),
+    else cache/params_v2.npz, else None. Loaded through dest_predict.load, which handles new inputs and architectures."""
+    runs = [d for d in sorted(glob.glob(os.path.join(C_DIR, 'runs', '*')), key=os.path.getmtime, reverse=True)
+            if os.path.exists(os.path.join(d, 'config.json')) and os.path.exists(os.path.join(d, 'params.npz')) and not os.path.basename(d).startswith('smoke')]
+    if runs: return runs[0]
     f = os.path.join(C_DIR, 'params_v2.npz'); return f if os.path.exists(f) else None
 
 def init(key, cfg, F_num, n_air, n_type, C):
@@ -93,17 +91,17 @@ class Data:
         """destination model's top-k classes and probabilities for split k, cached on disk (full splits only). None if no destination model."""
         if self.dest_path is None: return None
         if (k, topk) in self.guess: return self.guess[(k, topk)]
-        fn = os.path.join(C_DIR, f'eta_destguess_{os.path.basename(os.path.dirname(self.dest_path))}_{os.path.basename(self.dest_path)}_{os.path.getsize(self.dest_path)}_{k}.npz')
+        fn = os.path.join(C_DIR, f'eta_destguess_{os.path.basename(self.dest_path.rstrip(os.sep))}_{int(os.path.getmtime(self.dest_path))}_{k}.npz')
         s = self.s[k]
-        if not self.limit and os.path.exists(fn): z = np.load(fn); r = (z['pr'][s['idx']][:, :topk], z['top'][s['idx']][:, :topk])
+        if os.path.exists(fn): z = np.load(fn)
         else:
-            dp = {a: jnp.asarray(b) for a, b in np.load(self.dest_path).items()}
-            f = jax.jit(lambda X: jax.lax.top_k(jax.nn.softmax(dest_forward(dp, X, self.ap, self.cols, self.num_idx, self.am, self.asd), -1), 3))
-            src = s['X'] if self.limit else np.load(os.path.join(C_DIR, 'data.npz'))['X' + k]
-            outs = [f(jnp.asarray(src[i:i + chunk])) for i in range(0, len(src), chunk)]
-            pr = np.concatenate([np.asarray(o[0]) for o in outs]); top = np.concatenate([np.asarray(o[1]) for o in outs]).astype(np.int64)
-            if not self.limit: np.savez(fn, top=top, pr=pr); pr, top = pr[s['idx']], top[s['idx']]
-            r = (pr[:, :topk], top[:, :topk])
+            import dest_predict
+            pr_ = dest_predict.load(self.dest_path); assert list(pr_.classes) == list(self.meta['classes']), 'destination model classes differ'
+            T = float((getattr(pr_, 'cfg', None) or {}).get('temperature', 1.0) or 1.0)
+            lg = pr_.logits(k) / T; lg = lg - lg.max(1, keepdims=True); P = np.exp(lg); P /= P.sum(1, keepdims=True)
+            top = np.argsort(-P, 1)[:, :3].astype(np.int64); pr = np.take_along_axis(P, top, 1).astype(np.float32)
+            np.savez(fn, top=top, pr=pr); z = dict(top=top, pr=pr)
+        r = (z['pr'][s['idx']][:, :topk], z['top'][s['idx']][:, :topk])
         self.guess[(k, topk)] = (r[1], r[0]); return self.guess[(k, topk)]
 
 def _fwd(D, cfg):
