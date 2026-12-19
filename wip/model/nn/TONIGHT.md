@@ -83,3 +83,24 @@ Item 3 of the original list (top-3 expected minutes) is evaluation only: nothing
 - `hist` only uses earlier rows of the same hex+callsign inside the same split, but in the app the plane must have been tracked for 10-60 min; planes just appearing get zeros (13 % known at 60 min in this data).
 - Selection uses val, so val MAE of the winner is slightly optimistic; the test number (`--final`, scored once) is the honest one.
 - Early stopping also uses val.
+
+## Big teacher model (later)
+
+A much bigger destination model (not for the browser) that uses everything, including the callsign prior, and a distillation step that passes what it knows to the small browser model. Do this AFTER tonight's run (it needs `cache/data_full.npz` and the finished `cache/runs/<ts>/config.json`). Nothing here changes the files tonight's job uses.
+
+- `teacher.py`: width 768, 6 pre-LayerNorm residual blocks, 2-layer transformer over the 16 trajectory points, wider airport scorer (128/64), direct per-airport head, callsign prior with a learned gate, EMA weights, label smoothing, dropout, history truncation; ensemble of seeds. About 7.8 M parameters per member (the browser model is a few hundred KB). Writes `cache/teacher_<ts>/` with `results.md`, `member_s*.npz`, `config.json` and `soft_targets.npz` (top-20 classes + log-probs per train row, about 25 MB).
+- `distill.py`: trains the browser student (architecture read from the auto_dest run's `config.json`) on `alpha * CE(label) + (1-alpha) * T^2 * CE(teacher soft targets, student at temperature T)`. Output `cache/distill_<ts>/` has the same layout as an auto_dest run dir, so `export_onnx2.py --cfg` works unchanged.
+- GPU memory (float32, estimate): batch 512 about 2.2 GB, batch 1024 about 3.8 GB; with `--remat` 1.3 / 2.1 GB (about 20 % slower). RTX 4050 (6 GB): batch 512, add `--remat` if it still runs out of memory (on OOM the script stops and prints the batch to retry with, then `--resume latest`). Colab T4 (16 GB): batch 1024. Unmeasured speed guess: 5-10 min per epoch on a T4/4050, so 3 members x 14 epochs is 4-7 h; use `--ens 2 --epochs 10` for a shorter run.
+
+```bash
+cd ~/flight-timer/wip/model/nn && git pull
+export XLA_PYTHON_CLIENT_PREALLOCATE=false
+python3 teacher.py --smoke                                   # 30-second plumbing test (CPU is fine)
+python3 teacher.py --batch 512 --epochs 12 --ens 3 --final   # the real teacher; Ctrl-C and `--resume latest` continues after the last finished epoch
+python3 distill.py --student runs/<ts>/config.json --teacher latest --alpha 0.3 --T 2 --epochs 12 --final
+python3 export_onnx2.py --cfg distill_<ts>/config.json --out ../export_distilled    # ONNX + ONNX Runtime check
+```
+
+Quick tuning of the distillation (about the same cost as an auto_dest ablation step): `distill.py ... --frac 0.3 --epochs 3 --out distill_try_a0.3_T2`, then vary `--alpha` (0.2, 0.5) and `--T` (1.5, 3); `--alpha 1` is the plain-training control (same as no teacher). Compare val top-1 and the short-history line in `results.md`.
+On Google Colab (T4): open `colab_teacher.ipynb` (upload it or open it from GitHub), run the cells in order; it asks for a GitHub token (hidden, never saved), saves to Google Drive and resumes after a cut-off.
+Caveats: the teacher's soft targets on TRAIN rows are overconfident (it has seen those labels), hence T >= 2 by default; the soft targets use full history while the student is trained with truncated history (intended). No accuracy claim exists yet: read `teacher_<ts>/results.md` and `distill_<ts>/results.md` (val; test only with `--final`).
