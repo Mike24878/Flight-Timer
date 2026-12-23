@@ -22,7 +22,7 @@ Rules: a research value replaces an old one only if it has a source web address.
 - has fleet_size: 0.0% -> 89.5%
 - has alliance or business_model: 0.0% -> 90.9%
 
-Rows: aircraft 70 -> 188 types, airports 3,245 (no change), airlines 813 -> 1,011 (813 seen in our recordings after sweeps8).
+Rows: aircraft 70 -> 188 types, airports 3,245 (no change), airlines 813 -> 1,011 (813 seen in our recordings after sweeps8). The 2026-12-23 rebuild (after sweeps9) has 1,044 airlines, 854 seen; the percentages here are from the sweeps8 build, see DATA.md for current ones.
 
 ## Audit fixes applied
 - A306 range_published_km: used research 7500 over old 4850.

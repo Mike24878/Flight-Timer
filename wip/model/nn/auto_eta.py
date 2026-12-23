@@ -31,6 +31,7 @@ def main():
     a = a_.parse_args()
     gpu = jax.devices()[0].platform != 'cpu'; batch = a.batch or (2048 if gpu else 1024); t_start = time.time(); budget = a.budget_hours * 3600
     cands = CANDIDATES
+    if a.smoke: os.environ['SMOKE'] = '1'   # eta2.find_dest_params may then use a smoke destination model
     if a.smoke: a.limit, a.abl_epochs, a.final_epochs, a.seeds, a.budget_hours = 20000, 1, 1, 2, 0.2; cands = [c for c in CANDIDATES if c[0] in ('cond', 'hist', 'quantiles', 'mix_pred0.3')]
     root = os.path.join(C_DIR, 'runs_eta'); os.makedirs(root, exist_ok=True)
     runs = sorted(glob.glob(os.path.join(root, ('smoke_' if a.smoke else '2') + '*')))

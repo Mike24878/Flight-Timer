@@ -16,6 +16,7 @@ import numpy as np, jax, jax.numpy as jnp, optax
 from geo import forward as dest_forward
 from eta import pair_row, BUCKETS
 import histaug
+from rundirs import newest_finished
 
 HERE = os.path.dirname(os.path.abspath(__file__)); C_DIR = os.path.join(HERE, 'cache')
 NF, NH = 14, 12
@@ -31,9 +32,9 @@ def ensure_arrays(log=print):
 def find_dest_params():
     """destination model for top-3 scoring: newest finished cache/runs/<ts>/ written by auto_dest.py (config.json + params.npz),
     else cache/params_v2.npz, else None. Loaded through dest_predict.load, which handles new inputs and architectures."""
-    runs = [d for d in sorted(glob.glob(os.path.join(C_DIR, 'runs', '*')), key=os.path.getmtime, reverse=True)
-            if os.path.exists(os.path.join(d, 'config.json')) and os.path.exists(os.path.join(d, 'params.npz')) and not os.path.basename(d).startswith('smoke')]
-    if runs: return runs[0]
+    # smoke runs are only used by a smoke test (SMOKE=1), never by a real run
+    run = (newest_finished(True) if os.environ.get('SMOKE') == '1' else None) or newest_finished(False)
+    if run: return run
     f = os.path.join(C_DIR, 'params_v2.npz'); return f if os.path.exists(f) else None
 
 def init(key, cfg, F_num, n_air, n_type, C):

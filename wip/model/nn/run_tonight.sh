@@ -34,7 +34,7 @@ cd "$NN"
 say "Destination model: up to ${DEST_HOURS} h"
 "$PY" auto_dest.py --budget_hours "$DEST_HOURS" --final --no_prior $EXTRA 2>&1 | grep -v "UserWarning\|^WARNING" | tee -a "$LOG"
 D=${PIPESTATUS[0]}; say "Destination model finished (exit $D)"
-RD=$(ls -td "$NN/cache/runs"/2*/ 2>/dev/null | head -1)
+RD=$("$PY" rundirs.py $EXTRA)   # newest finished run of the same kind (test or real)
 if [ -n "$RD" ] && [ -f "$RD/config.json" ]; then say "Exporting the destination model for the browser"
   "$PY" export_onnx2.py --cfg "$RD/config.json" --out "$RD/export" 2>&1 | grep -v "UserWarning\|^WARNING" | tail -3 | tee -a "$LOG"; fi
 # 4. Landing-time model ("how many minutes")
@@ -44,7 +44,7 @@ E=${PIPESTATUS[0]}; say "Landing-time model finished (exit $E)"
 
 # 5. One report to send back
 {
-  echo "# Tonight's training report"; echo; echo "- Device: $DEV"; echo "- Finished: $(date)"; echo "- Exit codes: destination $D, landing-time $E"; echo
+  echo "# Tonight's training report"; echo; [ -n "$EXTRA" ] && { echo "**TEST RUN (SMOKE=1): tiny data, the scores mean nothing.**"; echo; }; echo "- Device: $DEV"; echo "- Finished: $(date)"; echo "- Exit codes: destination $D, landing-time $E"; echo
   for d in runs runs_eta; do r=$(ls -td "$NN/cache/$d"/*/ 2>/dev/null | head -1); [ -n "$r" ] || continue
     echo "## $d: $(basename "$r")"; for f in "$r"*.md; do [ -f "$f" ] && cat "$f"; echo; done; done
   echo "## Last 40 log lines"; echo '```'; tail -40 "$LOG"; echo '```'

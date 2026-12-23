@@ -39,6 +39,9 @@ airlines,ENT,country,United Kingdom,Poland,https://www.faa.gov/air_traffic/publi
 airlines,EVA,country,Taiwan,CHINA,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
 airlines,EVE,radio_callsign,SUNBEAM,EVELOP,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
 airlines,EVE,country,Germany,Spain,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
+airlines,FHY,radio_callsign,FREE BIRD,FREEBIRD AIR,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
+airlines,FIA,radio_callsign,ISLANDAIR,FIA AIRLINES,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
+airlines,FIA,country,Antigua and Barbuda,Republic Of Moldova,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
 airlines,FJI,radio_callsign,PACIFIC,FIJI,https://en.wikipedia.org/wiki/Fiji_Airways
 airlines,FLI,country,Faroe Islands,Denmark,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html
 airlines,GFA,country,Oman,BAHRAIN,https://www.faa.gov/documentLibrary/media/Order/7340.2N_Basic_dtd_5_16_24.pdf
@@ -59,6 +62,7 @@ airlines,PDT,iata,PI,PT,https://en.wikipedia.org/wiki/List_of_airlines_of_the_Un
 airlines,PVL,radio_callsign,VOLARE,PROVINCIAL,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada
 airlines,PVL,country,Italy,Canada,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada
 airlines,RAM,radio_callsign,ROYALAIR MAROC,ROYAL AIR MAROC,https://en.wikipedia.org/wiki/Royal_Air_Maroc
+airlines,RFD,radio_callsign,RAFHILER,RAFILHER,https://en.wikipedia.org/wiki/List_of_airlines_of_Mexico
 airlines,ROU,radio_callsign,ROBINSON CRUSOE,ROUGE,https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_1.html
 airlines,ROU,country,Chile,Canada,https://en.wikipedia.org/wiki/List_of_airlines_of_Canada
 airlines,RPA,iata,RW,YX,https://en.wikipedia.org/wiki/List_of_airlines_of_the_United_States

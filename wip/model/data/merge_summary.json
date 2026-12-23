@@ -1,104 +1,115 @@
 {
- "N": 867949,
+ "N": 944092,
  "cr": [
   {
    "t": "aircraft",
    "label": "type present in table",
-   "before": 808750,
-   "after": 845752
+   "before": 880730,
+   "after": 921657
   },
   {
    "t": "aircraft",
    "label": "has mtow_kg",
-   "before": 784867,
-   "after": 830818
+   "before": 854343,
+   "after": 904912
   },
   {
    "t": "aircraft",
    "label": "has range_published_km",
-   "before": 274226,
-   "after": 819878
+   "before": 299272,
+   "after": 893025
   },
   {
    "t": "aircraft",
    "label": "has wake_category",
    "before": 0,
-   "after": 835469
+   "after": 910397
   },
   {
    "t": "aircraft",
    "label": "exact numbers (not copied from a base type)",
-   "before": 774518,
-   "after": 845752
+   "before": 843828,
+   "after": 921657
   },
   {
    "t": "airports",
    "label": "label airport present in table",
-   "before": 867949,
-   "after": 867949
+   "before": 944092,
+   "after": 944092
   },
   {
    "t": "airports",
    "label": "has longest_runway_ft",
-   "before": 867949,
-   "after": 867949
+   "before": 944092,
+   "after": 944092
   },
   {
    "t": "airports",
    "label": "has timezone",
    "before": 0,
-   "after": 867229
+   "after": 943183
   },
   {
    "t": "airports",
    "label": "has pax_annual",
    "before": 0,
-   "after": 735235
+   "after": 801235
   },
   {
    "t": "airports",
    "label": "has movements_annual",
    "before": 0,
-   "after": 620259
+   "after": 675545
   },
   {
    "t": "airlines",
    "label": "airline present in table",
-   "before": 867949,
-   "after": 867949
+   "before": 944092,
+   "after": 944092
   },
   {
    "t": "airlines",
    "label": "has name",
-   "before": 786237,
-   "after": 846439
+   "before": 855703,
+   "after": 920795
   },
   {
    "t": "airlines",
    "label": "has hub1 (route-derived)",
-   "before": 829678,
-   "after": 829678
+   "before": 903385,
+   "after": 903385
   },
   {
    "t": "airlines",
    "label": "has official_hubs",
    "before": 0,
-   "after": 694827
+   "after": 754789
   },
   {
    "t": "airlines",
    "label": "has fleet_size",
    "before": 0,
-   "after": 788475
+   "after": 857324
   },
   {
    "t": "airlines",
    "label": "has alliance or business_model",
    "before": 0,
-   "after": 804175
+   "after": 874538
   }
  ],
  "top": [
+  {
+   "table": "airports",
+   "key": "NCU",
+   "field": "n_runways",
+   "old": "1",
+   "new": "2",
+   "rel": 1,
+   "unit": "num",
+   "src": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/runways.csv",
+   "alias": ""
+  },
   {
    "table": "aircraft",
    "key": "A306",
@@ -252,17 +263,6 @@
    "unit": "num",
    "src": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf",
    "alias": ""
-  },
-  {
-   "table": "aircraft",
-   "key": "A359",
-   "field": "max_fuel_l",
-   "old": "140795",
-   "new": "166488",
-   "rel": 0.18248517347917184,
-   "unit": "num",
-   "src": "https://aircraft.airbus.com/en/aircraft/a350/a350-900",
-   "alias": ""
   }
  ],
  "counts": {
@@ -278,13 +278,13 @@
    "after": 3245,
    "added": 0,
    "gained": 2010,
-   "newCols": 26
+   "newCols": 28
   },
   "airlines": {
-   "before": 813,
-   "after": 1011,
-   "added": 198,
-   "gained": 289,
+   "before": 854,
+   "after": 1044,
+   "added": 190,
+   "gained": 297,
    "newCols": 17
   }
  }

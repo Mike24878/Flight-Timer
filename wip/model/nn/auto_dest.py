@@ -12,6 +12,7 @@
 Re-running resumes the newest unfinished run dir (finished experiments are skipped); --fresh starts a new one.
 """
 import argparse, glob, json, os, subprocess, sys, time
+from rundirs import is_smoke
 
 HERE = os.path.dirname(os.path.abspath(__file__)); C_DIR = os.path.join(HERE, 'cache'); RUNS = os.path.join(C_DIR, 'runs')
 TAG = 'full'
@@ -60,13 +61,13 @@ def main():
     a = ap.parse_args()
     B = a.budget_hours * 60.0   # minutes
     os.makedirs(RUNS, exist_ok=True); ensure_data()
-    # run dir: resume the newest unfinished one
+    # run dir: resume the newest unfinished one of the same kind (a real run must never pick up a smoke run's throwaway results)
     run = None
     if not a.fresh:
-        for d in sorted(glob.glob(os.path.join(RUNS, '2*')), reverse=True):
-            if os.path.exists(os.path.join(d, 'state.json')) and not os.path.exists(os.path.join(d, 'results.json')): run = d; break
+        for d in sorted(glob.glob(os.path.join(RUNS, 'smoke_2*' if a.smoke else '2*')), reverse=True):
+            if os.path.exists(os.path.join(d, 'state.json')) and is_smoke(d) == a.smoke and not os.path.exists(os.path.join(d, 'results.json')): run = d; break
     if run is None:
-        run = os.path.join(RUNS, time.strftime('%Y%m%d_%H%M%S')); os.makedirs(run)
+        run = os.path.join(RUNS, ('smoke_' if a.smoke else '') + time.strftime('%Y%m%d_%H%M%S')); os.makedirs(run)
         json.dump({'started': time.time(), 'smoke': a.smoke}, open(os.path.join(run, 'state.json'), 'w'))
     rel = os.path.relpath(run, C_DIR)
     print('run dir', run, flush=True)
