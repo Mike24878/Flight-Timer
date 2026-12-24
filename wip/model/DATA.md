@@ -185,3 +185,5 @@ Our sweeps only see aircraft far from the ground, so they have almost no taxi da
 - Taxi times depend strongly on the airport, the runway configuration, the time of day and the weather (use `conditions.csv.gz`); they are not one number per airport.
 
 First 5-minute test (not usable as data): 58 rows, of which only 1 was clean (ATL taxi-out 1.1 min), as expected from a window that short. Long recordings: `/tmp/.../scratchpad/model/data/ground1.jsonl` (110 min).
+
+**Status (2026-12-24):** 1,376 rows, 222 clean, from two recordings: Saturday 12-19 midday and Wednesday 12-23 US evening (`data/ground1.jsonl.gz`, `data/ground2.jsonl.gz`; unpack them before running `make_taxi.mjs`). DEN has enough taxi-outs for a first median (79 clean, 8.3 min); every other airport has 18 or fewer. MIA, ORD and DFW give no clean rows: the free feeds barely see the ground there.

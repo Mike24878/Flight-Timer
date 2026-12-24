@@ -1,12 +1,15 @@
-taxi rows 747 (out 380, in 367); recording span 62 min; written /home/user/Flight-Timer/wip/model/data/taxi.csv.gz
+taxi rows 1376 (out 711, in 665); recording span 6453 min; built from ground1 and the first 57 min of ground2
 airport  | out: n_all n_clean median p90 (min) | in: n_all n_clean median p90 (min)
 (clean = no flags and start_kind dwell for out / any end_kind for in)
 AMS      | out  33   9   6.8   8.4 | in  20   1  11.9  11.9
-ATL      | out  78  11   2.5   7.8 | in  52   0     -     -
-DEN      | out  50  12   7.6  10.2 | in  71   6   7.0   7.5
+ATL      | out 128  16   5.4  10.4 | in 122   1   3.2   3.2
+CLT      | out  50   2  11.0  11.0 | in  40   3   7.4   8.8
+DEN      | out 145  79   8.3  12.1 | in 130  14   7.1  11.7
 DFW      | out  50   0     -     - | in  54   0     -     -
-JFK      | out  35   4   5.7   6.3 | in  19   0     -     -
-LAX      | out  50   6   7.0  14.4 | in  56   6   3.5   6.5
+JFK      | out  71   5   5.2   6.3 | in  47  12   4.0  11.0
+LAX      | out  93  13   5.2  11.2 | in 106  16   3.9   8.9
 LHR      | out  45  17   4.7   6.6 | in  37   3   4.8   5.5
+MIA      | out  24   0     -     - | in  16   0     -     -
 ORD      | out  39   0     -     - | in  58   0     -     -
-flag counts: left_censored=237 gappy=322 few_fixes=50 liftoff_gap=88 slow_liftoff=47 implausible=20 censored=245 lost_while_moving=177 vanished_at_stop=81 late_first_fix=25 ok=75 no_stop_after_landing=4 open_at_end=68
+SEA      | out  33  18  10.0  13.5 | in  35  13   3.5   7.1
+flag counts: left_censored=414 gappy=530 few_fixes=70 liftoff_gap=108 slow_liftoff=86 implausible=38 censored=372 lost_while_moving=327 vanished_at_stop=179 late_first_fix=50 ok=222 no_stop_after_landing=6 open_at_end=45
