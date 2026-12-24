@@ -12,7 +12,8 @@
 Re-running resumes the newest unfinished run dir (finished experiments are skipped); --fresh starts a new one.
 """
 import argparse, glob, json, os, subprocess, sys, time
-from rundirs import is_smoke
+from rundirs import is_smoke, read_json, write_json
+import prep
 
 HERE = os.path.dirname(os.path.abspath(__file__)); C_DIR = os.path.join(HERE, 'cache'); RUNS = os.path.join(C_DIR, 'runs')
 TAG = 'full'
@@ -27,10 +28,13 @@ def sh(cmd, log=None):
         return subprocess.run(cmd, stdout=f, stderr=subprocess.STDOUT, cwd=HERE).returncode
 
 def ensure_data():
-    d, m = os.path.join(C_DIR, f'data_{TAG}.npz'), os.path.join(C_DIR, f'meta_{TAG}.json')
-    if os.path.exists(d) and os.path.exists(m) and os.path.getmtime(d) > os.path.getmtime(os.path.join(HERE, 'prep.py')): return
-    print('building data from the CSVs ...', flush=True)
-    assert sh([sys.executable, 'prep.py', '--feats', GROUPS, '--tag', TAG], os.path.join(C_DIR, 'prep.log')) == 0, 'prep.py failed, see cache/prep.log'
+    """full table for training, plus the default one (meta.json) that the temperature fit and later steps read"""
+    for feats, tag in ((GROUPS, TAG), ('', '')):
+        sfx = '_' + tag if tag else ''
+        if prep.fresh(os.path.join(C_DIR, f'data{sfx}.npz')) and read_json(os.path.join(C_DIR, f'meta{sfx}.json')): continue
+        print(f'building cache/data{sfx}.npz from the CSVs ...', flush=True)
+        os.makedirs(C_DIR, exist_ok=True)
+        assert sh([sys.executable, 'prep.py', '--feats', feats, '--tag', tag], os.path.join(C_DIR, 'prep.log')) == 0, 'prep.py failed, see cache/prep.log'
 
 def cfg_args(cfg):
     """cfg = dict(groups=[...], width, blocks, ls, prior) -> train.py args"""
@@ -62,23 +66,25 @@ def main():
     B = a.budget_hours * 60.0   # minutes
     os.makedirs(RUNS, exist_ok=True); ensure_data()
     # run dir: resume the newest unfinished one of the same kind (a real run must never pick up a smoke run's throwaway results)
-    run = None
+    run = None; did = prep.data_id()
     if not a.fresh:
         for d in sorted(glob.glob(os.path.join(RUNS, 'smoke_2*' if a.smoke else '2*')), reverse=True):
-            if os.path.exists(os.path.join(d, 'state.json')) and is_smoke(d) == a.smoke and not os.path.exists(os.path.join(d, 'results.json')): run = d; break
+            if os.path.exists(os.path.join(d, 'state.json')) and is_smoke(d) == a.smoke and (read_json(os.path.join(d, 'state.json')) or {}).get('data') == did and not os.path.exists(os.path.join(d, 'results.json')): run = d; break
     if run is None:
         run = os.path.join(RUNS, ('smoke_' if a.smoke else '') + time.strftime('%Y%m%d_%H%M%S')); os.makedirs(run)
-        json.dump({'started': time.time(), 'smoke': a.smoke}, open(os.path.join(run, 'state.json'), 'w'))
+        write_json(os.path.join(run, 'state.json'), {'started': time.time(), 'smoke': a.smoke, 'data': did})
     rel = os.path.relpath(run, C_DIR)
     print('run dir', run, flush=True)
     log = os.path.join(run, 'auto_dest.log')
     def say(*s):
         m = ' '.join(str(x) for x in s); print(m, flush=True); open(log, 'a').write(time.strftime('%H:%M:%S ') + m + '\n')
-    def spent(): return sum(json.load(open(f)).get('minutes', 0) for f in glob.glob(os.path.join(run, '*.json')) if os.path.basename(f) not in ('state.json', 'results.json', 'config.json', 'meta.json') and not f.endswith('.cfg.json'))
+    def spent(): return sum((read_json(f) or {}).get('minutes', 0) for f in glob.glob(os.path.join(run, '*.json')) if os.path.basename(f) not in ('state.json', 'results.json', 'config.json', 'meta.json') and not f.endswith('.cfg.json'))
     def train(name, cfg, frac, epochs, extra=(), tries=2):
         """run train.py in a subprocess; cached by name. Returns result dict or None."""
         jf = os.path.join(run, f'exp_{name}.json')
-        if os.path.exists(jf): return json.load(open(jf)) if not json.load(open(jf)).get('failed') else None
+        r = read_json(jf)
+        if r and not r.get('failed'): return r      # a failed or damaged result is tried again
+        if os.path.exists(jf): os.remove(jf)
         batch = a.batch
         for t in range(tries):
             cmd = [sys.executable, 'train.py', '--data', TAG, '--frac', str(frac), '--epochs', str(epochs), '--stop_on', 'top1', '--patience', '3',
@@ -87,7 +93,7 @@ def main():
             rc = sh(cmd, os.path.join(run, f'exp_{name}.log'))
             if rc == 0 and os.path.exists(jf): r = json.load(open(jf)); say(f'  done {name}: top1 {r["val"]["top1"]:.4f} ({r["minutes"]:.1f} min)'); return r
             say(f'  FAILED rc={rc}, see exp_{name}.log'); batch //= 2
-        json.dump({'failed': True, 'minutes': (time.time() - t0) / 60}, open(jf, 'w')); return None
+        write_json(jf, {'failed': True, 'minutes': (time.time() - t0) / 60}); return None
 
     base = {'groups': []}
     # ---- calibration: one tiny run to get seconds per full-data epoch of the baseline on this machine ----
@@ -130,14 +136,13 @@ def main():
         fin = train('final_fallback', cur, frac, max(2, E // 2), ['--ens', '1'] + (['--final'] if a.final else []))
     # ---- save outputs ----
     import shutil
-    name = 'final' if os.path.exists(os.path.join(run, 'exp_final.json')) and fin and 'final' in fin['args']['out'] else 'final_fallback'
     if fin:
         for k, m in enumerate(fin['cfg']['members']):
             shutil.copy(os.path.join(C_DIR, m), os.path.join(run, 'params.npz' if k == 0 else f'params_s{k}.npz'))
         cfg_out = dict(fin['cfg']); cfg_out['members'] = ['params.npz'] + [f'params_s{k}.npz' for k in range(1, len(fin['cfg']['members']))]
         cfg_out['run'] = os.path.basename(run); cfg_out['val'] = fin['val']; cfg_out['val_short'] = fin.get('val_short'); cfg_out['test'] = fin.get('test'); cfg_out['meta'] = 'meta.json'
         cfg_out['big_model_only'] = bool(cur.get('prior'))
-        json.dump(cfg_out, open(os.path.join(run, 'config.json'), 'w'), indent=1)
+        write_json(os.path.join(run, 'config.json'), cfg_out, indent=1)
         shutil.copy(os.path.join(C_DIR, f'meta_{TAG}.json'), os.path.join(run, 'meta.json'))
         # softmax temperature fitted on val (1-D search minimising val log loss; rows whose airport is not a class are excluded)
         try:
@@ -152,7 +157,7 @@ def main():
                 if nll(m1) < nll(m2): hi = m2
                 else: lo = m1
             T = round((lo + hi) / 2, 4); cfg_out['temperature'] = T; cfg_out['val_nll_T1'], cfg_out['val_nll_T'] = nll(1.0), nll(T)
-            json.dump(cfg_out, open(os.path.join(run, 'config.json'), 'w'), indent=1); say(f'temperature {T} (val nll {nll(1.0):.4f} -> {nll(T):.4f})')
+            write_json(os.path.join(run, 'config.json'), cfg_out, indent=1); say(f'temperature {T} (val nll {nll(1.0):.4f} -> {nll(T):.4f})')
         except Exception as e: say('temperature fit failed:', repr(e))
     # ---- report ----
     pc = lambda x: f'{100 * x:.1f}'
@@ -174,8 +179,8 @@ def main():
     if fin: L += ['Scoring convention: val/test rows whose true airport is not one of the train classes (y = -1, ~0.4%) count as top-k misses (denominator = all rows, same as the shipped 69.0/84.8); they are excluded from log loss / temperature fit.']
     if not fin: L += ['', '**Final training failed**, see exp_final*.log']
     open(os.path.join(run, 'results.md'), 'w').write('\n'.join(L) + '\n')
-    json.dump({'results': [(n, c, r and r['val']) for n, c, r, k in results], 'chosen': cur, 'final': fin and {'val': fin['val'], 'val_short': fin.get('val_short'), 'test': fin.get('test')}, 'spent_min': spent()},
-              open(os.path.join(run, 'results.json'), 'w'), indent=1)
+    if not fin: say('final training failed'); print('\n'.join(L)); raise SystemExit(1)   # no results.json: running again retries it
+    write_json(os.path.join(run, 'results.json'), {'results': [(n, c, r and r['val']) for n, c, r, k in results], 'chosen': cur, 'final': {'val': fin['val'], 'val_short': fin.get('val_short'), 'test': fin.get('test')}, 'spent_min': spent()}, indent=1)
     say('done. total', f'{spent() / 60:.2f} h'); print('\n'.join(L))
 
 if __name__ == '__main__':

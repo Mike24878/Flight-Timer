@@ -71,7 +71,8 @@ def main():
     out = dict(cond=table, t0=np.int64(t0), class_to_cidx=class_to_cidx, codes=np.array(codes), cond_names=np.array(COND_NAMES), hist_names=np.array(HIST_NAMES))
     for k in ['tr', 'va', 'te']:
         out['utc_hour_' + k] = ((times[k] % 86400000) / 3.6e6).astype(np.float32); out['tbin_' + k] = ((times[k] - t0) // 60000).astype(np.int32); out['hist_' + k] = hist[k]
-    np.savez_compressed(os.path.join(C_DIR, 'eta_extra.npz'), **out)
+    from prep import save_npz
+    save_npz(os.path.join(C_DIR, 'eta_extra.npz'), **out)
     for k in ['tr', 'va', 'te']:
         y = D['y' + k]; ok = y >= 0; a = class_to_cidx[y[ok]]
         print(k, 'rows', len(y), 'conditions known for true dest:', f'{table[a, out["tbin_" + k][ok], 0].mean():.3f}', ' dest in polled set:', f'{(a > 0).mean():.3f}', ' hist known 10/30/60 min:', *[f'{out["hist_" + k][:, 4 * j].mean():.2f}' for j in range(3)])

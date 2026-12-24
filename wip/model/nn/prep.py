@@ -4,8 +4,9 @@ Inputs are built exactly the way site/model.js builds them in the browser (model
 missing values become the training mean (0 after scaling), and *_missing flags mark them.
 Run: python3 wip/model/nn/prep.py   ->  wip/model/nn/cache/data.npz (not committed)
 """
-import json, os, gzip, argparse
+import json, os, gzip, argparse, hashlib, zipfile
 import numpy as np, pandas as pd
+from rundirs import write_atomic, write_json, read_json
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, '..', 'data')
@@ -30,6 +31,32 @@ FEAT_NUM['traj'] = [f'tr{k}_{f}' for k in range(TRAJ_N) for f in TRAJ_FIELDS]
 FEAT_IDX = {'origin': ['origin_idx']}
 FEAT_RAW = {'utc_sin', 'utc_cos', 'sol_sin', 'sol_cos'} | {f'h{L}_{k}' for L in LAGS for k in ('sin', 'cos', 'missing')} | set(FEAT_NUM['traj'])
 MIN_VOCAB = 30  # rows an airline / type needs in train to get its own index (else 0 = unknown)
+
+def data_id():
+    """fingerprint of everything the cached arrays are built from: the committed data and the code that reads it"""
+    h = hashlib.sha1()
+    for f in [os.path.join(DATA, n + '.csv.gz') for n in ('train', 'val', 'test', 'conditions')] + [os.path.join(SITE, 'airports.json'), os.path.join(HERE, 'prep.py'), os.path.join(HERE, 'prep_eta.py')]:
+        with open(f, 'rb') as fh: h.update(fh.read().replace(b'\r\n', b'\n'))
+    return h.hexdigest()[:16]
+
+def fresh(path):
+    """True if the cached .npz was built from the current data and is not damaged"""
+    try:
+        if open(path + '.id').read() != data_id(): return False
+        with zipfile.ZipFile(path) as z: return z.testzip() is None
+    except Exception: return False
+
+def save_npz(path, **arrays):
+    if os.path.exists(path + '.id'): os.remove(path + '.id')
+    write_atomic(path, lambda f: np.savez_compressed(f, **arrays))
+    write_atomic(path + '.id', lambda f: f.write(data_id()), 'w')
+
+def ensure(feats='', tag=''):
+    """(re)build cache/data[_tag].npz + meta unless they match the current data"""
+    sfx = '_' + tag if tag else ''
+    if fresh(os.path.join(OUT, f'data{sfx}.npz')) and read_json(os.path.join(OUT, f'meta{sfx}.json')): return
+    print(f'building cache/data{sfx}.npz from the CSVs ...', flush=True)
+    main(['--feats', feats, '--tag', tag])
 
 def extra_cols(df, feats, origin_vocab):
     """New feature columns, from the row itself and EARLIER fixes of the same hex+callsign only."""
@@ -110,9 +137,9 @@ def load(split):
     df = pd.read_csv(os.path.join(DATA, f'{split}.csv.gz'), dtype={'origin': str, 'label': str, 'airline': str, 'aircraft_type': str, 'callsign': str, 'hex': str})
     return df
 
-def main():
+def main(argv=None):
     ap0 = argparse.ArgumentParser(); ap0.add_argument('--feats', default=''); ap0.add_argument('--tag', default='')
-    args = ap0.parse_args()
+    args = ap0.parse_args(argv)
     feats = [f for f in args.feats.split(',') if f]
     for f in feats: assert f in ('time', 'hist', 'age', 'origin', 'traj', 'prior'), f
     num_extra = [n for f in ('time', 'hist', 'age', 'traj') if f in feats for n in FEAT_NUM[f]]
@@ -170,15 +197,17 @@ def main():
     if 'origin' in feats: groups['origin'] = ['origin_idx']
     meta = dict(feats=feats, groups=groups, inputs=INPUTS, classes=classes, vocab=vocab, mean=mean.tolist(), std=std.tolist(),
                 ap=[[ap[c][2], ap[c][3], (ap[c][8] if len(ap[c]) > 8 and ap[c][8] is not None else 0), 1 if ap[c][6] == 'l' else 0] for c in classes])
-    np.savez_compressed(os.path.join(OUT, f'data{sfx}.npz'),
+    write_json(os.path.join(OUT, f'meta{sfx}.json'), meta)
+    save_npz(os.path.join(OUT, f'data{sfx}.npz'),
         Xtr=scale(Xtr), ytr=ytr, Xva=scale(Xva), yva=yva, Xte=scale(Xte), yte=yte,
         seen_va=va['callsign'].isin(seen).to_numpy(), seen_te=te['callsign'].isin(seen).to_numpy(),
         ttl_tr=tr['t_to_land_min'].to_numpy(np.float32), ttl_va=va['t_to_land_min'].to_numpy(np.float32), ttl_te=te['t_to_land_min'].to_numpy(np.float32),
         hex_tr=tr['hex'].to_numpy(str), **prior_arrays(tr, va, te, feats))
-    json.dump(meta, open(os.path.join(OUT, f'meta{sfx}.json'), 'w'))
     print(f'train {len(ytr)} val {len(yva)} test {len(yte)}; classes {len(classes)}; '
           f'val labels outside classes {np.mean(yva < 0):.2%}, test {np.mean(yte < 0):.2%}; '
           f'vocab airline {len(vocab["airline"])} type {len(vocab["aircraft_type"])}')
 
 if __name__ == '__main__':
-    main()
+    import sys
+    if sys.argv[1:] == ['--id']: print(data_id())
+    else: main()

@@ -13,6 +13,8 @@ import argparse, glob, json, shutil, subprocess, time, datetime
 import numpy as np, jax
 import eta2
 from eta2 import C_DIR, Data, fit, evaluate, evaluate_short, save, load, fmt, DEFAULT, ensure_arrays
+from rundirs import read_json, write_atomic, write_json
+import prep
 
 BASE = dict(cond=False, tod=False, hist=False, hidden=128, layers=2, res=False, dropout=0.0, wd=1e-4, emb_dim=8, quantiles=[0.5], mix_pred=0.0)
 # (name, change applied on top of the current best config)
@@ -29,14 +31,18 @@ def main():
     a_.add_argument('--hist_drop', type=float, default=0.5, help='history-truncation augmentation fraction (0 = off; only acts when the hist input is on)')
     a_.add_argument('--smoke', action='store_true', help='tiny test: 20k rows, 1 epoch, 3 candidates'); a_.add_argument('--limit', type=int, default=0)
     a = a_.parse_args()
-    gpu = jax.devices()[0].platform != 'cpu'; batch = a.batch or (2048 if gpu else 1024); t_start = time.time(); budget = a.budget_hours * 3600
+    gpu = jax.devices()[0].platform != 'cpu'; batch = a.batch or (2048 if gpu else 1024); t_start = time.monotonic(); budget = a.budget_hours * 3600
     cands = CANDIDATES
     if a.smoke: os.environ['SMOKE'] = '1'   # eta2.find_dest_params may then use a smoke destination model
     if a.smoke: a.limit, a.abl_epochs, a.final_epochs, a.seeds, a.budget_hours = 20000, 1, 1, 2, 0.2; cands = [c for c in CANDIDATES if c[0] in ('cond', 'hist', 'quantiles', 'mix_pred0.3')]
     root = os.path.join(C_DIR, 'runs_eta'); os.makedirs(root, exist_ok=True)
     runs = sorted(glob.glob(os.path.join(root, ('smoke_' if a.smoke else '2') + '*')))
-    if runs and not a.new and not os.path.exists(os.path.join(runs[-1], 'DONE')): rd = runs[-1]; resumed = True
+    did = prep.data_id()
+    if runs and not a.new and not os.path.exists(os.path.join(runs[-1], 'DONE')) and (read_json(os.path.join(runs[-1], 'data_id.json')) == did): rd = runs[-1]; resumed = True
     else: rd = os.path.join(root, ('smoke_' if a.smoke else '') + datetime.datetime.now().strftime('%Y%m%d_%H%M%S')); os.makedirs(rd); resumed = False
+    write_json(os.path.join(rd, 'data_id.json'), did)
+    spent_f = os.path.join(rd, 'spent_s.json'); t_start -= read_json(spent_f) or 0   # time already used before an interruption
+    def tick(): write_json(spent_f, time.monotonic() - t_start)
     logf = open(os.path.join(rd, 'log.txt'), 'a')
     def log(*s):
         m = ' '.join(str(x) for x in s); print(m, flush=True); logf.write(m + '\n'); logf.flush()
@@ -46,40 +52,46 @@ def main():
     log('train rows', len(D.s['tr']['y']), 'val rows', len(D.s['va']['y']))
     tf = os.path.join(rd, 'trials.jsonl'); done = {}
     if os.path.exists(tf):
-        for l in open(tf): r = json.loads(l); done[r['key']] = r
+        for l in open(tf):
+            try: r = json.loads(l); done[r['key']] = r
+            except (ValueError, KeyError): pass   # line cut off by a power loss
+        if done: write_atomic(tf, lambda f_: f_.write(''.join(json.dumps(r) + '\n' for r in done.values())), 'w')
     def score(res): return 0.5 * (res['true']['mae'] + res['topk_mean']['mae']) if 'topk_mean' in res else res['true']['mae']
     ep_time = [0.0]
     def trial(name, cfg):
         key = json.dumps({**DEFAULT, **cfg}, sort_keys=True)
         if key in done: log(f'[{name}] cached score {done[key]["score"]:.3f}'); ep_time[0] = max(ep_time[0], done[key].get('epoch_s', 0)); return done[key]
-        t0 = time.time(); log(f'[{name}] {cfg}'); p, hist, dt = fit(D, cfg, a.abl_epochs, 3, 0, batch, log, hist_drop=a.hist_drop)
-        res = evaluate(D, cfg, [p], 'va'); r = dict(key=key, name=name, cfg=cfg, score=score(res), res=res, epochs=len(hist), epoch_s=dt, seconds=time.time() - t0)
+        t0 = time.monotonic(); log(f'[{name}] {cfg}'); p, hist, dt = fit(D, cfg, a.abl_epochs, 3, 0, batch, log, hist_drop=a.hist_drop)
+        res = evaluate(D, cfg, [p], 'va'); r = dict(key=key, name=name, cfg=cfg, score=score(res), res=res, epochs=len(hist), epoch_s=dt, seconds=time.monotonic() - t0)
         log(f'[{name}] score {r["score"]:.3f} true {res["true"]["mae"]:.2f}' + (f' top1 {res["top1"]["mae"]:.2f} top3mean {res["topk_mean"]["mae"]:.2f}' if 'topk_mean' in res else '') + f' ({r["seconds"]:.0f}s)')
-        open(tf, 'a').write(json.dumps(r) + '\n'); done[key] = r; ep_time[0] = max(ep_time[0], dt); return r
+        open(tf, 'a').write(json.dumps(r) + '\n'); done[key] = r; ep_time[0] = max(ep_time[0], dt); tick(); return r
     def final_reserve(): return a.seeds * a.final_epochs * max(ep_time[0], 1.0) * 1.15 + 120   # worst-case seconds the final ensemble needs
     best = trial('baseline', BASE); bcfg = dict(BASE); log_rows = [('baseline', best)]
     for name, ch in cands:
         if name == 'mix_pred0.3' and not have_dest: log('[mix_pred0.3] skipped: no destination model'); continue
         cfg = {**bcfg, **ch}; key = json.dumps({**DEFAULT, **cfg}, sort_keys=True); est = max((r['seconds'] for r in done.values()), default=60) * 1.5
-        if key not in done and time.time() - t_start + est + final_reserve() > budget: log(f'[{name}] skipped: not enough budget left'); continue
+        if key not in done and time.monotonic() - t_start + est + final_reserve() > budget: log(f'[{name}] skipped: not enough budget left'); continue
         r = trial(name, cfg); log_rows.append((name, r))
         better = r['score'] <= best['score'] + a.threshold if name == 'quantiles' else r['score'] < best['score'] - a.threshold
         if better:
             log(f'  -> keep {name} ({best["score"]:.3f} -> {r["score"]:.3f})'); bcfg, best = cfg, r
         else: log(f'  -> drop {name}')
-    json.dump(bcfg, open(os.path.join(rd, 'best_config.json'), 'w'), indent=1)
+    write_json(os.path.join(rd, 'best_config.json'), bcfg, indent=1)
     # final ensemble: shrink epochs/seeds if the budget is short
-    left = budget - (time.time() - t_start); per = max(ep_time[0], 1.0) * 1.15; seeds, ep = a.seeds, a.final_epochs
+    left = budget - (time.monotonic() - t_start); per = max(ep_time[0], 1.0) * 1.15; seeds, ep = a.seeds, a.final_epochs
     while seeds * ep * per > left - 120 and (ep > 12 or seeds > 1): (seeds := seeds - 1) if (seeds > 1 and ep <= 20) else (ep := max(12, int(ep * 0.8)))
     log(f'final: config {bcfg} seeds {seeds} epochs<={ep} (est {seeds * ep * per / 60:.0f} min of {left / 60:.0f} left)')
     plist = []
     for s in range(seeds):
         fn = os.path.join(rd, f'seed{s}.npz')
-        if os.path.exists(fn): plist.append(load(fn)[1][0]); log(f'seed {s} cached'); continue
-        log(f'seed {s}'); p = fit(D, bcfg, ep, 6, 100 + s, batch, log, hist_drop=a.hist_drop)[0]; save(fn, bcfg, [p]); plist.append(p)
+        if os.path.exists(fn):
+            try: plist.append(load(fn)[1][0]); log(f'seed {s} cached'); continue
+            except Exception as e: log(f'seed {s}: damaged file, retraining ({e!r})')
+        share = (budget - (time.monotonic() - t_start) - 120) / (seeds - s)   # never cut a model below 12 epochs
+        log(f'seed {s}'); p = fit(D, bcfg, ep, 6, 100 + s, batch, log, deadline=time.monotonic() + max(share, 12 * per), hist_drop=a.hist_drop)[0]; save(fn, bcfg, [p]); plist.append(p); tick()
     save(os.path.join(rd, 'eta_final.npz'), bcfg, plist)
     if not a.smoke: save(os.path.join(C_DIR, 'eta_v2.npz'), bcfg, plist)
-    results = {'config': bcfg, 'seeds': len(plist), 'val': evaluate(D, bcfg, plist, 'va'), 'dest_model': D.dest_path, 'device': str(jax.devices()[0]), 'hours': (time.time() - t_start) / 3600}
+    results = {'config': bcfg, 'seeds': len(plist), 'val': evaluate(D, bcfg, plist, 'va'), 'dest_model': D.dest_path, 'device': str(jax.devices()[0]), 'hours': (time.monotonic() - t_start) / 3600}
     results['val_short'] = evaluate_short(D, bcfg, plist, 'va'); results['hist_drop'] = a.hist_drop
     if a.final: results['test'] = evaluate(D, bcfg, plist, 'te')
     json.dump(results, open(os.path.join(rd, 'results.json'), 'w'), indent=1)
@@ -104,8 +116,10 @@ def main():
     open(os.path.join(rd, 'report.md'), 'w').write('\n'.join(md)); log('\n'.join(md))
     try:   # ONNX export + check
         out = subprocess.run([sys.executable, os.path.join(eta2.HERE, 'export_eta2.py'), '--params', os.path.join(rd, 'eta_final.npz'), '--out', os.path.join(rd, 'export')], capture_output=True, text=True, cwd=eta2.HERE)
-        log('export:', (out.stdout.strip().splitlines() or [out.stderr[-500:]])[-1])
-    except Exception as e: log('export failed:', e)
+        log('export:', (out.stdout.strip().splitlines() or [''])[-1] if out.returncode == 0 else out.stderr[-1500:])
+        ok = out.returncode == 0
+    except Exception as e: log('export failed:', e); ok = False
+    if not ok: raise SystemExit('ONNX export failed; run again to retry (the trained seeds are kept)')
     open(os.path.join(rd, 'DONE'), 'w').write('ok'); log('DONE', rd)
 
 if __name__ == '__main__':

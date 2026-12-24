@@ -1,3 +1,4 @@
 build/
 tests/out/
 node_modules/
+.venv-train/

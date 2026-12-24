@@ -4,10 +4,11 @@ Run: python3 train.py [--data TAG] [--use time,hist,age,origin,traj] [--width 12
 Default arguments reproduce the original training (data.npz / meta.json, no extra groups).
 Writes cache/<out> (+ <out>.cfg.json describing the architecture) and prints val scores (test only with --final).
 """
-import argparse, json, os, time
+import argparse, json, os, pickle, time
 import numpy as np, jax, jax.numpy as jnp, optax
 from geo import init, forward
 import histaug
+from rundirs import write_atomic, write_json
 
 HERE = os.path.dirname(os.path.abspath(__file__)); C_DIR = os.path.join(HERE, 'cache')
 PROTECTED = {'params_v1.npz', 'params_v2.npz', 'params.npz.keep'}
@@ -66,7 +67,7 @@ def main(argv=None):
     ap_.add_argument('--hist_drop', type=float, default=0.5, help='fraction of each training batch whose history inputs (hist/traj groups, if used) are truncated to a random available length (0 = off)')
     ap_.add_argument('--json', default='', help='write final scores as JSON here')
     a = ap_.parse_args(argv)
-    t_start = time.time()
+    t_start = time.monotonic()
     if os.path.basename(a.out) in PROTECTED: raise SystemExit('refusing to overwrite ' + a.out)
     sfx = '_' + a.data if a.data else ''
     D = np.load(os.path.join(C_DIR, f'data{sfx}.npz')); meta = json.load(open(os.path.join(C_DIR, f'meta{sfx}.json')))
@@ -103,24 +104,51 @@ def main(argv=None):
         return np.concatenate(L)
     def score(lg, split, name): return metrics(lg, S[split]['y'], S[split]['seen'], S[split]['ttl'], name)
 
-    def train_one(seed):
+    # checkpoint after every epoch, so a run cut off by sleep or power loss continues instead of starting again
+    sig = json.dumps({k: v for k, v in vars(a).items() if k not in ('max_minutes', 'json', 'eval_batch')}, sort_keys=True)
+    did = os.path.join(C_DIR, f'data{sfx}.npz.id'); sig += open(did).read() if os.path.exists(did) else ''
+    ckpts = []
+    def read_ckpt(path):
+        try:
+            with open(path, 'rb') as fh: c = pickle.load(fh)     # our own file, written below
+            return c if c['sig'] == sig else None
+        except Exception: return None
+
+    def train_one(seed, ck):
+        nonlocal t_start
         rng = np.random.default_rng(seed); arng = np.random.default_rng(seed + 12345)   # separate stream: augmentation never changes the shuffling
         batch = a.batch
         p = init(jax.random.PRNGKey(seed), len(num_idx), len(meta['vocab']['airline']), len(meta['vocab']['aircraft_type']), C,
                  n_orig=len(meta['vocab'].get('origin', [])) if use_orig else 0, width=a.width, blocks=a.blocks, traj=use_traj, prior=a.prior)
-        steps = a.epochs * (len(sub) // batch)
-        opt = optax.adamw(optax.warmup_cosine_decay_schedule(0.0, a.lr, min(500, steps // 10), steps, a.lr * 0.02), weight_decay=a.wd)
+        def make_opt(batch):
+            steps = a.epochs * (len(sub) // batch)
+            return optax.adamw(optax.warmup_cosine_decay_schedule(0.0, a.lr, min(500, steps // 10), steps, a.lr * 0.02), weight_decay=a.wd)
+        opt = make_opt(batch)
         st = opt.init(p)
         def loss_fn(p, Z, y, pr):
             lg = fwd(p, Z, pr)
             if a.ls > 0: return optax.softmax_cross_entropy(lg, optax.smooth_labels(jax.nn.one_hot(y, C), a.ls)).mean()
             return optax.softmax_cross_entropy_with_integer_labels(lg, y).mean()
-        @jax.jit
-        def step(p, st, Z, y, pr):
-            l, g = jax.value_and_grad(loss_fn)(p, Z, y, pr); u, st = opt.update(g, st, p); return optax.apply_updates(p, u), st, l
-        best, bad, bestp, best_ep, ep_secs = 1e9, 0, p, 0, []
-        for ep in range(a.epochs):
-            t0 = time.time(); perm = sub[rng.permutation(len(sub))]
+        def make_step(opt):
+            @jax.jit
+            def step(p, st, Z, y, pr):
+                l, g = jax.value_and_grad(loss_fn)(p, Z, y, pr); u, st = opt.update(g, st, p); return optax.apply_updates(p, u), st, l
+            return step
+        best, bad, bestp, best_ep, ep_secs, start, done = 1e9, 0, p, 0, [], 0, False
+        c = read_ckpt(ck)
+        if c:
+            p, st, bestp = jax.tree_util.tree_map(jnp.asarray, (c['p'], c['st'], c['bestp']))
+            best, bad, best_ep, ep_secs, start, done, batch = (c[k] for k in ('best', 'bad', 'best_ep', 'ep_secs', 'epoch', 'done', 'batch'))
+            rng.bit_generator.state, arng.bit_generator.state = c['rng'], c['arng']
+            opt = make_opt(batch); t_start -= c['elapsed'] * 60 if seed == a.seed + resumed_k else 0
+            print(f'resuming seed {seed} after epoch {start}', flush=True)
+        step = make_step(opt)
+        def checkpoint(ep, done):
+            d = dict(sig=sig, p=jax.device_get(p), st=jax.device_get(st), bestp=jax.device_get(bestp), best=best, bad=bad, best_ep=best_ep, ep_secs=ep_secs, epoch=ep, done=done,
+                     batch=batch, rng=rng.bit_generator.state, arng=arng.bit_generator.state, elapsed=(time.monotonic() - t_start) / 60)
+            write_atomic(ck, lambda fh: pickle.dump(d, fh))
+        for ep in range(start, start if done else a.epochs):
+            t0 = time.monotonic(); perm = sub[rng.permutation(len(sub))]
             while True:  # on a GPU out-of-memory error, halve the batch and redo the epoch
                 try:
                     ls = []; p_try, st_try = p, st
@@ -132,25 +160,29 @@ def main(argv=None):
                     p, st = p_try, st_try; break
                 except Exception as e:
                     if ('RESOURCE_EXHAUSTED' in str(e) or 'out of memory' in str(e).lower()) and batch > 128:
-                        batch //= 2; a.eval_batch = max(128, a.eval_batch // 2); print(f'OOM -> batch {batch}', flush=True)
+                        batch //= 2; a.eval_batch = max(128, a.eval_batch // 2); step = make_step(make_opt(batch)); print(f'OOM -> batch {batch}', flush=True)
                     else: raise
-            tl = float(np.mean(jax.device_get(ls))); ep_secs.append(time.time() - t0)
+            tl = float(np.mean(jax.device_get(ls))); ep_secs.append(time.monotonic() - t0)
             r = score(logits(p, 'va'), 'va', f'[seed {seed}] epoch {ep + 1} train_loss={tl:.4f} ({ep_secs[-1]:.0f}s) val')
             sc = r['loss'] if a.stop_on == 'loss' else -r['top1']
             if sc < best - 1e-4: best, bad, bestp, best_ep = sc, 0, p, ep + 1
             else:
                 bad += 1
                 if bad >= a.patience: print('early stop'); break
-            if a.max_minutes and (time.time() - t_start) / 60 > a.max_minutes: print('time limit: stop'); break
+            if a.max_minutes and (time.monotonic() - t_start) / 60 > a.max_minutes: print('time limit: stop'); break
+            checkpoint(ep + 1, False)
+        checkpoint(len(ep_secs), True)
         print('best epoch', best_ep, '(%s %.4f)' % (a.stop_on, abs(best)))
         return bestp, dict(best_epoch=best_ep, sec_per_epoch=float(np.mean(ep_secs)), epochs_run=len(ep_secs), batch=batch)
 
     members, info, vl, tl_ = [], [], [], []
     vs = {h: [] for h in histaug.SHORT_H} if hinfo else {}
+    def ck_path(k): return os.path.join(C_DIR, (a.out if k == 0 else a.out.replace('.npz', f'_s{k}.npz')) + '.ckpt')
+    resumed_k = max([k for k in range(a.ens) if read_ckpt(ck_path(k))], default=0)   # its stored time covers the earlier members too
     for k in range(a.ens):
-        bp, inf = train_one(a.seed + k)
+        ckpts.append(ck_path(k)); bp, inf = train_one(a.seed + k, ckpts[-1])
         out = a.out if k == 0 else a.out.replace('.npz', f'_s{k}.npz'); members.append(out); info.append(inf)
-        np.savez(os.path.join(C_DIR, out), **{kk: np.asarray(v) for kk, v in bp.items()})
+        write_atomic(os.path.join(C_DIR, out), lambda fh: np.savez(fh, **{kk: np.asarray(v) for kk, v in bp.items()}))
         vl.append(logits(bp, 'va'))
         for h in vs: vs[h].append(logits(bp, 'va', h))
         if a.final: tl_.append(logits(bp, 'te'))
@@ -161,8 +193,10 @@ def main(argv=None):
     cfg = dict(data=a.data, use=use, num_inputs=[inputs[i] for i in num_idx], width=a.width, blocks=a.blocks, prior=a.prior, ls=a.ls,
                members=members, inputs=inputs, ens=a.ens)
     json.dump(cfg, open(os.path.join(C_DIR, a.out + '.cfg.json'), 'w'))
-    res.update(info=info, cfg=cfg, args=vars(a), minutes=(time.time() - t_start) / 60)
-    if a.json: json.dump(res, open(a.json, 'w'), indent=1)
+    res.update(info=info, cfg=cfg, args=vars(a), minutes=(time.monotonic() - t_start) / 60)
+    if a.json: write_json(a.json, res, indent=1)
+    for c in ckpts:
+        if os.path.exists(c): os.remove(c)
     return res
 
 if __name__ == '__main__':

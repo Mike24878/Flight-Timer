@@ -16,25 +16,26 @@ import numpy as np, jax, jax.numpy as jnp, optax
 from geo import forward as dest_forward
 from eta import pair_row, BUCKETS
 import histaug
-from rundirs import newest_finished
+from rundirs import newest_finished, read_json, write_atomic
 
 HERE = os.path.dirname(os.path.abspath(__file__)); C_DIR = os.path.join(HERE, 'cache')
 NF, NH = 14, 12
 DEFAULT = dict(cond=False, tod=False, hist=False, hidden=128, layers=2, res=False, dropout=0.0, wd=1e-4, emb_dim=8, lr=2e-3, quantiles=[0.5], mix_pred=0.0)
 
 def ensure_arrays(log=print):
-    """build cache/data.npz + meta.json (prep.py default build) and cache/eta_extra.npz (prep_eta.py) when missing."""
-    if not (os.path.exists(os.path.join(C_DIR, 'data.npz')) and os.path.exists(os.path.join(C_DIR, 'meta.json'))):
-        log('cache/data.npz missing: running prep.py (default build)'); import prep; prep.main()
-    if not os.path.exists(os.path.join(C_DIR, 'eta_extra.npz')):
-        log('cache/eta_extra.npz missing: running prep_eta.py'); import prep_eta; prep_eta.main()
+    """build cache/data.npz + meta.json (prep.py default build) and cache/eta_extra.npz (prep_eta.py) when missing, stale or damaged."""
+    import prep
+    prep.ensure()
+    if not prep.fresh(os.path.join(C_DIR, 'eta_extra.npz')):
+        log('building cache/eta_extra.npz (prep_eta.py)'); import prep_eta; prep_eta.main()
 
 def find_dest_params():
     """destination model for top-3 scoring: newest finished cache/runs/<ts>/ written by auto_dest.py (config.json + params.npz),
     else cache/params_v2.npz, else None. Loaded through dest_predict.load, which handles new inputs and architectures."""
     # smoke runs are only used by a smoke test (SMOKE=1), never by a real run
     run = (newest_finished(True) if os.environ.get('SMOKE') == '1' else None) or newest_finished(False)
-    if run: return run
+    classes = (read_json(os.path.join(C_DIR, 'meta.json')) or {}).get('classes')   # a run on older data may have other airports
+    if run and (read_json(os.path.join(run, 'meta.json')) or {}).get('classes') == classes: return run
     f = os.path.join(C_DIR, 'params_v2.npz'); return f if os.path.exists(f) else None
 
 def init(key, cfg, F_num, n_air, n_type, C):
@@ -93,16 +94,22 @@ class Data:
         """destination model's top-k classes and probabilities for split k, cached on disk (full splits only). None if no destination model."""
         if self.dest_path is None: return None
         if (k, topk) in self.guess: return self.guess[(k, topk)]
-        fn = os.path.join(C_DIR, f'eta_destguess_{os.path.basename(self.dest_path.rstrip(os.sep))}_{int(os.path.getmtime(self.dest_path))}_{k}.npz')
+        import prep
+        fn = os.path.join(C_DIR, f'eta_destguess_{os.path.basename(self.dest_path.rstrip(os.sep))}_{int(os.path.getmtime(self.dest_path))}_{prep.data_id()}_{k}.npz')
         s = self.s[k]
-        if os.path.exists(fn): z = np.load(fn)
+        if prep.fresh(fn): z = np.load(fn)
         else:
             import dest_predict
             pr_ = dest_predict.load(self.dest_path); assert list(pr_.classes) == list(self.meta['classes']), 'destination model classes differ'
             T = float((getattr(pr_, 'cfg', None) or {}).get('temperature', 1.0) or 1.0)
-            lg = pr_.logits(k) / T; lg = lg - lg.max(1, keepdims=True); P = np.exp(lg); P /= P.sum(1, keepdims=True)
-            top = np.argsort(-P, 1)[:, :3].astype(np.int64); pr = np.take_along_axis(P, top, 1).astype(np.float32)
-            np.savez(fn, top=top, pr=pr); z = dict(top=top, pr=pr)
+            # in blocks: all train rows x all airports at once needed over 10 GB of RAM (more than WSL gives a laptop)
+            full = pr_.D['X' + k]; n = len(full); step = n if pr_.prior else 65536; tops, prs = [], []
+            for i in range(0, n, step):
+                pr_.D['X' + k] = full[i:i + step]
+                lg = pr_.logits(k) / T; lg = lg - lg.max(1, keepdims=True); P = np.exp(lg); P /= P.sum(1, keepdims=True)
+                top = np.argsort(-P, 1)[:, :3].astype(np.int64); tops.append(top); prs.append(np.take_along_axis(P, top, 1).astype(np.float32))
+            pr_.D['X' + k] = full; top, pr = np.concatenate(tops), np.concatenate(prs)
+            prep.save_npz(fn, top=top, pr=pr); z = dict(top=top, pr=pr)
         r = (z['pr'][s['idx']][:, :topk], z['top'][s['idx']][:, :topk])
         self.guess[(k, topk)] = (r[1], r[0]); return self.guess[(k, topk)]
 
@@ -167,26 +174,26 @@ def fit(D, cfg, epochs=8, patience=2, seed=0, batch=1024, log=print, deadline=No
     if cfg['mix_pred'] > 0 and g1 is None: log('  (mix_pred ignored: no destination model)')
     guess1 = None if g1 is None else g1[0][:, 0]
     for ep in range(epochs):
-        t0 = time.time(); perm = rng.permutation(len(tr['y'])); ls = []
+        t0 = time.monotonic(); perm = rng.permutation(len(tr['y'])); ls = []
         dest = tr['y'].copy()
         if guess1 is not None: m = rng.random(len(dest)) < cfg['mix_pred']; dest[m] = guess1[m]
         for i in range(0, nb * batch, batch):
             b = perm[i:i + batch]; key, k = jax.random.split(key); d = dest[b]
             p, st, l = step(p, st, jnp.asarray(tr['X'][b]), jnp.asarray(d), jnp.asarray(D.E_of(d, tr['tb'][b])), jnp.asarray(tr['hr'][b]), jnp.asarray(histaug.augment_eta(tr['Hh'][b], hd, arng)), jnp.asarray(tr['t'][b]), k); ls.append(l)
-        dt = time.time() - t0; q = predict(D, cfg, [p], 'va', va['y']); r = mets(q[:, mi] - va['t'], va['t']); hist.append(r['mae'])
+        dt = time.monotonic() - t0; q = predict(D, cfg, [p], 'va', va['y']); r = mets(q[:, mi] - va['t'], va['t']); hist.append(r['mae'])
         log(f'  epoch {ep + 1} loss={float(np.mean(jax.device_get(ls))):.3f} ({dt:.0f}s) val(true dest) {fmt(r)}')
         if r['mae'] < best - 0.01: best, bad, bp = r['mae'], 0, p
         else:
             bad += 1
             if bad >= patience: log('  early stop'); break
-        if deadline and time.time() > deadline: log('  deadline reached'); break
+        if deadline and time.monotonic() > deadline: log('  deadline reached'); break
     return bp, hist, dt
 
 def save(path, cfg, plist):
     d = {'cfg': json.dumps({**DEFAULT, **cfg, 'n_members': len(plist)})}
     for i, p in enumerate(plist):
         for k, v in p.items(): d[f'm{i}/{k}'] = np.asarray(v)
-    np.savez(path, **d)
+    write_atomic(path, lambda f: np.savez(f, **d))
 
 def load(path):
     z = np.load(path); cfg = json.loads(str(z['cfg'])); n = cfg.get('n_members', 1)

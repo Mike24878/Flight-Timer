@@ -8,7 +8,8 @@ SMOKE=1 bash wip/model/nn/run_tonight.sh     # 10-minute test that everything wo
 bash wip/model/nn/run_tonight.sh             # the real run: about 7 h destination + 2 h landing time
 ```
 
-- Re-running the same command continues where it stopped.
+- Re-running the same command continues where it stopped (training resumes after the last finished epoch; `FRESH=1` starts over).
+- It ends with `All done.`, or says what FAILED. A failed step is retried once by itself; running the command again redoes only what is missing.
 - Progress: `wip/model/nn/cache/tonight.log`. In the morning, send back `wip/model/nn/cache/tonight_report.md`.
 - Hours can be changed: `DEST_HOURS=6 ETA_HOURS=1.5 bash wip/model/nn/run_tonight.sh`.
 - The browser models are exported to `cache/runs/<time>/export/` and `cache/runs_eta/<time>/export/`. Nothing is copied into the app automatically.
