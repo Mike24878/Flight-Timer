@@ -20,7 +20,7 @@ TAG = 'full'
 GROUPS = 'time,hist,age,origin,traj,prior'
 # candidate steps in order: (name, train.py args to add). 'prior' is big-model only (needs a callsign table in the app).
 CANDS = [('time', ['time']), ('hist', ['hist']), ('origin', ['origin']), ('traj', ['traj']),
-         ('wide', ['--width', '256', '--blocks', '2']), ('ls', ['--ls', '0.05']), ('prior', ['--prior'])]
+         ('wide', ['--width', '256', '--blocks', '2']), ('wider', ['--width', '384', '--blocks', '3']), ('ls', ['--ls', '0.05']), ('prior', ['--prior'])]
 SHIPPED = {'top1': 0.690, 'top3': 0.848}
 
 def sh(cmd, log=None):
@@ -44,13 +44,18 @@ def cfg_args(cfg):
     if cfg.get('prior'): a += ['--prior']
     return a
 
+def app_top1(r):
+    """val top-1 the way the app meets it: half with no history (a plane that was just selected), half with full history"""
+    v = r['val']['top1']; s = (r.get('val_short') or {}).get('0'); return v if s is None else 0.5 * (v + s['top1'])
+
 def cname(cfg):
-    n = list(cfg['groups']) + (['wide'] if cfg.get('blocks') else []) + (['ls'] if cfg.get('ls') else []) + (['prior'] if cfg.get('prior') else [])
+    n = list(cfg['groups']) + (['wider' if cfg.get('width', 128) > 256 else 'wide'] if cfg.get('blocks') else []) + (['ls'] if cfg.get('ls') else []) + (['prior'] if cfg.get('prior') else [])
     return '+'.join(n) or 'baseline'
 
 def add(cfg, cand):
     c = json.loads(json.dumps(cfg)); name, a = cand
     if name == 'wide': c['width'], c['blocks'] = 256, 2
+    elif name == 'wider': c['width'], c['blocks'] = 384, 3
     elif name == 'ls': c['ls'] = 0.05
     elif name == 'prior': c['prior'] = True
     else: c['groups'] = c['groups'] + [name]
@@ -110,15 +115,15 @@ def main():
     results = []; cur = base
     r = train(cname(cur), cur, ablation_frac, ablation_ep)
     if r is None: raise SystemExit('baseline failed, see logs')
-    best = r['val']['top1']; results.append((cname(cur), cur, r, True)); cur_r = r
+    best = app_top1(r); results.append((cname(cur), cur, r, True)); cur_r = r
     for cand in cands:
         if spent() > 0.45 * B and not a.smoke: say('ablation budget used up, skipping', cand[0]); continue
         cfg = add(cur, cand); r = train(cname(cfg), cfg, ablation_frac, ablation_ep)
-        gain = (r['val']['top1'] - best) * 100 if r else -99
+        gain = (app_top1(r) - best) * 100 if r else -99
         keep = gain > a.min_gain
-        say(f'{cname(cfg)}: top1 {r["val"]["top1"] if r else float("nan"):.4f} gain {gain:+.2f} pts -> {"KEEP" if keep else "drop"}')
+        say(f'{cname(cfg)}: top1 (mean of no and full history) {app_top1(r) if r else float("nan"):.4f} gain {gain:+.2f} pts -> {"KEEP" if keep else "drop"}')
         results.append((cname(cfg), cfg, r, keep))
-        if keep: cur, best, cur_r = cfg, r['val']['top1'], r
+        if keep: cur, best, cur_r = cfg, app_top1(r), r
     say('chosen config:', cname(cur))
     # ---- final run ----
     R = B - spent()                                                       # minutes left

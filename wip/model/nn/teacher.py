@@ -247,6 +247,22 @@ def topk_logprobs(lg, k):
     idx = np.argpartition(-lp, k, 1)[:, :k]; v = np.take_along_axis(lp, idx, 1); o = np.argsort(-v, 1)
     return np.take_along_axis(idx, o, 1).astype(np.int16), np.take_along_axis(v, o, 1).astype(np.float16)
 
+def fit_budget(cx, a, out, log):
+    """Time a few real steps (data preparation included) and set a.epochs and a.ens so that training + scoring fits a.hours."""
+    import shutil
+    d = os.path.join(out, 'bench'); r = []
+    for n in (10, 90):
+        shutil.rmtree(d, ignore_errors=True); os.makedirs(d); b = argparse.Namespace(**{**vars(a), 'epochs': 1, 'max_steps': n, 'frac': 1.0}); t0 = time.time()
+        train_member(cx, b, 999, d, lambda *s: None); tr = json.load(open(os.path.join(d, 'member_s999.json')))['sec_per_epoch']; r.append((tr, time.time() - t0 - tr))
+    shutil.rmtree(d, ignore_errors=True)
+    step = max((r[1][0] - r[0][0]) / 80, 1e-4); ep = step * (len(cx.S['tr']['y']) // a.batch) + r[1][1]; score = 12 * r[1][1]   # score: val, short history, test and soft targets, per member
+    for ens in range(a.ens, 0, -1):
+        e = int((a.hours * 3600 * 0.92 / ens - score) / ep)
+        if e >= 8 or ens == 1: break
+    a.ens, a.epochs = ens, max(3, min(10, e))   # val stops improving after a few epochs: spare time is better spent on more members
+    log(f'budget {a.hours:.1f} h: {step * 1000:.0f} ms/step, {ep / 60:.1f} min/epoch -> {a.ens} member(s) x {a.epochs} epochs, about {a.ens * (a.epochs * ep + score) / 3600:.1f} h')
+    json.dump(vars(a), open(os.path.join(out, 'args.json'), 'w'))
+
 def finalize(cx, a, out, members, log):
     P = [{k: jnp.asarray(v) for k, v in dict(np.load(m)).items()} for m in members]
     ens = lambda split, H=None, rows=None: np.mean([cx.logits(p, split, H, rows) for p in P], 0)
@@ -293,6 +309,7 @@ def get_args(argv=None):
     ap.add_argument('--hist_drop', type=float, default=0.2); ap.add_argument('--patience', type=int, default=4); ap.add_argument('--stop_on', default='top1', choices=['loss', 'top1'])
     ap.add_argument('--ens', type=int, default=3); ap.add_argument('--seed', type=int, default=0); ap.add_argument('--frac', type=float, default=1.0)
     ap.add_argument('--remat', action='store_true', help='recompute the airport scorer in the backward pass: ~2.5x less GPU memory, ~20%% slower')
+    ap.add_argument('--hours', type=float, default=0, help='time budget: measures this GPU first, then sets --epochs and --ens to fit');
     ap.add_argument('--max_minutes', type=float, default=0, help='per member'); ap.add_argument('--max_steps', type=int, default=0, help='debug: steps per epoch')
     ap.add_argument('--final', action='store_true', help='also score the test split (once)'); ap.add_argument('--soft_k', type=int, default=20); ap.add_argument('--eval_rows', type=int, default=0, help='debug: score only the first N val/test rows')
     ap.add_argument('--out', default='', help='output dir name under cache/ (default teacher_<ts>)'); ap.add_argument('--resume', default='', help="dir under cache/ or 'latest'")
@@ -318,6 +335,7 @@ def main(argv=None):
     cx = Ctx(a, cfg, use, a.remat)
     log(f'params/member {param_count(cfg, cx.C, len(cx.num_idx)) / 1e6:.1f} M; est. peak GPU memory at batch {a.batch}: {mem_estimate_gb(cfg, a.batch, cx.C, a.remat):.1f} GB '
         f'(remat {mem_estimate_gb(cfg, a.batch, cx.C, True):.1f} GB); use {use}; prior {cfg["prior"]}')
+    if a.hours and not a.resume and not a.smoke: fit_budget(cx, a, out, log)
     members = []
     for k in range(a.ens):
         log(f'member {k + 1}/{a.ens} (seed {a.seed + k})'); members.append(train_member(cx, a, a.seed + k, out, log))

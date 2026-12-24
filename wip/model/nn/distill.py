@@ -119,7 +119,7 @@ def main(argv=None):
     lv = ensl('va'); res = {'val': score(lv, 'va', f'STUDENT val (alpha {a.alpha}, T {a.T})')}
     if hinfo: res['val_short'] = {str(h): score(ensl('va', h), 'va', f'val with only {h} min of history') for h in histaug.SHORT_H}
     if a.final: res['test'] = score(ensl('te'), 'te', 'STUDENT test (scored once)')
-    Tfit, n1, nT = fit_temperature(lv, S['va']['y']); res.update(temperature=Tfit, val_nll_T1=n1, val_nll_T=nT)
+    Tfit, n1, nT = fit_temperature(lv, S['va']['y']); res.update(temperature=Tfit, val_nll_T1=n1, val_nll_T=nT, info=infos)
     # same files/keys as an auto_dest run dir, so export_onnx2.py --cfg works unchanged
     shutil.copy(os.path.join(C_DIR, f'meta_{tag}.json'), os.path.join(out, 'meta.json'))
     cfg = dict(data=tag, use=use, num_inputs=num_names, width=width, blocks=blocks, prior=False, ls=ls, members=[m[0] for m in members], inputs=inputs, ens=a.ens, meta='meta.json',

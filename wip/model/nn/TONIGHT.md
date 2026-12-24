@@ -1,5 +1,13 @@
 # Tonight's training run
 
+## On Google Colab (best result, nothing to install)
+
+[Open the notebook](https://colab.research.google.com/github/mike24878/flight-timer/blob/claude/nifty-keller-hq26xd/wip/model/nn/colab_night.ipynb), pick an L4 GPU (or T4)
+under Runtime > Change runtime type, then Runtime > Run all. `colab_night.py` does the search, the landing-time model, the big teacher and the distillation,
+saves everything to Google Drive (`flight-timer-night`) and continues after a cut-off. Send back `models_to_send.zip` and `report.md`.
+
+## On the laptop
+
 On the Windows laptop, in Ubuntu (WSL2): first-time setup is in [SETUP_WINDOWS.md](SETUP_WINDOWS.md).
 
 ```bash
@@ -104,5 +112,5 @@ python3 export_onnx2.py --cfg distill_<ts>/config.json --out ../export_distilled
 ```
 
 Quick tuning of the distillation (about the same cost as an auto_dest ablation step): `distill.py ... --frac 0.3 --epochs 3 --out distill_try_a0.3_T2`, then vary `--alpha` (0.2, 0.5) and `--T` (1.5, 3); `--alpha 1` is the plain-training control (same as no teacher). Compare val top-1 and the short-history line in `results.md`.
-On Google Colab (T4): open `colab_teacher.ipynb` (upload it or open it from GitHub), run the cells in order; it asks for a GitHub token (hidden, never saved), saves to Google Drive and resumes after a cut-off.
+All of this runs by itself on Google Colab: see the next section.
 Caveats: the teacher's soft targets on TRAIN rows are overconfident (it has seen those labels), hence T >= 2 by default; the soft targets use full history while the student is trained with truncated history (intended). No accuracy claim exists yet: read `teacher_<ts>/results.md` and `distill_<ts>/results.md` (val; test only with `--final`).
