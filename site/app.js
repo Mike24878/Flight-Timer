@@ -396,6 +396,9 @@ function addLayers(){
   setRouteLayers();setLogLayer();render(true);
 }
 map.on('style.load',addLayers);
+// opened offline, the map style can't load: try again once the connection is back
+let styleOk=false;map.on('style.load',()=>{styleOk=true});const styleRetry=()=>{if(!styleOk&&navigator.onLine!==false&&!document.hidden)map.setStyle(styleUrl(),{diff:false})};
+let styleErr=false;map.on('error',()=>{if(!styleOk)styleErr=true});addEventListener('online',()=>setTimeout(styleRetry,1500));setInterval(()=>{if(styleErr&&!styleOk){styleErr=false;styleRetry()}},15e3);
 // phones: map credits start folded into the (i) button instead of a bar across the map
 map.once('load',()=>{if(!mobile())return;const a=document.querySelector('.maplibregl-ctrl-attrib');if(a){a.classList.remove('maplibregl-compact-show');a.removeAttribute('open')}});
 function nightPoly(now){
@@ -586,8 +589,14 @@ function gsAvg(p){if(p.hex!==S.sel||p.stub)return 0;const T=S.trail,n=T.length,l
   const dt=l[3]-T[j][3];return dt>=6*MIN?d/dt*HR:0}
 // In established cruise the plane's real ground speed (headwind included) is the best guide, so use it all the way; typical cruise is assumed only for climbing or low planes.
 function etaMin(p,left,sr){if(!sr)return etaBase(p,left);S.wmode=null;const we=windEta(p,left);if(we!=null)return we;return etaBase(p,left)}// sr: left is the selected plane's distance to S.route, so wind mode may apply
+// What the formula below misses (climb, slowing down, the turns before the runway), in tenths of a minute: rows are distances ECD, columns
+// heights of 0 to 40,000 ft in steps of 10,000, first level or descending, then climbing. Fitted on 748,000 readings of real landings
+// (wip/model/fit_eta_corr.py). On 124,000 readings of other planes the average error fell from 5.1 to 4.1 min. Copies: netlify/functions/pick.mts, the iPhone script.
+const ECD=[0,5,10,30,60,100,150,250,400,700],EC=[[0,0,0,0,0,-17,71,74,45,35,-39,80,117,78,62,-11,19,99,96,77,15,21,35,71,78,-36,20,37,37,52,-71,-26,12,23,15,-23,-4,-2,-2,0,14,25,28,10,12,11,9,9,14,10],[0,0,0,0,0,14,45,45,36,31,3,46,67,61,55,12,41,66,69,66,-16,15,43,56,61,-93,-19,22,37,44,-166,-72,-4,7,19,-33,-40,-31,-1,6,24,2,-6,23,28,7,-14,-20,19,26]];
+function etaCorr(alt,rate,left){let i=0;while(i<8&&left>=ECD[i+1])i++;const f=Math.min(1,Math.max(0,(left-ECD[i])/(ECD[i+1]-ECD[i]))),h=Math.min(40,Math.max(0,(alt||0)/1e3)),j=Math.min(3,Math.floor(h/10)),g=h/10-j,c=Math.min(1,Math.max(0,(rate||0)/1e3)),
+  at=T=>(T[i*5+j]*(1-f)+T[i*5+5+j]*f)*(1-g)+(T[i*5+1+j]*(1-f)+T[i*5+6+j]*f)*g;return (at(EC[0])*(1-c)+at(EC[1])*c)/10}
 function etaBase(p,left){const cr=p.alt>=25000&&Math.abs(p.rate||0)<300,g=cr?gsAvg(p)||p.gs||0:0,gg=cr&&g>=100?g:p.gs||0,
-  far=cr&&g>=100?g:Math.max(p.gs||0,cruiseKt(p)*Math.min(1,.75+left/2000)),near=Math.max(gg,160),w=Math.min(1,Math.max(0,(left-150)/100)),v=near+(far-near)*w;return left/v*60+Math.min(10,left/20)}
+  far=cr&&g>=100?g:Math.max(p.gs||0,cruiseKt(p)*Math.min(1,.75+left/2000)),near=Math.max(gg,160),w=Math.min(1,Math.max(0,(left-150)/100)),v=near+(far-near)*w;return Math.max(Math.min(.2,left/10),left/v*60+Math.min(10,left/20)+etaCorr(p.alt,p.rate,left))}
 function minsLeft(p,r,now){return etaMin(p,gcd(pos(p,now),r.d.ll),p.hex===S.sel&&r===S.route)}
 function bigNum(ms){const m=Math.max(0,Math.round(ms/MIN));return m<60?[m,'MIN']:m<600?[`${Math.floor(m/60)}:${pad(m%60)}`,'HRS']:[Math.round(m/60),'HRS']}
 const planeBadge='<span class="pl"><svg viewBox="-15 -15 30 30"><use href="#pl"/></svg></span>';
@@ -924,7 +933,7 @@ function windEta(p,left){const W=S.wind,r=S.route,now=Date.now();if(!W||!r||p.he
   const g=gsAvg(p)||p.gs||0;if(g<250)return null;const tas0=g-tailAt(W,left,now,p.alt);if(!(tas0>=280&&tas0<=540))return null;const tas=Math.min(520,Math.max(300,tas0));
   const N=Math.min(40,Math.max(4,Math.ceil((left-150)/60))),dl=(left-150)/N;let m=0,tw=0;
   for(let i=0;i<N;i++){const t=tailAt(W,left-(i+.5)*dl,now+m*MIN,p.alt);tw+=t;m+=dl/Math.max(150,tas+t)*60}
-  S.wmode={tail:tw/N,t:now};return m+150/Math.max(g,160)*60+Math.min(10,left/20)}
+  S.wmode={tail:tw/N,t:now};return m+150/Math.max(g,160)*60+Math.min(10,left/20)+etaCorr(p.alt,p.rate,left)}
 async function loadWind(p){const r=S.route,now=Date.now();if(!r||!p||p.hex!==S.sel||p.stub||windBusy||!(p.alt>=25000&&Math.abs(p.rate||0)<300)||famOf(p.type)==='prop')return;
   const k=windKey(r),W=S.wind;if(windNext.k===k&&now<windNext.t||W&&W.k===k&&now-W.t<20*MIN)return;
   const q=selPos(now),left=gcd(q,r.d.ll);if(left<300)return;
@@ -1151,7 +1160,7 @@ function wxHTML(r){const w=S.wx;if(!r||!w)return '';const F=useF(),t=F?w.tempera
 function statsHTML(p,r,now,compact){
   const vs=p.alt===-1?'—':(p.rate>0?'+':'')+n0(p.rate*U().a)+' '+U().al+'/min';
   const wl=windLine()+holdLine(p);
-  if(compact)return [['Altitude',p.alt===-1?'Ground':fA(p.alt||0)],['Speed',p.gs?fS(p.gs):'—'],['To go',r?fD(progress(r,now).left):'—']].map(([k,v])=>`<div><span>${k}</span><b class="num">${esc(v)}</b></div>`).join('')+wl;
+  if(compact)return [['Altitude',p.alt===-1?'Ground':p.alt!=null&&(p.alt||!p.stub)?fA(p.alt):'—'],['Speed',p.gs?fS(p.gs):'—'],['To go',r?fD(progress(r,now).left):'—']].map(([k,v])=>`<div><span>${k}</span><b class="num">${esc(v)}</b></div>`).join('')+wl;
   const a=S.ac,cells=[['Altitude',p.alt===-1?'On ground':p.alt!=null?fA(p.alt):'—'],['Ground speed',p.gs?fS(p.gs):'—'],['Vertical speed',vs],['Heading',p.trk!=null?Math.round(p.trk)+'°':'—'],
     ['Registration',p.reg||(a&&a.registration)||'—'],['Type code',p.type||(a&&a.icao_type)||'—'],['Airline',(r&&r.airline)||alName(p)||'—'],['Squawk',p.sq||'—']];
   return cells.map(([k,v])=>`<div><span>${k}</span><b class="num" title="${esc(v)}">${esc(v)}</b></div>`).join('')+wl;
@@ -2001,30 +2010,38 @@ const boardCtx=()=>({fl:S.focus&&S.route&&S.eta&&!S.landedAt?{to:S.route.d.code,
 function openBoard(){loadBoard().then(()=>BOARD.open(boardCtx)).catch(()=>toast('Couldn’t open the ramp board. Check your connection.'))}
 $('boardBtn').addEventListener('click',openBoard);
 // ---------- install and widgets: getapp.js loads on first open ----------
-let instEv=null,gaReq=null;const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let instEv=null,gaReq=null,gaAdded=false;const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 // kept on iPhone and iPad after installing: that is where a flight is sent to the widget
 const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
 function appBtnShow(){$('appBtn').hidden=isApp()&&!isIOS()}appBtnShow();
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;window.GETAPP?.redraw()});
-addEventListener('appinstalled',()=>{instEv=null;$('appBtn').hidden=!isIOS();window.GETAPP?.redraw()});
+addEventListener('appinstalled',()=>{instEv=null;gaAdded=true;$('appBtn').hidden=!isIOS();window.GETAPP?.redraw()});
 function loadGetApp(){if(window.GETAPP)return Promise.resolve();if(!gaReq)gaReq=new Promise((ok,no)=>{const s=document.createElement('script');s.src='getapp.js';s.onload=ok;s.onerror=()=>{gaReq=null;no()};document.head.appendChild(s)});return gaReq}
 // the open flight as the widget needs it, or null (no route, already landed, or a replay)
 function widgetFlight(){const p=S.planes.get(S.sel),r=S.route;if(!p||!r||!S.eta||S.landedAt||S.sim)return null;
   return {fn:S.focus&&S.focus.fn||fnOf(r,p),o:r.o.code,d:r.d.code,city:r.d.city||'',hex:p.hex,la:r.d.ll[1],lo:r.d.ll[0],eta:S.eta,base:etaBase(p,gcd(pos(p,Date.now()),r.d.ll)),ck:cruiseKt(p)}}
-function openGetApp(){loadGetApp().then(()=>GETAPP.open({get installed(){return isApp()},get prompt(){return !!instEv},flight:widgetFlight,
-  install:async()=>{const e=instEv;instEv=null;if(!e)return false;e.prompt();return (await e.userChoice).outcome==='accepted'}})).catch(()=>toast('Couldn’t open that. Check your connection.'))}
+function openGetApp(){loadGetApp().then(()=>GETAPP.open({get installed(){return isApp()},get added(){return gaAdded},get prompt(){return !!instEv},flight:widgetFlight,
+  install:async()=>{const e=instEv;instEv=null;if(!e)return false;e.prompt();const ok=(await e.userChoice).outcome==='accepted';if(ok)gaAdded=true;return ok}})).catch(()=>toast('Couldn’t open that. Check your connection.'))}
 $('appBtn').addEventListener('click',openGetApp);
 // Windows 11 widget: only the installed app in Edge has one. The service worker keeps this small state and draws the card.
 let wsKey='';
-function widgetTick(force){const c=navigator.serviceWorker&&navigator.serviceWorker.controller;if(!c||!isApp()||!/Windows/.test(navigator.userAgent)||!/Edg\//.test(navigator.userAgent))return;
-  loadBoard().catch(()=>{}).then(()=>{const f=S.focus,now=Date.now();let n=null;try{n=window.BOARD&&BOARD.current(now)}catch(e){}
+function widgetTick(){const c=navigator.serviceWorker&&navigator.serviceWorker.controller;if(!c||!isApp()||!/Windows/.test(navigator.userAgent)||!/Edg\//.test(navigator.userAgent))return;
+  // sent at once when it can be: the window may be closing
+  const send=()=>{const f=S.focus,now=Date.now();let n=null;try{n=window.BOARD&&BOARD.current(now)}catch(e){}
     const st={f:f&&f.route?{fn:f.fn||f.cs,o:f.route.o.code,d:f.route.d.code,city:f.route.d.city||'',eta:S.eta||f.eta||0,ld:S.landedAt||0,task:f.task||''}:null,n:n?{t:n.t,s:n.s,e:n.e,l:n.l||''}:null};
-    const k=JSON.stringify([st.f&&[st.f.fn,Math.round(st.f.eta/MIN),!!st.f.ld,st.f.task],st.n]);if(!force&&k===wsKey)return;wsKey=k;c.postMessage({type:'widget-state',state:st})})}
-setInterval(widgetTick,20e3);
+    if(st.f&&S.diverted)st.f.dv=S.diverted.city||'';
+    const x=st.f,k=JSON.stringify([x&&[x.fn,x.o,x.d,Math.round(x.eta/MIN),!!x.ld,x.task,x.dv],st.n]);if(k===wsKey)return;wsKey=k;c.postMessage({type:'widget-state',state:st})};
+  // board.js only when there is a calendar or a planner to read
+  if(window.BOARD||!store.get('board',0)&&!store.get('plan',0))send();else loadBoard().then(send,send)}
+setInterval(widgetTick,20e3);setTimeout(widgetTick,3e3);
+// also when the window is hidden or closed, so an ended session doesn't stay on the card
+addEventListener('visibilitychange',widgetTick);addEventListener('pagehide',widgetTick);
 navigator.serviceWorker?.addEventListener('message',e=>{if(e.data&&e.data.type==='go'&&e.data.go==='board')openBoard()});
 // app-icon shortcuts (manifest.webmanifest) open /?go=...
 function goLink(){const u=new URL(location.href),g=u.searchParams.get('go');if(!g)return '';u.searchParams.delete('go');history.replaceState(null,'',u.pathname+u.search+u.hash);
-  if(g==='board')openBoard();else if(g==='app')openGetApp();else if(g==='log'&&!S.focus)show('logbook');else if(g==='find'&&!S.focus)surprise();return g}
+  if(g==='board')openBoard();else if(g==='app')openGetApp();else if(g==='log'&&!S.focus)show('logbook');else if(g==='find')goFind(0);return g}
+// opened cold by the shortcut there is no traffic yet: wait for it, up to 20 s, unless the user moves on
+function goFind(n){if(S.focus||S.sel||S.view!=='home')return;if(n<40&&![...S.planes.values()].some(p=>isAirliner(p)&&p.alt>8000&&p.gs>220))return void setTimeout(goFind,500,n+1);surprise()}
 $('keysBtn').addEventListener('click',()=>$('keys').showModal());$('keysOk').addEventListener('click',()=>$('keys').close());
 document.addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return;const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);if(typing||document.querySelector('dialog[open]'))return;
@@ -2048,7 +2065,7 @@ $('hello').addEventListener('close',()=>store.set('hello',1));
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d)d.close()});
 
 // ---------- start ----------
-if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__ft={routeNote,fqNorm,fqOpen,fqSave,fqCard,fqBar,fqRender,windEta,tailAt,loadWind,windUrl,windLine,planTick,planNorm,planAdd,cleanPlanned,pst,planPrune,logStats,rawEta,onFix,gsAvg,scorePreds,predSnap,etaBase,windAccStat,windAcc,predLine,accHTML,logSession,renderFocus,saveFocus,map,S,legsHTML,apFind,etaMin,ticketHTML,phaseOf,pickRoute,depWhy,lolLegs,takeoffOf,lolCache,obsSync,obsFor,obsF,along,arc,curve,routeWhy,resolveRoute,guessDest,routeFor,KNOWN,ingest,select,TUNE,whyAll,matchRoute,routeCands,routeScore,lolFor,motion,trkOf,departAp,loadAirports,onFix,setRoute,condHTML,holdCheck,setArr,arrWedges,renderFlight,camNear,camHas,camData,mdlSet,mdlFix,renderMdl,mdlMin,mdlUsable,cleanLog,backupData,mergeBackup,loadCabin,logPatch,startFocus,endFocus,simModel,startSim,show,SETTING_OK,KEEP};// test hook, local only
+if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__ft={routeNote,fqNorm,fqOpen,fqSave,fqCard,fqBar,fqRender,etaCorr,windEta,tailAt,loadWind,windUrl,windLine,planTick,planNorm,planAdd,cleanPlanned,pst,planPrune,logStats,rawEta,onFix,gsAvg,scorePreds,predSnap,etaBase,windAccStat,windAcc,predLine,accHTML,logSession,renderFocus,saveFocus,map,S,legsHTML,apFind,etaMin,ticketHTML,phaseOf,pickRoute,depWhy,lolLegs,takeoffOf,lolCache,obsSync,obsFor,obsF,along,arc,curve,routeWhy,resolveRoute,guessDest,routeFor,KNOWN,ingest,select,TUNE,whyAll,matchRoute,routeCands,routeScore,lolFor,motion,trkOf,departAp,loadAirports,onFix,setRoute,condHTML,holdCheck,setArr,arrWedges,renderFlight,camNear,camHas,camData,mdlSet,mdlFix,renderMdl,mdlMin,mdlUsable,cleanLog,backupData,mergeBackup,loadCabin,logPatch,startFocus,endFocus,simModel,startSim,show,SETTING_OK,KEEP};// test hook, local only
 (async()=>{
   snap('half');filtersChanged();
   fetch('/api/config').then(r=>r.ok?r.json():{}).then(c=>{spA.cfg=c.spotifyClientId||'';}).catch(()=>{});

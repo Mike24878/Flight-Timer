@@ -17,12 +17,20 @@ function bearing(a: number, b: number, c: number, d: number) {
   const y = Math.sin((d - b) * rad) * Math.cos(c * rad), x = Math.cos(a * rad) * Math.sin(c * rad) - Math.sin(a * rad) * Math.cos(c * rad) * Math.cos((d - b) * rad)
   return (Math.atan2(y, x) / rad + 360) % 360
 }
+// etaCorr() in site/app.js: keep the two tables the same
+const ECD = [0, 5, 10, 30, 60, 100, 150, 250, 400, 700], EC = [[0,0,0,0,0,-17,71,74,45,35,-39,80,117,78,62,-11,19,99,96,77,15,21,35,71,78,-36,20,37,37,52,-71,-26,12,23,15,-23,-4,-2,-2,0,14,25,28,10,12,11,9,9,14,10],[0,0,0,0,0,14,45,45,36,31,3,46,67,61,55,12,41,66,69,66,-16,15,43,56,61,-93,-19,22,37,44,-166,-72,-4,7,19,-33,-40,-31,-1,6,24,2,-6,23,28,7,-14,-20,19,26]]
+export function etaCorr(alt: number, rate: number, left: number) {
+  let i = 0; while (i < 8 && left >= ECD[i + 1]) i++
+  const f = Math.min(1, Math.max(0, (left - ECD[i]) / (ECD[i + 1] - ECD[i]))), h = Math.min(40, Math.max(0, (alt || 0) / 1e3)), j = Math.min(3, Math.floor(h / 10)), g = h / 10 - j, c = Math.min(1, Math.max(0, (rate || 0) / 1e3))
+  const at = (T: number[]) => (T[i * 5 + j] * (1 - f) + T[i * 5 + 5 + j] * f) * (1 - g) + (T[i * 5 + 1 + j] * (1 - f) + T[i * 5 + 6 + j] * f) * g
+  return (at(EC[0]) * (1 - c) + at(EC[1]) * c) / 10
+}
 // etaBase() in site/app.js, with one cruise speed for all types
 export function minutesLeft(alt: number, gs: number, rate: number, left: number) {
   const cr = alt >= 25000 && Math.abs(rate) < 300 && gs >= 100
-  const far = cr ? gs : Math.max(gs, 440 * Math.min(1, 0.75 + left / 2000)), near = Math.max(gs, 160)
+  const far = cr ? gs : Math.max(gs, 450 * Math.min(1, 0.75 + left / 2000)), near = Math.max(gs, 160)
   const w = Math.min(1, Math.max(0, (left - 150) / 100))
-  return left / (near + (far - near) * w) * 60 + Math.min(10, left / 20)
+  return Math.max(Math.min(0.2, left / 10), left / (near + (far - near) * w) * 60 + Math.min(10, left / 20) + etaCorr(alt, rate, left))
 }
 // The leg of a route that the plane is flying: little detour and pointing at the end. Null when none fits.
 export function legFor(aps: Ap[], lat: number, lon: number, trk: number | null) {

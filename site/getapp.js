@@ -27,9 +27,10 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(script).then(done, hand); else hand();
   }
   function draw() {
-    var p = ctx.platform || platform(navigator.userAgent, navigator.maxTouchPoints || 0), box = el.querySelector('.gabody'); box.textContent = '';
+    var p = ctx.platform || platform(navigator.userAgent, navigator.maxTouchPoints || 0), box = el.querySelector('.gabody'), at = box.contains(document.activeElement) ? document.activeElement.id : null; box.textContent = '';
     box.append(mk('h4', '', 'Install the app'));
     if (ctx.installed) box.append(mk('p', '', 'Installed. You are using the app now.'));
+    else if (ctx.added) box.append(mk('p', '', 'Installed. Open Flight Timer from your apps or home screen.'));
     else if (ctx.prompt) { var b = mk('button', 'btn pri big', 'Install Flight Timer'); b.type = 'button'; b.id = 'gaInstall'; b.onclick = function () { ctx.install().then(function (ok) { say(ok ? 'Installing.' : 'Not installed. You can do it later.'); draw(); }); }; box.append(b); }
     else if (p === 'ios') box.append(steps(['Open this page in Safari.', 'Tap the Share button.', 'Choose Add to Home Screen, then Add.']));
     else if (p === 'android') box.append(steps(['Open the browser menu (three dots).', 'Choose Install app or Add to Home screen.']));
@@ -41,8 +42,8 @@
       box.append(steps(['Install Scriptable from the App Store.', 'Tap Copy widget script below.', 'In Scriptable, tap +, paste, and name the script exactly: ' + NAME, 'Run it once and allow calendar access.', 'Add a Scriptable widget to your Home Screen, touch and hold it, choose Edit Widget, and pick ' + NAME + '.']));
       var c = mk('button', 'btn big', 'Copy widget script'); c.type = 'button'; c.id = 'gaCopy'; c.onclick = copy; box.append(c);
       var u = sendUrl(ctx.flight && ctx.flight());
-      if (u) { var a = mk('a', 'btn pri big', 'Send this flight to the widget'); a.id = 'gaSend'; a.href = u; box.append(a); }
-      else box.append(mk('p', 'ganote', 'Pick or board a flight, then come back here to send it to the widget.'));
+      if (u && p === 'ios') { var a = mk('a', 'btn pri big', 'Send this flight to the widget'); a.id = 'gaSend'; a.href = u; box.append(a); }
+      else box.append(mk('p', 'ganote', u ? 'Open this screen on your iPhone or iPad to send a flight to the widget.' : 'Pick or board a flight, then come back here to send it to the widget.'));
       box.append(mk('p', 'ganote', 'The countdown ticks by itself. iOS decides when the widget checks the plane again, often every 15 minutes or more. Calendar events are read on your device only.'));
     }
     if (p === 'edge' || p === 'windows') {
@@ -52,6 +53,8 @@
       box.append(mk('p', 'ganote', 'It updates while the app is open. If Flight Timer isn’t in the list, turn on Developer Mode in Windows Settings: Microsoft asks for it for apps that aren’t from its Store.'));
     }
     if (p === 'android') { box.append(mk('h4', '', 'Widget')); box.append(mk('p', '', 'Android doesn’t let web apps add home screen widgets. Touch and hold the installed icon for shortcuts to a flight, the ramp board and the logbook.')); }
+    // a redraw replaces the control that had focus: keep it inside the dialog
+    if (at !== null) ((at && box.querySelector('#' + at)) || el.querySelector('#gaH')).focus();
   }
   function open(c) {
     ctx = c || {};

@@ -164,26 +164,31 @@ Our sweeps only see aircraft far from the ground, so they have almost no taxi da
 
 **How ground aircraft look.** adsb.lol and adsb.fi both send `alt_baro: "ground"` (the app's `/api/traffic` turns that into `alt = -1`) plus `gs` in knots and `true_heading`; `track` is often missing on the ground. Many ground aircraft have no `flight` (callsign), and some are old: `seen_pos` can be 10 to 60 s or more, so we use `t - seen_pos`. airplanes.live (needs a key) and adsb.one (Cloudflare block) and re-api.adsb.lol (key) do not work from here. adsb.lol answers 429 if asked too fast; the recorder waits 20 s and tries the other feed. Also on the ground: service vehicles (callsign like `OPS1`, type `SERV`) and tugs; they are in the recording but never fly, so they make no rows.
 
-**Rows.** One row per taxi-out (`event=out`) or taxi-in (`event=in`) seen. Columns: `airport, event, callsign, hex, type, start_utc, end_utc, taxi_out_min, taxi_in_min, rwy, start_kind, end_kind, n_fixes, max_gap_s, flags`. Use only rows with an empty `flags` column (and, for taxi-out, `start_kind=dwell`) as training targets; the others are kept so you can see why they failed.
+**Rows.** One row per taxi-out (`event=out`) or taxi-in (`event=in`) seen. Columns: `airport, event, callsign, hex, type, start_utc, end_utc, taxi_out_min, taxi_in_min, rwy, start_kind, end_kind, n_fixes, max_gap_s, err_s, use, flags`. **Train only on `use=1`.** Other rows are kept for inspection; some of them carry a time that is only a lower bound.
+
+`err_s` is how far the time can move given when fixes were heard: half the interval in which the start happened plus half the interval in which the end happened. It does not cover picking the wrong event (a hold taken for the gate).
 
 **Detection rules.**
-- A "ground run" is consecutive fixes with `alt = -1`. It is split by a gap over 600 s or a change of airport. A run is joined to an airborne run before or after it only if the gap is 150 s or less.
-- A *stop* (dwell) is consecutive fixes with `gs < 1` kt that cover at least 120 s.
-- Taxi-out: run that ends in an airborne fix. Start = first fix with `gs > 3` kt after the last stop (`start_kind=dwell`); if the run has no stop, start = first fix seen (`first_seen`, flag `left_censored`, a lower bound). End = first airborne fix.
-- Taxi-in: run that starts after an airborne fix. Start = first ground fix. End = first fix of the first stop (`end_kind=dwell`). If the plane vanishes (transponder off at the gate) while its last fix had `gs < 1` and the recording went on 120 s or more, End = start of that last still spell (`vanished_at_stop`). Otherwise the row is flagged `censored` (`open_at_end` or `lost_while_moving`) with no time.
-- `rwy`: runway end guessed from the heading at take-off or landing, matched to the runway names in `airports.csv` (tolerance 25 degrees, true heading vs magnetic names). Parallel runways give `26L|26R`. There are no runway coordinates in our data, so left or right is not decided.
-- Flags: `left_censored`, `no_stop_after_landing`, `liftoff_gap` (more than 45 s between last ground and first air fix), `gappy` (a gap over 60 s inside the taxi), `few_fixes` (under 4), `implausible` (out/in under 1 min, out over 90, in over 60), `slow_liftoff` (first air fix under 80 kt: helicopter or small plane), `late_first_fix` (first ground fix under 30 kt, so landing time is late), `vanished_at_stop`, `censored`.
+- A "ground run" is consecutive fixes with `alt = -1`, split by a gap over 600 s or a change of airport, and joined to an airborne fix only if 150 s or less away. An "airborne" fix under 50 kt is dropped.
+- Pushback: the aircraft moves slowly (8 kt or less) opposite to its heading, 25 m or more in total.
+- Taxi-out: start = middle of the interval between the last still fix (`gs < 1`) before the last pushback and the next fix (`start_kind=pushback`, the only usable kind). Without a heard pushback the row is `stand_dwell` or `dwell` (`start_unconfirmed`) or `first_seen` (`left_censored`). End = middle of last ground fix and first air fix.
+- Taxi-in: start = middle of last air fix and first ground fix. End = the first still spell that the plane does not move on from, and that is confirmed: still 10 min (`parked`), followed by a pushback (`before_pushback`), transponder silent while still and the recording going on 10 min or more (`vanished_at_stop`), or still 2 min on a learned stand (`stand_dwell`). Otherwise `censored`.
+- Stands are learned from the recordings: places where an aircraft stood 10 min, or 2 min if it never flew. "On a stand" = within 60 m of another aircraft's.
+- Flags that exclude a row: `left_censored`, `start_unconfirmed`, `censored`, `implausible` (under 1 min, out over 90, in over 60), `slow_liftoff` (first air fix under 80 kt), `wide_bound` (`err_s` over 90). Information only: `gappy` (a gap over 60 s inside the taxi), `liftoff_gap`, `few_fixes`, `late_first_fix`, `vanished_at_stop`, `lost_while_moving`, `open_at_end`, `no_stop_after_landing`.
+- `rwy`: runway end guessed from the heading, matched to the runway names in `airports.csv` (25 degrees). Parallel runways give `26L|26R`.
 
-**Failure modes (know these before using the numbers).**
-- A recording starts with planes already taxiing, so the first 10 to 20 minutes give mostly `left_censored` taxi-outs. Trust long recordings, not short ones.
-- Timing error is about one polling cycle (15 s) plus feed delay at each end. The ground-to-air change is seen late, so taxi-out is a little too long and taxi-in a little too short or long depending on when the transponder switches state.
-- Taxi-out starts at the first fix over 3 kt, so a slow pushback (about 2 kt) and engine start are not counted; many planes are first heard only when the transponder goes on, near pushback.
-- A 2-minute stop on a taxiway while waiting for a gate, or a long hold-short on a taxiway, ends a taxi-in early or splits a taxi-out; a queue creeping at 1 to 3 kt is not a stop, so long departure queues are counted correctly.
-- Low coverage on the ramp (terminal shadow, mixed receivers) gives `gappy` rows. Planes that never turn their transponder on until the runway give a very short taxi-out.
-- Touch-and-go and helicopter flights show up as short rows (`implausible`, `slow_liftoff`).
-- Two feeds are mixed; their `seen_pos` clocks differ by a second or so.
-- Taxi times depend strongly on the airport, the runway configuration, the time of day and the weather (use `conditions.csv.gz`); they are not one number per airport.
+**Why the earlier table was wrong.** It started taxi-out at the last 2-minute stop. Where a pushback was heard, 77 of its 79 "clean" taxi-outs started more than 1 min after it (median about 6.5 min): the engine-start stop or a queue hold cut off the front.
+
+**Checks.** `taxi_summary.txt` has the baseline, its leave-one-out error and a self-check that thins dense tracks and extracts them again. The self-check shows robustness to missing fixes, not agreement with airline off-block and on-block times, which we do not have. No outside taxi figures were used. One independent check of `vanished_at_stop`: of 12 such planes heard again 10 min or more later, 9 reappeared within 14 m, 2 at 58 and 89 m, 1 at 616 m.
+
+**Limits.**
+- `use=1` favours short taxis: in a 1-hour recording a long one is more often cut off.
+- Airport medians do not yet beat the pooled median on unseen recordings. Do not treat the per-airport numbers as settled.
+- MIA, ORD and DFW: about 70 to 75 percent of moving-on-the-ground time falls in gaps over 60 s (DEN 5, SEA 1), and almost no pushback is heard. MIA was sparse on both feeds. ORD and DFW were recorded once, almost only from adsb.fi, so adsb.lol may do better there (not tested).
+- Heading on the ground is what the transponder sends; a plane that sends track instead of heading shows no pushback and gets no usable taxi-out.
+
+**Hours needed** (linear scaling from 1 to 2 hours, so rough): for 100 usable rows in each direction, about 12 h of recording covers DEN, ATL, LAX, SEA and LHR, and about 30 h covers JFK and AMS. CLT departures, DFW, ORD and MIA do not get there at the present coverage. Spread the hours over several days and times of day.
 
 First 5-minute test (not usable as data): 58 rows, of which only 1 was clean (ATL taxi-out 1.1 min), as expected from a window that short. Long recordings: `/tmp/.../scratchpad/model/data/ground1.jsonl` (110 min).
 
-**Status (2026-12-24):** 1,376 rows, 222 clean, from two recordings: Saturday 12-19 midday and Wednesday 12-23 US evening (`data/ground1.jsonl.gz`, `data/ground2.jsonl.gz`; unpack them before running `make_taxi.mjs`). DEN has enough taxi-outs for a first median (79 clean, 8.3 min); every other airport has 18 or fewer. MIA, ORD and DFW give no clean rows: the free feeds barely see the ground there.
+**Status (2026-12-24):** 1,772 rows, 507 usable (211 out, 296 in), from `data/ground1.jsonl.gz` (Saturday 12-19 midday, 110 min) and `data/ground2.jsonl.gz` (Wednesday 12-23 US evening, 100 min). Both files are complete, so `node wip/model/make_taxi.mjs wip/model/data/ground1.jsonl.gz wip/model/data/ground2.jsonl.gz` rebuilds the table exactly. JFK taxi-out was 39.8 min at the median (19 planes, one evening) against 14.6 pooled, so the airport and the hour both matter.

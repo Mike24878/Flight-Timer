@@ -3,7 +3,7 @@
  * - cache-first:   MapLibre from unpkg.com, Google Fonts CSS + font files, ONNX Runtime Web (pinned version) from cdn.jsdelivr.net
  * - pass-through:  /api/*, and every other cross-origin request (tiles, adsbdb, spotify, ...)
  */
-var CACHE = 'ft-v48';
+var CACHE = 'ft-v49';
 var WIDGET_CACHE = 'ft-widget'; // what the Windows 11 widget shows: the current session and next event (this device only)
 var PUSH_CACHE = 'ft-push'; // takeoff/landing alerts already shown by push, read by push.js (never cleared on update)
 // MapLibre must match the version in index.html. Precaching it
@@ -14,7 +14,7 @@ var MAPLIBRE = 'https://unpkg.com/maplibre-gl@5.23.0/dist/maplibre-gl';
 var PRECACHE = [
   '/', '/index.html', '/app.js', '/quotes.js', '/sched.js', '/pass.js', '/study.js', '/planner.js', '/callsigns.js', '/grid.json', '/manifest.webmanifest',
   '/icons/icon.svg', '/icons/icon-192.png', '/icons/icon-512.png',
-  '/icons/icon-maskable-512.png', '/icons/apple-touch-icon.png',
+  '/icons/icon-maskable-512.png', '/icons/apple-touch-icon.png', '/widget/win-template.json',
   MAPLIBRE + '.js', MAPLIBRE + '.css'
 ];
 var STATIC_RE = /\.(?:html|js|css|webmanifest|json|png|svg|ico|jpg|jpeg|webp|woff2?|onnx)$/i; // .onnx: the optional model in /model/
@@ -135,14 +135,17 @@ self.addEventListener('push', function (e) {
 // ---------- Windows 11 widget (installed in Edge): drawn from the state the open app sends ----------
 var WTAG = 'flight-timer', WTPL = '/widget/win-template.json';
 function widgetData(st, now) {
-  var hm = function (t) { return new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); };
+  // a time most of a day or more away also names its day: the next event can be weeks off
+  var hm = function (t) { var d = new Date(t), far = Math.abs(t - now) > 18 * 36e5 && d.toDateString() !== new Date(now).toDateString(); return (far ? d.toLocaleDateString([], Math.abs(t - now) < 6 * 864e5 ? { weekday: 'short' } : { month: 'short', day: 'numeric' }) + ' ' : '') + d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); };
   var f = st && st.f, n = st && st.n, out = { kick: 'Flight Timer', big: 'No flight', sub: 'Pick a plane to start a session.', next: '', nextSub: '' };
   if (f && now - (f.ld || f.eta) < 3 * 36e5) {
     out.kick = f.fn + '  ' + f.o + ' \u2192 ' + f.d;
     out.big = f.ld ? 'Landed ' + hm(f.ld) : f.eta > now ? 'Lands ' + hm(f.eta) : 'Expected ' + hm(f.eta);
-    out.sub = f.task || (f.city ? 'to ' + f.city : '');
+    out.sub = f.dv != null ? 'Diverted' + (f.dv ? ' to ' + f.dv : '') : f.task || (f.city ? 'to ' + f.city : '');
   }
   if (n && n.e > now) { out.next = (n.s <= now ? 'Now: ' : 'Next: ') + n.t; out.nextSub = (n.s <= now ? 'Ends ' + hm(n.e) : hm(n.s)) + (n.l ? ' \u00b7 ' + n.l : ''); }
+  // the card reads Markdown: a calendar title or task must not become a link. A zero-width space splits "](" and "<http:".
+  for (var k in out) out[k] = String(out[k]).replace(/\](?=\()/g, ']\u200b').replace(/<(?=[a-z][\w+.-]*:|[^\s<>@]+@)/gi, '<\u200b');
   return out;
 }
 function widgetState() {
@@ -152,7 +155,8 @@ function drawWidget() {
   if (!self.widgets) return Promise.resolve();
   return self.widgets.getByTag(WTAG).then(function (w) {
     if (!w) return;
-    return Promise.all([networkFirst(new Request(WTPL)).then(function (r) { return r.text(); }), widgetState()]).then(function (x) {
+    // cache first: activate waits for this, and page loads wait for activate, so a stalled network must not hold it
+    return Promise.all([cacheFirst(new Request(WTPL)).then(function (r) { if (!r.ok) throw 0; return r.text(); }), widgetState()]).then(function (x) {
       return self.widgets.updateByTag(WTAG, { template: x[0], data: JSON.stringify(widgetData(x[1], Date.now())) });
     });
   }).catch(function () {});

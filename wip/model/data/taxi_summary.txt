@@ -1,15 +1,37 @@
-taxi rows 1376 (out 711, in 665); recording span 6453 min; built from ground1 and the first 57 min of ground2
-airport  | out: n_all n_clean median p90 (min) | in: n_all n_clean median p90 (min)
-(clean = no flags and start_kind dwell for out / any end_kind for in)
-AMS      | out  33   9   6.8   8.4 | in  20   1  11.9  11.9
-ATL      | out 128  16   5.4  10.4 | in 122   1   3.2   3.2
-CLT      | out  50   2  11.0  11.0 | in  40   3   7.4   8.8
-DEN      | out 145  79   8.3  12.1 | in 130  14   7.1  11.7
-DFW      | out  50   0     -     - | in  54   0     -     -
-JFK      | out  71   5   5.2   6.3 | in  47  12   4.0  11.0
-LAX      | out  93  13   5.2  11.2 | in 106  16   3.9   8.9
-LHR      | out  45  17   4.7   6.6 | in  37   3   4.8   5.5
-MIA      | out  24   0     -     - | in  16   0     -     -
-ORD      | out  39   0     -     - | in  58   0     -     -
-SEA      | out  33  18  10.0  13.5 | in  35  13   3.5   7.1
-flag counts: left_censored=414 gappy=530 few_fixes=70 liftoff_gap=108 slow_liftoff=86 implausible=38 censored=372 lost_while_moving=327 vanished_at_stop=179 late_first_fix=50 ok=222 no_stop_after_landing=6 open_at_end=45
+taxi rows 1772 (out 925, in 847), usable 507 (out 211, in 296); inputs ground1.jsonl.gz ground2.jsonl.gz
+
+Baseline, minutes (use=1 rows). Airports with fewer than 10 rows take the pooled value.
+airport hours | out: n median p10-p90 | in: n median p10-p90 | ground fixes per recorded hour
+AMS      1.0 |   4  14.6 10.4-26.3* |   6   9.4  5.1-16.4* | 2675
+ATL      2.7 |  37  13.4  8.8-19.7  |  53   9.7  6.5-15.0  | 4779
+CLT      1.7 |   4  14.6 10.4-26.3* |  19   8.9  6.6-16.5  | 2136
+DEN      2.7 |  90  14.1 11.5-22.0  |  64   8.7  5.0-15.3  | 7677
+DFW      1.0 |   1  14.6 10.4-26.3* |   6   9.4  5.1-16.4* | 2267
+JFK      2.7 |  19  39.8 18.5-48.8  |  25  11.0  5.1-16.5  | 4551
+LAX      2.7 |  21  14.2  9.5-19.9  |  63   9.1  3.9-16.6  | 6505
+LHR      1.0 |  12  23.0 20.7-30.3  |  21   8.2  5.5-12.4  | 5803
+MIA      1.7 |   0  14.6 10.4-26.3* |   1   9.4  5.1-16.4* | 612
+ORD      1.0 |   0  14.6 10.4-26.3* |   2   9.4  5.1-16.4* | 1355
+SEA      1.7 |  23  15.4 10.9-18.7  |  36   9.1  5.2-18.4  | 4935
+POOLED       | 211  14.6 10.4-26.3  | 296   9.4  5.1-16.4 
+(* = pooled value shown)
+
+Leave-one-out mean absolute error, minutes: airport median (pooled if too few) vs always pooled median
+out leave one row out       all n=211: 4.15 vs 5.74 | rows with an airport median n=202: 4.05 vs 5.71
+out leave one recording out all n=211: 6.23 vs 5.74 | rows with an airport median n=137: 4.21 vs 3.46
+in  leave one row out       all n=296: 3.65 vs 3.63 | rows with an airport median n=281: 3.59 vs 3.57
+in  leave one recording out all n=296: 3.96 vs 3.96 | rows with an airport median n=183: 3.89 vs 3.89
+
+Self-check on 92 dense usable tracks (no gap over 35 s), 10 trials each. Error = |thinned - full| in minutes.
+degradation            | kept usable | median  p90  max | over 2 min | within err_s of both
+drop 30% of fixes      |         88% |    0.1  0.4 23.4 |       1.0% |  97.9%
+drop 60% of fixes      |         56% |    0.3  0.9 26.4 |       1.4% |  94.9%
+drop 85% of fixes      |          8% |    0.4  1.0 26.3 |       5.7% |  91.4%
+one 90 s hole          |         89% |    0.0  0.5 11.2 |       0.5% |  99.0%
+one 4 min hole         |         42% |    0.0  0.0  5.3 |       3.3% |  94.6%
+three 3 min holes      |         23% |    0.0  2.5 11.8 |      10.4% |  86.7%
+
+flag counts (all rows): left_censored=489 gappy=672 few_fixes=71 liftoff_gap=133 implausible=43 slow_liftoff=73 censored=543 lost_while_moving=416 late_first_fix=181 none=132 vanished_at_stop=231 wide_bound=20 start_unconfirmed=204 open_at_end=127 no_stop_after_landing=3
+start_kind, out rows: first_seen=489 pushback=232 stand_dwell=32 dwell=172
+end_kind, usable in rows: vanished_at_stop=224 parked=58 stand_dwell=14
+taxi-out median by start_kind (only pushback is used): pushback 14.6 (n=211), stand_dwell 8.1 (n=27), dwell 7.6 (n=152)

@@ -8,35 +8,70 @@
  */
 (function (g) {
   'use strict';
-  var KEY = 'ft2.board', MIN = 6e4, HOUR = 36e5, DAY = 864e5, REFRESH = 15 * MIN, MAX_EV = 4000, MAX_FILES = 5, MAX_TXT = 5e6;
+  var KEY = 'ft2.board', MIN = 6e4, HOUR = 36e5, DAY = 864e5, REFRESH = 15 * MIN, MAX_EV = 4000, MAX_FILES = 5, MAX_TXT = 5e6, MAX_WORK = 4e5;
   var HOSTS = /^(calendar\.google\.com|outlook\.office365\.com|outlook\.live\.com|p\d{1,3}-caldav\.icloud\.com)$/i;
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
 
   // ---------- time zones (no library: Intl does the work) ----------
-  var WIN = { 'Eastern Standard Time': 'America/New_York', 'Central Standard Time': 'America/Chicago', 'Mountain Standard Time': 'America/Denver', 'US Mountain Standard Time': 'America/Phoenix', 'Pacific Standard Time': 'America/Los_Angeles', 'Alaskan Standard Time': 'America/Anchorage', 'Hawaiian Standard Time': 'Pacific/Honolulu', 'Atlantic Standard Time': 'America/Halifax', 'GMT Standard Time': 'Europe/London', 'W. Europe Standard Time': 'Europe/Berlin', 'Central Europe Standard Time': 'Europe/Budapest', 'Romance Standard Time': 'Europe/Paris', 'E. Europe Standard Time': 'Europe/Bucharest', 'India Standard Time': 'Asia/Kolkata', 'China Standard Time': 'Asia/Shanghai', 'Tokyo Standard Time': 'Asia/Tokyo', 'AUS Eastern Standard Time': 'Australia/Sydney', 'UTC': 'UTC' };
-  var dtf = {}, bad = {};
+  // Windows zone names, as Outlook and Exchange write them (the Unicode CLDR windowsZones list)
+  var WIN = Object.create(null);
+  ('AUS Central Standard Time=Australia/Darwin|AUS Eastern Standard Time=Australia/Sydney|Afghanistan Standard Time=Asia/Kabul|Alaskan Standard Time=America/Anchorage|Aleutian Standard Time=America/Adak|Altai Standard Time=Asia/Barnaul|Arab Standard Time=Asia/Riyadh|Arabian Standard Time=Asia/Dubai|Arabic Standard Time=Asia/Baghdad|Argentina Standard Time=America/Buenos_Aires|Astrakhan Standard Time=Europe/Astrakhan|Atlantic Standard Time=America/Halifax|Aus Central W. Standard Time=Australia/Eucla|Azerbaijan Standard Time=Asia/Baku|Azores Standard Time=Atlantic/Azores|Bahia Standard Time=America/Bahia|Bangladesh Standard Time=Asia/Dhaka|Belarus Standard Time=Europe/Minsk|Bougainville Standard Time=Pacific/Bougainville|Canada Central Standard Time=America/Regina|Cape Verde Standard Time=Atlantic/Cape_Verde|Caucasus Standard Time=Asia/Yerevan|Cen. Australia Standard Time=Australia/Adelaide|Central America Standard Time=America/Guatemala|Central Asia Standard Time=Asia/Bishkek|Central Brazilian Standard Time=America/Cuiaba|Central Europe Standard Time=Europe/Budapest|Central European Standard Time=Europe/Warsaw|Central Pacific Standard Time=Pacific/Guadalcanal|Central Standard Time=America/Chicago|Central Standard Time (Mexico)=America/Mexico_City|Chatham Islands Standard Time=Pacific/Chatham|China Standard Time=Asia/Shanghai|Cuba Standard Time=America/Havana|Dateline Standard Time=Etc/GMT+12|E. Africa Standard Time=Africa/Nairobi|E. Australia Standard Time=Australia/Brisbane|E. Europe Standard Time=Europe/Chisinau|E. South America Standard Time=America/Sao_Paulo|Easter Island Standard Time=Pacific/Easter|Eastern Standard Time=America/New_York|Eastern Standard Time (Mexico)=America/Cancun|Egypt Standard Time=Africa/Cairo|Ekaterinburg Standard Time=Asia/Yekaterinburg|FLE Standard Time=Europe/Kiev|Fiji Standard Time=Pacific/Fiji|GMT Standard Time=Europe/London|GTB Standard Time=Europe/Bucharest|Georgian Standard Time=Asia/Tbilisi|Greenland Standard Time=America/Godthab|Greenwich Standard Time=Atlantic/Reykjavik|Haiti Standard Time=America/Port-au-Prince|Hawaiian Standard Time=Pacific/Honolulu|India Standard Time=Asia/Calcutta|Iran Standard Time=Asia/Tehran|Israel Standard Time=Asia/Jerusalem|Jordan Standard Time=Asia/Amman|Kaliningrad Standard Time=Europe/Kaliningrad|Korea Standard Time=Asia/Seoul|Libya Standard Time=Africa/Tripoli|Line Islands Standard Time=Pacific/Kiritimati|Lord Howe Standard Time=Australia/Lord_Howe|Magadan Standard Time=Asia/Magadan|Magallanes Standard Time=America/Punta_Arenas|Marquesas Standard Time=Pacific/Marquesas|Mauritius Standard Time=Indian/Mauritius|Middle East Standard Time=Asia/Beirut|Montevideo Standard Time=America/Montevideo|Morocco Standard Time=Africa/Casablanca|Mountain Standard Time=America/Denver|Mountain Standard Time (Mexico)=America/Mazatlan|Myanmar Standard Time=Asia/Rangoon|N. Central Asia Standard Time=Asia/Novosibirsk|Namibia Standard Time=Africa/Windhoek|Nepal Standard Time=Asia/Katmandu|New Zealand Standard Time=Pacific/Auckland|Newfoundland Standard Time=America/St_Johns|Norfolk Standard Time=Pacific/Norfolk|North Asia East Standard Time=Asia/Irkutsk|North Asia Standard Time=Asia/Krasnoyarsk|North Korea Standard Time=Asia/Pyongyang|Omsk Standard Time=Asia/Omsk|Pacific SA Standard Time=America/Santiago|Pacific Standard Time=America/Los_Angeles|Pacific Standard Time (Mexico)=America/Tijuana|Pakistan Standard Time=Asia/Karachi|Paraguay Standard Time=America/Asuncion|Qyzylorda Standard Time=Asia/Qyzylorda|Romance Standard Time=Europe/Paris|Russia Time Zone 10=Asia/Srednekolymsk|Russia Time Zone 11=Asia/Kamchatka|Russia Time Zone 3=Europe/Samara|Russian Standard Time=Europe/Moscow|SA Eastern Standard Time=America/Cayenne|SA Pacific Standard Time=America/Bogota|SA Western Standard Time=America/La_Paz|SE Asia Standard Time=Asia/Bangkok|Saint Pierre Standard Time=America/Miquelon|Sakhalin Standard Time=Asia/Sakhalin|Samoa Standard Time=Pacific/Apia|Sao Tome Standard Time=Africa/Sao_Tome|Saratov Standard Time=Europe/Saratov|Singapore Standard Time=Asia/Singapore|South Africa Standard Time=Africa/Johannesburg|South Sudan Standard Time=Africa/Juba|Sri Lanka Standard Time=Asia/Colombo|Sudan Standard Time=Africa/Khartoum|Syria Standard Time=Asia/Damascus|Taipei Standard Time=Asia/Taipei|Tasmania Standard Time=Australia/Hobart|Tocantins Standard Time=America/Araguaina|Tokyo Standard Time=Asia/Tokyo|Tomsk Standard Time=Asia/Tomsk|Tonga Standard Time=Pacific/Tongatapu|Transbaikal Standard Time=Asia/Chita|Turkey Standard Time=Europe/Istanbul|Turks And Caicos Standard Time=America/Grand_Turk|US Eastern Standard Time=America/Indianapolis|US Mountain Standard Time=America/Phoenix|UTC=Etc/UTC|UTC+12=Etc/GMT-12|UTC+13=Etc/GMT-13|UTC-02=Etc/GMT+2|UTC-08=Etc/GMT+8|UTC-09=Etc/GMT+9|UTC-11=Etc/GMT+11|Ulaanbaatar Standard Time=Asia/Ulaanbaatar|Venezuela Standard Time=America/Caracas|Vladivostok Standard Time=Asia/Vladivostok|Volgograd Standard Time=Europe/Volgograd|W. Australia Standard Time=Australia/Perth|W. Central Africa Standard Time=Africa/Lagos|W. Europe Standard Time=Europe/Berlin|W. Mongolia Standard Time=Asia/Hovd|West Asia Standard Time=Asia/Tashkent|West Bank Standard Time=Asia/Hebron|West Pacific Standard Time=Pacific/Port_Moresby|Yakutsk Standard Time=Asia/Yakutsk|Yukon Standard Time=America/Whitehorse').split('|').forEach(function (p) { var i = p.indexOf('='); WIN[p.slice(0, i)] = p.slice(i + 1); });
+  WIN['tzone://Microsoft/Utc'] = 'UTC';
+  var dtf = Object.create(null), bad = Object.create(null), offs = Object.create(null);
   function zone(tz) { // canonical IANA name the device understands, or null
     if (!tz) return null;
     var name = WIN[tz] || tz;
     if (dtf[name]) return name;
     if (bad[tz]) return null;
-    var cand = [name, name.split('/').slice(-2).join('/')]; // "/mozilla.org/20050126_1/America/New_York"
+    var cand = [name, name.split('/').slice(-3).join('/'), name.split('/').slice(-2).join('/')]; // "/mozilla.org/20050126_1/America/New_York"
     for (var i = 0; i < cand.length; i++) {
+      if (dtf[cand[i]]) return cand[i];
       try { dtf[cand[i]] = new Intl.DateTimeFormat('en-US', { timeZone: cand[i], hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' }); return cand[i]; } catch (e) { /* next */ }
     }
     bad[tz] = 1; return null;
   }
+  // day number (days since 1970); month is 0-based and may overflow
+  function dayNo(y, mo, d) { return Math.floor(Date.UTC(y, mo, d) / DAY); }
+  function weekday(dn) { return ((dn + 4) % 7 + 7) % 7; } // 0 = Sunday
+  function nthDay(y, mo, nth, dow) { // the nth (-1 = last) such weekday of a month
+    if (nth > 0) { var a = dayNo(y, mo, 1); return a + (dow - weekday(a) + 7) % 7 + (nth - 1) * 7; }
+    var z = dayNo(y, mo + 1, 0); return z - (weekday(z) - dow + 7) % 7 + (nth + 1) * 7;
+  }
+  // offset of a zone described by the calendar's own VTIMEZONE: {std: ms, dst: ms, on: [month, nth, weekday, hour, minute], off: [...]}
+  function ruleOffset(ms, z) {
+    if (!z.on || !z.off) return z.std;
+    var y = new Date(ms + z.std).getUTCFullYear();
+    var at = function (r, before) { return nthDay(y, r[0] - 1, r[1], r[2]) * DAY + r[3] * HOUR + r[4] * MIN - before; };
+    var a = at(z.on, z.std), b = at(z.off, z.dst);
+    return (a < b ? ms >= a && ms < b : ms >= a || ms < b) ? z.dst : z.std;
+  }
   function offsetAt(ms, tz) { // zone offset in ms at an instant (east of UTC is positive)
+    if (typeof tz !== 'string') return ruleOffset(ms, tz);
+    if (tz === 'UTC') return 0;
+    var c = offs[tz] || (offs[tz] = new Map()), day = Math.floor(ms / DAY), o = c.get(day);
+    if (o === undefined) { // the same at both ends of the day means the same all day
+      var a = edge(c, day, tz);
+      o = a === edge(c, day + 1, tz) ? a : null;
+      if (c.size > 20000) c.clear();
+      c.set(day, o);
+    }
+    return o === null ? readOffset(ms, tz) : o;
+  }
+  function edge(c, day, tz) { var k = 'e' + day, o = c.get(k); if (o === undefined) c.set(k, o = readOffset(day * DAY, tz)); return o; }
+  function readOffset(ms, tz) {
     var p = {}, s = Math.floor(ms / 1000) * 1000;
     dtf[tz].formatToParts(new Date(s)).forEach(function (x) { p[x.type] = +x.value; });
     return Date.UTC(p.year, p.month - 1, p.day, p.hour % 24, p.minute, p.second) - s;
   }
-  // wall-clock fields in a zone (or the device's own zone when tz is null) -> instant
+  // wall-clock fields in a zone (or the device's own zone when tz is null) -> instant.
+  // As RFC 5545 says: a time that happens twice means the first; a time skipped by the clocks uses the offset from before.
   function wallToMs(w, tz) {
-    tz = zone(tz);
+    if (!tz || typeof tz === 'string') tz = zone(tz);
     if (!tz) return new Date(w[0], w[1] - 1, w[2], w[3], w[4], w[5]).getTime();
-    var guess = Date.UTC(w[0], w[1] - 1, w[2], w[3], w[4], w[5]), o1 = offsetAt(guess, tz), t = guess - o1, o2 = offsetAt(t, tz);
-    return o2 === o1 ? t : guess - o2;
+    var guess = Date.UTC(w[0], w[1] - 1, w[2], w[3], w[4], w[5]), o1 = offsetAt(guess - DAY, tz), o2 = offsetAt(guess + DAY, tz);
+    if (o1 === o2) return guess - o1;
+    var t1 = guess - o1, t2 = guess - o2, ok1 = offsetAt(t1, tz) === o1, ok2 = offsetAt(t2, tz) === o2;
+    return ok1 && ok2 ? Math.min(t1, t2) : ok2 ? t2 : t1;
   }
 
   // ---------- ICS parsing ----------
@@ -54,8 +89,8 @@
     for (i = 1; i < parts.length; i++) { var k = parts[i].indexOf('='); if (k > 0) p[parts[i].slice(0, k).toUpperCase()] = parts[i].slice(k + 1).replace(/^"|"$/g, ''); }
     return { n: parts[0].toUpperCase(), p: p, v: v };
   }
-  // one DTSTART/DTEND/EXDATE/UNTIL value -> {ms, allDay, tz, w}  (tz null = the device's zone)
-  function parseDT(pr, floatTz) {
+  // one DTSTART/DTEND/EXDATE/UNTIL value -> {ms, allDay, tz, w, q}  (tz null = the device's zone; q: the zone is unknown)
+  function parseDT(pr, floatTz, vz) {
     var v = pr.v.trim(), m;
     if (pr.p.VALUE === 'DATE' || /^\d{8}$/.test(v)) {
       m = /^(\d{4})(\d\d)(\d\d)/.exec(v); if (!m) return null;
@@ -64,89 +99,227 @@
     m = /^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)?(Z)?$/i.exec(v); if (!m) return null;
     var w = [+m[1], +m[2], +m[3], +m[4], +m[5], +(m[6] || 0)];
     if (w[1] < 1 || w[1] > 12 || w[2] < 1 || w[2] > 31 || w[3] > 24 || w[4] > 59 || w[5] > 60) return null;
-    var tz = m[7] ? 'UTC' : pr.p.TZID ? zone(pr.p.TZID) : null;
-    return { ms: wallToMs(w, tz || floatTz || null), allDay: false, tz: tz || null, w: w };
+    var id = m[7] ? null : pr.p.TZID, tz = m[7] ? 'UTC' : id ? zone(id) || (vz && vz[id]) || null : null;
+    return { ms: wallToMs(w, tz || floatTz || null), allDay: false, tz: tz, w: w, q: !!id && !tz };
   }
+  var DOW = { SU: 0, MO: 1, TU: 2, WE: 3, TH: 4, FR: 5, SA: 6 };
+  // {f, i, c, u, d: [[ordinal or 0, weekday]], md, m, sp, ws}; bad: a repeat this board cannot work out
   function parseRule(v) {
-    var o = {}, byday = [], DOW = { SU: 0, MO: 1, TU: 2, WE: 3, TH: 4, FR: 5, SA: 6 };
-    String(v).split(';').forEach(function (kv) { var i = kv.indexOf('='); if (i > 0) o[kv.slice(0, i).toUpperCase()] = kv.slice(i + 1); });
-    if (!/^(DAILY|WEEKLY|MONTHLY|YEARLY)$/.test(o.FREQ || '')) return null;
-    var r = { f: o.FREQ, i: Math.max(1, Math.min(99, parseInt(o.INTERVAL, 10) || 1)) };
+    var o = {};
+    String(v).split(';').forEach(function (kv) { var i = kv.indexOf('='); if (i > 0) o[kv.slice(0, i).trim().toUpperCase()] = kv.slice(i + 1).trim(); });
+    if (!/^(DAILY|WEEKLY|MONTHLY|YEARLY)$/.test(o.FREQ || '')) return { bad: 1 };
+    if (o.BYYEARDAY || o.BYWEEKNO || o.BYHOUR || o.BYMINUTE || o.BYSECOND) return { bad: 1 };
+    var r = { f: o.FREQ, i: Math.max(1, Math.min(999, parseInt(o.INTERVAL, 10) || 1)) }, ok = true;
     if (o.COUNT && +o.COUNT > 0) r.c = Math.min(5000, +o.COUNT | 0);
-    if (o.BYDAY) { o.BYDAY.split(',').forEach(function (d) { var m = /^([+-]?\d+)?(SU|MO|TU|WE|TH|FR|SA)$/.exec(d.trim().toUpperCase()); if (m) { if (m[1]) r.nth = 1; else byday.push(DOW[m[2]]); } }); if (byday.length) r.d = byday; }
-    if (o.UNTIL) r.u = o.UNTIL;
-    return r;
+    // lists are de-duplicated: a list of a thousand MOs is one MO, not a thousand times the work
+    var list = function (s, one) { var seen = Object.create(null), out = []; s.split(',').forEach(function (x) { x = x.trim().toUpperCase(); if (seen[x]) return; seen[x] = 1; if (out.length < 70) out.push(one(x)); else ok = false; }); return out; };
+    var nums = function (s, max) { return list(s, function (x) { var n = +x; if (!n || n % 1 || Math.abs(n) > max) ok = false; return n; }); };
+    if (o.BYDAY) r.d = list(o.BYDAY, function (d) { var m = /^([+-]?\d{1,2})?(SU|MO|TU|WE|TH|FR|SA)$/.exec(d); if (!m) { ok = false; return [0, 0]; } return [+(m[1] || 0), DOW[m[2]]]; });
+    if (o.BYMONTHDAY) r.md = nums(o.BYMONTHDAY, 31);
+    if (o.BYMONTH) r.m = nums(o.BYMONTH, 12);
+    if (o.BYSETPOS) r.sp = nums(o.BYSETPOS, 366);
+    if (o.WKST && DOW[o.WKST.toUpperCase()] != null) r.ws = DOW[o.WKST.toUpperCase()];
+    if (o.UNTIL) r.u = o.UNTIL.slice(0, 20);
+    return ok ? r : { bad: 1 };
+  }
+  // a repeat that cannot be worked out (the second test is for events saved by the older version, which kept no ordinals)
+  function unreadable(r) { return !!r && (!!r.bad || !!r.nth && !(r.d && typeof r.d[0] === 'object')); }
+  // the calendar's own zone definitions, for names the device does not know ("Customized Time Zone" and the like)
+  function vzOffset(v) { var m = /^([+-])(\d\d)(\d\d)/.exec(String(v).trim()); return m ? (m[1] === '-' ? -1 : 1) * (m[2] * HOUR + m[3] * MIN) : null; }
+  function readZones(lines) {
+    var out = Object.create(null), id = null, obs = null, list = [];
+    for (var i = 0; i < lines.length; i++) {
+      if (!/^(BEGIN|END|TZID|TZOFFSET|DTSTART|RRULE|RDATE)/i.test(lines[i])) continue;
+      var pl = parseLine(lines[i]); if (!pl) continue;
+      var v = pl.v.trim().toUpperCase();
+      if (pl.n === 'BEGIN' && v === 'VTIMEZONE') { id = ''; list = []; obs = null; }
+      else if (id === null) continue;
+      else if (pl.n === 'BEGIN') obs = { kind: v };
+      else if (pl.n === 'END' && v === 'VTIMEZONE') { var z = makeZone(list); if (id && z) out[id] = z; id = null; }
+      else if (pl.n === 'END') { if (obs && list.length < 200) list.push(obs); obs = null; }
+      else if (pl.n === 'TZID') id = pl.v;
+      else if (obs) obs[pl.n] = pl.v.trim();
+    }
+    return out;
+  }
+  function makeZone(list) {
+    var last = {}, year = new Date().getUTCFullYear();
+    list.forEach(function (o) {
+      var u = /UNTIL=(\d{4})/i.exec(o.RRULE || ''); if (u && +u[1] < year) return; // a rule that has ended
+      if (!last[o.kind] || String(o.DTSTART) > String(last[o.kind].DTSTART)) last[o.kind] = o;
+    });
+    var st = last.STANDARD, dl = last.DAYLIGHT;
+    if (!st && !dl) return null;
+    var std = vzOffset((st || dl).TZOFFSETTO); if (std === null) return null;
+    if (!st || !dl) return { std: std };
+    // summer time given as a list of dates, newer than the winter rule: not worked out here, so the event is flagged
+    if (!dl.RRULE) return dl.RDATE || String(dl.DTSTART) > String(st.DTSTART) ? null : { std: std };
+    var when = function (o) {
+      var r = parseRule(o.RRULE || ''), t = /T(\d\d)(\d\d)/.exec(o.DTSTART || '');
+      return r.f === 'YEARLY' && r.m && r.d && r.d[0][0] && !r.md && t ? [r.m[0], r.d[0][0], r.d[0][1], +t[1], +t[2]] : null;
+    };
+    var dst = vzOffset(dl.TZOFFSETTO), on = when(dl), off = when(st);
+    return dst !== null && on && off ? { std: std, dst: dst, on: on, off: off } : null;
   }
   // text -> raw events [{u, t, l, s, e, a, tz, w, r, x, o}] (never throws; unknown parts are ignored)
-  function parseICS(text) {
+  function parseICS(text, now) {
     var out = [];
     try {
-      var lines = unfold(text), depth = 0, cur = null;
-      for (var li = 0; li < lines.length && out.length < MAX_EV; li++) {
+      var lines = unfold(text), vz = readZones(lines), depth = 0, cur = null;
+      for (var li = 0; li < lines.length && out.length < 6 * MAX_EV; li++) {
         var ln = lines[li]; if (!ln) continue;
         var pl = parseLine(ln); if (!pl) continue;
-        if (pl.n === 'BEGIN') { if (cur) depth++; else if (pl.v.toUpperCase() === 'VEVENT') { cur = { pr: {} }; depth = 0; } continue; }
-        if (pl.n === 'END') { if (!cur) continue; if (depth > 0) { depth--; continue; } if (pl.v.toUpperCase() === 'VEVENT') { var ev = build(cur.pr); if (ev) out.push(ev); cur = null; } continue; }
+        if (pl.n === 'BEGIN') { if (cur) depth++; else if (pl.v.trim().toUpperCase() === 'VEVENT') { cur = { pr: Object.create(null) }; depth = 0; } continue; }
+        if (pl.n === 'END') { if (!cur) continue; if (depth > 0) { depth--; continue; } if (pl.v.trim().toUpperCase() === 'VEVENT') { try { var ev = build(cur.pr, vz); if (ev) out.push(ev); } catch (x) { /* skip this one */ } cur = null; } continue; }
         if (cur && depth === 0) (cur.pr[pl.n] = cur.pr[pl.n] || []).push(pl);
       }
     } catch (e) { /* keep what we have */ }
-    return out;
+    return out.length > MAX_EV ? trim(out, now == null ? Date.now() : now) : out;
   }
-  function build(pr) {
+  // too many to keep: repeating and coming events first (soonest first), then the latest of the old ones
+  function trim(raws, now) {
+    var old = now - 2 * DAY, oldDay = new Date(old).toISOString().slice(0, 10).replace(/-/g, '');
+    var rank = function (r) {
+      if (r.r && !(r.r.u && r.r.u.slice(0, 8) < oldDay)) return 0;
+      return Math.max(r.e, r.o || 0) > old || (r.rd && r.rd.some(function (d) { return d[0] > old; })) ? 1 : 2;
+    };
+    return raws.map(function (r) { return { r: r, k: rank(r) }; }).sort(function (a, b) { return a.k - b.k || (a.k === 2 ? b.r.s - a.r.s : a.r.s - b.r.s); }).slice(0, MAX_EV).map(function (x) { return x.r; });
+  }
+  function addDays(w, n, tz) { return wallToMs([w[0], w[1], w[2] + n, w[3], w[4], w[5]], tz); }
+  function build(pr, vz) {
     var one = function (k) { return pr[k] && pr[k][0]; };
-    if (one('STATUS') && /^CANCELLED$/i.test(one('STATUS').v.trim())) return null;
-    var ds = one('DTSTART'); if (!ds) return null;
-    var s = parseDT(ds); if (!s) return null;
-    var e = null, de = one('DTEND'), du = one('DURATION'), m;
-    if (de) { e = parseDT(de, s.tz); if (e && e.ms < s.ms) e = null; }
-    else if (du && (m = /^([+-])?P(?:(\d+)W)?(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$/i.exec(du.v.trim()))) {
-      var d = ((+m[2] || 0) * 7 + (+m[3] || 0)) * DAY + (+m[4] || 0) * HOUR + (+m[5] || 0) * MIN + (+m[6] || 0) * 1000;
-      if (m[1] !== '-') e = { ms: s.ms + d };
+    var gone = one('STATUS') && /^CANCELLED$/i.test(one('STATUS').v.trim()), rid = one('RECURRENCE-ID');
+    if (gone && !rid) return null; // a cancelled single instance is kept (k), to hide the one it replaces
+    var ds = one('DTSTART') || rid; if (!ds) return null;
+    var s = parseDT(ds, null, vz); if (!s) return null;
+    var e = null, de = one('DTEND'), du = one('DURATION'), m, nd = null;
+    if (de) { e = parseDT(de, s.tz, vz); if (e && e.ms < s.ms) e = null; }
+    else if (du && (m = /^([+-])?P(?:(\d+)W)?(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$/i.exec(du.v.trim())) && m[1] !== '-') {
+      // days and weeks are calendar days (the clock time stays); hours and minutes are exact
+      var days = (+m[2] || 0) * 7 + (+m[3] || 0), rest = (+m[4] || 0) * HOUR + (+m[5] || 0) * MIN + (+m[6] || 0) * 1000;
+      nd = [days, rest]; e = { ms: (days ? addDays(s.w, days, s.tz) : s.ms) + rest };
     }
-    var end = e ? e.ms : s.allDay ? s.ms + DAY : s.ms;
-    if (s.allDay && end <= s.ms) end = s.ms + DAY;
+    var end = e ? e.ms : s.allDay ? addDays(s.w, 1, null) : s.ms;
+    if (s.allDay && end <= s.ms) end = addDays(s.w, 1, null);
     var title = unesc((one('SUMMARY') || { v: '' }).v).replace(/\s+/g, ' ').trim().slice(0, 120) || 'Untitled';
     var raw = { u: (one('UID') ? one('UID').v : '').slice(0, 200), t: title, l: unesc((one('LOCATION') || { v: '' }).v).replace(/\s+/g, ' ').trim().slice(0, 120), s: s.ms, e: end, a: s.allDay ? 1 : 0, tz: s.tz, w: s.w };
-    var rr = one('RRULE'); if (rr) { var rule = parseRule(rr.v); if (rule) raw.r = rule; }
-    if (pr.EXDATE) { raw.x = []; pr.EXDATE.forEach(function (x) { x.v.split(',').forEach(function (v) { var t = parseDT({ n: 'EXDATE', p: x.p, v: v }, s.tz); if (t) raw.x.push(t.ms); }); }); }
-    var rid = one('RECURRENCE-ID'); if (rid) { var o = parseDT(rid, s.tz); if (o) raw.o = o.ms; }
+    if (nd) raw.nd = nd;
+    var rr = one('RRULE'); if (rr && !rid) raw.r = parseRule(rr.v);
+    if (s.q || unreadable(raw.r)) { raw.q = 1; raw.t = title.slice(0, 100) + ' (check time)'; } // never a doubtful time without saying so
+    var each = function (k, fn) { var n = 0; (pr[k] || []).forEach(function (x) { x.v.split(',').forEach(function (v) { if (n++ < 4000) fn(x.p, v.trim()); }); }); };
+    each('EXDATE', function (p, v) { var t = parseDT({ n: 'EXDATE', p: p, v: v }, s.tz, vz); if (!t) return; if (t.allDay && !s.allDay) (raw.xd = raw.xd || []).push(dayNo(t.w[0], t.w[1] - 1, t.w[2])); else (raw.x = raw.x || []).push(t.ms); });
+    each('RDATE', function (p, v) {
+      var part = v.split('/'), t = parseDT({ n: 'RDATE', p: p.VALUE === 'PERIOD' ? { TZID: p.TZID } : p, v: part[0] }, s.tz, vz); if (!t) return;
+      var u = part[1] ? parseDT({ n: 'RDATE', p: { TZID: p.TZID }, v: part[1] }, t.tz, vz) : null; (raw.rd = raw.rd || []).push([t.ms, u ? u.ms : t.ms + (end - s.ms)]);
+    });
+    if (rid) {
+      var o = parseDT(rid, s.tz, vz);
+      if (o) { raw.o = o.ms; if (/^THISANDFUTURE$/i.test(rid.p.RANGE || '')) raw.f = dayNo(s.w[0], s.w[1] - 1, s.w[2]) - dayNo(o.w[0], o.w[1] - 1, o.w[2]); }
+      if (gone) raw.k = 1;
+    }
     return raw;
   }
 
   // ---------- recurrence ----------
-  function untilMs(u, raw) {
-    var t = parseDT({ n: 'UNTIL', p: {}, v: u }, raw.tz);
-    return t ? (t.allDay ? t.ms + DAY - 1 : t.ms) : Infinity;
+  // the days (day numbers) a rule picks in its k-th period, in order
+  function period(rule, w, dn0, k) {
+    var f = rule.f, out = [], i;
+    var dows = rule.d && rule.d.map(function (x) { return typeof x === 'number' ? x : x[1]; }); // (numbers: saved by the older version)
+    var nth = function (x, i0, n) { return !x[0] || x[0] === Math.floor(i0 / 7) + 1 || x[0] === -(Math.floor((n - 1 - i0) / 7) + 1); }; // day i0 of a span of n days
+    var byDay = function (dn, i0, n) { return rule.d.some(function (x) { return x[1] === weekday(dn) && nth(x, i0, n); }); };
+    var inMonth = function (y, mo) { // mo 0-based
+      var first = dayNo(y, mo, 1), len = dayNo(y, mo + 1, 1) - first;
+      for (var d = 1; d <= len; d++) {
+        if (rule.md) { if (rule.md.indexOf(d) < 0 && rule.md.indexOf(d - len - 1) < 0) continue; }
+        else if (!rule.d && d !== w[2]) continue;
+        if (rule.d && !byDay(first + d - 1, d - 1, len)) continue;
+        out.push(first + d - 1);
+      }
+    };
+    var monthOk = function (mo) { return !rule.m || rule.m.indexOf(mo + 1) >= 0; };
+    var dayOk = function (dn) {
+      if (!rule.m && !rule.md) return true;
+      var d = new Date(dn * DAY), mo = d.getUTCMonth(), date = d.getUTCDate();
+      return monthOk(mo) && (!rule.md || rule.md.indexOf(date) >= 0 || rule.md.indexOf(date - new Date(Date.UTC(d.getUTCFullYear(), mo + 1, 0)).getUTCDate() - 1) >= 0);
+    };
+    if (f === 'DAILY') { var day = dn0 + k * rule.i; if (dayOk(day) && (!dows || dows.indexOf(weekday(day)) >= 0)) out.push(day); }
+    else if (f === 'WEEKLY') {
+      var ws = rule.ws == null ? 1 : rule.ws, start = dn0 - (weekday(dn0) - ws + 7) % 7 + k * 7 * rule.i;
+      for (i = 0; i < 7; i++) if ((dows || [weekday(dn0)]).indexOf(weekday(start + i)) >= 0 && dayOk(start + i)) out.push(start + i);
+    } else if (f === 'MONTHLY') {
+      var at = w[1] - 1 + k * rule.i, mm = at % 12;
+      if (monthOk(mm)) inMonth(w[0] + Math.floor(at / 12), mm);
+    } else {
+      var year = w[0] + k * rule.i;
+      if (rule.d && !rule.m && !rule.md) { // "20th Monday of the year", or every such weekday
+        var a = dayNo(year, 0, 1), n = dayNo(year + 1, 0, 1) - a;
+        for (i = 0; i < n; i++) if (byDay(a + i, i, n)) out.push(a + i);
+      } else {
+        var months = rule.m ? rule.m.slice().sort(function (p, q) { return p - q; }) : rule.md ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] : [w[1]];
+        for (i = 0; i < months.length; i++) inMonth(year, months[i] - 1);
+      }
+    }
+    if (rule.sp) out = out.filter(function (x, j) { return rule.sp.indexOf(j + 1) >= 0 || rule.sp.indexOf(j - out.length) >= 0; });
+    return out;
   }
   // raw events -> concrete instances [{id, t, l, s, e, a}] that touch [from, to]
   function expand(raws, from, to) {
-    var out = [], skip = {};
-    raws.forEach(function (r) { if (r.o != null) skip[r.u + '|' + r.o] = 1; });
-    raws.forEach(function (r) {
-      var dur = r.e - r.s;
-      if (!r.r) { if (r.e > from && r.s < to || r.e === r.s && r.s >= from && r.s < to) out.push(inst(r, r.s, r.e)); return; }
-      var rule = r.r, w = r.w, dn0 = Math.floor(Date.UTC(w[0], w[1] - 1, w[2]) / DAY), until = rule.u ? untilMs(rule.u, r) : Infinity, n = 0, made = 0, guard = 0, stop = false;
-      var ex = {}; (r.x || []).forEach(function (x) { ex[x] = 1; });
-      var emit = function (dn) {
-        var d = new Date(dn * DAY), wall = [d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), w[3], w[4], w[5]], s = wallToMs(wall, r.tz);
-        if (rule.c && ++n > rule.c) { stop = true; return; }
-        if (s > until || s >= to) { stop = true; return; }
-        var e = r.a ? wallToMs([wall[0], wall[1], wall[2] + Math.round(dur / DAY), 0, 0, 0], null) : s + dur;
-        if (e > from && !ex[s] && !skip[r.u + '|' + s] && made < 400) { made++; out.push(inst(r, s, e)); }
-      };
-      var f = rule.f, k, i;
-      if (f === 'DAILY') for (k = 0; !stop && guard++ < 20000; k++) emit(dn0 + k * rule.i);
-      else if (f === 'WEEKLY') {
-        var days = (rule.d || [(dn0 + 4) % 7]).map(function (x) { return (x + 6) % 7; }).sort(function (a, b) { return a - b; }), wk = dn0 - ((dn0 + 3) % 7);
-        for (k = 0; !stop && guard++ < 5000; k++) for (i = 0; i < days.length && !stop; i++) { var dn = wk + k * 7 * rule.i + days[i]; if (dn >= dn0) emit(dn); }
-      } else if (f === 'MONTHLY' || f === 'YEARLY') {
-        if (rule.d || rule.nth) { emit(dn0); return; } // "second Tuesday" and friends: only the first one is shown
-        for (k = 0; !stop && guard++ < 2000; k++) {
-          var y = f === 'YEARLY' ? w[0] + k * rule.i : w[0] + Math.floor((w[1] - 1 + k * rule.i) / 12), mo = f === 'YEARLY' ? w[1] - 1 : (w[1] - 1 + k * rule.i) % 12;
-          var dt = new Date(Date.UTC(y, mo, w[2])); if (dt.getUTCMonth() !== mo) continue; // 31st in a short month: skipped, as calendars do
-          emit(Math.floor(dt.getTime() / DAY));
+    var out = [], skip = Object.create(null), later = Object.create(null), budget = MAX_WORK;
+    raws.forEach(function (r) { if (r.o == null) return; skip[r.u + '|' + r.o] = 1; if (r.f != null) (later[r.u] = later[r.u] || []).push(r); });
+    Object.keys(later).forEach(function (u) { later[u].sort(function (a, b) { return a.o - b.o; }); });
+    var fits = function (s, e) { return e > from && s < to || e === s && s >= from && s < to; };
+    var fromDay = Math.floor(from / DAY), last = Math.ceil(to / DAY) + 2;
+    var series = function (r) {
+      var dur = r.e - r.s, rule = r.r, w = r.w, dn0 = dayNo(w[0], w[1] - 1, w[2]), ex = Object.create(null), seen = Object.create(null), made = 0;
+      (r.x || []).forEach(function (x) { ex[x] = 1; });
+      // one instance that would start at s (dn: its date in the event's zone, when it comes from the rule)
+      var add = function (s, e, dn) {
+        if (ex[s] || seen[s] || skip[r.u + '|' + s] || (r.xd && dn != null && r.xd.indexOf(dn) >= 0)) return;
+        seen[s] = 1;
+        var src = r, mv = later[r.u];
+        if (mv && dn != null) for (var j = 0; j < mv.length; j++) if (mv[j].o < s) src = mv[j]; // "this and all following" changes
+        if (src !== r) {
+          if (src.k) return;
+          var at = new Date((dn + src.f) * DAY);
+          s = wallToMs([at.getUTCFullYear(), at.getUTCMonth() + 1, at.getUTCDate(), src.w[3], src.w[4], src.w[5]], src.tz);
+          e = s + (src.e - src.s);
         }
+        if (fits(s, e) && made < 400) { made++; out.push(inst(src, s, e)); }
+      };
+      (r.rd || []).forEach(function (d) { add(d[0], d[1], null); });
+      if (!rule || unreadable(rule)) { add(r.s, r.e, null); return; } // an unreadable repeat: the first one only
+      var f = rule.f, n = 0, until = Infinity, untilDay = Infinity;
+      if (rule.u) { var t = parseDT({ n: 'UNTIL', p: {}, v: rule.u }, r.tz); if (t) { if (t.allDay) untilDay = dayNo(t.w[0], t.w[1] - 1, t.w[2]); else until = /Z$/i.test(rule.u) ? t.ms : wallToMs(t.w, r.tz); } }
+      var first = fromDay - Math.ceil(dur / DAY) - 2;
+      var one = function (dn) { // false: the rule has finished
+        if (dn > untilDay || dn > last || rule.c && n >= rule.c) return false;
+        n++; budget--;
+        if (dn < first) return true; // long ago: counted, not worked out
+        var d = new Date(dn * DAY), wall = [d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), w[3], w[4], w[5]], s = dn === dn0 ? r.s : wallToMs(wall, r.tz);
+        if (s > until) return false;
+        var e = r.a ? addDays(wall, Math.round(dur / DAY), null) : r.nd ? (r.nd[0] ? addDays(wall, r.nd[0], r.tz) : s) + r.nd[1] : s + dur;
+        add(s, e, dn); return true;
+      };
+      if (!one(dn0)) return; // DTSTART is always the first one, as calendar apps show it
+      var k = 0;
+      if (!rule.c && first > dn0) { // jump to just before the window, a whole number of intervals
+        var gap = first - dn0;
+        k = Math.max(0, Math.floor((f === 'DAILY' ? gap : f === 'WEEKLY' ? gap / 7 : f === 'MONTHLY' ? gap / 31 : gap / 366) / rule.i) - 1);
       }
+      for (; budget > 0; k++) {
+        budget -= f === 'YEARLY' ? 12 : f === 'MONTHLY' ? 4 : 1;
+        // stop once the period itself starts past the end (this also ends rules that never match, like 30 February)
+        var near = f === 'DAILY' ? dn0 + k * rule.i : f === 'WEEKLY' ? dn0 - 6 + k * 7 * rule.i : f === 'MONTHLY' ? dayNo(w[0], w[1] - 1 + k * rule.i, 1) : dayNo(w[0] + k * rule.i, 0, 1);
+        if (!(near <= last && near <= untilDay + 1 && near * DAY <= until + 2 * DAY)) return;
+        var days = period(rule, w, dn0, k);
+        for (var i = 0; i < days.length; i++) if (days[i] > dn0 && !one(days[i])) return;
+      }
+    };
+    raws.forEach(function (r) {
+      if (r.k) return;
+      if (!r.r && !r.rd) { if (fits(r.s, r.e)) out.push(inst(r, r.s, r.e)); return; }
+      // past the work limit only the first date is shown
+      if (budget > 0) series(r); else if (fits(r.s, r.e)) out.push(inst(r, r.s, r.e));
     });
     return out;
   }
@@ -325,6 +498,7 @@ dialog.rb[open]{display:flex;flex-direction:column;animation:none}\
       rows.push(['Gate', 'Nothing scheduled']);
       sr = 'Nothing scheduled. Add a calendar under Calendars.';
     }
+    if ([st.urlRaw].concat(st.files.map(function (f) { return f.raw; })).some(function (a) { return a.some(function (r) { return unreadable(r.r); }); })) rows.push(['Note', 'Some repeats cannot be read: check your calendar']);
     if (p.today.length) rows.push(['Today', p.today.slice(0, 3).join(', ')]);
     var fl = ctx.fl;
     if (fl && isFinite(fl.eta) && fl.eta > now) { rows.push(['Flt', (fl.to || '---') + '  LANDS ' + hm(fl.eta - now), 'gr']); sr += ' Your flight to ' + (fl.to || 'its destination') + ' lands in ' + durSay(fl.eta - now) + '.'; }
@@ -333,7 +507,7 @@ dialog.rb[open]{display:flex;flex-direction:column;animation:none}\
     var key = JSON.stringify(rows);
     if (force || info.dataset.k !== key) { info.dataset.k = key; info.textContent = ''; rows.slice(0, 5).forEach(function (r) { var li = mk('li'), b = mk('b', '', r[0]), s = mk('span', r[2] || '', r[1]); li.append(b, s); info.appendChild(li); }); }
     // the spoken text changes at most once a minute (the visual sign can move faster)
-    if (now - lastLive >= 60000 || (force && !lastLive)) { if (sr !== lastLiveText) { $('#rbLive').textContent = sr; lastLiveText = sr; } lastLive = now; }
+    if (now - lastLive >= 60000 || force) { if (sr !== lastLiveText) { $('#rbLive').textContent = sr; lastLiveText = sr; } lastLive = now; }
     if (panelOpen && force) panel();
   }
   function durSay(ms) { var m = Math.max(1, Math.ceil(ms / MIN)), h = Math.floor(m / 60), d = Math.floor(h / 24); return d >= 2 ? d + ' days' : h ? h + (h === 1 ? ' hour ' : ' hours ') + (m % 60 ? m % 60 + ' minutes' : '').trim() : m + (m === 1 ? ' minute' : ' minutes'); }
@@ -346,7 +520,7 @@ dialog.rb[open]{display:flex;flex-direction:column;animation:none}\
     var b = mk('div'); b.append(mk('h3', '', 'Calendar file (.ics)'));
     var row = mk('div', 'row'), fl = mk('label', 'btn', 'Import a file'); fl.setAttribute('role', 'button'); fl.tabIndex = 0; fl.setAttribute('for', 'rbFile');
     var inp = mk('input'); inp.type = 'file'; inp.id = 'rbFile'; inp.accept = '.ics,text/calendar'; inp.hidden = true; row.append(fl, inp); b.append(row);
-    st.files.forEach(function (f) { var r = mk('div', 'row'), n = mk('span', '', f.name + ' \u00b7 ' + f.raw.length + ' events'), x = mk('button', '', 'Remove'); x.type = 'button'; x.dataset.rm = f.id; x.setAttribute('aria-label', 'Remove ' + f.name); r.append(n, x); b.appendChild(r); });
+    st.files.forEach(function (f) { var r = mk('div', 'row'), n = mk('span', '', f.name + ' \u00b7 ' + shown(f.raw) + ' events'), x = mk('button', '', 'Remove'); x.type = 'button'; x.dataset.rm = f.id; x.setAttribute('aria-label', 'Remove ' + f.name); r.append(n, x); b.appendChild(r); });
     var c = mk('div'); c.append(mk('h3', '', 'Calendar address (Google, Apple, Outlook)'));
     if (st.url) {
       var r2 = mk('div', 'row'), m = mk('span', '', maskUrl(st.url)), rf = mk('button', '', 'Refresh'), rm = mk('button', '', 'Remove'); rf.type = rm.type = 'button'; rf.dataset.act = 'refresh'; rm.dataset.act = 'rmurl'; m.setAttribute('aria-label', 'Saved calendar address, hidden'); r2.append(m, rf, rm); c.appendChild(r2);
@@ -392,7 +566,7 @@ dialog.rb[open]{display:flex;flex-direction:column;animation:none}\
       if (!raw.length) { setStatus('No events found in that file.'); return; }
       if (st.files.length >= MAX_FILES) st.files.shift();
       st.files.push({ id: Date.now().toString(36), name: f.name.replace(/[^\w .\-()]/g, '').slice(0, 80) || 'calendar.ics', at: Date.now(), raw: raw });
-      setStatus('Imported ' + raw.length + ' events.'); persist(); panel();
+      setStatus('Imported ' + shown(raw) + ' events.' + unsure(raw)); persist(); panel();
     };
     rd.onerror = function () { setStatus('Could not read that file.'); };
     rd.readAsText(f);
@@ -402,16 +576,19 @@ dialog.rb[open]{display:flex;flex-direction:column;animation:none}\
     if (!u) { setStatus('That is not a Google, Apple or Outlook calendar address (https only).'); return; }
     st.url = u; st.urlRaw = []; st.urlAt = 0; refreshUrl(true);
   }
+  function shown(raw) { return raw.filter(function (r) { return !r.k; }).length; }
+  function unsure(raw) { var n = raw.filter(function (r) { return r.q; }).length; return n ? ' \u00b7 ' + n + ' with a time zone or repeat this board cannot read: check those in your calendar app.' : ''; }
   var busy = false;
   function refreshUrl(show) {
     if (!st || !st.url || busy) return Promise.resolve();
     busy = true; if (show) setStatus('Fetching\u2026');
-    return fetch('/api/ics?u=' + encodeURIComponent(st.url), { cache: 'no-store', referrerPolicy: 'no-referrer' }).then(function (r) {
+    return fetch('/api/ics', { method: 'POST', headers: { 'content-type': 'application/json', 'x-flight-timer': '1' }, body: JSON.stringify({ u: st.url }), cache: 'no-store', referrerPolicy: 'no-referrer' }).then(function (r) {
       if (!r.ok) throw new Error(r.status === 404 ? 'The address did not work. Check the secret iCal address.' : r.status === 413 ? 'That calendar is over 2 MB.' : 'Could not reach the calendar.');
       return r.text();
     }).then(function (txt) {
       var raw = parseICS(txt); if (!raw.length && !/BEGIN:VCALENDAR/i.test(txt)) throw new Error('That address is not a calendar.');
-      st.urlRaw = raw; st.urlAt = Date.now(); setStatus('Updated ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + ' \u00b7 ' + raw.length + ' events'); persist(); if (panelOpen) panel();
+      if (!/END:VCALENDAR/i.test(txt)) throw new Error('The calendar arrived cut off. Keeping the last copy.');
+      st.urlRaw = raw; st.urlAt = Date.now(); setStatus('Updated ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + ' \u00b7 ' + shown(raw) + ' events' + unsure(raw)); persist(); if (panelOpen) panel();
     }).catch(function (e) { setStatus(String(e && e.message || 'Could not reach the calendar.').slice(0, 120)); if (panelOpen) panel(); }).then(function () { busy = false; });
   }
 })(typeof window !== 'undefined' ? window : this);

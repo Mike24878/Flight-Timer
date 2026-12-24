@@ -1,6 +1,9 @@
 import type { Config } from "@netlify/functions"
 
-// Calendar relay for the Ramp board: GET /api/ics?u=<https URL of an .ics feed> -> the feed as text/calendar.
+// Calendar relay for the Ramp board: POST /api/ics with JSON {"u": <https URL of an .ics feed>} and the header
+// x-flight-timer: 1 -> the feed as text/calendar. The address travels in the body so platform request logs don't
+// record it, and other sites can't send the header without a preflight this never approves.
+// GET /api/ics?u=... still works for pages that were already open before the change.
 // Browsers can't read Google/Apple/Outlook feeds directly (no CORS), so this fetches them once on the user's behalf.
 // The URL is a secret ("secret address"): it is never logged, never stored, never cached (private, no-store), and only
 // https URLs on known calendar hosts are fetched, so this is not an open proxy.
@@ -27,13 +30,39 @@ export function allowedUrl(raw: string | null | undefined): URL | null {
 const reply = (body: string, status: number, type: string) =>
   new Response(body, {
     status,
-    headers: { "content-type": type, "cache-control": "private, no-store", "x-content-type-options": "nosniff", "referrer-policy": "no-referrer" },
+    headers: { "content-type": type, "content-disposition": "attachment", "cache-control": "private, no-store", "x-content-type-options": "nosniff", "referrer-policy": "no-referrer" },
   })
 const fail = (status: number, error: string) => reply(JSON.stringify({ error }), status, "application/json")
 
+// {"u": "..."} from a small request body, else null (never more than 8 KB read)
+async function bodyAddress(req: Request): Promise<string | null> {
+  try {
+    const reader = req.body?.getReader()
+    if (!reader) return null
+    const decoder = new TextDecoder()
+    let text = "", n = 0
+    for (;;) {
+      const { done, value } = await reader.read()
+      if (done) break
+      n += value.byteLength
+      if (n > 8192) { try { await reader.cancel() } catch { /* ignore */ } return null }
+      text += decoder.decode(value, { stream: true })
+    }
+    const u = JSON.parse(text + decoder.decode())?.u
+    return typeof u === "string" ? u : null
+  } catch { return null }
+}
+
 export async function handle(req: Request, fetchImpl: typeof fetch = fetch): Promise<Response> {
-  if (req.method !== "GET" && req.method !== "HEAD") return fail(405, "GET only")
-  let u = allowedUrl(new URL(req.url).searchParams.get("u"))
+  const allow = "GET, HEAD, OPTIONS, POST"
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { allow, "cache-control": "private, no-store" } })
+  let raw: string | null
+  if (req.method === "POST") {
+    if (req.headers.get("x-flight-timer") !== "1") return fail(403, "Not allowed")
+    raw = await bodyAddress(req)
+  } else if (req.method === "GET" || req.method === "HEAD") raw = new URL(req.url).searchParams.get("u")
+  else { const no = fail(405, "POST only"); no.headers.set("allow", allow); return no }
+  let u = allowedUrl(raw)
   if (!u) return fail(400, "Give u=<https address of a Google, Apple or Outlook calendar feed>")
   try {
     let res: Response | null = null
@@ -78,4 +107,4 @@ export async function handle(req: Request, fetchImpl: typeof fetch = fetch): Pro
 
 export default (req: Request) => handle(req)
 
-export const config: Config = { path: "/api/ics", method: "GET" }
+export const config: Config = { path: "/api/ics", method: ["GET", "HEAD", "OPTIONS", "POST"] }

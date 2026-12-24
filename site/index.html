@@ -265,7 +265,7 @@ h2[tabindex="-1"]:focus{outline:none}
 .wx b{display:block;font-size:15px}
 .wx span{font-size:13px;color:var(--ink2)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px;background:var(--s1);border-radius:16px;overflow:hidden}
-.grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:350px){.grid.c3 b{font-size:14px}}
 .grid>div{padding:11px 14px;position:relative}
 .grid>div::after{content:"";position:absolute;left:14px;right:0;bottom:0;height:.5px;background:var(--sep)}
 .grid:not(.c3)>div:nth-child(odd)::before{content:"";position:absolute;right:0;top:10px;bottom:10px;width:.5px;background:var(--sep)}

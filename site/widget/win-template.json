@@ -6,11 +6,11 @@
     { "type": "TextBlock", "text": "${kick}", "size": "Small", "isSubtle": true, "wrap": true },
     { "type": "TextBlock", "text": "${big}", "size": "ExtraLarge", "weight": "Bolder", "spacing": "Small", "wrap": true },
     { "type": "TextBlock", "text": "${sub}", "spacing": "None", "wrap": true, "$when": "${sub != ''}" },
-    { "type": "TextBlock", "text": "${next}", "spacing": "Medium", "weight": "Bolder", "wrap": true, "maxLines": 2, "$when": "${next != ''}" },
-    { "type": "TextBlock", "text": "${nextSub}", "spacing": "None", "size": "Small", "isSubtle": true, "wrap": true, "$when": "${nextSub != ''}" }
+    { "type": "TextBlock", "text": "${next}", "spacing": "Medium", "weight": "Bolder", "wrap": true, "maxLines": 2, "$when": "${next != '' && $host.widgetSize != 'small'}" },
+    { "type": "TextBlock", "text": "${nextSub}", "spacing": "None", "size": "Small", "isSubtle": true, "wrap": true, "$when": "${nextSub != '' && $host.widgetSize != 'small'}" }
   ],
   "actions": [
     { "type": "Action.Execute", "title": "Open", "verb": "open" },
-    { "type": "Action.Execute", "title": "Ramp board", "verb": "board" }
+    { "type": "Action.Execute", "title": "Ramp board", "verb": "board", "$when": "${$host.widgetSize != 'small'}" }
   ]
 }

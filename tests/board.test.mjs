@@ -13,6 +13,10 @@ const U=(y,mo,d,h=0,mi=0)=>Date.UTC(y,mo-1,d,h,mi);
 const inst=(ics,from,to)=>B.expand(B.parseICS(ics),from,to).sort((a,b)=>a.s-b.s);
 const ics=(start,len,title,extra=[])=>['UID:'+title,'DTSTART:'+new Date(start).toISOString().replace(/[-:]|\.\d+/g,''),'DTEND:'+new Date(start+len).toISOString().replace(/[-:]|\.\d+/g,''),'SUMMARY:'+title,...extra];
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const ve=(...l)=>'BEGIN:VEVENT\r\n'+l.join('\r\n')+'\r\nEND:VEVENT\r\n';
+const starts=(c,from,to)=>inst(c,from,to).map(x=>iso(x.s).slice(0,16));
+// a US-rules VTIMEZONE five or six hours behind, as exports carry them
+const vtz=id=>{const h=id==='America/Chicago'?['-0600','-0500']:['-0500','-0400'];return ['BEGIN:VTIMEZONE','TZID:'+id,'BEGIN:DAYLIGHT','TZOFFSETFROM:'+h[0],'TZOFFSETTO:'+h[1],'DTSTART:19700308T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU','END:DAYLIGHT','BEGIN:STANDARD','TZOFFSETFROM:'+h[1],'TZOFFSETTO:'+h[0],'DTSTART:19701101T020000','RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU','END:STANDARD','END:VTIMEZONE',''].join('\r\n')};
 
 export const tests=[
 // ---------- parsing ----------
@@ -42,7 +46,7 @@ export const tests=[
     'BEGIN:VCALENDAR\nBEGIN:VEVENT\nDTSTART;TZID=Nowhere/Land:20260115T090000\nSUMMARY:Odd zone\nRRULE:FREQ=SECONDLY\nEND:VEVENT\nEND:VCALENDAR'])
     assert.doesNotThrow(()=>{B.expand(B.parseICS(bad),0,Date.now()+DAY*30)});
   const t=B.parseICS('BEGIN:VCALENDAR\nBEGIN:VEVENT\nDTSTART:bad\nSUMMARY:x\nEND:VEVENT\nBEGIN:VEVENT\nDTSTART;TZID=Nowhere/Land:20260115T090000\nSUMMARY:Odd zone\nRRULE:FREQ=SECONDLY\nEND:VEVENT\nBEGIN:VEVENT\nDTSTART:20260115T090000Z\nSUMMARY:Fine\nEND:VEVENT\n');
-  assert.deepEqual(t.map(x=>x.t),['Odd zone','Fine'],'an unknown zone falls back to the device clock; an unknown rule is ignored');assert.equal(t[0].r,undefined)}},
+  assert.deepEqual(t.map(x=>x.t),['Odd zone (check time)','Fine'],'an unknown zone falls back to the device clock and says so; an unknown rule is flagged');assert.equal(t[0].r.bad,1)}},
 {name:'ics: a huge file is capped',fn:async({assert})=>{
   let s='BEGIN:VCALENDAR\n';for(let i=0;i<6000;i++)s+=`BEGIN:VEVENT\nDTSTART:20260115T0900${String(i%60).padStart(2,'0')}Z\nSUMMARY:e${i}\nEND:VEVENT\n`;
   assert.ok(B.parseICS(s+'END:VCALENDAR').length<=4000)}},
@@ -69,6 +73,86 @@ export const tests=[
   const far=inst(cal(['UID:f','DTSTART:20100101T080000Z','RRULE:FREQ=DAILY','SUMMARY:Old']),U(2026,1,1),U(2026,1,4));
   assert.equal(far.length,3,'only the window is returned');
   const big=inst(cal(['UID:b','DTSTART:20260101T080000Z','RRULE:FREQ=DAILY','SUMMARY:All']),U(2026,1,1),U(2036,1,1));assert.ok(big.length<=400)}},
+// ---------- exports from the calendar apps students use ----------
+// These are NOT real feeds: they are written by hand from knowledge of each product's export style.
+{name:'exports (hand-written in Google style): weekly class across the clock change, a removed week and a moved week',fn:async({assert})=>{
+  const c='BEGIN:VCALENDAR\r\nPRODID:-//Google Inc//Google Calendar 70.9054//EN\r\nVERSION:2.0\r\nX-WR-TIMEZONE:America/New_York\r\n'+vtz('America/New_York')+
+    ve('DTSTART;TZID=America/New_York:20261019T093000','DTEND;TZID=America/New_York:20261019T104500','RRULE:FREQ=WEEKLY;WKST=SU;UNTIL=20261124T045959Z;BYDAY=MO,WE','EXDATE;TZID=America/New_York:20261104T093000','UID:abc@google.com','SUMMARY:BIO 101')+
+    ve('DTSTART;TZID=America/New_York:20261109T130000','DTEND;TZID=America/New_York:20261109T141500','UID:abc@google.com','RECURRENCE-ID;TZID=America/New_York:20261109T093000','SUMMARY:BIO 101')+'END:VCALENDAR\r\n';
+  assert.deepEqual(starts(c,U(2026,10,26),U(2026,11,12)),['2026-10-26T13:30','2026-10-28T13:30','2026-11-02T14:30','2026-11-09T18:00','2026-11-11T14:30'])}},
+{name:'exports (hand-written in Apple iCloud style): alarms, VTIMEZONE, a fortnightly lab with COUNT',fn:async({assert})=>{
+  const c='BEGIN:VCALENDAR\r\nCALSCALE:GREGORIAN\r\nVERSION:2.0\r\nPRODID:-//Apple Inc.//macOS 15.0//EN\r\n'+vtz('America/Chicago')+
+    ve('TRANSP:OPAQUE','DTSTART;TZID=America/Chicago:20261020T140000','UID:6F1C0C0A-1111-4222-9333-ABCDEF012345','DURATION:PT1H50M','RRULE:FREQ=WEEKLY;INTERVAL=2;COUNT=3','SUMMARY:Chem lab','LOCATION:Noyes 101\\n505 S Mathews','BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:Reminder','END:VALARM')+'END:VCALENDAR\r\n';
+  const r=inst(c,U(2026,10,1),U(2026,12,1));assert.deepEqual(r.map(x=>iso(x.s).slice(0,16)),['2026-10-20T19:00','2026-11-03T20:00','2026-11-17T20:00']);assert.ok(r.every(x=>x.e-x.s===110*MIN))}},
+{name:'exports (hand-written in Outlook / Microsoft 365 style): Windows zone names, custom VTIMEZONE, second Tuesday, quoted TZID',fn:async({assert})=>{
+  const c='BEGIN:VCALENDAR\r\nMETHOD:PUBLISH\r\nPRODID:Microsoft Exchange Server 2010\r\nVERSION:2.0\r\n'+vtz('Customized Time Zone')+
+    ve('UID:040000008200E00074C5B7101A82E008A','SUMMARY:Advising','DTSTART;TZID=Eastern Standard Time:20261013T110000','DTEND;TZID=Eastern Standard Time:20261013T113000','RRULE:FREQ=MONTHLY;COUNT=3;BYDAY=2TU')+
+    ve('UID:2','SUMMARY:Custom','DTSTART;TZID="Customized Time Zone":20261030T090000','DTEND;TZID="Customized Time Zone":20261030T100000','RRULE:FREQ=WEEKLY;COUNT=2;BYDAY=FR')+
+    ve('UID:3','SUMMARY:India','DTSTART;TZID="India Standard Time":20261102T090000')+
+    ve('UID:4','SUMMARY:Arizona','DTSTART;TZID=US Mountain Standard Time:20261102T090000')+
+    ve('UID:5','SUMMARY:Perth','DTSTART;TZID=W. Australia Standard Time:20261102T090000')+
+    ve('UID:6','SUMMARY:Mozilla','DTSTART;TZID=/mozilla.org/20050126_1/America/Argentina/Buenos_Aires:20261102T090000')+'END:VCALENDAR\r\n';
+  const r=inst(c,U(2026,10,1),U(2027,1,1)),of=n=>r.filter(x=>x.t===n).map(x=>iso(x.s).slice(0,16));
+  assert.deepEqual(of('Advising'),['2026-10-13T15:00','2026-11-10T16:00','2026-12-08T16:00']);
+  assert.deepEqual(of('Custom'),['2026-10-30T13:00','2026-11-06T14:00'],'the calendar\'s own zone rules are used, both sides of the change');
+  assert.deepEqual([of('India'),of('Arizona'),of('Perth'),of('Mozilla')].flat(),['2026-11-02T03:30','2026-11-02T16:00','2026-11-02T01:00','2026-11-02T12:00'])}},
+{name:'exports (hand-written in Canvas, Blackboard and Moodle style): deadlines with no length, all-day items, quoted TZID',fn:async({assert})=>{
+  const c='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:icalendar-ruby\r\n'+
+    ve('DTSTAMP:20261001T000000Z','UID:event-assignment-123','DTSTART;VALUE=DATE-TIME:20261103T045900Z','DTEND;VALUE=DATE-TIME:20261103T045900Z','CLASS:PUBLIC','SUMMARY:Problem set 4 [MATH 241]')+
+    ve('UID:event-calendar-event-9','DTSTART;VALUE=DATE;VALUE=DATE:20261105','SUMMARY:Reading day')+
+    ve('UID:_blackboard.platform.gradebook2.GradableItem-_9_1','DTSTART;TZID="America/New_York":20261104T235900','DTEND;TZID="America/New_York":20261104T235900','SUMMARY:Essay 2')+
+    ve('UID:5512@moodle.example.edu','SUMMARY:Quiz 3 closes','DTSTART:20261106T170000Z','DTEND:20261106T170000Z','CATEGORIES:PHYS 201')+'END:VCALENDAR\r\n';
+  const r=inst(c,U(2026,11,1),U(2026,11,30));
+  assert.deepEqual(r.filter(x=>!x.a).map(x=>iso(x.s).slice(0,16)+' '+x.t),['2026-11-03T04:59 Problem set 4 [MATH 241]','2026-11-05T04:59 Essay 2','2026-11-06T17:00 Quiz 3 closes']);
+  assert.equal(r.filter(x=>x.a).length,1)}},
+// ---------- repeat rules (checked against python icalendar + recurring-ical-events) ----------
+{name:'recurrence: monthly and yearly rules give every date, not only the first',fn:async({assert})=>{
+  const d=(rule,start='20260105T090000Z')=>inst(cal(['UID:r','DTSTART:'+start,'RRULE:'+rule,'SUMMARY:R']),U(2026,1,1),U(2028,1,1)).map(x=>iso(x.s).slice(0,10));
+  assert.deepEqual(d('FREQ=MONTHLY;BYDAY=-1FR;COUNT=4','20260130T090000Z'),['2026-01-30','2026-02-27','2026-03-27','2026-04-24']);
+  assert.deepEqual(d('FREQ=MONTHLY;BYDAY=MO,TU,WE,TH,FR;BYSETPOS=-1;COUNT=3','20260130T090000Z'),['2026-01-30','2026-02-27','2026-03-31']);
+  assert.deepEqual(d('FREQ=MONTHLY;BYMONTHDAY=-1;COUNT=3','20260131T090000Z'),['2026-01-31','2026-02-28','2026-03-31']);
+  assert.deepEqual(d('FREQ=MONTHLY;BYMONTHDAY=1,15;COUNT=4','20260115T090000Z'),['2026-01-15','2026-02-01','2026-02-15','2026-03-01']);
+  assert.deepEqual(d('FREQ=YEARLY;BYMONTH=11;BYDAY=4TH;COUNT=2','20261126T090000Z'),['2026-11-26','2027-11-25']);
+  assert.deepEqual(d('FREQ=DAILY;BYDAY=MO,WE;COUNT=4'),['2026-01-05','2026-01-07','2026-01-12','2026-01-14']);
+  assert.deepEqual(d('FREQ=WEEKLY;BYMONTH=3;COUNT=3','20260302T090000Z'),['2026-03-02','2026-03-09','2026-03-16']);
+  assert.deepEqual(d('FREQ=WEEKLY;INTERVAL=2;BYDAY=TU,SU;WKST=SU;COUNT=4','20260106T090000Z'),['2026-01-06','2026-01-18','2026-01-20','2026-02-01']);
+  assert.deepEqual(d('FREQ=WEEKLY;BYDAY=TU;COUNT=3'),['2026-01-05','2026-01-06','2026-01-13'],'DTSTART is always the first one and counts')}},
+{name:'recurrence: a cancelled week disappears, extra dates appear, "this and following" moves the rest',fn:async({assert})=>{
+  const base=['UID:c','DTSTART;TZID=America/New_York:20261019T090000','DTEND;TZID=America/New_York:20261019T100000','RRULE:FREQ=WEEKLY;COUNT=4','SUMMARY:C'];
+  const at=(...x)=>starts(cal(...x),U(2026,10,1),U(2026,12,1));
+  assert.deepEqual(at(base,['UID:c','RECURRENCE-ID;TZID=America/New_York:20261026T090000','DTSTART;TZID=America/New_York:20261026T090000','STATUS:CANCELLED','SUMMARY:C']),['2026-10-19T13:00','2026-11-02T14:00','2026-11-09T14:00']);
+  assert.deepEqual(at([...base,'RDATE;TZID=America/New_York:20261022T090000','EXDATE;VALUE=DATE:20261102']),['2026-10-19T13:00','2026-10-22T13:00','2026-10-26T13:00','2026-11-09T14:00']);
+  assert.deepEqual(at(base,['UID:c','RECURRENCE-ID;RANGE=THISANDFUTURE;TZID=America/New_York:20261026T090000','DTSTART;TZID=America/New_York:20261027T150000','DTEND;TZID=America/New_York:20261027T160000','SUMMARY:C']),['2026-10-19T13:00','2026-10-27T19:00','2026-11-03T20:00','2026-11-10T20:00'])}},
+{name:'times that the clocks skip or repeat, far-east zones, and day durations follow the calendar standard',fn:async({assert})=>{
+  const one=(z,v,extra=[])=>B.parseICS(cal(['DTSTART;TZID='+z+':'+v,...extra,'SUMMARY:x']))[0];
+  assert.equal(one('America/New_York','20260308T023000').s,U(2026,3,8,7,30),'skipped: offset from before the gap');
+  assert.equal(one('America/New_York','20261101T013000').s,U(2026,11,1,5,30),'repeated: the first time');
+  assert.equal(one('Pacific/Auckland','20260927T013000').s,U(2026,9,26,13,30));assert.equal(one('Pacific/Auckland','20260405T023000').s,U(2026,4,4,13,30));
+  const d=one('America/New_York','20261031T090000',['DURATION:P1D']);assert.equal(d.e-d.s,25*HOUR,'one day later, same clock time')}},
+{name:'a repeat or zone that cannot be worked out is said out loud, never guessed silently',fn:async({assert})=>{
+  const t=B.parseICS(cal(['UID:a','DTSTART:20260105T090000Z','RRULE:FREQ=YEARLY;BYWEEKNO=3;BYDAY=MO','SUMMARY:Odd'],['UID:b','DTSTART;TZID=Mars/Olympus:20260105T090000','SUMMARY:Far']));
+  assert.deepEqual(t.map(x=>x.t+' '+x.q),['Odd (check time) 1','Far (check time) 1']);
+  assert.equal(B.expand(t.slice(0,1),U(2026,1,1),U(2027,1,1)).length,1);
+  const z='BEGIN:VTIMEZONE\r\nTZID:Listed\r\nBEGIN:STANDARD\r\nTZOFFSETTO:-0500\r\nDTSTART:20251102T020000\r\nEND:STANDARD\r\nBEGIN:DAYLIGHT\r\nTZOFFSETTO:-0400\r\nDTSTART:20260308T020000\r\nRDATE:20270314T020000\r\nEND:DAYLIGHT\r\nEND:VTIMEZONE\r\n';
+  assert.equal(B.parseICS(z+cal(['DTSTART;TZID=Listed:20260601T090000','SUMMARY:L']))[0].q,1,'summer time listed by date is flagged, not ignored')}},
+{name:'repeats saved by the previous version still work',fn:async({assert})=>{
+  const raw={u:'o',t:'Old',l:'',s:U(2026,1,5,9),e:U(2026,1,5,10),a:0,tz:'UTC',w:[2026,1,5,9,0,0],r:{f:'WEEKLY',i:1,c:3,d:[1,3]}};
+  assert.deepEqual(B.expand([raw],U(2026,1,1),U(2026,2,1)).map(x=>iso(x.s).slice(0,10)),['2026-01-05','2026-01-07','2026-01-12'])}},
+// ---------- size and hostile input ----------
+{name:'a long history does not push coming events off the end',fn:async({assert})=>{
+  const ev=[];for(let i=0;i<4500;i++)ev.push(['UID:p'+i,'DTSTART:'+new Date(U(2020,1,1)+i*HOUR*8).toISOString().replace(/[-:]|\.\d+/g,''),'SUMMARY:past']);
+  ev.push(['UID:n','DTSTART:20261201T090000Z','SUMMARY:Next class']);
+  const t=B.parseICS(cal(...ev),U(2026,11,30));assert.equal(t.length,4000);assert.ok(t.some(x=>x.t==='Next class'))}},
+{name:'old or hostile repeat rules expand quickly and correctly',fn:async({assert})=>{
+  const run=c=>{const a=performance.now(),r=B.expand(B.parseICS(c,U(2026,12,1)),U(2026,12,1),U(2027,1,30));return [r,performance.now()-a]};
+  let [r,ms]=run(cal(['UID:h','DTSTART:19000101T090000Z','RRULE:FREQ=WEEKLY;BYDAY='+Array(1000).fill('MO').join(','),'SUMMARY:h']));
+  assert.ok(ms<200,'repeated BYDAY took '+ms);assert.equal(r.length,8);assert.equal(iso(r[0].s),'2026-12-07T09:00:00Z');
+  [r,ms]=run(cal(...Array.from({length:100},(_,i)=>['UID:'+i,'DTSTART:19000101T090000Z','RRULE:FREQ=DAILY','SUMMARY:d'])));
+  assert.ok(ms<200,'100 daily from 1900 took '+ms);assert.equal(r.length,6000);
+  [r,ms]=run(cal(['UID:i','DTSTART:19000101T090000Z','RRULE:FREQ=WEEKLY;INTERVAL=3','SUMMARY:i']));
+  assert.ok(r.every(x=>(x.s-U(1900,1,1,9))%(21*DAY)===0)&&r.length===3,'the jump ahead keeps the interval in step');
+  [r,ms]=run(cal(...Array.from({length:4000},(_,i)=>['UID:'+i,'DTSTART:19000101T090000Z','RRULE:FREQ=DAILY;COUNT=5000','SUMMARY:c'])));
+  assert.ok(ms<1500,'total work is capped, took '+ms)}},
 // ---------- choosing the event ----------
 {name:'next event: the running one counts up, then the next one; all-day events stay off the main line',fn:async({assert})=>{
   const now=U(2026,5,1,12,0),ev=B.expand(B.parseICS(cal(
@@ -112,8 +196,8 @@ export const tests=[
   const r=await handle(new Request('https://t.test/api/ics?u='+encodeURIComponent('https://evil.example/a.ics')),f);
   assert.equal(r.status,400);assert.equal(calls,0);assert.equal(r.headers.get('cache-control'),'private, no-store');
   assert.equal((await handle(new Request('https://t.test/api/ics'),f)).status,400);
-  assert.equal((await handle(new Request('https://t.test/api/ics?u=x',{method:'POST'}),f)).status,405);
-  assert.equal(methodNotAllowed('POST','/api/ics').status,405);assert.equal(methodNotAllowed('GET','/api/ics'),null)}},
+  for(const method of ['PUT','DELETE','PATCH'])assert.equal((await handle(new Request('https://t.test/api/ics?u=x',{method}),f)).status,405);assert.equal(calls,0);
+  assert.equal(methodNotAllowed('POST','/api/ics'),null,'the handler checks methods itself');assert.equal(methodNotAllowed('GET','/api/ics'),null)}},
 {name:'/api/ics: returns the calendar as text/calendar with private headers, without logging the address',fn:async({assert})=>{
   const secret='https://calendar.google.com/calendar/ical/me%40x.com/private-SECRETTOKEN/basic.ics',seen=[];
   const logs=[];const orig={l:console.log,e:console.error,w:console.warn,i:console.info};for(const k of ['log','error','warn','info'])console[k]=(...a)=>logs.push(a.join(' '));
@@ -139,6 +223,16 @@ export const tests=[
   const to=async(loc)=>handle(new Request(q),async u=>u.includes('calendar.google.com')?new Response('',{status:302,headers:{location:loc}}):new Response('BEGIN:VCALENDAR\nEND:VCALENDAR'));
   assert.equal((await to('https://evil.example/x')).status,502);assert.equal((await to('http://p1-caldav.icloud.com/x')).status,502);assert.equal((await to('https://p1-caldav.icloud.com/x')).status,200);
   assert.equal((await handle(new Request(q),async()=>new Response('',{status:302,headers:{location:'/again'}}))).status,502,'a loop ends')}},
+{name:'/api/ics: POST takes the address in the body and needs the app header; GET still works',fn:async({assert})=>{
+  const secret='https://calendar.google.com/calendar/ical/a/private-9/basic.ics';let seen=[];const f=async u=>{seen.push(u);return new Response('BEGIN:VCALENDAR\nEND:VCALENDAR')};
+  const post=(body,h={'x-flight-timer':'1'})=>handle(new Request('https://t.test/api/ics',{method:'POST',headers:{'content-type':'application/json',...h},body}),f);
+  const r=await post(JSON.stringify({u:secret}));assert.equal(r.status,200);assert.deepEqual(seen,[secret]);
+  assert.equal(r.headers.get('content-disposition'),'attachment');assert.equal(r.headers.get('x-content-type-options'),'nosniff');
+  seen=[];assert.equal((await post(JSON.stringify({u:secret}),{})).status,403);assert.equal((await post(JSON.stringify({u:secret}),{'x-flight-timer':'2'})).status,403);
+  for(const body of ['','nonsense','null','{"u":5}',JSON.stringify({u:'https://evil.example/a.ics'}),JSON.stringify({u:secret,pad:'x'.repeat(9000)})])assert.equal((await post(body)).status,400,body.slice(0,30));
+  assert.deepEqual(seen,[]);
+  const o=await handle(new Request('https://t.test/api/ics',{method:'OPTIONS'}),f);assert.equal(o.status,204);assert.equal(o.headers.get('access-control-allow-origin'),null);
+  assert.equal((await handle(new Request('https://t.test/api/ics?u='+encodeURIComponent(secret)),f)).status,200)}},
 {name:'worker mounts /api/ics and keeps its secrets out of logs',fn:async({assert})=>{
   const w=fs.readFileSync(path.join(HERE,'..','cloudflare','worker.ts'),'utf8');assert.match(w,/case "\/api\/ics":\s*\/\/[^\n]*\n\s*return ics\(req\)/);assert.match(w,/import ics from/);
   assert.ok(!/cached\(req, ctx, \(\) => ics/.test(w),'never edge-cached');assert.ok(/console\.error\("worker", url\.pathname, e\)/.test(w),'logs the path only, not the query');
@@ -202,7 +296,7 @@ export const tests=[
 {name:'view: subscription address is fetched through /api/ics, shown masked, refreshed, and kept out of backups and the page',timeout:120000,fn:async({openApp,assert})=>{
   const now=Date.now(),secret='https://calendar.google.com/calendar/ical/me%40example.com/private-ZZSECRETZZ/basic.ics',hits=[];
   let title='Standup';
-  const a=await openApp({api:{'/api/ics':(u)=>{hits.push(u.searchParams.get('u'));return {status:200,type:'text/calendar',body:cal(ics(now+14*MIN,HOUR,title,['LOCATION:Zoom']))}}}});const {page}=a;
+  const urls=[];const a=await openApp({api:{'/api/ics':(u,req)=>{urls.push(req.method()+' '+u.search+' '+req.headers()['x-flight-timer']);hits.push(JSON.parse(req.postData()).u);return {status:200,type:'text/calendar',body:cal(ics(now+14*MIN,HOUR,title,['LOCATION:Zoom']))}}}});const {page}=a;
   try{
     await page.locator('#boardBtn').click();await page.waitForSelector('dialog.rb[open]');await page.locator('#rbSet').click();
     assert.equal(await page.locator('#rbUrl').getAttribute('type'),'password','masked while typing');
@@ -210,7 +304,7 @@ export const tests=[
     assert.match(await page.locator('#rbStatus').innerText(),/not a Google, Apple or Outlook/);assert.equal(hits.length,0,'refused before any request');
     await page.locator('#rbUrl').fill(secret.replace('https:','webcal:'));await page.locator('#rbPan [data-act=saveurl]').click();
     await page.waitForFunction(()=>/Updated/.test(document.querySelector('#rbStatus').textContent));
-    assert.deepEqual(hits,[secret]);assert.match(await page.locator('.rb-big').innerText(),/STA\s*-0:14/);
+    assert.deepEqual(hits,[secret]);assert.deepEqual(urls,['POST  1'],'not in the request URL');assert.match(await page.locator('.rb-big').innerText(),/STA\s*-0:14/);
     const html=await page.content(),txt=await page.locator('#rbPan').innerText();
     assert.ok(!html.includes('ZZSECRETZZ')&&!html.includes('private-'),'the address is not in the page');assert.match(txt,/calendar\.google\.com\/•+/);
     // local only: it is in this device's storage, but not in a backup or the share/move link payload
