@@ -42,12 +42,18 @@ say "Landing-time model: up to ${ETA_HOURS} h"
 "$PY" auto_eta.py --budget_hours "$ETA_HOURS" --final $EXTRA 2>&1 | grep -v "UserWarning\|^WARNING" | tee -a "$LOG"
 E=${PIPESTATUS[0]}; say "Landing-time model finished (exit $E)"
 
-# 5. One report to send back
+# 5. Compare with the models in the app, and pack the new ones into one small file
+CMP=""; if [ -z "$EXTRA" ]; then say "Comparing with the models in the app"; CMP=$("$PY" ship_models.py --pack 2>&1); echo "$CMP" | tee -a "$LOG"; fi
+
+# 6. One report to send back
 {
   echo "# Tonight's training report"; echo; [ -n "$EXTRA" ] && { echo "**TEST RUN (SMOKE=1): tiny data, the scores mean nothing.**"; echo; }; echo "- Device: $DEV"; echo "- Finished: $(date)"; echo "- Exit codes: destination $D, landing-time $E"; echo
+  [ -n "$CMP" ] && { echo "## New models against the app"; echo; echo "$CMP"; echo; }
   for d in runs runs_eta; do r=$(ls -td "$NN/cache/$d"/*/ 2>/dev/null | head -1); [ -n "$r" ] || continue
     echo "## $d: $(basename "$r")"; for f in "$r"*.md; do [ -f "$f" ] && cat "$f"; echo; done; done
   echo "## Last 40 log lines"; echo '```'; tail -40 "$LOG"; echo '```'
 } > "$REPORT"
 say "Report: $REPORT"
 cat "$REPORT"
+[ -z "$EXTRA" ] && [ -f "$NN/cache/models_to_send.zip" ] && say "Send this file back: $NN/cache/models_to_send.zip"
+exit 0

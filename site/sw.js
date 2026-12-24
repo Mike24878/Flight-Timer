@@ -3,13 +3,14 @@
  * - cache-first:   MapLibre from unpkg.com, Google Fonts CSS + font files, ONNX Runtime Web (pinned version) from cdn.jsdelivr.net
  * - pass-through:  /api/*, and every other cross-origin request (tiles, adsbdb, spotify, ...)
  */
-var CACHE = 'ft-v47';
+var CACHE = 'ft-v48';
+var WIDGET_CACHE = 'ft-widget'; // what the Windows 11 widget shows: the current session and next event (this device only)
 var PUSH_CACHE = 'ft-push'; // takeoff/landing alerts already shown by push, read by push.js (never cleared on update)
 // MapLibre must match the version in index.html. Precaching it
 // makes the app start offline after the first visit; the runtime cache alone only filled on the second visit, because
 // the first page load runs before the worker controls the page.
 var MAPLIBRE = 'https://unpkg.com/maplibre-gl@5.23.0/dist/maplibre-gl';
-// Lazy / opt-in files (airports.json, live.js, cabin.js, model.js, push.js, cond.js, holding.js, arrivals.json, airport_live.json) are not precached; the network-first handler below caches them the first time they are fetched.
+// Lazy / opt-in files (airports.json, live.js, cabin.js, model.js, getapp.js, push.js, cond.js, holding.js, arrivals.json, airport_live.json) are not precached; the network-first handler below caches them the first time they are fetched.
 var PRECACHE = [
   '/', '/index.html', '/app.js', '/quotes.js', '/sched.js', '/pass.js', '/study.js', '/planner.js', '/callsigns.js', '/grid.json', '/manifest.webmanifest',
   '/icons/icon.svg', '/icons/icon-192.png', '/icons/icon-512.png',
@@ -33,9 +34,9 @@ self.addEventListener('install', function (e) {
 self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== CACHE && k !== PUSH_CACHE; })
+      return Promise.all(keys.filter(function (k) { return k !== CACHE && k !== PUSH_CACHE && k !== WIDGET_CACHE; })
         .map(function (k) { return caches.delete(k); }));
-    }).then(function () { return self.clients.claim(); })
+    }).then(function () { return self.clients.claim(); }).then(drawWidget)
   );
 });
 
@@ -129,4 +130,52 @@ self.addEventListener('push', function (e) {
     self.registration.showNotification(t[0], { body: t[1], icon: '/icons/icon-192.png', badge: '/icons/icon-192.png', tag: 'plan-' + (d.id || 'x') + '-' + (d.ev === 'ld' ? 'ld' : 'up'), data: { url: '/' } }),
     pushSeen(d)
   ]));
+});
+
+// ---------- Windows 11 widget (installed in Edge): drawn from the state the open app sends ----------
+var WTAG = 'flight-timer', WTPL = '/widget/win-template.json';
+function widgetData(st, now) {
+  var hm = function (t) { return new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); };
+  var f = st && st.f, n = st && st.n, out = { kick: 'Flight Timer', big: 'No flight', sub: 'Pick a plane to start a session.', next: '', nextSub: '' };
+  if (f && now - (f.ld || f.eta) < 3 * 36e5) {
+    out.kick = f.fn + '  ' + f.o + ' \u2192 ' + f.d;
+    out.big = f.ld ? 'Landed ' + hm(f.ld) : f.eta > now ? 'Lands ' + hm(f.eta) : 'Expected ' + hm(f.eta);
+    out.sub = f.task || (f.city ? 'to ' + f.city : '');
+  }
+  if (n && n.e > now) { out.next = (n.s <= now ? 'Now: ' : 'Next: ') + n.t; out.nextSub = (n.s <= now ? 'Ends ' + hm(n.e) : hm(n.s)) + (n.l ? ' \u00b7 ' + n.l : ''); }
+  return out;
+}
+function widgetState() {
+  return caches.open(WIDGET_CACHE).then(function (c) { return c.match('/widget-state'); }).then(function (r) { return r ? r.json() : null; }).catch(function () { return null; });
+}
+function drawWidget() {
+  if (!self.widgets) return Promise.resolve();
+  return self.widgets.getByTag(WTAG).then(function (w) {
+    if (!w) return;
+    return Promise.all([networkFirst(new Request(WTPL)).then(function (r) { return r.text(); }), widgetState()]).then(function (x) {
+      return self.widgets.updateByTag(WTAG, { template: x[0], data: JSON.stringify(widgetData(x[1], Date.now())) });
+    });
+  }).catch(function () {});
+}
+self.addEventListener('message', function (e) {
+  if (!e.data || e.data.type !== 'widget-state') return;
+  e.waitUntil(caches.open(WIDGET_CACHE).then(function (c) {
+    return c.put('/widget-state', new Response(JSON.stringify(e.data.state || null), { headers: { 'content-type': 'application/json' } }));
+  }).then(drawWidget));
+});
+self.addEventListener('widgetinstall', function (e) {
+  e.waitUntil(Promise.all([drawWidget(), self.registration.periodicSync ? self.registration.periodicSync.register(WTAG, { minInterval: 9e5 }).catch(function () {}) : null]));
+});
+self.addEventListener('widgetresume', function (e) { e.waitUntil(drawWidget()); });
+self.addEventListener('widgetuninstall', function (e) {
+  if (self.registration.periodicSync && e.widget && e.widget.instances && e.widget.instances.length <= 1) e.waitUntil(self.registration.periodicSync.unregister(WTAG).catch(function () {}));
+});
+self.addEventListener('periodicsync', function (e) { if (e.tag === WTAG) e.waitUntil(drawWidget()); });
+self.addEventListener('widgetclick', function (e) {
+  var board = e.action === 'board'; if (!board && e.action !== 'open') return;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
+    if (!list.length) return self.clients.openWindow(board ? '/?go=board' : '/');
+    if (board) list[0].postMessage({ type: 'go', go: 'board' });
+    return list[0].focus();
+  }));
 });

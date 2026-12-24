@@ -229,6 +229,8 @@
 
   var API = { open: open, close: close, refresh: refreshUrl, _: { parseICS: parseICS, expand: expand, pick: pick, fmtCount: fmtCount, tagOf: tagOf, wallToMs: wallToMs, normUrl: normUrl, maskUrl: maskUrl, stamp: stamp, hm: hm, gather: gather, blank: blank } };
   g.BOARD = API;
+  // the event on the board right now, for the Windows widget (site/sw.js); works while the board is closed
+  API.current = function (now) { var s = load(); return pick(gather(s, now), now).cur; };
   if (typeof document === 'undefined') return;
 
   // ---------- view ----------

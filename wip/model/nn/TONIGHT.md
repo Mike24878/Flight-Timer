@@ -12,6 +12,7 @@ bash wip/model/nn/run_tonight.sh             # the real run: about 7 h destinati
 - Progress: `wip/model/nn/cache/tonight.log`. In the morning, send back `wip/model/nn/cache/tonight_report.md`.
 - Hours can be changed: `DEST_HOURS=6 ETA_HOURS=1.5 bash wip/model/nn/run_tonight.sh`.
 - The browser models are exported to `cache/runs/<time>/export/` and `cache/runs_eta/<time>/export/`. Nothing is copied into the app automatically.
+- At the end `ship_models.py --pack` scores the new models against the ones in the app (table at the top of the report) and writes `cache/models_to_send.zip` (under 1 MB): send that file back too. `python3 ship_models.py --zip <file> --install` puts a model into the app only if it wins.
 - The callsign prior is off (`--no_prior`): it needs a lookup table the browser doesn't have. The `age` feature was dropped (it leaks the length of the 2 h recordings).
 
 - **Short-history robustness (new):** in the app the history inputs (destination `h*`/`tr*`, landing-time `hist`) are empty for the first 10-60 min after selecting a plane. Both trainers therefore blank the history of a random 50 % of every training batch (available history H drawn from 0,2,..,60,90,120 min; blanked exactly like missing data; `histaug.py`). Flag `--hist_drop 0.5` (0 = off; auto_dest.py/auto_eta.py/train.py/eta2.py; no effect when the history inputs are not used). Reports now also show val with only H = 0, 10, 30 min of history ("Short history" line in `results.md`, section in `report.md`, `val_short` in the JSON). Model selection still uses full-history val.
