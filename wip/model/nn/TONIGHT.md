@@ -2,7 +2,7 @@
 
 ## On Google Colab (best result, nothing to install)
 
-[Open the notebook](https://colab.research.google.com/github/mike24878/flight-timer/blob/claude/nifty-keller-hq26xd/wip/model/nn/colab_night.ipynb), pick an L4 GPU (or T4)
+[Open the notebook](https://colab.research.google.com/github/mike24878/flight-timer/blob/claude/nifty-keller-hq26xd/wip/model/nn/colab_night.ipynb), pick Python 3 and T4 GPU (or L4)
 under Runtime > Change runtime type, then Runtime > Run all. `colab_night.py` does the search, the landing-time model, the big teacher and the distillation,
 saves everything to Google Drive (`flight-timer-night`) and continues after a cut-off. Send back `models_to_send.zip` and `report.md`.
 
