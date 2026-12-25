@@ -299,7 +299,7 @@ def finalize(cx, a, out, members, log):
 
 def get_args(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--data', default='full'); ap.add_argument('--use', default='time,hist,origin,traj', help='feature groups (age is not used: it leaks the length of the recordings)')
+    ap.add_argument('--data', default='full'); ap.add_argument('--use', default='hist,origin,traj', help='feature groups (age and time are not used: they leak the length of the recordings)')
     ap.add_argument('--no_prior', action='store_true', help='drop the callsign prior'); ap.add_argument('--smoke', action='store_true')
     for k, d in [('width', 768), ('blocks', 6), ('H', 128), ('G', 128), ('G2', 64), ('EA', 32), ('ET', 16), ('EO', 32), ('dt', 64), ('tlayers', 2), ('heads', 4), ('Ht', 128)]:
         ap.add_argument('--' + k, type=int, default=d)

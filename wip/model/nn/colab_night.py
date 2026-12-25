@@ -128,10 +128,10 @@ class Night:
         return not self.failed
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--hours', type=float, default=9); ap.add_argument('--drive', required=True); ap.add_argument('--smoke_only', action='store_true'); a = ap.parse_args()
-    t = Night(a.drive, True, 0.5); ok = t.run()
+    ap = argparse.ArgumentParser(); ap.add_argument('--hours', type=float, default=9); ap.add_argument('--drive', required=True); ap.add_argument('--smoke_only', action='store_true'); ap.add_argument('--skip_test', action='store_true', help='start the real run at once'); a = ap.parse_args()
+    t = None if a.skip_test else Night(a.drive, True, 0.5); ok = a.skip_test or t.run()
     if not ok: print(f'\nQuick test FAILED at: {", ".join(t.failed)}. The real run was not started. Send back {t.root}/night.log'); return 1
-    print('\nQuick test passed.', flush=True)
+    print('\nReal training starts now.' if a.skip_test else '\nQuick test passed.', flush=True)
     if a.smoke_only: return 0
     f = os.path.join(C, 'models_to_send.zip'); os.path.exists(f) and os.remove(f)
     n = Night(a.drive, False, a.hours); ok = n.run()

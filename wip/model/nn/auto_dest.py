@@ -19,7 +19,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); C_DIR = os.path.join(HERE, 'c
 TAG = 'full'
 GROUPS = 'time,hist,age,origin,traj,prior'
 # candidate steps in order: (name, train.py args to add). 'prior' is big-model only (needs a callsign table in the app).
-CANDS = [('time', ['time']), ('hist', ['hist']), ('origin', ['origin']), ('traj', ['traj']),
+# no 'time': the recordings cover only a few 2 h windows, so the clock gives away when one ends (val top-1 -1 point, worse at other hours)
+CANDS = [('hist', ['hist']), ('origin', ['origin']), ('traj', ['traj']),
          ('wide', ['--width', '256', '--blocks', '2']), ('wider', ['--width', '384', '--blocks', '3']), ('ls', ['--ls', '0.05']), ('prior', ['--prior'])]
 SHIPPED = {'top1': 0.690, 'top3': 0.848}
 
@@ -106,9 +107,9 @@ def main():
     cal = train('calibration', base, 0.03, 1, tries=2) if not a.smoke else None
     T1 = (cal['info'][0]['sec_per_epoch'] / 0.03) / 60.0 if cal else 1.0   # minutes per full-data epoch (baseline; includes val scoring, so a bit pessimistic)
     HEAVY = 1.7                                                            # cost multiplier assumed for the heavier configs
-    cands = CANDS[:2] + [CANDS[4]] if a.smoke else [c for c in CANDS if not (c[0] == 'prior' and a.no_prior)]
+    cands = CANDS[:2] + [CANDS[3]] if a.smoke else [c for c in CANDS if not (c[0] == 'prior' and a.no_prior)]
     if ablation_frac is None:
-        ablation_frac = max(0.03, min(0.5, 0.40 * B / ((len(cands) * HEAVY + 1) * ablation_ep * T1)))
+        ablation_frac = max(0.03, min(0.5, 0.40 * B / (((len(cands) + 1) * HEAVY + 1) * ablation_ep * T1)))   # + 1: a run started before "time" was removed must keep its share
         ablation_frac = round(ablation_frac, 3)
     say(f'budget {B / 60:.1f} h; baseline epoch on full data ~{T1:.1f} min; ablation frac {ablation_frac} x {ablation_ep} epochs, {len(cands)} candidates')
     # ---- greedy ablation ----

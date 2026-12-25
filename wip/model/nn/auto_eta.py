@@ -17,8 +17,9 @@ from rundirs import read_json, write_atomic, write_json
 import prep
 
 BASE = dict(cond=False, tod=False, hist=False, hidden=128, layers=2, res=False, dropout=0.0, wd=1e-4, emb_dim=8, quantiles=[0.5], mix_pred=0.0)
+# no 'tod' (clock): it gives away when a 2 h recording ends; at other hours of the day it makes the model worse (3.34 -> 3.60 min)
 # (name, change applied on top of the current best config)
-CANDIDATES = [('cond', dict(cond=True)), ('tod', dict(tod=True)), ('hist', dict(hist=True)),
+CANDIDATES = [('cond', dict(cond=True)), ('hist', dict(hist=True)),
               ('wide256_3res', dict(hidden=256, layers=3, res=True)), ('wide512_4res', dict(hidden=512, layers=4, res=True)),
               ('dropout0.1', dict(dropout=0.1)), ('wd1e-3', dict(wd=1e-3)), ('emb0', dict(emb_dim=0)), ('emb16', dict(emb_dim=16)),
               ('mix_pred0.3', dict(mix_pred=0.3)), ('quantiles', dict(quantiles=[0.1, 0.5, 0.9]))]
