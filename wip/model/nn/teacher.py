@@ -198,7 +198,7 @@ def train_member(cx, a, seed, out, log):
         log(f'  resume seed {seed} at epoch {ep0 + 1}')
     else:
         p = cx.new_params(seed); st = opt.init(p); ema = p; ep0, best, bad, tstep, secs = 0, 1e9, 0, 0, []
-    t_member = time.time()
+    t_member = saved = time.time()
     for ep in range(ep0, a.epochs):
         if bad >= a.patience or os.path.exists(mp) and ep0 >= a.epochs: break
         t0 = time.time(); rng = np.random.default_rng((seed, ep)); arng = np.random.default_rng((seed, ep, 1))
@@ -224,7 +224,8 @@ def train_member(cx, a, seed, out, log):
         if sc < best - 1e-4:
             best, bad = sc, 0; np.savez(mp, **{k: np.asarray(v) for k, v in ema.items()})
         else: bad += 1
-        save_ckpt(ck, dict(p=tree_np(p), st=tree_np(st), ema=tree_np(ema), ep=ep + 1, best=best, bad=bad, tstep=tstep, secs=secs))
+        if ep + 1 == a.epochs or bad >= a.patience or time.time() - saved > 600:   # large files on Google Drive: not after every short epoch
+            saved = time.time(); save_ckpt(ck, dict(p=tree_np(p), st=tree_np(st), ema=tree_np(ema), ep=ep + 1, best=best, bad=bad, tstep=tstep, secs=secs))
         if a.max_minutes and (time.time() - t_member) / 60 > a.max_minutes: log('  time limit: stop member'); break
     if not os.path.exists(mp): np.savez(mp, **{k: np.asarray(v) for k, v in ema.items()})
     json.dump({'sec_per_epoch': float(np.mean(secs)) if secs else 0.0, 'epochs_run': len(secs), 'best': best}, open(os.path.join(out, f'member_s{seed}.json'), 'w'))
